@@ -101,6 +101,9 @@ const ferramentas = [
 ];
 
 const listSchema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Calculadoras e ferramentas jurídicas gratuitas', url: canonical, mainEntity: { '@type': 'ItemList', itemListElement: ferramentas.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.titulo, url: `https://correalimaadvocacia.com.br${f.href}` })) } };
+const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://correalimaadvocacia.com.br/' },
+  { '@type': 'ListItem', position: 2, name: 'Ferramentas', item: canonical } ] };
 const ferrWaHref = whatsappHrefForPath('/ferramentas/');
 ---
 
@@ -109,7 +112,7 @@ const ferrWaHref = whatsappHrefForPath('/ferramentas/');
   description="Ferramentas gratuitas: calculadora de demurrage, simulador de tributos na importação, validador de contêiner, cubagem, inventário em cartório e homologação."
   canonical={canonical}
 >
-  <JsonLd schema={listSchema} />
+  <JsonLd schema={[listSchema, breadcrumbSchema]} />
   <main id="conteudo-principal" data-pagefind-body class="cx">
     <section class="cx-hero">
       <Container>
