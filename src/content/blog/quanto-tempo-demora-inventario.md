@@ -4,7 +4,7 @@ description: "Quanto tempo leva um inventário em cartório e na Justiça, o que
 h1: "Quanto tempo demora um inventário extrajudicial e judicial"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-07
-updatedDate: 2026-11-07
+updatedDate: 2026-11-28
 cluster: "inventario-e-patrimonio"
 readingMinutes: 6
 relacionados:
@@ -19,7 +19,9 @@ Inventário e Patrimônio
 
 # Quanto tempo demora um inventário extrajudicial e judicial
 
-07/11/2026•6 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+07/11/2026•Atualizado em 28/11/2026•6 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+
+**Resposta direta:** não existe um prazo único. O art. 611 do CPC manda abrir o inventário em até 2 meses do falecimento e concluí-lo nos 12 meses seguintes, com prorrogação possível pelo juiz; em São Paulo, abrir depois de 60 dias gera multa sobre o ITCMD. No cartório, com documentos completos e consenso entre os herdeiros, o procedimento costuma ser concluído em semanas: a escritura em si é rápida, e o tempo está na preparação (certidões, ITCMD, partilha) e no registro dos bens. No inventário judicial, o prazo cresce com disputa entre herdeiros, perícias e recursos.
 
 "Quanto tempo vai levar?" é uma das primeiras perguntas de quem precisa fazer um inventário. A resposta honesta é que não existe um prazo único. O tempo depende menos da via escolhida em abstrato e mais de quatro fatores: a documentação, o imposto, o consenso entre os herdeiros e a situação dos bens. Este texto mostra as etapas de cada via e onde o processo costuma parar, sem prometer prazos que ninguém consegue garantir.
 

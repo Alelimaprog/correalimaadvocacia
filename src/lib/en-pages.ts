@@ -144,7 +144,7 @@ export const enPages: EnPage[] = [
       },
     ],
     faq: [
-      { q: 'Do I need to travel to Brazil?', a: 'No. The procedure is handled by a Brazilian lawyer, and documents can be signed and apostilled abroad.' },
+      { q: 'Do I need to travel to Brazil?', a: 'As a rule, no. The procedure is handled by a Brazilian lawyer, and documents can be signed and apostilled abroad.' },
       { q: 'After recognition, how is the judgment enforced?', a: 'A recognised judgment is enforced before the competent federal court in Brazil, like a domestic judgment, including attachment of assets.' },
     ],
     ptHref: '/areas-de-atuacao/homologacao-de-sentenca-estrangeira/',
@@ -155,7 +155,7 @@ export const enPages: EnPage[] = [
     title: 'Probate in Brazil for Heirs Living Abroad',
     description: 'Inheriting assets in Brazil while living abroad: probate in court or at a notary, powers of attorney, apostille, ITCMD inheritance tax and transferring funds.',
     h1: 'Probate in Brazil for heirs living abroad',
-    lead: 'Assets located in Brazil are inherited under a Brazilian probate procedure (inventário), even when the deceased or the heirs lived abroad. Heirs do not need to travel: the process can be handled through a power of attorney.',
+    lead: 'Assets located in Brazil are inherited under a Brazilian probate procedure (inventário), even when the deceased or the heirs lived abroad. As a rule, heirs do not need to travel: the process can be handled through a power of attorney.',
     sections: [
       {
         h2: 'Court or notary',
