@@ -8,6 +8,10 @@ RewriteRule ^install(/|$) - [F,L]
 <Files "error_log">
   Require all denied
 </Files>
+# Manifesto do deploy: o script o lê por FTP, não por HTTP; não precisa ficar público.
+<Files ".deploy-manifest.json">
+  Require all denied
+</Files>
 
 # 1) Canonicalização de host e protocolo (uma passada, sem loop).
 RewriteCond %{HTTPS} !=on [OR]
@@ -65,6 +69,11 @@ RewriteRule ^areas-de-atuacao/maritimo-e-portuario/?$ - [G,L]
   <If "%{REQUEST_URI} =~ m#^/(areas-de-atuacao/direito-do-trabalho|advogado-trabalhista|trab/|trabalhista/)#">
     Header always set X-Robots-Tag "noindex, follow"
   </If>
+  # Página de teste da migração Chatwoot/Digisac e alexandre.php: restos fora do build, sem noindex.
+  # Só tira do índice; não bloqueia (quem decide retirar é o proprietário).
+  <If "%{REQUEST_URI} =~ m#^/(migracao-chatwoot-digisac(/|$)|alexandre\.php$)#">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </If>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set X-XSS-Protection "1; mode=block"
@@ -74,7 +83,7 @@ RewriteRule ^areas-de-atuacao/maritimo-e-portuario/?$ - [G,L]
   Header always set Cross-Origin-Resource-Policy "same-origin"
   Header always set Cross-Origin-Embedder-Policy "unsafe-none"
   Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
-  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://formspree.io; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://*.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms; connect-src 'self' https://olinda.bcb.gov.br https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.clarity.ms https://c.bing.com https://formspree.io; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://formspree.io; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://*.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms; connect-src 'self' https://olinda.bcb.gov.br https://viacep.com.br https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.clarity.ms https://c.bing.com https://formspree.io; upgrade-insecure-requests"
 </IfModule>
 
 # 4) Compressão (Core Web Vitals).
@@ -132,6 +141,12 @@ RewriteRule ^areas-de-atuacao/maritimo-e-portuario/?$ - [G,L]
 </IfModule>
 <IfModule mod_mime.c>
   AddType application/wasm .wasm
+</IfModule>
+
+# 5b) Charset: o servidor manda "text/html" sem charset; as páginas são UTF-8.
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+  AddCharset UTF-8 .html .txt .xml .css .js .json .webmanifest
 </IfModule>
 
 # 6) Página de erro 404 personalizada.
