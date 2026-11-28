@@ -1,8 +1,11 @@
 ---
 /**
  * Ferramenta 1 — Verificador: o inventário pode ser feito em cartório?
- * Árvore de decisão baseada no art. 610, §§1º e 2º, do CPC. Sem dependências;
- * JS mínimo e acessível. Encerra com CTA contextual do cluster de inventário.
+ * FER-017 (28/11/2026): lógica em src/lib/calc/inventario-cartorio.js (testada em
+ * tests/inventario-cartorio.test.mjs), conforme o CPC, art. 610, e a Resolução
+ * CNJ 35/2007 com a redação das Res. CNJ 571/2024 e 695/2026, conferidas nas
+ * fontes oficiais em 28/11/2026. Como a lógica mudou e não foi revisada pelo
+ * advogado, o autor no JSON-LD é a equipe (Organization), como no ToolLayout.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import JsonLd from '@/components/JsonLd.astro';
@@ -11,20 +14,49 @@ import Breadcrumb from '@/components/Breadcrumb.astro';
 import { site } from '@/lib/site.config';
 import { whatsappHrefForPath } from '@/lib/site.config';
 
-const canonical = `${site.url.replace(/\/$/, '')}/ferramentas/inventario-em-cartorio/`;
+const ATUALIZADO = '2026-11-28';
+const RES35 = 'https://atos.cnj.jus.br/atos/detalhar/179';
+const CPC = 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm';
+const raiz = site.url.replace(/\/$/, '');
+const canonical = `${raiz}/ferramentas/inventario-em-cartorio/`;
 const waHref = whatsappHrefForPath('/ferramentas/inventario-em-cartorio/');
+const descricao = 'Responda 5 perguntas e veja se o inventário pode ser feito em cartório, inclusive com menor, testamento ou união estável (Res. CNJ 35/2007, com as Res. 571/2024 e 695/2026), ou se é judicial.';
+const premissas = [
+  'Regra do CPC, art. 610: havendo testamento ou interessado incapaz, o inventário é judicial; se todos forem capazes e estiverem de acordo, pode ser feito por escritura pública, com advogado ou defensor público para todas as partes.',
+  'A Resolução CNJ 35/2007, com a redação da Res. CNJ 571/2024, admite a escritura também com menor ou incapaz (art. 12-A: parte ideal em cada bem e manifestação favorável do Ministério Público) e com testamento (art. 12-B: autorização expressa do juiz em sentença transitada em julgado na ação de abertura e cumprimento do testamento).',
+  'Testamento que reconhece filho ou contém outra declaração irrevogável leva o inventário à Justiça (art. 12-B, § 1º).',
+  'Companheiro em união estável é herdeiro na escritura quando os demais sucessores reconhecem a união, ou quando é o único sucessor e a união já está reconhecida em sentença, escritura ou termo registrados (art. 18).',
+  'A escritura não pode incluir bens situados no exterior (art. 29). Credores do espólio não impedem a escritura (art. 27).',
+  'Desde a Res. CNJ 695/2026 (DJe/CNJ de 28/08/2026), a escritura não depende da prova do recolhimento prévio do ITCMD (art. 15); o imposto continua devido.',
+  'Quando várias situações se combinam, prevalece a mais restritiva: via judicial, depois etapa judicial prévia, depois cartório com condições.',
+];
+const fontes = [
+  { label: 'Código de Processo Civil (Lei 13.105/2015), arts. 610 e 611 (Planalto)', href: CPC },
+  { label: 'Resolução CNJ 35/2007, texto compilado, arts. 1º, 2º, 12, 12-A, 12-B, 15, 18, 21, 26, 27, 29 e 31 (CNJ)', href: RES35 },
+  { label: 'Resolução CNJ 571/2024 (DJe/CNJ 206/2024, de 30/08/2024) (CNJ)', href: 'https://atos.cnj.jus.br/atos/detalhar/5705' },
+  { label: 'Resolução CNJ 695/2026, nova redação do art. 15 da Res. 35/2007 (DJe/CNJ 206/2026, de 28/08/2026) (CNJ)', href: 'https://atos.cnj.jus.br/atos/detalhar/7010' },
+  { label: 'Lei SP 10.705/2000, art. 21, I (multa do ITCMD por atraso no inventário) (Sefaz-SP)', href: 'https://legislacao.fazenda.sp.gov.br/Paginas/lei10705.aspx' },
+];
+const limitacoes = [
+  'Não avalia a validade do testamento, a existência de herdeiros não declarados, disputas sobre o valor dos bens nem a situação de cada imóvel no registro.',
+  'O tabelião pode recusar a escritura se houver indícios de fraude ou dúvida sobre a vontade de algum herdeiro (Res. CNJ 35/2007, art. 32, § 2º), e pode submeter dúvidas ao juiz.',
+  'Regras de ITCMD e de prazos variam conforme o estado; a multa citada é a de São Paulo.',
+  'O resultado é informativo. Não é parecer jurídico nem substitui a análise dos documentos do caso.',
+];
+const dataBR = ATUALIZADO.split('-').reverse().join('/');
 const toolSchema = [
-  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Meu inventário pode ser feito em cartório?', description: 'Responda 3 perguntas e veja se o inventário pode ser feito em cartório, inclusive com menor ou testamento (Res. CNJ 571/2024), ou se é judicial.', url: 'https://correalimaadvocacia.com.br/ferramentas/inventario-em-cartorio/', applicationCategory: 'BusinessApplication', operatingSystem: 'Qualquer (navegador)', inLanguage: 'pt-BR', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, author: { '@type': 'Person', name: 'Alexandre Corrêa Lima' } },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Meu inventário pode ser feito em cartório?', description: descricao, url: canonical, applicationCategory: 'BusinessApplication', operatingSystem: 'Qualquer (navegador)', inLanguage: 'pt-BR', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, dateModified: ATUALIZADO, author: { '@type': 'Organization', name: 'Equipe Corrêa Lima Advocacia', url: `${raiz}/o-escritorio/` }, publisher: { '@type': 'LegalService', name: site.name } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://correalimaadvocacia.com.br/' },
-    { '@type': 'ListItem', position: 2, name: 'Ferramentas', item: 'https://correalimaadvocacia.com.br/ferramentas/' },
-    { '@type': 'ListItem', position: 3, name: 'Inventário em cartório', item: 'https://correalimaadvocacia.com.br/ferramentas/inventario-em-cartorio/' } ] },
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${raiz}/` },
+    { '@type': 'ListItem', position: 2, name: 'Ferramentas', item: `${raiz}/ferramentas/` },
+    { '@type': 'ListItem', position: 3, name: 'Inventário em cartório', item: canonical } ] },
 ];
 ---
 
+
 <BaseLayout
-  title="Inventário em cartório: o meu caso pode? Teste em 3 perguntas"
-  description="Responda 3 perguntas e veja se o inventário pode ser feito em cartório, inclusive com menor ou testamento (Res. CNJ 571/2024), ou se é judicial."
+  title="Inventário em cartório: o meu caso pode? Teste em 5 perguntas"
+  description={descricao}
   canonical={canonical}
 >
   <JsonLd schema={toolSchema} />
@@ -39,34 +71,68 @@ const toolSchema = [
         judicial, mas depende de requisitos legais. Responda às perguntas abaixo
         para entender qual via se aplica ao seu caso.
       </p>
+      <p class="meta">Atualizada em <time datetime={ATUALIZADO}>{dataBR}</time> · gratuita, sem cadastro · as respostas ficam no seu navegador e nada é enviado.</p>
 
       <form class="quiz" id="quiz">
         <fieldset>
-          <legend>1. Todos os herdeiros são maiores de 18 anos e plenamente capazes?</legend>
-          <label><input type="radio" name="q1" value="sim" required /> Sim</label>
-          <label><input type="radio" name="q1" value="nao" /> Não — há menor ou pessoa sob curatela</label>
+          <legend>1. Todos os herdeiros (e o cônjuge ou companheiro, se houver) estão de acordo com a divisão dos bens?</legend>
+          <label><input type="radio" name="consenso" value="sim" required /> Sim, há acordo</label>
+          <label><input type="radio" name="consenso" value="nao" /> Não, há divergência</label>
         </fieldset>
 
         <fieldset>
-          <legend>2. Todos os herdeiros estão de acordo quanto à divisão dos bens?</legend>
-          <label><input type="radio" name="q2" value="sim" required /> Sim, há consenso</label>
-          <label><input type="radio" name="q2" value="nao" /> Não, há divergência</label>
+          <legend>2. Há herdeiro ou meeiro menor de 18 anos ou incapaz?</legend>
+          <label><input type="radio" name="incapaz" value="nao" required /> Não, todos são maiores e capazes (ou emancipados)</label>
+          <label><input type="radio" name="incapaz" value="sim" /> Sim, há menor ou pessoa incapaz</label>
+          <label><input type="radio" name="incapaz" value="nascituro" /> Há um filho do falecido ainda por nascer</label>
         </fieldset>
 
         <fieldset>
           <legend>3. O falecido deixou testamento?</legend>
-          <label><input type="radio" name="q3" value="nao" required /> Não</label>
-          <label><input type="radio" name="q3" value="sim" /> Sim</label>
-          <label><input type="radio" name="q3" value="naosei" /> Não sei</label>
+          <label><input type="radio" name="testamento" value="nao" required /> Não</label>
+          <label><input type="radio" name="testamento" value="sim" /> Sim</label>
+          <label><input type="radio" name="testamento" value="ineficaz" /> Sim, mas foi revogado, anulado, rompido ou caducou</label>
+          <label><input type="radio" name="testamento" value="naosei" /> Não sei</label>
+        </fieldset>
+
+        <fieldset id="fs-testamento" hidden>
+          <legend>3a. Sobre o testamento</legend>
+          <p class="fs-help">A ação de abertura e cumprimento do testamento é o processo judicial em que o juiz verifica o testamento e manda cumpri-lo.</p>
+          <p class="fs-q" id="q-sentenca">Já existe sentença transitada em julgado nessa ação que autoriza expressamente o inventário em cartório (ou que reconhece a invalidade ou ineficácia do testamento)?</p>
+          <label><input type="radio" name="sentenca" value="sim" /> Sim</label>
+          <label><input type="radio" name="sentenca" value="nao" /> Não, ou ainda não sei</label>
+          <p class="fs-q">O testamento reconhece filho ou contém outra declaração irrevogável?</p>
+          <label><input type="radio" name="irrevogavel" value="nao" /> Não</label>
+          <label><input type="radio" name="irrevogavel" value="sim" /> Sim</label>
+          <label><input type="radio" name="irrevogavel" value="naosei" /> Não sei</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. O falecido vivia em união estável?</legend>
+          <label><input type="radio" name="uniao" value="nao" required /> Não (era casado, viúvo, solteiro ou divorciado sem companheiro)</label>
+          <label><input type="radio" name="uniao" value="reconhecida" /> Sim, e os demais herdeiros reconhecem a união</label>
+          <label><input type="radio" name="uniao" value="unico-registrada" /> Sim, o companheiro é o único herdeiro e a união está registrada (sentença, escritura ou termo)</label>
+          <label><input type="radio" name="uniao" value="unico-sem-registro" /> Sim, o companheiro é o único herdeiro e a união não está registrada</label>
+          <label><input type="radio" name="uniao" value="controversa" /> Sim, mas há herdeiro que não reconhece a união</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>5. Há bens no exterior?</legend>
+          <label><input type="radio" name="exterior" value="nao" required /> Não, todos os bens estão no Brasil</label>
+          <label><input type="radio" name="exterior" value="sim" /> Sim, há bens fora do Brasil</label>
         </fieldset>
 
         <button class="btn btn--primary btn--lg" type="submit">Ver o resultado</button>
       </form>
+      <div class="erros" id="erros" hidden role="alert"></div>
 
       <div class="result" id="result" hidden aria-live="polite">
         <p class="result-tag" id="rtag"></p>
         <h2 id="rtitle"></h2>
         <div id="rbody"></div>
+        <div id="ritcmd"></div>
+        <h3>Próximos passos</h3>
+        <ul id="rpassos"></ul>
 
         <div class="result-cta">
           <a class="btn btn--primary" href="/contato/?area=inventario" data-cta-position="ferramenta">Enviar meu caso</a>
@@ -74,85 +140,76 @@ const toolSchema = [
         </div>
       </div>
 
-      <aside class="note">
+      <section class="info" aria-labelledby="premissas-t">
+        <h2 id="premissas-t">Premissas</h2>
+        <ul>{premissas.map((x) => <li>{x}</li>)}</ul>
+        <h2>Fontes</h2>
+        <ul>{fontes.map((f) => <li><a href={f.href} target="_blank" rel="noopener">{f.label}</a></li>)}</ul>
+        <p class="conferido">Textos conferidos nas fontes oficiais em {dataBR}.</p>
+        <h2>Limitações</h2>
+        <ul>{limitacoes.map((x) => <li>{x}</li>)}</ul>
         <p>
-          Esta ferramenta tem caráter informativo e não substitui a análise
-          individual do caso. Ela considera o art. 610, §§ 1º e 2º, do Código de
-          Processo Civil e a Resolução CNJ 35/2007, com as alterações da
-          Resolução CNJ 571/2024. Em qualquer das vias, a assistência de
-          advogado é obrigatória.
-        </p>
-        <p>
-          Para entender o procedimento completo, veja o{' '}
+          Em qualquer das vias, a assistência de advogado é obrigatória. Para
+          entender o procedimento completo, veja o{' '}
           <a href="/guias/inventario-guia-completo/">guia completo de inventário</a>
           {' '}e o artigo sobre{' '}
           <a href="/blog/inventario-extrajudicial-quando-cabe-e-como-funciona/">inventário extrajudicial</a>.
         </p>
-      </aside>
+      </section>
 
       <section class="tool-explain" aria-labelledby="tx-title">
         <h2 id="tx-title">Inventário em cartório: o que você precisa saber</h2>
         <h3>Quais são os requisitos?</h3>
-        <p>A regra básica do art. 610 do CPC é: todos os herdeiros de acordo, todos capazes, sem testamento, e um advogado acompanhando a escritura. A Resolução CNJ 571/2024 ampliou a via do cartório para dois casos que antes iam obrigatoriamente ao juiz: herdeiro menor ou incapaz (com manifestação favorável do Ministério Público e partilha em fração ideal) e testamento já processado judicialmente, quando o juiz autoriza a via extrajudicial.</p>
+        <p>A regra básica do art. 610 do CPC é: todos os herdeiros de acordo, todos capazes, sem testamento, e um advogado acompanhando a escritura. A Resolução CNJ 571/2024 ampliou a via do cartório para dois casos que antes iam obrigatoriamente ao juiz: herdeiro menor ou incapaz (com manifestação favorável do Ministério Público e pagamento em parte ideal de cada bem) e testamento já processado judicialmente, quando o juiz autoriza expressamente a via extrajudicial em sentença transitada em julgado. Testamento que reconhece filho continua levando o inventário à Justiça.</p>
+        <h3>Preciso pagar o ITCMD antes da escritura?</h3>
+        <p>Pela Resolução CNJ 695/2026, publicada em 28/08/2026, a escritura não depende mais da prova do pagamento prévio do ITCMD: os herdeiros declaram na escritura que conhecem a obrigação, e o tabelião informa o fisco em até 5 dias se o imposto não foi pago. O imposto continua devido, com as multas da lei estadual. Veja <a href="/blog/inventario-cartorio-sem-itcmd-previo-resolucao-cnj-695/">o que mudou com a Resolução CNJ 695/2026</a>.</p>
         <h3>Quanto tempo leva?</h3>
-        <p>Depende sobretudo de documentos e do ITCMD. Com a documentação completa e o imposto recolhido, a escritura pode ser lavrada em pouco tempo; o que costuma atrasar são certidões, avaliação de imóveis, pendências de registro e herdeiros que moram fora do Brasil e precisam enviar procuração.</p>
+        <p>Depende sobretudo de documentos, do ITCMD e, se houver menor ou testamento, da manifestação do Ministério Público ou da etapa judicial prévia. Com a documentação completa e o imposto apurado, a escritura pode ser lavrada em pouco tempo; o que costuma atrasar são certidões, avaliação de imóveis, pendências de registro e herdeiros que moram fora do Brasil e precisam enviar procuração.</p>
         <h3>Quanto custa?</h3>
         <p>Há três custos principais: o ITCMD (em São Paulo, regido pela Lei estadual 10.705/2000), os emolumentos do cartório, que seguem a tabela oficial do estado conforme o valor dos bens, e os honorários do advogado. O valor de cada um depende do patrimônio e é informado após a análise dos documentos.</p>
         <h3>E se um herdeiro mora no exterior?</h3>
-        <p>O inventário em cartório continua possível. O herdeiro assina por procuração pública feita no consulado brasileiro ou em notário local com apostila. Veja <a href="/areas-de-atuacao/inventario-com-herdeiro-no-exterior/">inventário com herdeiro no exterior</a>.</p>
+        <p>O inventário em cartório continua possível. O herdeiro pode ser representado por procuração pública com poderes especiais (Res. CNJ 35/2007, art. 12), feita no consulado brasileiro ou em notário local com apostila. Veja <a href="/areas-de-atuacao/inventario-com-herdeiro-no-exterior/">inventário com herdeiro no exterior</a>.</p>
         <p>Mais detalhes em <a href="/areas-de-atuacao/inventario-e-patrimonio/inventario-extrajudicial/">inventário extrajudicial em São Paulo</a> e <a href="/areas-de-atuacao/inventario-e-patrimonio/inventario-judicial/">inventário judicial</a>.</p>
       </section>
     </Container>
   </main>
 </BaseLayout>
 
-<script is:inline>
-  document.getElementById('quiz').addEventListener('submit', function (e) {
+<script>
+  import { avaliarInventario } from '@/lib/calc/inventario-cartorio.js';
+  const f = document.getElementById('quiz') as HTMLFormElement;
+  const fsT = document.getElementById('fs-testamento')!;
+  const val = (n: string) => (f.elements.namedItem(n) as RadioNodeList).value;
+  const sync = () => {
+    const t = val('testamento');
+    fsT.hidden = !(t === 'sim' || t === 'ineficaz');
+    document.getElementById('q-sentenca')!.textContent = t === 'ineficaz'
+      ? 'Já existe sentença transitada em julgado na ação de abertura e cumprimento do testamento que reconhece a invalidade ou ineficácia dele?'
+      : 'Já existe sentença transitada em julgado nessa ação que autoriza expressamente o inventário em cartório?';
+  };
+  f.addEventListener('change', sync); sync();
+  f.addEventListener('submit', (e) => {
     e.preventDefault();
-    var f = new FormData(e.target);
-    var q1 = f.get('q1'), q2 = f.get('q2'), q3 = f.get('q3');
-    var tag = document.getElementById('rtag');
-    var title = document.getElementById('rtitle');
-    var body = document.getElementById('rbody');
-    var res = document.getElementById('result');
-
-    var extra = '';
-    if (q2 === 'nao') {
-      tag.textContent = 'Via judicial';
-      tag.className = 'result-tag result-tag--alert';
-      title.textContent = 'Sem consenso, o caminho é o inventário judicial';
-      body.innerHTML =
-        '<p>A escritura pública exige acordo integral entre os herdeiros. Havendo divergência, a partilha será decidida judicialmente.</p>' +
-        '<p>Importante: <strong>um herdeiro sozinho pode requerer a abertura</strong> — não é preciso esperar que todos concordem. Veja <a href="/blog/herdeiros-em-conflito-inventario-travado/">o que fazer quando o inventário trava</a>.</p>';
-    } else if (q1 === 'nao' || q3 === 'sim' || q3 === 'naosei') {
-      tag.textContent = 'Cartório possível, com requisitos adicionais';
-      tag.className = 'result-tag result-tag--warn';
-      title.textContent = 'O cartório pode ser possível, mas há condições a cumprir';
-      if (q1 === 'nao') {
-        extra +=
-          '<p><strong>Herdeiro menor ou incapaz:</strong> desde a Resolução CNJ 571/2024, o inventário pode ser feito em cartório se houver consenso, se a parte do incapaz for paga em fração ideal de cada bem (sem bens escolhidos para ele) e se o Ministério Público se manifestar favoravelmente. O incapaz não pode renunciar à herança nem ceder direitos. Havendo impugnação, o caso vai ao juiz.</p>';
-      }
-      if (q3 === 'sim') {
-        extra +=
-          '<p><strong>Testamento:</strong> a escritura é admitida depois que o testamento é aberto e registrado judicialmente, com autorização do juiz para o inventário seguir em cartório. Se o testamento reconhece filho ou contém outra declaração irrevogável, o inventário deve ser judicial.</p>';
-      }
-      if (q3 === 'naosei') {
-        extra +=
-          '<p><strong>Não sabe se há testamento?</strong> Essa é a primeira providência: o cartório exige a certidão de buscas na Central de Testamentos (CENSEC) antes da escritura.</p>';
-      }
-      body.innerHTML = extra +
-        '<p>O consenso entre os herdeiros, com assistência de advogado, continua sendo o ponto de partida. Cada uma das condições acima precisa ser conferida antes de escolher o caminho. Veja o que muda em <a href="/blog/herdeiro-menor-ou-incapaz-o-que-muda-no-inventario/">herdeiro menor ou incapaz no inventário</a>.</p>';
-    } else {
-      tag.textContent = 'Via extrajudicial';
-      tag.className = 'result-tag result-tag--ok';
-      title.textContent = 'Seu inventário provavelmente pode ser feito em cartório';
-      body.innerHTML =
-        '<p>Consenso entre os herdeiros, com assistência de advogado, e ausência de testamento: o caso reúne as condições do art. 610, §1º, do CPC para a via extrajudicial, que costuma ser bem mais rápida que a judicial.</p>' +
-        '<p>Próximos passos: reunir a documentação, apurar o ITCMD e elaborar a minuta da escritura. Use o <a href="/ferramentas/checklist-documentos-inventario/">checklist de documentos</a> para organizar.</p>' +
-        '<p>Atenção ao prazo: o art. 611 do CPC prevê a abertura em até 2 meses do óbito. Em SP, a multa é de 10% do ITCMD após 60 dias e de 20% após 180 dias do óbito (Lei 10.705/2000, art. 21, I).</p>';
+    const r: any = avaliarInventario({
+      consenso: val('consenso'), incapaz: val('incapaz'), testamento: val('testamento'),
+      sentenca: val('sentenca'), irrevogavel: val('irrevogavel'), uniao: val('uniao'), exterior: val('exterior'),
+    });
+    const er = document.getElementById('erros')!, res = document.getElementById('result')!;
+    if (!r.ok) {
+      er.innerHTML = '<strong>Faltam respostas:</strong><ul>' + r.erros.map((x: string) => `<li>${x}</li>`).join('') + '</ul>';
+      er.hidden = false; res.hidden = true; return;
     }
-    res.hidden = false;
-    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    er.hidden = true;
+    const tag = document.getElementById('rtag')!;
+    tag.textContent = r.tag; tag.className = 'result-tag result-tag--' + r.classe;
+    document.getElementById('rtitle')!.textContent = r.titulo;
+    // As mensagens vêm de textos fixos da lib (nenhum dado digitado entra aqui).
+    document.getElementById('rbody')!.innerHTML = r.motivos.length
+      ? r.motivos.map((m: any) => `<p data-motivo="${m.id}">${m.html}</p>`).join('')
+      : '<p>Há acordo entre os herdeiros, todos são capazes, não há testamento nem bens no exterior: o caso reúne as condições do art. 610, § 1º, do CPC para a escritura pública, que costuma ser bem mais rápida que o processo judicial.</p>';
+    document.getElementById('ritcmd')!.innerHTML = r.itcmd ? `<p>${r.itcmd}</p>` : '';
+    document.getElementById('rpassos')!.innerHTML = r.proximos.map((x: string) => `<li>${x}</li>`).join('');
+    res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 </script>
 
@@ -180,7 +237,20 @@ const toolSchema = [
   .result-tag--warn { background: var(--color-warning); color: #fff; }
   .result-tag--alert { background: var(--color-navy); color: #fff; }
   .result-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
-  .note { margin-top: var(--space-8); max-width: 46rem; border-top: 1px solid var(--color-border); padding-top: var(--space-5); }
-  .note p { color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-normal); margin-top: var(--space-2); }
-  .note a { color: var(--color-green-strong); }
+  .meta { margin-top: var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); max-width: 62ch; }
+  .fs-help { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 0; }
+  .fs-q { font-size: var(--text-sm); color: var(--color-ink); font-weight: var(--weight-semibold); margin-top: var(--space-4); }
+  .quiz fieldset[hidden] { display: none; }
+  .erros { border-left: 3px solid var(--color-danger); background: #fdf3f2; padding: var(--space-4); max-width: 46rem; margin-top: var(--space-5); font-size: var(--text-sm); }
+  .erros[hidden] { display: none; }
+  .result h3 { font-size: var(--text-md); color: var(--color-ink); margin-top: var(--space-5); }
+  .result ul { margin-top: var(--space-2); padding-left: 1.2rem; list-style: disc; display: grid; gap: var(--space-2); }
+  .result :global(li) { color: var(--color-text); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+  .info { margin-top: var(--space-10); max-width: 46rem; border-top: 1px solid var(--color-border); padding-top: var(--space-6); }
+  .info h2 { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-ink); margin-top: var(--space-6); }
+  .info h2:first-child { margin-top: 0; }
+  .info ul { margin-top: var(--space-3); padding-left: 1.2rem; list-style: disc; display: grid; gap: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--color-text); }
+  .info p { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-normal); }
+  .info a { color: var(--color-green-strong); text-decoration: underline; }
+  @media print { header, footer, .result-cta, .quiz button, .floating-whatsapp, [data-consent] { display: none !important; } }
 </style>

@@ -3,6 +3,9 @@
  * Ferramenta 2 — Checklist interativo de documentos do inventário.
  * Marcação persistida apenas em memória (sem storage), barra de progresso e
  * botão de impressão para levar ao cartório. Encerra com CTA.
+ * FER-017 (28/11/2026): itens de testamento (Res. CNJ 35/2007, art. 12-B, red.
+ * Res. 571/2024) e CCIR (art. 22, h) incluídos; como o conteúdo mudou sem revisão
+ * do advogado, o autor no JSON-LD passou a ser a equipe (Organization).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import JsonLd from '@/components/JsonLd.astro';
@@ -21,7 +24,8 @@ const grupos = [
       'Documento de identificação e CPF',
       'Certidão de casamento atualizada (ou prova de união estável)',
       'Pacto antenupcial, se houver',
-      'Certidão sobre existência de testamento',
+      'Certidão sobre existência de testamento (busca na CENSEC)',
+      'Se houver testamento: certidão do testamento e sentença transitada em julgado da ação de abertura e cumprimento',
       'Comprovante do último endereço',
     ],
   },
@@ -43,6 +47,7 @@ const grupos = [
       'Certidão negativa de débitos municipais do imóvel',
       'Declaração de quitação de condomínio, se aplicável',
       'Documentação da construção, se houver averbação pendente',
+      'Imóvel rural: CCIR (Certificado de Cadastro de Imóvel Rural)',
     ],
   },
   {
@@ -75,7 +80,7 @@ const grupos = [
 ];
 const total = grupos.reduce((n, g) => n + g.itens.length, 0);
 const toolSchema = [
-  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Checklist de documentos para o inventário', description: 'Checklist dos documentos do inventário: do falecido, dos herdeiros, de imóveis, veículos, empresas e dívidas. Marque o que já tem e imprima.', url: 'https://correalimaadvocacia.com.br/ferramentas/checklist-documentos-inventario/', applicationCategory: 'BusinessApplication', operatingSystem: 'Qualquer (navegador)', inLanguage: 'pt-BR', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, author: { '@type': 'Person', name: 'Alexandre Corrêa Lima' } },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Checklist de documentos para o inventário', description: 'Checklist dos documentos do inventário: do falecido, dos herdeiros, de imóveis, veículos, empresas e dívidas. Marque o que já tem e imprima.', url: 'https://correalimaadvocacia.com.br/ferramentas/checklist-documentos-inventario/', applicationCategory: 'BusinessApplication', operatingSystem: 'Qualquer (navegador)', inLanguage: 'pt-BR', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, dateModified: '2026-11-28', author: { '@type': 'Organization', name: 'Equipe Corrêa Lima Advocacia', url: `${site.url.replace(/\/$/, '')}/o-escritorio/` } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://correalimaadvocacia.com.br/' },
     { '@type': 'ListItem', position: 2, name: 'Ferramentas', item: 'https://correalimaadvocacia.com.br/ferramentas/' },
@@ -146,7 +151,11 @@ const toolSchema = [
       <aside class="note" aria-label="Aviso sobre a lista">
         <p>
           Lista de referência, de caráter informativo. A documentação exigida
-          varia conforme o acervo, o estado competente e a via escolhida. Veja o{' '}
+          varia conforme o acervo, o estado competente e a via escolhida. A
+          lista do cartório está no art. 22 da{' '}
+          <a href="https://atos.cnj.jus.br/atos/detalhar/179" target="_blank" rel="noopener">Resolução CNJ 35/2007</a>;
+          com herdeiro menor ou incapaz ou com testamento, há exigências
+          próprias (arts. 12-A e 12-B). Veja o{' '}
           <a href="/guias/inventario-guia-completo/">guia completo de inventário</a>.
         </p>
       </aside>
