@@ -1,0 +1,112 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { INCOTERMS, PARTE, MODAIS } from '@/lib/calc/incoterms.js';
+---
+
+<ToolLayout
+  slug="comparador-de-incoterms"
+  title="Comparador de Incoterms 2020: frete, seguro, risco e desembaraço"
+  description="Compare os 11 Incoterms 2020 (EXW, FCA, CPT, CIP, DAP, DPU, DDP, FAS, FOB, CFR, CIF): quem contrata frete e seguro, onde passa o risco, quem desembaraça e em que modal."
+  h1="Comparador de Incoterms 2020"
+  lead="Veja lado a lado o que muda entre os 11 Incoterms: quem contrata o transporte principal e o seguro, onde o risco passa do vendedor para o comprador, quem cuida do desembaraço de exportação e de importação, e em que modal cada termo pode ser usado."
+  crumb="Comparador de Incoterms"
+  categoria="Referência · comércio exterior"
+  atualizado="2026-11-28"
+  privacidade="a tabela funciona no seu navegador e nada do que você escolhe é enviado."
+  premissas={[
+    'Os resumos são do escritório, escritos com palavras próprias para orientação rápida. Não reproduzem o texto das regras.',
+    '“Vendedor” é o exportador; “comprador”, o importador. “Ninguém é obrigado” no seguro quer dizer que o termo não impõe a contratação; quem corre o risco no trajeto costuma segurar a carga.',
+    'Risco e custo nem sempre passam no mesmo ponto. Nos termos do grupo C (CPT, CIP, CFR, CIF), o vendedor paga o frete até o destino, mas o risco passa na origem.',
+  ]}
+  fontes={[
+    { label: 'Incoterms® 2020, ICC (Câmara de Comércio Internacional). Incoterms® é marca registrada da ICC; o texto oficial é publicação da ICC.', href: 'https://iccwbo.org/business-solutions/incoterms-rules/' },
+  ]}
+  limitacoes={[
+    'Os Incoterms só valem quando o contrato os adota, e o contrato pode mudar o que o termo prevê. Leia sempre o contrato e a versão citada (2010, 2020).',
+    'Os Incoterms não tratam de transferência de propriedade, forma de pagamento nem das consequências de inadimplemento; isso fica para o contrato e a lei aplicável.',
+    'O resumo não substitui a leitura da publicação oficial da ICC.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Filtrar</legend>
+      <label>Modal
+        <select name="modal"><option value="todos">Todos os termos</option><option value="qualquer">{MODAIS.qualquer}</option><option value="maritimo">{MODAIS.maritimo}</option></select>
+      </label>
+      <label>Quem contrata o transporte principal
+        <select name="transporte"><option value="todos">Tanto faz</option><option value="V">Vendedor</option><option value="C">Comprador</option></select>
+      </label>
+      <label>Detalhar um termo
+        <select name="termo"><option value="">Escolha…</option>{INCOTERMS.map((t) => <option value={t.sigla}>{t.sigla} · {t.nome}</option>)}</select>
+      </label>
+    </fieldset>
+  </form>
+
+  <div class="calc-result inco-det" id="det" hidden aria-live="polite"></div>
+
+  <div class="inco-wrap" role="region" aria-label="Tabela dos Incoterms 2020" tabindex="0">
+    <table class="calc-table inco" id="tabela">
+      <caption class="sr-only">Comparação dos 11 Incoterms 2020</caption>
+      <thead><tr><th scope="col">Termo</th><th scope="col">Transporte principal</th><th scope="col">Seguro</th><th scope="col">Onde passa o risco</th><th scope="col">Desembaraço de exportação</th><th scope="col">Desembaraço de importação</th><th scope="col">Modal</th></tr></thead>
+      <tbody>
+        {INCOTERMS.map((t) => (
+          <tr data-sigla={t.sigla} data-grupo={t.grupo} data-transporte={t.transporte}>
+            <th scope="row"><strong>{t.sigla}</strong><br /><small>{t.nome}</small></th>
+            <td>{PARTE[t.transporte as 'V' | 'C']}</td>
+            <td>{t.seguro}</td>
+            <td>{t.risco}</td>
+            <td>{PARTE[t.exportacao as 'V' | 'C']}</td>
+            <td>{PARTE[t.importacao as 'V' | 'C']}</td>
+            <td>{t.grupo === 'maritimo' ? 'Marítimo/hidroviário' : 'Qualquer'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p id="contagem" class="calc-meta" role="status" aria-live="polite">Mostrando 11 de 11 termos.</p>
+
+  <section class="calc-explica" slot="explica">
+    <h2>Incoterm e responsabilidade no contrato</h2>
+    <p>O Incoterm escolhido define quem paga o quê e até onde cada parte corre o risco, e isso aparece depois, quando há avaria, extravio, atraso ou cobrança de demurrage. Entenda os reflexos em <a href="/blog/incoterms-responsabilidade-contratual-importadores/">Incoterms e responsabilidade contratual do importador</a> e em <a href="/blog/clausulas-importantes-contratos-de-importacao/">cláusulas importantes nos contratos de importação</a>.</p>
+    <p>O frete e o seguro até o porto de destino entram no valor aduaneiro; para estimar os tributos, use o <a href="/ferramentas/simulador-de-tributos-na-importacao/">simulador de tributos na importação</a>. Em caso de dano na carga, veja o <a href="/ferramentas/checklists-imprimiveis/#avaria">checklist de avaria e extravio</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { INCOTERMS, PARTE, MODAIS } from '@/lib/calc/incoterms.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const g = (n: string) => (f.elements.namedItem(n) as HTMLSelectElement).value;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('#tabela tbody tr')];
+  const det = document.getElementById('det')!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const P = PARTE as Record<string, string>;
+  function aplicar() {
+    const m = g('modal'), tr = g('transporte'), termo = g('termo');
+    let n = 0;
+    for (const r of rows) {
+      const vis = (m === 'todos' || r.dataset.grupo === m) && (tr === 'todos' || r.dataset.transporte === tr);
+      r.hidden = !vis; if (vis) n++;
+      r.classList.toggle('sel', r.dataset.sigla === termo);
+    }
+    document.getElementById('contagem')!.textContent = `Mostrando ${n} de ${rows.length} termos.`;
+    const t = INCOTERMS.find((x) => x.sigla === termo);
+    if (!t) { det.hidden = true; return; }
+    det.innerHTML = `<p class="result-tag">${esc(MODAIS[t.grupo as 'qualquer' | 'maritimo'])}</p><h2>${t.sigla} · ${esc(t.nome)}</h2>
+      <ul class="inco-ul"><li><strong>Transporte principal:</strong> ${P[t.transporte]}</li><li><strong>Seguro:</strong> ${esc(t.seguro)}</li><li><strong>Risco:</strong> ${esc(t.risco)}</li><li><strong>Desembaraço de exportação:</strong> ${P[t.exportacao]} · <strong>de importação:</strong> ${P[t.importacao]}</li></ul><p>${esc(t.nota)}</p>`;
+    det.hidden = false;
+  }
+  f.addEventListener('change', aplicar);
+  f.addEventListener('submit', (e) => { e.preventDefault(); aplicar(); });
+</script>
+
+<style>
+  .inco-wrap { margin-top: var(--space-6); overflow-x: auto; max-width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--surface); }
+  .inco { margin-top: 0; min-width: 56rem; }
+  .inco th[scope='row'] { white-space: nowrap; }
+  .inco small { color: var(--color-text-muted); font-weight: 400; }
+  .inco tr.sel { background: var(--surface-cream); outline: 2px solid var(--color-accent); }
+  .inco tr[hidden] { display: none; }
+  .inco-det .inco-ul { margin-top: var(--space-3); padding-left: 1.2rem; list-style: disc; display: grid; gap: var(--space-2); font-size: var(--text-sm); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media print { .inco-wrap { overflow: visible; border: 0; } .inco { min-width: 0; font-size: 9pt; } .inco tr[hidden] { display: table-row; } }
+</style>

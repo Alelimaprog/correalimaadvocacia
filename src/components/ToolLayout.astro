@@ -25,6 +25,7 @@ interface Props {
   fontes: Fonte[];
   limitacoes: string[];
   area?: string; // parâmetro ?area= do contato
+  privacidade?: string; // substitui a frase padrão sobre o que é enviado
 }
 const p = Astro.props;
 const path = `/ferramentas/${p.slug}/`;
@@ -67,7 +68,7 @@ const schema = [
       <p class="eyebrow"><span class="dot"></span>{p.categoria}</p>
       <h1>{p.h1}</h1>
       <p class="lead">{p.lead}</p>
-      <p class="calc-meta">Atualizada em <time datetime={p.atualizado}>{dataBR}</time> · gratuita, sem cadastro · o cálculo é feito no seu navegador e nada do que você digita é enviado.</p>
+      <p class="calc-meta">Atualizada em <time datetime={p.atualizado}>{dataBR}</time> · gratuita, sem cadastro · {p.privacidade ?? 'o cálculo é feito no seu navegador e nada do que você digita é enviado.'}</p>
 
       <slot />
 

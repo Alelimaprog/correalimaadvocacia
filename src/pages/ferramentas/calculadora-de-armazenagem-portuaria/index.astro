@@ -1,0 +1,127 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { EXEMPLO_ILUSTRATIVO } from '@/lib/calc/armazenagem.js';
+const fmt = (n: number) => String(n).replace('.', ',');
+---
+
+<ToolLayout
+  slug="calculadora-de-armazenagem-portuaria"
+  title="Calculadora de armazenagem portuária por períodos (% do CIF e mínimo)"
+  description="Calcule a armazenagem da carga no terminal ou porto seco: datas de entrada e saída, valor CIF e a tabela do terminal por períodos, com percentual e mínimo. Grátis."
+  h1="Calculadora de armazenagem portuária"
+  lead="Confira a fatura de armazenagem do terminal ou do porto seco. Informe as datas, o valor CIF (ou aduaneiro) e a tabela do recinto, período por período, e veja quanto custa cada um."
+  crumb="Armazenagem portuária"
+  categoria="Calculadora · comércio exterior"
+  atualizado="2026-11-28"
+  premissas={[
+    'Cada período cobra o maior valor entre o percentual sobre o valor CIF e o mínimo informado.',
+    'Os períodos seguem a ordem da tabela. Se a carga ficar mais tempo do que a tabela cobre, a última linha se repete até a saída (é como a maioria das tabelas descreve os “períodos subsequentes”).',
+    'Por padrão, o período começado é cobrado inteiro e os dias de entrada e de saída contam. As duas opções podem ser desligadas, se a sua tabela disser outra coisa.',
+    'Não entram serviços cobrados à parte (movimentação, pesagem, posicionamento para vistoria, energia de reefer, scanner), nem tributos sobre o serviço.',
+  ]}
+  fontes={[
+    { label: 'Tabela pública de preços do terminal ou do recinto alfandegado onde a carga está (fonte primária dos valores).' },
+    { label: 'ANTAQ — regulação dos serviços portuários e dos terminais', href: 'https://www.gov.br/antaq/' },
+  ]}
+  limitacoes={[
+    'A calculadora não traz tarifas de nenhum terminal. Elas variam de recinto para recinto, por tipo de carga, e mudam com frequência; use a tabela vigente na data da entrada.',
+    'Contratos negociados, descontos por volume e regras de carga perigosa ou refrigerada podem mudar a conta.',
+    'A base pode ser o valor CIF em reais na data da entrada ou outro valor definido pelo terminal; confira na tabela.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Carga</legend>
+      <label>Data de entrada no recinto <input type="date" name="entrada" required /></label>
+      <label>Data de saída (ou prevista) <input type="date" name="saida" required /></label>
+      <label>Valor CIF ou aduaneiro (R$) <small>base do percentual</small><input type="text" inputmode="decimal" name="valor" required placeholder="ex.: 250.000,00" /></label>
+      <label class="chk"><input type="checkbox" name="inteira" checked /> Cobrar o período começado como inteiro</label>
+      <label class="chk"><input type="checkbox" name="inclusivo" checked /> Contar o dia de entrada e o de saída</label>
+    </fieldset>
+
+    <fieldset id="periodos">
+      <legend>Tabela do terminal, por período</legend>
+      <p class="aviso-ex" style="grid-column:1/-1;margin:0;font-size:var(--text-sm)"><strong>Exemplo ilustrativo, com valores fictícios:</strong> os números abaixo só mostram o formato. Substitua pelos da tabela do seu terminal. A última linha vale para os períodos seguintes.</p>
+      {EXEMPLO_ILUSTRATIVO.map((p, i) => (
+        <div class="per-row" data-per>
+          <span class="per-n" aria-hidden="true">{i + 1}º</span>
+          <label>Duração (dias) <input type="text" inputmode="numeric" name="dias" value={String(p.dias)} /></label>
+          <label>% sobre o CIF <input type="text" inputmode="decimal" name="pct" value={fmt(p.percentual)} /></label>
+          <label>Mínimo (R$) <input type="text" inputmode="decimal" name="min" value={fmt(p.minimo)} /></label>
+          <button type="button" class="btn btn--secondary" data-rm aria-label="Remover período">Remover</button>
+        </div>
+      ))}
+      <button type="button" class="btn btn--secondary" id="add" style="justify-self:start">+ Adicionar período</button>
+    </fieldset>
+    <button class="btn btn--primary btn--lg" type="submit">Calcular</button>
+  </form>
+
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Estimativa</p>
+    <h2>Armazenagem estimada</h2>
+    <p class="big" id="total"></p>
+    <p id="resumo"></p>
+    <div style="overflow-x:auto">
+      <table class="calc-table">
+        <thead><tr><th>Período</th><th>De / até</th><th class="n">Dias</th><th class="n">% do CIF</th><th class="n">Mínimo</th><th class="n">Valor</th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="calc-explica" slot="explica">
+    <h2>Armazenagem: o que conferir na fatura</h2>
+    <h3>Data de início e base de cálculo</h3>
+    <p>Confira se a contagem começou na data em que a carga entrou no recinto e se o valor CIF usado é o da sua carga (fatura, frete e seguro convertidos na data prevista na tabela). Erro de base é comum em lotes parciais e em cargas com mais de um conhecimento.</p>
+    <h3>Carga retida pela fiscalização</h3>
+    <p>Enquanto a mercadoria fica retida, a armazenagem continua correndo. Por isso o tempo da retenção pesa no custo final. Veja <a href="/blog/mercadoria-retida-porto-de-santos-como-liberar/">mercadoria retida no Porto de Santos</a>, <a href="/blog/liberacao-mercadoria-retida-mediante-garantia/">liberação mediante garantia</a> e <a href="/blog/abandono-de-mercadoria-importada-perdimento/">abandono de mercadoria e perdimento</a>.</p>
+    <p>Outras ferramentas: <a href="/ferramentas/calculadora-de-demurrage/">demurrage e detention</a>, <a href="/ferramentas/conversor-de-cambio-ptax/">conversor pela PTAX</a> e <a href="/ferramentas/checklists-imprimiveis/">checklists de documentos</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { armazenagem } from '@/lib/calc/armazenagem.js';
+  import { num } from '@/lib/calc/comex.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const box = document.getElementById('periodos')!;
+  const add = document.getElementById('add')!;
+  const R = (n: number) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const BR = (s: string) => s.split('-').reverse().join('/');
+  const renum = () => box.querySelectorAll('[data-per] .per-n').forEach((s, i) => (s.textContent = i + 1 + 'º'));
+  box.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.matches('[data-rm]') && box.querySelectorAll('[data-per]').length > 1) { t.closest('[data-per]')!.remove(); renum(); }
+  });
+  add.addEventListener('click', () => {
+    const rows = box.querySelectorAll('[data-per]');
+    if (rows.length >= 12) return;
+    const novo = rows[rows.length - 1].cloneNode(true) as HTMLElement;
+    novo.querySelectorAll('input').forEach((i) => (i.value = ''));
+    add.before(novo); renum();
+  });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const g = (n: string) => (f.elements.namedItem(n) as HTMLInputElement);
+    const periodos = [...box.querySelectorAll('[data-per]')].map((row) => {
+      const v = (n: string) => (row.querySelector(`[name=${n}]`) as HTMLInputElement).value;
+      return { dias: num(v('dias')), percentual: num(v('pct')), minimo: v('min').trim() === '' ? 0 : num(v('min')) };
+    });
+    const r = armazenagem({ entrada: g('entrada').value, saida: g('saida').value, valor: num(g('valor').value), periodos, fracaoInteira: g('inteira').checked, inclusivo: g('inclusivo').checked });
+    const er = document.getElementById('erros')!, res = document.getElementById('res')!;
+    if (!r.ok) { er.innerHTML = '<strong>Confira os dados:</strong><ul>' + r.erros.map((x: string) => `<li>${x}</li>`).join('') + '</ul>'; er.hidden = false; res.hidden = true; return; }
+    er.hidden = true;
+    document.getElementById('total')!.textContent = R(r.total);
+    document.getElementById('resumo')!.textContent = `${r.dias} dia(s) no recinto, ${r.linhas.length} período(s) cobrado(s).`;
+    document.getElementById('linhas')!.innerHTML = r.linhas.map((l: any) => `<tr><td>${l.periodo}º${l.repetido ? ' (repete a última linha)' : ''}</td><td>${BR(l.de)} a ${BR(l.ate)}</td><td class="n">${l.diasUsados}${l.diasUsados < l.diasTabela ? ' de ' + l.diasTabela : ''}</td><td class="n">${l.percentual.toLocaleString('pt-BR')}% = ${R(l.pelaTaxa)}</td><td class="n">${R(l.minimo)}</td><td class="n">${R(l.valor)}${l.aplicouMinimo ? ' (mínimo)' : ''}</td></tr>`).join('');
+    res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+<style>
+  .per-row { display: grid; grid-template-columns: auto 1fr 1fr 1fr auto; gap: var(--space-3); align-items: end; grid-column: 1 / -1; }
+  .per-n { font-weight: var(--weight-bold); color: var(--color-ink); padding-bottom: 0.7rem; min-width: 2ch; }
+  .per-row button { min-height: 2.75rem; }
+  .aviso-ex { border-left: 3px solid var(--color-accent); padding-left: var(--space-3); }
+  @media (max-width: 640px) { .per-row { grid-template-columns: 1fr 1fr; border-top: 1px solid var(--color-border); padding-top: var(--space-3); } .per-n { grid-column: 1 / -1; padding: 0; } }
+</style>
