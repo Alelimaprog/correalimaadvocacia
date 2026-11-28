@@ -83,6 +83,11 @@ Responsável técnico: [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-
 - [Execuções, Cobrança e Recuperação de Crédito](/areas-de-atuacao/recuperacao-de-credito/)
 - [Contencioso Empresarial Estratégico](/areas-de-atuacao/contencioso-empresarial-estrategico/)
 
+## Leia também
+
+- [Como funciona a habilitação de crédito em recuperação judicial](/blog/como-funciona-habilitacao-de-credito-recuperacao-judicial/)
+- [Impugnação de crédito em recuperação judicial: quando e como fazer](/blog/impugnacao-de-credito-recuperacao-judicial-quando-como/)
+
 Guia completo do tema
 
 Veja o panorama completo deste cluster, com todos os conteúdos organizados.

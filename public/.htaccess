@@ -117,6 +117,12 @@ RewriteRule ^areas-de-atuacao/maritimo-e-portuario/?$ - [G,L]
   <If "%{REQUEST_URI} =~ m#^/pagefind/# && ! %{REQUEST_URI} =~ m#\.pf_(?:fragment|index|meta)$#">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </If>
+  # Só /_astro/ tem hash no nome. Imagens de nome fixo fora dele (/brand/, /og/,
+  # og-image.png, ícones) podem ser trocadas sem mudar de nome: cache de 7 dias,
+  # sem immutable, para a troca chegar ao visitante e às prévias de redes sociais.
+  <If "! %{REQUEST_URI} =~ m#^/(?:_astro|pagefind)/# && %{REQUEST_URI} =~ m#\.(?:svg|webp|avif|png|jpg|jpeg|ico)$#">
+    Header set Cache-Control "public, max-age=604800"
+  </If>
 </IfModule>
 <IfModule mod_mime.c>
   AddType application/wasm .wasm

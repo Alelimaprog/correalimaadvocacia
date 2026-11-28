@@ -141,7 +141,7 @@ function buildFaq(items) {
   return el('div', { className: ['faq'] }, children);
 }
 
-function buildRelated(ul) {
+function buildRelated(ul, label = 'Conteúdos relacionados') {
   const cards = [];
   for (const li of ul.children || []) {
     if (!isEl(li, 'li')) continue;
@@ -156,7 +156,7 @@ function buildRelated(ul) {
       ]),
     );
   }
-  return el('nav', { className: ['rel-cards'], 'aria-label': 'Conteúdos relacionados' }, cards);
+  return el('nav', { className: ['rel-cards'], 'aria-label': label }, cards);
 }
 
 /**
@@ -238,17 +238,23 @@ export default function rehypeEditorial() {
       if (isEl(node) && seenH1 && isTailTrigger(t)) {
         const tail = src.slice(i);
         const hidden = [];
+        // Rótulo da lista = título que a precede ("Áreas relacionadas", "Leia
+        // também"), para que dois blocos de cartões na mesma página não tenham o
+        // mesmo nome acessível (axe: landmark-unique).
+        let prevLabel = '';
         for (let j = 0; j < tail.length; j++) {
           const tn = tail[j];
           if (tn.type === 'text' && !tn.value.trim()) continue;
           // Listas de links -> cartões visíveis (preserva internos p/ SEO/UX)
           if (isEl(tn, 'ul')) {
-            const cards = buildRelated(tn);
+            const cards = buildRelated(tn, prevLabel || undefined);
+            prevLabel = '';
             if (cards.children.length) {
               out.push(cards);
               continue;
             }
           }
+          { const lt = textOf(tn).trim(); prevLabel = isRelatedHeader(lt) ? lt : ''; }
           // Qualquer nó com link interno de conteúdo (não /contato) é preservado.
           const anchors = [];
           (function collect(x) {
@@ -274,7 +280,7 @@ export default function rehypeEditorial() {
 
       // ---- Relacionados fora da cauda ----
       if (isEl(node) && isRelatedHeader(t) && isEl(src[i + 1], 'ul')) {
-        out.push(buildRelated(src[i + 1]));
+        out.push(buildRelated(src[i + 1], (t || '').trim() || undefined));
         i += 2;
         continue;
       }
