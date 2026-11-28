@@ -285,6 +285,20 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
   await p.fill('[name=saida]', '2026-11-28T05:00'); await p.$eval('form#f', (f) => f.requestSubmit());
   ok(`${nome} estadia: saída antes da chegada gera erro`, await p.isVisible('#erros'));
 
+  // FER-020: piso mínimo de frete (Portaria SUROC 22/2026).
+  await p.goto(B + '/ferramentas/consulta-de-piso-minimo-de-frete/');
+  await p.selectOption('[name=tipo]', 'granel-solido'); await p.fill('[name=eixos]', '5'); await p.fill('[name=distancia]', '500');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} piso frete: 500 km × 6,8548 + 664,83 = 4.092,23`, (await p.textContent('#total')).includes('4.092,23') && (await p.textContent('#aviso')).includes('SUROC'), await p.textContent('#total'));
+  await p.fill('[name=contratado]', '4.000,00'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} piso frete: contratado 92,23 abaixo do piso`, (await p.textContent('#aviso')).includes('92,23'), await p.textContent('#aviso'));
+  await p.fill('[name=contratado]', ''); await p.selectOption('[name=tipo]', 'conteinerizada'); await p.fill('[name=eixos]', '2');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} piso frete: célula em branco da norma gera erro`, (await p.isVisible('#erros')) && (await p.textContent('#erros')).includes('em branco'));
+  await p.fill('[name=eixos]', '8'); await p.selectOption('[name=contratacao]', 'tracao'); await p.fill('[name=retorno]', '500');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} piso frete: 8 eixos usa 7 (Tabela B) e mostra retorno vazio`, (await p.textContent('#linhas')).includes('Tabela B') && (await p.textContent('#linhas')).includes('informados 8') && (await p.textContent('#linhas')).includes('92%'), await p.textContent('#linhas'));
+
   await p.goto(B + '/ferramentas/calculadora-de-multa-contratual/');
   await p.fill('[name=obrig]', '10.000,00'); await p.selectOption('[name=modo]', 'periodica');
   ok(`${nome} multa: campos do atraso aparecem`, (await p.isVisible('[name=periodos]')) && !(await p.isVisible('[name=fixo]')));
@@ -297,7 +311,7 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
   await p.fill('[name=obrig]', ''); await p.$eval('form#f', (f) => f.requestSubmit());
   ok(`${nome} multa: sem obrigação gera erro`, await p.isVisible('#erros'));
 
-  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', '']) {
+  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', 'consulta-de-piso-minimo-de-frete', '']) {
     await p.goto(B + '/ferramentas/' + (u ? u + '/' : ''));
     const w = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(`${nome} sem rolagem horizontal ${u || 'índice'}`, w <= 1, String(w));
