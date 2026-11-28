@@ -10,19 +10,20 @@ import JsonLd from '@/components/JsonLd.astro';
 import { paineis, dataBr } from '@/lib/dados';
 import comex from '@/data/comexstat.json';
 import ptax from '@/data/ptax.json';
+import antaq from '@/data/antaq.json';
 import { site } from '@/lib/site.config';
 
 const base = site.url.replace(/\/$/, '');
 const canonical = `${base}/dados/`;
-const atualizacao: Record<string, string | null> = { '/dados/comercio-exterior/': comex.atualizadoEm, '/dados/cambio-ptax/': ptax.atualizadoEm };
+const atualizacao: Record<string, string | null> = { '/dados/comercio-exterior/': comex.atualizadoEm, '/dados/cambio-ptax/': ptax.atualizadoEm, '/dados/estatisticas-portuarias/': antaq.atualizadoEm };
 const schema = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Painéis de dados públicos', url: canonical, mainEntity: { '@type': 'ItemList', itemListElement: paineis.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.titulo, url: base + p.href })) } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: base + '/' }, { '@type': 'ListItem', position: 2, name: 'Dados', item: canonical }] },
 ];
 ---
 <BaseLayout
-  title="Painéis de dados públicos: comércio exterior e câmbio | Corrêa Lima Advocacia"
-  description="Painéis com dados públicos oficiais: exportações e importações do Brasil (Comex Stat, MDIC) e PTAX do dólar e do euro (Banco Central), com fonte e data de atualização."
+  title="Painéis de dados públicos: comércio exterior, câmbio e portos | Corrêa Lima Advocacia"
+  description="Painéis com dados públicos oficiais: exportações e importações do Brasil (Comex Stat, MDIC) e PTAX do dólar e do euro (Banco Central) e movimentação dos portos de Santos e Paranaguá (ANTAQ), com fonte e data de atualização."
   canonical={canonical}
 >
   <JsonLd schema={schema} />
@@ -33,7 +34,7 @@ const schema = [
         <p class="eyebrow"><span class="dot"></span>Dados</p>
         <h1>Painéis de dados públicos</h1>
         <p class="cx-hero-desc">
-          Séries oficiais de comércio exterior e de câmbio, baixadas das fontes públicas a cada
+          Séries oficiais de comércio exterior, de câmbio e de movimentação portuária, baixadas das fontes públicas a cada
           publicação do site. Cada painel informa a fonte, os termos de uso, a frequência de
           atualização e a data em que os dados foram obtidos.
         </p>

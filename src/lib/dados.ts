@@ -69,6 +69,17 @@ export const fichaPtaxSgs: FichaFonte = {
   fonteHref: 'https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario',
 };
 
+export const fichaAntaq: FichaFonte = {
+  fonte: 'Estatístico Aquaviário (EA) — Agência Nacional de Transportes Aquaviários (ANTAQ). Arquivos anuais de atracação e de carga publicados no catálogo de dados abertos.',
+  fonteHref: 'https://dados.gov.br/dados/conjuntos-dados/estatistico-aquaviario-ea',
+  termos: [
+    { texto: 'Conjunto publicado pela ANTAQ no Portal de Dados Abertos (dados.gov.br) sob a licença Open Data Commons Open Database License (ODbL).', href: 'https://opendatacommons.org/licenses/odbl/' },
+    { texto: 'Os totais mensais são somas feitas por este site a partir dos arquivos oficiais, com os critérios de movimentação descritos na documentação do Estatístico Aquaviário. Cite a fonte original (ANTAQ) ao reutilizá-los.' },
+  ],
+  frequenciaFonte: 'mensal, segundo o catálogo; os arquivos do ano corrente podem trazer só os primeiros meses do ano.',
+  frequenciaSite: 'a cada publicação do site, os arquivos anuais são baixados de novo da fonte. Se a fonte estiver fora do ar, o painel mantém a versão anterior.',
+};
+
 export const paineis = [
   {
     titulo: 'Comércio exterior do Brasil',
@@ -83,5 +94,12 @@ export const paineis = [
     href: '/dados/cambio-ptax/',
     tag: 'Painel',
     icon: 'coins',
+  },
+  {
+    titulo: 'Estatísticas portuárias: Santos e Paranaguá',
+    desc: 'Movimentação mensal de carga, em toneladas, e de contêineres, em TEU, nos portos organizados de Santos e Paranaguá nos últimos 24 meses disponíveis, com dados do Estatístico Aquaviário (ANTAQ).',
+    href: '/dados/estatisticas-portuarias/',
+    tag: 'Painel',
+    icon: 'package',
   },
 ];

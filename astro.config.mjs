@@ -12,6 +12,7 @@ const semDados = (arq) => { try { return !JSON.parse(readFileSync(new URL(`./src
 const EXCLUDE = [
   ...(semDados('ptax.json') ? ['/dados/cambio-ptax/'] : []),
   ...(semDados('comexstat.json') ? ['/dados/comercio-exterior/'] : []),
+  ...(semDados('antaq.json') ? ['/dados/estatisticas-portuarias/'] : []),
   '/contato/obrigado/',
   '/404',
   // Busca interna (noindex): página utilitária, resultados não devem ser indexados.

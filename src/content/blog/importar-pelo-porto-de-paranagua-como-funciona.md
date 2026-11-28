@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Estatísticas portuárias: Santos e Paranaguá", href: "/dados/estatisticas-portuarias/", tipo: "Painel" }
   - { titulo: "Importar pelo Porto de Santos: entidades, fluxo e problemas comuns", href: "/blog/importar-pelo-porto-de-santos-entidades-fluxo-custos/", tipo: "Artigo" }
   - { titulo: "Mercadoria retida pela Receita Federal: o que fazer", href: "/blog/mercadoria-retida-receita-federal-o-que-fazer/", tipo: "Artigo" }
   - { titulo: "Calculadora de demurrage", href: "/ferramentas/calculadora-de-demurrage/", tipo: "Ferramenta" }
@@ -23,6 +24,8 @@ Direito Aduaneiro-Tributário
 Paranaguá, no litoral do Paraná, é uma das portas de entrada de importações pelo Sul do país. As regras aduaneiras são as mesmas em todo o país, mas a estrutura institucional do porto é diferente. Saber quem administra, quem fiscaliza e onde cada cobrança nasce ajuda a planejar a operação e a reagir quando a carga atrasa.
 
 Este texto usa informações publicadas pela administração dos portos paranaenses e pela Receita Federal. Para o mapa equivalente em Santos, veja [importar pelo Porto de Santos](/blog/importar-pelo-porto-de-santos-entidades-fluxo-custos/).
+
+Para o volume de carga e de contêineres movimentado por mês no porto organizado de Paranaguá, veja o [painel de estatísticas portuárias](/dados/estatisticas-portuarias/), feito com os dados abertos da Antaq.
 
 ## Quem administra: Portos do Paraná
 

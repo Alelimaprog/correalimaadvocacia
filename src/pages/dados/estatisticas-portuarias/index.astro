@@ -1,0 +1,172 @@
+---
+/**
+ * /dados/estatisticas-portuarias/ — DAD-003. Painel com os arquivos abertos do
+ * Estatístico Aquaviário (ANTAQ), gravados em src/data/antaq.json no CI por
+ * scripts/atualizar-antaq.mjs. Sem dados (atualizadoEm null), mostra o aviso
+ * "dados ainda não carregados" e fica noindex (astro.config.mjs, semDados).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/Container.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import GraficoLinhas from '@/components/dados/GraficoLinhas.astro';
+import FichaFonte from '@/components/dados/FichaFonte.astro';
+import dados from '@/data/antaq.json';
+import { fichaAntaq, mesCurto, mesLongo, num } from '@/lib/dados';
+import { site } from '@/lib/site.config';
+import '@/styles/dados.css';
+
+interface Mes { mes: string; toneladas: number; teu: number }
+interface Porto { codigo: string; nome: string; mensal: Mes[] }
+const d = dados as unknown as {
+  atualizadoEm: string | null;
+  periodo: { inicio: string; fim: string } | null;
+  portos: Porto[];
+};
+const santos = d.portos.find((p) => p.codigo === 'BRSSZ');
+const pgua = d.portos.find((p) => p.codigo === 'BRPNG');
+const carregado = !!d.atualizadoEm && !!d.periodo && !!santos?.mensal.length && !!pgua?.mensal.length;
+const base = site.url.replace(/\/$/, '');
+const canonical = `${base}/dados/estatisticas-portuarias/`;
+const titulo = 'Estatísticas portuárias: movimentação mensal de Santos e Paranaguá';
+const descricao = 'Movimentação mensal de carga, em toneladas, e de contêineres, em TEU, nos portos organizados de Santos e Paranaguá nos últimos 24 meses disponíveis, com os dados abertos do Estatístico Aquaviário da ANTAQ.';
+
+const meses = santos?.mensal.map((m) => m.mes) ?? [];
+const soma = (a: number[]) => a.reduce((s, v) => s + v, 0);
+const tS = santos?.mensal.map((m) => m.toneladas) ?? [];
+const tP = pgua?.mensal.map((m) => m.toneladas) ?? [];
+const teuS = santos?.mensal.map((m) => m.teu) ?? [];
+const teuP = pgua?.mensal.map((m) => m.teu) ?? [];
+const temTeu = soma(teuS) + soma(teuP) > 0;
+/** Toneladas em milhões, curto: '10,1 mi t' */
+const miT = (n: number) => `${num(n / 1e6, 1)} mi t`;
+const milTeu = (n: number) => `${num(n / 1e3, 1)} mil TEU`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Movimentação mensal de carga e de contêineres nos portos de Santos e Paranaguá (ANTAQ)',
+    description: descricao + ' Somas mensais dos arquivos abertos oficiais de atracação e de carga, só das operações contadas como movimentação.',
+    url: canonical,
+    isAccessibleForFree: true,
+    inLanguage: 'pt-BR',
+    license: 'https://opendatacommons.org/licenses/odbl/',
+    ...(carregado && d.periodo ? { temporalCoverage: `${d.periodo.inicio}/${d.periodo.fim}`, dateModified: d.atualizadoEm } : {}),
+    spatialCoverage: [{ '@type': 'Place', name: 'Porto de Santos (SP)' }, { '@type': 'Place', name: 'Porto de Paranaguá (PR)' }],
+    isBasedOn: fichaAntaq.fonteHref,
+    // Google não aceita GovernmentOrganization em creator/publisher de Dataset.
+    creator: { '@type': 'Organization', name: 'Agência Nacional de Transportes Aquaviários (ANTAQ)', url: 'https://www.gov.br/antaq/' },
+    publisher: { '@type': 'Organization', name: site.name, url: base + '/' },
+    variableMeasured: ['Movimentação de carga (toneladas, peso bruto)', 'Movimentação de contêineres (TEU)'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: base + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Dados', item: `${base}/dados/` },
+      { '@type': 'ListItem', position: 3, name: 'Estatísticas portuárias', item: canonical },
+    ],
+  },
+];
+---
+<BaseLayout title="Estatísticas portuárias de Santos e Paranaguá (ANTAQ) | Corrêa Lima Advocacia" description={descricao} canonical={canonical} noindex={!carregado}>
+  <JsonLd schema={schema} />
+  <main id="conteudo-principal" data-pagefind-body class="cx dados">
+    <section class="cx-hero">
+      <Container>
+        <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'Dados', href: '/dados/' }, { label: 'Estatísticas portuárias' }]} />
+        <p class="eyebrow"><span class="dot"></span>Dados públicos</p>
+        <h1>{titulo}</h1>
+        <p class="cx-hero-desc">{descricao}</p>
+      </Container>
+    </section>
+
+    <section class="cx-section">
+      <Container>
+        <div class="dados-corpo">
+          {!carregado ? (
+            <p class="dados-vazio" role="status"><strong>Dados ainda não carregados.</strong> Os números são baixados do Estatístico Aquaviário da ANTAQ na próxima publicação do site. Enquanto isso, consulte a fonte oficial no link abaixo.</p>
+          ) : (
+            <>
+              <p>Período: {mesLongo(d.periodo!.inicio)} a {mesLongo(d.periodo!.fim)}, o mês mais recente publicado nos arquivos da ANTAQ. Nos 24 meses, o porto organizado de Santos movimentou {miT(soma(tS))} e o de Paranaguá, {miT(soma(tP))}.</p>
+
+              <h2>Movimentação de carga por mês</h2>
+              <GraficoLinhas
+                id="g-toneladas"
+                titulo={`Movimentação de carga nos portos organizados de Santos e Paranaguá por mês, em toneladas, ${mesCurto(d.periodo!.inicio)} a ${mesCurto(d.periodo!.fim)}`}
+                descricao={`Duas linhas mensais. No mês mais recente (${mesLongo(d.periodo!.fim)}), Santos movimentou ${miT(tS[tS.length - 1])} e Paranaguá, ${miT(tP[tP.length - 1])}. A tabela a seguir traz todos os valores.`}
+                meses={meses}
+                series={[{ nome: 'Santos', valores: tS, classe: 's1' }, { nome: 'Paranaguá', valores: tP, classe: 's2' }]}
+                eixo={(n) => num(n / 1e6, 0)}
+                valor={miT}
+                zeroNaBase
+              >
+                <p class="dados-nota">Eixo vertical em milhões de toneladas (peso bruto).</p>
+                <details class="dados-tabela">
+                  <summary>Ver os dados em tabela</summary>
+                  <div class="dados-rolagem" tabindex="0" role="region" aria-label="Tabela da movimentação de carga por mês">
+                    <table>
+                      <caption>Movimentação de carga por mês, em toneladas</caption>
+                      <thead><tr><th scope="col">Mês</th><th scope="col">Santos</th><th scope="col">Paranaguá</th></tr></thead>
+                      <tbody>
+                        {meses.map((m, i) => (
+                          <tr><th scope="row">{mesCurto(m)}</th><td>{num(tS[i])}</td><td>{num(tP[i])}</td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </GraficoLinhas>
+
+              {temTeu && (
+                <>
+                  <h2>Contêineres por mês (TEU)</h2>
+                  <p>TEU é a unidade equivalente a um contêiner de 20 pés; um contêiner de 40 pés conta como 2 TEU. Nos 24 meses, Santos movimentou {milTeu(soma(teuS))} e Paranaguá, {milTeu(soma(teuP))}.</p>
+                  <GraficoLinhas
+                    id="g-teu"
+                    titulo={`Contêineres movimentados nos portos organizados de Santos e Paranaguá por mês, em TEU, ${mesCurto(d.periodo!.inicio)} a ${mesCurto(d.periodo!.fim)}`}
+                    descricao={`Duas linhas mensais. No mês mais recente (${mesLongo(d.periodo!.fim)}), Santos movimentou ${milTeu(teuS[teuS.length - 1])} e Paranaguá, ${milTeu(teuP[teuP.length - 1])}. A tabela a seguir traz todos os valores.`}
+                    meses={meses}
+                    series={[{ nome: 'Santos', valores: teuS, classe: 's1' }, { nome: 'Paranaguá', valores: teuP, classe: 's2' }]}
+                    eixo={(n) => num(n / 1e3, 0)}
+                    valor={milTeu}
+                    zeroNaBase
+                  >
+                    <p class="dados-nota">Eixo vertical em milhares de TEU.</p>
+                    <details class="dados-tabela">
+                      <summary>Ver os dados em tabela</summary>
+                      <div class="dados-rolagem" tabindex="0" role="region" aria-label="Tabela de contêineres por mês">
+                        <table>
+                          <caption>Contêineres movimentados por mês, em TEU</caption>
+                          <thead><tr><th scope="col">Mês</th><th scope="col">Santos</th><th scope="col">Paranaguá</th></tr></thead>
+                          <tbody>
+                            {meses.map((m, i) => (
+                              <tr><th scope="row">{mesCurto(m)}</th><td>{num(teuS[i])}</td><td>{num(teuP[i])}</td></tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </details>
+                  </GraficoLinhas>
+                </>
+              )}
+            </>
+          )}
+
+          <h2>Como ler estes números</h2>
+          <ul>
+            <li>Os totais são do <strong>porto organizado</strong> (códigos BRSSZ e BRPNG na base da ANTAQ), o que inclui os terminais arrendados dentro dele. Terminais autorizados (privados) do mesmo complexo portuário, como a DP World Santos ou a Cattalini, em Paranaguá, informam com código próprio e não entram nestas somas.</li>
+            <li>Entram só as operações que a ANTAQ conta como movimentação de carga (campo FlagMCOperacaoCarga igual a 1), em embarque e desembarque, e o mês é o da desatracação do navio, como na documentação do Estatístico Aquaviário.</li>
+            <li>O peso é o bruto, em toneladas; para contêineres cheios, inclui a tara do contêiner.</li>
+            <li>A ANTAQ pode revisar meses já publicados; a cada atualização, o painel recalcula todo o período.</li>
+          </ul>
+          <p>Para entender quem faz o quê em cada porto, veja <a href="/blog/importar-pelo-porto-de-santos-entidades-fluxo-custos/">importar pelo Porto de Santos</a> e <a href="/blog/importar-pelo-porto-de-paranagua-como-funciona/">importar pelo Porto de Paranaguá</a>. Para o comércio exterior do país como um todo, veja o <a href="/dados/comercio-exterior/">painel de comércio exterior</a>.</p>
+
+          <FichaFonte ficha={fichaAntaq} atualizadoEm={d.atualizadoEm} ultimoMes={d.periodo?.fim ?? null} />
+        </div>
+      </Container>
+    </section>
+  </main>
+</BaseLayout>

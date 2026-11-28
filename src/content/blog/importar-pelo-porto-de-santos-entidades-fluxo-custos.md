@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Estatísticas portuárias: Santos e Paranaguá", href: "/dados/estatisticas-portuarias/", tipo: "Painel" }
   - { titulo: "Mercadoria retida no Porto de Santos: como liberar", href: "/blog/mercadoria-retida-porto-de-santos-como-liberar/", tipo: "Artigo" }
   - { titulo: "Calculadora de demurrage", href: "/ferramentas/calculadora-de-demurrage/", tipo: "Ferramenta" }
   - { titulo: "Calculadora de armazenagem portuária", href: "/ferramentas/calculadora-de-armazenagem-portuaria/", tipo: "Ferramenta" }
@@ -31,6 +32,8 @@ Este texto descreve as entidades envolvidas, o caminho típico de um contêiner 
 **Alfândega da Receita Federal do Brasil no Porto de Santos.** Pela [página oficial da Receita](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/atendimento/alfandegas-da-receita-federal-atendimento-especifico-ou-especializado/rf08/alf-sts), cabe às alfândegas, entre outras atividades, fazer o despacho aduaneiro, controlar a movimentação de carga e o trânsito aduaneiro, exercer o controle sobre recintos alfandegados, fiscalizar tributos do comércio exterior e processar multas e pena de perdimento.
 
 **Antaq.** A Agência Nacional de Transportes Aquaviários regula o setor e, segundo a APS, participa da fiscalização dos instrumentos de exploração das áreas do porto organizado.
+
+A Antaq também publica as estatísticas de movimentação do porto. O [painel de estatísticas portuárias](/dados/estatisticas-portuarias/) mostra, com esses dados abertos, a carga e os contêineres movimentados por mês no porto organizado de Santos.
 
 **Terminais e recintos alfandegados.** A [Lei nº 12.815/2013](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12815.htm) distingue o **arrendamento**, cessão onerosa de área pública dentro do porto organizado por prazo determinado (art. 2º, XI), do **terminal de uso privado**, explorado mediante autorização fora da área do porto organizado (art. 2º, IV). O **operador portuário** é a pessoa jurídica pré-qualificada para movimentar e armazenar mercadorias dentro do porto organizado (art. 2º, XIII). São os terminais que cobram armazenagem e serviços de movimentação.
 

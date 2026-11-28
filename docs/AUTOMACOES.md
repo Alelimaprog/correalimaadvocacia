@@ -60,3 +60,9 @@ Se uma fonte falhar (rede, HTTP, formato mudado), o relatório mostra o aviso e 
 Já está funcionando. O passo "Avisar buscadores (IndexNow)" roda depois do envio por FTP, exceto na simulação. Ele envia só as URLs de `scripts/indexnow-urls.txt`, por meio de `INDEXNOW_URLS`. A chave é o arquivo `public/<32 hex>.txt`, que o site publica e que não é segredo. O passo tem `continue-on-error`, então uma falha do IndexNow não desfaz a publicação. Conferido em 28/11/2026 na execução 46186650242 (commit "Retratos 480/760..."): 27 URLs enviadas e resposta `HTTP 200`.
 
 Para avisar sobre páginas novas ou alteradas, ponha as URLs em `scripts/indexnow-urls.txt` antes de publicar. Um arquivo vazio pula o passo.
+
+## DAD-003 Estatísticas portuárias (`scripts/atualizar-antaq.mjs`, `publicar.yml`)
+
+Passo "Atualizar estatísticas portuárias..." do `publicar.yml`, depois do Comex Stat, com `continue-on-error`. Baixa `AAAAAtracacao.zip` e `AAAACarga.zip` de `https://download.antaq.gov.br/ea/` (recursos do conjunto `estatistico-aquaviario-ea` no dados.gov.br, licença ODbL) e grava `src/data/antaq.json` com toneladas e TEU por mês dos portos organizados de Santos (`BRSSZ`) e Paranaguá (`BRPNG`), 24 meses. Se algo falhar, mantém o arquivo anterior e sai com 0. Enquanto `atualizadoEm` for `null`, `/dados/estatisticas-portuarias/` fica `noindex` e fora do sitemap.
+
+Conferido em 28/11/2026 no dicionário oficial (`MetadadosMovimentacao.zip`) e nos arquivos de 2025 e 2026: UTF-8, separador `;`, CRLF, decimal com vírgula, `Mes` abreviado (`jan`). Conta só `FlagMCOperacaoCarga = 1` e `FlagAutorizacao = S`, com o mês da desatracação (documentação do EA, `documentacao_ea_2026_v1-1.pdf`). Nessa data, os arquivos de 2026 (publicados em 06/10/2026) traziam só janeiro e fevereiro; o painel termina no último mês publicado. Os arquivos de carga de um ano têm cerca de 19 MB compactados. Testes: `tests/antaq.test.mjs` (`ANTAQ_FIXTURE`, `ANTAQ_URL`, `ANTAQ_HOJE`, `ANTAQ_SAIDA`).
