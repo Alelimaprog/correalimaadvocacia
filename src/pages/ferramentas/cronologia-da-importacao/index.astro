@@ -1,0 +1,157 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { MARCOS } from '@/lib/calc/cronologia-importacao.js';
+const dicas: Record<string, string> = {
+  embarque: 'data do BL ou do embarque',
+  chegada: 'atracação ou descarga do contêiner',
+  presenca: 'informada pelo depositário no recinto',
+  registro: 'número e data da DI ou da Duimp',
+  parametrizacao: 'seleção do canal de conferência',
+  desembaraco: 'liberação pela Receita Federal',
+  retirada: 'saída do recinto alfandegado',
+  devolucao: 'entrega do vazio no depot',
+};
+---
+
+<ToolLayout
+  slug="cronologia-da-importacao"
+  title="Cronologia da importação: dias entre embarque, chegada, registro e desembaraço"
+  description="Monte a linha do tempo da importação: dias entre embarque, chegada, presença de carga, registro da DI/Duimp, canal, desembaraço e retirada, fim do free time e dias de armazenagem."
+  h1="Cronologia da importação"
+  lead="Informe as datas que você já tem, do embarque à devolução do contêiner. A ferramenta monta a linha do tempo, conta os dias entre cada etapa, mostra quando termina o free time, quantos dias passaram dele e há quantos dias a carga está armazenada."
+  crumb="Cronologia da importação"
+  categoria="Calculadora · comércio exterior"
+  atualizado="2026-11-28"
+  premissas={[
+    'É só aritmética de datas. A ferramenta não calcula nenhum prazo legal (de conferência, de abandono, de recurso ou de prescrição).',
+    'Os intervalos entre etapas são dias corridos de uma data à outra, sem contar o dia inicial (de 01/11 a 03/11 são 2 dias).',
+    'Free time e armazenagem: por padrão, o dia de início e o dia final contam como dias inteiros, a regra mais comum nas tabelas. Desmarque a opção se o seu contrato contar diferente.',
+    'O free time começa na data que você escolher (chegada/descarga ou presença de carga) e vai até a devolução do vazio. Sem a devolução, a conta vai até a data de referência.',
+    'A armazenagem começa na presença de carga (ou na chegada, se você escolher ou se não houver a presença) e vai até a retirada. Sem a retirada, vai até a data de referência.',
+    'Datas fora da ordem habitual geram um aviso, não um erro: a declaração pode ser registrada antes da chegada, por exemplo.',
+  ]}
+  fontes={[
+    { label: 'Datas do conhecimento de embarque (BL), do extrato da DI/Duimp no Portal Único Siscomex e dos comprovantes do terminal e do depot (fontes primárias das datas).' },
+    { label: 'Free time: contrato com o armador ou NVOCC e termo de responsabilidade do contêiner. Períodos de armazenagem: tabela pública do terminal ou recinto.' },
+  ]}
+  limitacoes={[
+    'A ferramenta não conhece o seu contrato: o início da contagem do free time, a separação entre demurrage e detention e a duração dos períodos de armazenagem variam.',
+    'Não considera dias em que o terminal ou o depot não recebiam carga, greves, nem atrasos causados pelo transportador ou pelo próprio terminal.',
+    'Para o valor em dinheiro, use a <a href="/ferramentas/calculadora-de-demurrage/">calculadora de demurrage</a> e a <a href="/ferramentas/calculadora-de-armazenagem-portuaria/">calculadora de armazenagem</a> com a tabela do seu contrato.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Datas da operação <small>preencha as que tiver</small></legend>
+      {MARCOS.map((m) => (
+        <label>{m.rotulo} <small>{dicas[m.id]}</small>
+          <input type="date" name={m.id} />
+        </label>
+      ))}
+      <label>Data de referência <small>para os períodos ainda em curso</small>
+        <input type="date" name="hoje" />
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Free time e armazenagem (opcional)</legend>
+      <label>Free time do contêiner (dias) <small>deixe em branco para não calcular</small>
+        <input type="text" inputmode="numeric" name="free" placeholder="ex.: 14" />
+      </label>
+      <label>O free time começa na
+        <select name="inicioFree"><option value="chegada">Chegada / descarga</option><option value="presenca">Presença de carga</option></select>
+      </label>
+      <label>A armazenagem começa na
+        <select name="inicioArm"><option value="presenca">Presença de carga</option><option value="chegada">Chegada / descarga</option></select>
+      </label>
+      <label>Duração de cada período de armazenagem (dias) <small>da tabela do terminal; opcional</small>
+        <input type="text" inputmode="numeric" name="periodo" placeholder="ex.: 7" />
+      </label>
+      <label class="chk"><input type="checkbox" name="inclusivo" checked /> Contar o dia de início e o dia final como dias inteiros (free time e armazenagem)</label>
+    </fieldset>
+
+    <button class="btn btn--primary btn--lg" type="submit">Montar a linha do tempo</button>
+  </form>
+
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Resultado</p>
+    <h2>Linha do tempo</h2>
+    <p class="big" id="total"></p>
+    <ol class="crono" id="linha"></ol>
+    <table class="calc-table">
+      <caption class="sr-only">Dias entre as etapas</caption>
+      <thead><tr><th>Etapa</th><th class="n">Dias corridos</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table>
+    <div id="cont"></div>
+    <div id="arm"></div>
+    <ul id="avisos" class="crono-avisos"></ul>
+  </div>
+
+  <section class="calc-explica" slot="explica" aria-labelledby="ex-t">
+    <h2 id="ex-t">Para que serve a cronologia</h2>
+    <p>Quando a carga demora a sair do porto, a primeira pergunta é onde o tempo foi gasto: no trânsito, antes do registro da declaração, na conferência aduaneira ou depois do desembaraço. A linha do tempo ajuda a separar o que dependeu do importador, do despachante, da Receita Federal, do terminal e do armador, e é a base para conferir faturas de demurrage e de armazenagem.</p>
+    <h3>Canal vermelho, canal cinza e retenção</h3>
+    <p>Se o intervalo entre a parametrização e o desembaraço está longo, veja <a href="/blog/canal-vermelho-canal-cinza-importacao-prazo/">prazos do canal vermelho e do canal cinza</a> e <a href="/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/">retenção de mercadorias</a>. Sobre a nova declaração, veja <a href="/blog/duimp-fim-da-di-o-que-muda-para-o-importador/">Duimp: o que muda para o importador</a>.</p>
+    <p>Outras ferramentas: <a href="/ferramentas/checklists-imprimiveis/">checklists de comércio exterior</a> e <a href="/ferramentas/comparador-de-modalidades-de-importacao/">comparador de modalidades de importação</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { cronologiaImportacao, MARCOS, br } from '@/lib/calc/cronologia-importacao.js';
+  import { num } from '@/lib/calc/comex.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const g = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  (f.elements.namedItem('hoje') as HTMLInputElement).value = new Date().toISOString().slice(0, 10);
+  const opt = (n: string) => (g(n).trim() === '' ? undefined : num(g(n)));
+
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const errosEl = document.getElementById('erros')!;
+    const res = document.getElementById('res')!;
+    const datas: Record<string, string> = {};
+    for (const m of MARCOS) datas[m.id] = g(m.id);
+    const r = cronologiaImportacao({
+      datas, hoje: g('hoje'), freeTime: opt('free'), periodoArmazenagem: opt('periodo'),
+      inicioFree: g('inicioFree') as any, inicioArmazenagem: g('inicioArm') as any,
+      inclusivo: (f.elements.namedItem('inclusivo') as HTMLInputElement).checked,
+    });
+    if (!r.ok) {
+      errosEl.innerHTML = '<strong>Confira os dados:</strong><ul>' + r.erros.map((x: string) => `<li>${esc(x)}</li>`).join('') + '</ul>';
+      errosEl.hidden = false; res.hidden = true; return;
+    }
+    errosEl.hidden = true;
+    const ult = r.linha[r.linha.length - 1];
+    document.getElementById('total')!.textContent = r.linha.length > 1 ? `${ult.diaDoCiclo} dias do primeiro ao último marco` : '1 marco informado';
+    document.getElementById('linha')!.innerHTML = r.linha.map((m: any) => `<li><time>${br(m.data)}</time> <strong>${esc(m.rotulo)}</strong> <small>dia ${m.diaDoCiclo}</small></li>`).join('');
+    document.getElementById('linhas')!.innerHTML = r.intervalos.length
+      ? r.intervalos.map((i: any) => `<tr><td>${esc(i.rotulo)}</td><td class="n">${i.dias == null ? 'datas fora de ordem' : i.dias}</td></tr>`).join('')
+      : '<tr><td colspan="2">Informe ao menos duas datas para ver os intervalos.</td></tr>';
+    const c = r.conteiner;
+    document.getElementById('cont')!.innerHTML = c
+      ? `<h3>Contêiner e free time</h3><p id="free-res">${c.diasUso} dias de uso (de ${br(c.inicio)} a ${br(c.fim)}${c.emCurso ? ', ainda sem devolução' : ''}). ` +
+        (c.fimFreeTime ? `O free time de ${c.freeTime} dias terminou ou termina em <strong>${br(c.fimFreeTime)}</strong>. ` : 'Sem free time. ') +
+        (c.diasExcedentes > 0 ? `<strong>${c.diasExcedentes} dia(s) além do free time</strong>, a partir de ${br(c.primeiroDiaCobrado)}.` : c.diasRestantes != null ? `Ainda dentro do free time: faltam ${c.diasRestantes} dia(s).` : 'Devolvido dentro do free time.') + '</p>'
+      : '';
+    const a = r.armazenagem;
+    document.getElementById('arm')!.innerHTML = a
+      ? `<h3>Armazenagem</h3><p id="arm-res">${a.dias} dias no recinto (de ${br(a.inicio)} a ${br(a.fim)}${a.emCurso ? ', ainda sem retirada' : ''}).` +
+        (a.periodos ? ` Com períodos de ${a.periodo} dias, são <strong>${a.periodos} período(s)</strong>; o atual vai até ${br(a.fimPeriodoAtual)}.` : '') + '</p>'
+      : '';
+    document.getElementById('avisos')!.innerHTML = r.avisos.map((x: string) => `<li>${esc(x)}</li>`).join('');
+    res.hidden = false;
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+<style>
+  .crono { margin-top: var(--space-4); padding-left: 0; list-style: none; display: grid; gap: var(--space-2); border-left: 2px solid var(--color-accent); }
+  .crono :global(li) { padding-left: var(--space-3); font-size: var(--text-sm); }
+  .crono :global(time) { font-variant-numeric: tabular-nums; color: var(--color-text-muted); margin-right: var(--space-2); }
+  .crono :global(small) { color: var(--color-text-muted); margin-left: var(--space-2); }
+  #cont :global(h3), #arm :global(h3) { margin-top: var(--space-5); font-size: var(--text-lg); color: var(--color-ink); }
+  .crono-avisos { margin-top: var(--space-4); padding-left: 1.2rem; list-style: disc; font-size: var(--text-sm); color: var(--color-text); }
+</style>

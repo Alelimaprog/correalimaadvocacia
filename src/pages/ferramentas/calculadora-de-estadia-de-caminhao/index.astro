@@ -1,0 +1,118 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+---
+
+<ToolLayout
+  slug="calculadora-de-estadia-de-caminhao"
+  title="Calculadora de estadia de caminhão (tempo de espera na carga e descarga)"
+  description="Calcule a estadia do caminhão pela Lei 11.442/2007: 5 horas para carga e descarga e R$ 1,38 por tonelada/hora ou fração depois disso, sobre a capacidade do veículo. Valor editável."
+  h1="Calculadora de estadia de caminhão"
+  lead="Informe a hora de chegada do veículo ao local de carga ou descarga, a hora de saída e a capacidade do caminhão. A calculadora aplica a franquia de 5 horas da Lei nº 11.442/2007 e o valor por tonelada/hora. Você pode trocar o valor pelo atualizado ou pelo do seu contrato."
+  crumb="Estadia de caminhão"
+  categoria="Calculadora · transporte rodoviário"
+  atualizado="2026-11-28"
+  area="empresarial"
+  premissas={[
+    'O prazo máximo para carga e descarga é de 5 horas, contadas da chegada do veículo ao endereço; depois dele é devido ao TAC ou à ETC o valor por tonelada/hora ou fração (Lei nº 11.442/2007, art. 11, § 5º, na redação da Lei nº 13.103/2015).',
+    'O valor que está no texto da lei é R$ 1,38. O § 6º manda atualizá-lo todo ano pelo INPC, mas a lei não traz o valor atualizado: se você tiver o valor vigente ou um valor de contrato, digite-o no campo próprio.',
+    'A conta usa a capacidade total de transporte do veículo, e não o peso da carga (§ 7º).',
+    'Fração de hora conta como hora inteira (“ou fração”). A capacidade é usada como informada, sem arredondar.',
+    'Por padrão, cobram-se só as horas que passam das 5 horas. O § 8º diz que, devido o pagamento, ele deve ser calculado a partir da hora de chegada; há quem leia isso como cobrança de todas as horas desde a chegada. A opção “contar desde a chegada” mostra essa segunda leitura.',
+  ]}
+  fontes={[
+    { label: 'Lei nº 11.442/2007, art. 11, §§ 5º a 9º (redação das Leis nº 13.103/2015 e nº 14.206/2021), texto compilado no Planalto, conferido em 28/11/2026', href: 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11442.htm' },
+  ]}
+  limitacoes={[
+    'O embarcador e o destinatário devem informar o horário de chegada do caminhão no DT-e (§ 9º); sem esse registro ou outro comprovante, a contagem fica sujeita a discussão.',
+    'O resultado não trata do tempo de espera do motorista empregado (regras da CLT), nem de multas da ANTT.',
+    'Contratos podem prever regras próprias de agendamento, janelas e valores. Confira o contrato e o conhecimento de transporte.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Tempo no local</legend>
+      <label>Chegada do veículo ao endereço
+        <input type="datetime-local" name="chegada" />
+      </label>
+      <label>Saída (fim da carga ou descarga)
+        <input type="datetime-local" name="saida" />
+      </label>
+      <label>Ou informe direto o tempo total, em horas <small>ex.: 7,5 para 7 h 30 min; deixe em branco para usar as datas</small>
+        <input type="text" inputmode="decimal" name="horas" placeholder="ex.: 7,5" />
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Veículo e valor</legend>
+      <label>Capacidade total de transporte do veículo (toneladas)
+        <input type="text" inputmode="decimal" name="cap" placeholder="ex.: 30" required />
+      </label>
+      <label>Valor por tonelada/hora (R$) <small>1,38 é o valor do texto da lei, sem a atualização anual pelo INPC</small>
+        <input type="text" inputmode="decimal" name="valor" value="1,38" required />
+      </label>
+      <label>Franquia (horas)
+        <input type="text" inputmode="decimal" name="franquia" value="5" required />
+      </label>
+      <label class="chk"><input type="checkbox" name="desde" /> Contar desde a chegada, depois de passadas as 5 horas (leitura alternativa do § 8º)</label>
+    </fieldset>
+
+    <button class="btn btn--primary btn--lg" type="submit">Calcular</button>
+  </form>
+
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Resultado</p>
+    <h2>Valor estimado da estadia</h2>
+    <p class="big" id="total"></p>
+    <table class="calc-table">
+      <tbody id="linhas"></tbody>
+    </table>
+    <p id="aviso"></p>
+  </div>
+
+  <section class="calc-explica" slot="explica" aria-labelledby="ex-t">
+    <h2 id="ex-t">Estadia de caminhão: o que conferir</h2>
+    <p>O valor é devido pelo tempo que o veículo fica parado além das 5 horas no local de carga ou de descarga. O que mais gera discussão é a hora de chegada: guarde o registro no DT-e, o comprovante de portaria ou de agendamento e as fotos com data e hora.</p>
+    <p>Para a responsabilidade por avaria, extravio e atraso no transporte por estrada, veja <a href="/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/">transporte rodoviário de cargas: responsabilidade e prescrição</a>. Em contêiner, o tempo parado também conta na <a href="/ferramentas/calculadora-de-demurrage/">calculadora de demurrage</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { estadiaCaminhao, fmtDuracao, VALOR_LEI } from '@/lib/calc/estadia-caminhao.js';
+  import { num } from '@/lib/calc/comex.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const g = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
+  const brl = (n: number) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const errosEl = document.getElementById('erros')!;
+    const res = document.getElementById('res')!;
+    const desde = (f.elements.namedItem('desde') as HTMLInputElement).checked;
+    const r = estadiaCaminhao({
+      chegada: g('chegada'), saida: g('saida'), horas: g('horas').trim() === '' ? undefined : num(g('horas')),
+      capacidadeT: num(g('cap')), valorTonHora: num(g('valor')), franquia: num(g('franquia')), desdeChegada: desde,
+    });
+    if (!r.ok) {
+      errosEl.innerHTML = '<strong>Confira os dados:</strong><ul>' + r.erros.map((x: string) => `<li>${esc(x)}</li>`).join('') + '</ul>';
+      errosEl.hidden = false; res.hidden = true; return;
+    }
+    errosEl.hidden = true;
+    document.getElementById('total')!.textContent = brl(r.total);
+    const linhas = [
+      ['Tempo total no local', fmtDuracao(r.minutos)],
+      ['Franquia', `${String(r.franquia).replace('.', ',')} h`],
+      ['Tempo cobrável', r.excedeu ? fmtDuracao(r.minutosCobraveis) + (desde ? ' (desde a chegada)' : ' (além da franquia)') : 'nenhum'],
+      ['Horas cobradas (fração conta como hora)', String(r.horasCobradas)],
+      ['Valor por hora (capacidade × valor por t/h)', brl(r.valorHora)],
+    ];
+    document.getElementById('linhas')!.innerHTML = linhas.map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+    document.getElementById('aviso')!.textContent = !r.excedeu
+      ? 'O veículo saiu dentro da franquia: não há valor de estadia pela regra da lei.'
+      : r.usouValorDaLei ? `Conta feita com R$ ${String(VALOR_LEI).replace('.', ',')}, o valor do texto da lei. Ele deve ser atualizado anualmente pelo INPC (§ 6º): se tiver o valor vigente, troque no campo acima.` : 'Conta feita com o valor por tonelada/hora que você informou.';
+    res.hidden = false;
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
