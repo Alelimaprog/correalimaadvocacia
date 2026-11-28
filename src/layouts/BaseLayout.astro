@@ -62,8 +62,10 @@ interface Props {
   lang?: string;
   /** false omite GA4/Clarity (ex.: /busca/, para o termo buscado não sair do navegador). */
   analytics?: boolean;
+  /** NEW-001: feed RSS do cluster da página, anunciado além do feed geral. */
+  feed?: { title: string; href: string };
 }
-const { head, title, description, canonical, noindex, noCanonical, footerCta = true, lang = site.locale, analytics = true } = Astro.props;
+const { head, title, description, canonical, noindex, noCanonical, footerCta = true, lang = site.locale, analytics = true, feed } = Astro.props;
 const alternates = alternatesFor(Astro.url.pathname);
 // AUDX-019: textos do chrome no idioma da página (prop lang ou prefixo /en/, /es/).
 const uiLang = resolveLang(lang, Astro.url.pathname);
@@ -121,6 +123,7 @@ const t = ui(uiLang);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="Conteúdos — Corrêa Lima Advocacia" href="/rss.xml" />
+    {feed && <link rel="alternate" type="application/rss+xml" title={feed.title} href={feed.href} />}
 
     {/* Dados estruturados por página */}
     <slot name="jsonld" />

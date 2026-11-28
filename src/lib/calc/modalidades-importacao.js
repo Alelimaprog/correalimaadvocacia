@@ -9,7 +9,7 @@ export const MODALIDADES = {
 };
 
 export const FONTES = {
-  in1861: { label: 'IN RFB nº 1.861/2018 (conta e ordem e encomenda), com as alterações das IN RFB nº 1.937/2020 e nº 2.101/2022', href: 'http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=97727' },
+  in1861: { label: 'IN RFB nº 1.861/2018 (conta e ordem e encomenda), com as alterações das IN RFB nº 1.937/2020 e nº 2.101/2022', href: 'https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=97727' },
   lei10637: { label: 'Lei nº 10.637/2002, art. 27 (presunção de conta e ordem)', href: 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10637.htm' },
   lei11281: { label: 'Lei nº 11.281/2006, arts. 11 a 13 (importação por encomenda)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11281.htm' },
   dl37: { label: 'Decreto-Lei nº 37/1966, arts. 31, 32 e 95 (com a redação da LC nº 227/2026)', href: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del0037.htm' },

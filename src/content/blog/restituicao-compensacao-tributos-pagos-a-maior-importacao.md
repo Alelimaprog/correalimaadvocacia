@@ -121,6 +121,6 @@ Pagamentos a maior em várias importações, benefício não aplicado, pedido de
 - [Código Tributário Nacional](https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm), arts. 165, 165-A, 166, 167, 168, 169, 170 e 170-A (redações da [LC nº 236/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm))
 - [Lei Complementar nº 118/2005](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp118.htm), art. 3º
 - [Lei nº 9.430/1996](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm), art. 74
-- [Instrução Normativa RFB nº 2.055/2021](http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=122002), arts. 30, 31, 80, 123 e 126
+- [Instrução Normativa RFB nº 2.055/2021](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=122002), arts. 30, 31, 80, 123 e 126
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

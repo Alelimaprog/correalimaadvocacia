@@ -121,7 +121,7 @@ Erro de NCM ou de valor encontrado depois do desembaraço, retificação com ref
 - [Código Tributário Nacional (Lei nº 5.172/1966)](https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm), art. 138, com a redação da [LC nº 236/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm)
 - [Decreto-Lei nº 37/1966](https://www.planalto.gov.br/ccivil_03/decreto-lei/del0037.htm), art. 102
 - [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm), art. 7º
-- [Instrução Normativa SRF nº 680/2006](http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=15618), arts. 44 e 45
-- [Instrução Normativa RFB nº 2.055/2021](http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=122002), arts. 30 e 31
+- [Instrução Normativa SRF nº 680/2006](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=15618), arts. 44 e 45
+- [Instrução Normativa RFB nº 2.055/2021](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=122002), arts. 30 e 31
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

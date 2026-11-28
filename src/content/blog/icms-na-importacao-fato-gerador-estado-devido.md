@@ -108,6 +108,6 @@ Dúvida sobre o Estado competente em operações com desembaraço em outro Estad
 - [Súmula Vinculante 48 do STF](https://jurisprudencia.stf.jus.br/pages/search?base=sumulas&queryString=ICMS%20desembara%C3%A7o%20aduaneiro)
 - [STF, Tema 520 da repercussão geral (ARE 665.134)](https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=520)
 - [Código Tributário Nacional](https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm), arts. 166 e 168
-- [Instrução Normativa SRF nº 680/2006](http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=15618), art. 45, § 1º
+- [Instrução Normativa SRF nº 680/2006](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=15618), art. 45, § 1º
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

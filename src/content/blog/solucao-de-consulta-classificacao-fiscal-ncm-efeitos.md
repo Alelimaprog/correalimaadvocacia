@@ -120,7 +120,7 @@ Produto de classificação controvertida, importações recorrentes com valores 
 - [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm), arts. 46 a 53
 - [Lei nº 9.430/1996](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm), arts. 48 a 50
 - [Código Tributário Nacional](https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm), arts. 107 (redação da [LC nº 236/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm)) e 161, § 2º
-- [Instrução Normativa RFB nº 2.057/2021](http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=122078)
-- [Instrução Normativa RFB nº 2.058/2021](http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=122079), art. 1º
+- [Instrução Normativa RFB nº 2.057/2021](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=122078)
+- [Instrução Normativa RFB nº 2.058/2021](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=122079), art. 1º
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

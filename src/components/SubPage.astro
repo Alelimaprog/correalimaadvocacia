@@ -15,6 +15,8 @@ import RelatedHub from '@/components/content/RelatedHub.astro';
 import { getSubtopic } from '@/lib/subtopics';
 import { subtopicExtras } from '@/lib/subtopic-extras';
 import type { PageHead } from '@/lib/institucional';
+import { getCollection } from 'astro:content';
+import { clustersComConteudo, feedPath } from '@/lib/rss-feed.js';
 
 interface Props { nucleo: string; sub: string }
 const { nucleo, sub } = Astro.props;
@@ -68,9 +70,12 @@ const jsonld = [
   },
 ];
 import AuthorNote from '@/components/AuthorNote.astro';
+// NEW-001: anuncia o feed RSS do cluster (só existe para cluster com conteúdo).
+const temFeed = clustersComConteudo(await getCollection('blog'), await getCollection('guias')).includes(nucleo);
+const feed = temFeed ? { title: `${n.label} — ${site.name}`, href: feedPath(nucleo) } : undefined;
 ---
 
-<BaseLayout head={head} footerCta={false}>
+<BaseLayout head={head} footerCta={false} feed={feed}>
   <Fragment slot="jsonld">{jsonld.map((schema) => <JsonLd schema={schema} />)}</Fragment>
 
   <main id="conteudo-principal" data-pagefind-body class="sub">

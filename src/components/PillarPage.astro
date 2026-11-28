@@ -15,6 +15,8 @@ import { pillarExtra } from '@/lib/pillar-extra';
 import { getSubtopicsByNucleo } from '@/lib/subtopics';
 import RelatedHub from '@/components/content/RelatedHub.astro';
 import type { PageHead } from '@/lib/institucional';
+import { getCollection } from 'astro:content';
+import { clustersComConteudo, feedPath } from '@/lib/rss-feed.js';
 
 interface Props { slug: string }
 const { slug } = Astro.props;
@@ -121,9 +123,12 @@ const jsonld = [
   },
 ];
 import AuthorNote from '@/components/AuthorNote.astro';
+// NEW-001: anuncia o feed RSS do cluster (só existe para cluster com conteúdo).
+const temFeed = clustersComConteudo(await getCollection('blog'), await getCollection('guias')).includes(slug);
+const feed = temFeed ? { title: `${n.label} — ${site.name}`, href: feedPath(slug) } : undefined;
 ---
 
-<BaseLayout head={head} footerCta={false}>
+<BaseLayout head={head} footerCta={false} feed={feed}>
   <Fragment slot="jsonld">
     {jsonld.map((schema) => <JsonLd schema={schema} />)}
   </Fragment>
@@ -413,7 +418,7 @@ import AuthorNote from '@/components/AuthorNote.astro';
   div.p-hero-card-t { margin-top: 0.4rem; font-size: var(--text-sm); }
   .p-fm-t { font-weight: var(--weight-semibold); color: var(--color-ink); }
   .p-fm { margin: var(--space-2) 0 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
-  .p-fm-cta { display: inline-block; margin-top: var(--space-3); font-weight: var(--weight-semibold); color: var(--color-navy); }
+  .p-fm-cta { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: var(--space-2); font-weight: var(--weight-semibold); color: var(--color-navy); }
   @media (max-width: 939px) { .p-hero-card { margin-top: var(--space-5); padding: var(--space-4); } .p-hero-ic { display: none; } }
 
   /* Seções — ritmo claro/alternado */
