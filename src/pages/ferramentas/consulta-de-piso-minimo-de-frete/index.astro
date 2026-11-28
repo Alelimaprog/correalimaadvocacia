@@ -1,0 +1,146 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import dados from '@/data/piso-frete-antt.json';
+---
+
+<ToolLayout
+  slug="consulta-de-piso-minimo-de-frete"
+  title="Consulta de piso mínimo de frete (ANTT): tabela vigente por eixo e tipo de carga"
+  description="Calcule o piso mínimo de frete rodoviário da ANTT: distância × CCD + CC, com os coeficientes da Portaria SUROC nº 22/2026 (diesel S10 a R$ 7,33). Tabelas A a D, retorno vazio e pedágio."
+  h1="Consulta de piso mínimo de frete (ANTT)"
+  lead="Escolha o tipo de carga, o número de eixos carregados e a forma de contratação, e informe a distância. A conta segue a Resolução ANTT nº 5.867/2020: distância multiplicada pelo coeficiente de deslocamento (CCD), somada ao coeficiente de carga e descarga (CC), com os coeficientes em vigor desde 30/09/2026."
+  crumb="Piso mínimo de frete"
+  categoria="Consulta · transporte rodoviário"
+  atualizado="2026-11-28"
+  area="empresarial"
+  premissas={[
+    'Piso mínimo = distância (km) × CCD + CC, com os coeficientes da tabela que corresponde à operação (Resolução ANTT nº 5.867/2020, art. 5º, §§ 1º a 4º, na redação da Resolução ANTT nº 6.076/2026).',
+    'Coeficientes da Portaria SUROC nº 22, de 28/09/2026, em vigor desde 30/09/2026, calculados com o diesel S10 a R$ 7,33 por litro (média Brasil da ANP na semana de 20 a 26/09/2026).',
+    'Tabela A: carga lotação com contratação da composição veicular ou caminhão simples. Tabela B: contratação apenas da unidade de tração. Tabelas C e D: as mesmas situações em operação de alto desempenho (frota dedicada ou fidelizada, em 2 ou 3 turnos, com carga e descarga de até 3 horas pelo contratante; Res. 5.867/2020, art. 2º, XVI).',
+    'Número de eixos que a tabela não prevê (por exemplo, 8): usa-se a quantidade imediatamente inferior, ou a superior se não houver inferior (art. 5º, § 5º). Célula em branco na norma significa configuração não usada para aquele tipo de carga: a ferramenta não inventa valor.',
+    'Retorno vazio, quando obrigatório (contêineres e frotas dedicadas ou fidelizadas por razões sanitárias ou por certificação): 92% do CCD × distância de retorno (art. 3º, § 4º, e art. 5º, § 6º).',
+    'O pedágio não integra o piso e deve ser somado a ele (art. 3º, §§ 1º e 3º). Lucro, despesas administrativas, tributos e taxas também ficam fora do piso e são negociados à parte (art. 3º, §§ 1º e 2º).',
+  ]}
+  fontes={[
+    { label: `${dados.norma}, Anexo, Tabelas A a D (ANTTlegis), conferida em 28/11/2026`, href: dados.fonte },
+    { label: 'Resolução ANTT nº 5.867/2020, arts. 2º, 3º, 5º e 6º, texto compilado com a Resolução ANTT nº 6.076/2026 (ANTTlegis), conferida em 28/11/2026', href: dados.regulamento.fonte },
+    { label: 'Lei nº 13.703/2018, art. 5º (redação da Lei nº 15.485/2026), texto compilado no Planalto, conferido em 28/11/2026', href: dados.lei.fonte },
+  ]}
+  limitacoes={[
+    'Os coeficientes mudam sempre que o diesel varia 5% ou mais e nas atualizações semestrais (Lei nº 13.703/2018, art. 5º, §§ 3º e 3º-A). Antes de usar o valor, confira se a Portaria SUROC nº 22/2026 ainda é a última publicada no ANTTlegis.',
+    'A distância deve ser a percorrida entre os endereços de origem e destino dos documentos fiscais ou de transporte (art. 5º, § 1º, I). A ferramenta não calcula rotas.',
+    'A conta vale para transporte rodoviário de carga lotação. Não trata de carga fracionada, de multas aplicadas pela ANTT nem da indenização prevista no art. 5º, § 4º, da Lei nº 13.703/2018, que depende do caso concreto.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Carga e veículo</legend>
+      <label>Tipo de carga
+        <select name="tipo">
+          {dados.tipos.map((t) => <option value={t.id}>{t.rotulo}</option>)}
+        </select>
+      </label>
+      <label>Eixos carregados da composição <small>a tabela prevê 2, 3, 4, 5, 6, 7 e 9</small>
+        <input type="text" inputmode="numeric" name="eixos" value="5" required />
+      </label>
+      <label>O que foi contratado
+        <select name="contratacao">
+          <option value="composicao">Composição veicular ou caminhão simples</option>
+          <option value="tracao">Apenas a unidade de tração (cavalo mecânico)</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" name="alto" /> Operação de alto desempenho (frota dedicada ou fidelizada, 2 ou 3 turnos, carga e descarga até 3 h)</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Percurso e valores</legend>
+      <label>Distância entre origem e destino (km)
+        <input type="text" inputmode="decimal" name="distancia" placeholder="ex.: 500" required />
+      </label>
+      <label>Retorno vazio obrigatório (km) <small>contêiner ou frota dedicada; deixe 0 se não houver</small>
+        <input type="text" inputmode="decimal" name="retorno" value="0" />
+      </label>
+      <label>Pedágio da viagem (R$) <small>opcional; soma-se ao piso</small>
+        <input type="text" inputmode="decimal" name="pedagio" value="0" />
+      </label>
+      <label>Valor do frete contratado (R$) <small>opcional, para comparar</small>
+        <input type="text" inputmode="decimal" name="contratado" placeholder="ex.: 4.000,00" />
+      </label>
+    </fieldset>
+
+    <button class="btn btn--primary btn--lg" type="submit">Consultar piso</button>
+  </form>
+
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Resultado</p>
+    <h2>Piso mínimo de frete</h2>
+    <p class="big" id="total"></p>
+    <table class="calc-table">
+      <tbody id="linhas"></tbody>
+    </table>
+    <p id="aviso"></p>
+  </div>
+
+  <section class="calc-explica" slot="explica" aria-labelledby="ex-t">
+    <h2 id="ex-t">Piso mínimo de frete: o que conferir</h2>
+    <p>O piso é o valor mínimo por viagem para o transporte rodoviário remunerado de cargas, calculado pela ANTT a partir dos custos do serviço. Ele tem natureza vinculativa (Lei nº 13.703/2018, art. 5º, § 4º). Em disputas sobre frete abaixo do piso, os pontos que costumam ser examinados são a tabela aplicável à operação, o tipo de carga, o número de eixos carregados, a distância e a data da contratação, que define quais coeficientes estavam em vigor.</p>
+    <p>Para a responsabilidade por avaria, extravio e atraso no transporte por estrada, veja <a href="/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/">transporte rodoviário de cargas: responsabilidade e prescrição</a>. O tempo parado na carga e na descarga é tratado na <a href="/ferramentas/calculadora-de-estadia-de-caminhao/">calculadora de estadia de caminhão</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { pisoFrete } from '@/lib/calc/piso-frete.js';
+  import { num } from '@/lib/calc/comex.js';
+  import dados from '@/data/piso-frete-antt.json';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const g = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
+  const brl = (n: number) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const dec = (n: number, d = 4) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const opc = (s: string) => (s.trim() === '' ? 0 : num(s));
+
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const errosEl = document.getElementById('erros')!;
+    const res = document.getElementById('res')!;
+    const eixosTxt = g('eixos').trim();
+    const r = pisoFrete(dados, {
+      tipo: g('tipo'),
+      eixos: /^\d+$/.test(eixosTxt) ? Number(eixosTxt) : NaN,
+      distancia: num(g('distancia')),
+      contratacao: g('contratacao') as 'composicao' | 'tracao',
+      altoDesempenho: (f.elements.namedItem('alto') as HTMLInputElement).checked,
+      retornoKm: opc(g('retorno')),
+      pedagio: opc(g('pedagio')),
+      valorContratado: g('contratado').trim() === '' ? undefined : num(g('contratado')),
+    });
+    if (!r.ok) {
+      errosEl.innerHTML = '<strong>Confira os dados:</strong><ul>' + r.erros.map((x: string) => `<li>${esc(x)}</li>`).join('') + '</ul>';
+      errosEl.hidden = false; res.hidden = true; return;
+    }
+    errosEl.hidden = true;
+    document.getElementById('total')!.textContent = brl(r.piso);
+    const linhas: [string, string][] = [
+      ['Tabela aplicada', r.tituloTabela],
+      ['Tipo de carga', r.tipo],
+      ['Eixos usados na tabela', r.eixosAjustados ? `${r.eixosUsados} (informados ${r.eixosInformados}; art. 5º, § 5º)` : String(r.eixosUsados)],
+      ['CCD (R$/km)', dec(r.ccd)],
+      ['CC (R$)', brl(r.cc)],
+      [`Deslocamento (${r.distancia.toLocaleString('pt-BR')} km × CCD)`, brl(r.deslocamento)],
+      ['Piso mínimo (deslocamento + CC)', brl(r.piso)],
+    ];
+    if (r.retorno > 0) linhas.push([`Retorno vazio (${r.retornoKm.toLocaleString('pt-BR')} km × 92% do CCD)`, brl(r.retorno)]);
+    if (r.pedagio > 0) linhas.push(['Pedágio', brl(r.pedagio)]);
+    if (r.retorno > 0 || r.pedagio > 0) linhas.push(['Piso com retorno vazio e pedágio', brl(r.totalComAcrescimos)]);
+    if (r.valorContratado !== undefined) linhas.push(['Valor contratado', brl(r.valorContratado)]);
+    document.getElementById('linhas')!.innerHTML = linhas.map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${esc(b)}</td></tr>`).join('');
+    const base = `Coeficientes da ${dados.norma}, em vigor desde 30/09/2026.`;
+    document.getElementById('aviso')!.textContent = r.valorContratado === undefined ? base
+      : r.abaixoDoPiso ? `O valor contratado fica ${brl(r.diferenca)} abaixo do piso calculado. ${base}`
+      : `O valor contratado não fica abaixo do piso calculado. ${base}`;
+    res.hidden = false;
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
