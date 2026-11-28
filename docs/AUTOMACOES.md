@@ -19,7 +19,8 @@ Etapas, cada uma com `continue-on-error`, para que uma falha não impeça as out
 2. `node scripts/validar-jsonld.mjs dist` (dados estruturados do build);
 3. `node scripts/monitor.mjs` contra `https://correalimaadvocacia.com.br` (sitemap, status 200, `<title>`, canonical e links internos);
 4. `node scripts/conteudo-desatualizado.mjs` (RAD-002);
-5. `node scripts/radar.mjs` (RAD-001).
+5. `node scripts/radar.mjs` (RAD-001);
+6. `node tests/e2e-producao.mjs` (AUDX-008): teste de navegador, só leitura, contra o site real com o `.htaccess` de verdade. Confere a home, cinco ferramentas (demurrage, tributos na importação, contêiner, cubagem, atualização de dívida) com resultado exato, a busca, `/en/` e `/es/`, os cabeçalhos CSP, HSTS e nosniff, o 403 de `/install/`, o 301 de `www` e se o `sitemap.xml` tem mais de 200 URLs. Não envia o formulário de contato: o teste aborta qualquer requisição que não seja GET/HEAD e qualquer chamada ao Formspree, e reprova se alguma for tentada. Usa o Chromium do Playwright (`npx playwright install --with-deps chromium` no workflow). Para rodar contra o preview: `BASE_URL=http://localhost:4321 E2E_SEM_SERVIDOR=1 node tests/e2e-producao.mjs` (pula o que depende do Apache).
 
 O resultado vai numa issue chamada `Relatório semanal do site — AAAA-MM-DD`. A issue aberta da semana anterior é fechada, com um comentário que aponta para a nova. Se o workflow rodar de novo no mesmo dia, o relatório entra como comentário na issue do dia. Quando o monitor encontra falha, o workflow também abre a issue `Monitor do site: falhas encontradas`, ou comenta nela se já estiver aberta, como fazia o `monitor.yml`. As permissões são só `contents: read` e `issues: write`.
 
