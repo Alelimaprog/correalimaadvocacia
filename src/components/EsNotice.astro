@@ -1,0 +1,21 @@
+---
+/** Bloque de contacto y aviso profesional de las páginas en español. */
+import { site } from '@/lib/site.config';
+interface Props { wa: string }
+const { wa } = Astro.props;
+---
+<aside class="es-notice">
+  <h2>Contacto</h2>
+  <p>Corrêa Lima Advocacia, {site.contact.address.full}. Correo electrónico <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+  <div class="es-cta"><a class="btn btn--primary" href={wa} target="_blank" rel="noopener noreferrer" data-cta-position="es-page">WhatsApp</a><a class="btn btn--secondary" href={`mailto:${site.contact.email}`}>Correo electrónico</a></div>
+  <p class="small">Alexandre Corrêa Lima es abogado inscrito únicamente en la Orden de los Abogados de Brasil, Seccional São Paulo (OAB/SP 234.511), y asesora solo sobre derecho brasileño. No cuenta con habilitación para ejercer la abogacía fuera de Brasil. Esta página es información general, no constituye asesoramiento jurídico y no crea una relación abogado-cliente.</p>
+</aside>
+<style>
+  .es-notice { margin-top: var(--space-10); max-width: 46rem; background: var(--surface-muted); padding: var(--space-6); border-radius: var(--radius-lg); }
+  .es-notice h2 { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-ink); }
+  .es-notice p { margin-top: var(--space-3); line-height: var(--leading-relaxed); }
+  .es-notice a { color: var(--color-green-strong); }
+  .es-cta { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
+  .es-cta a { color: inherit; }
+  .small { font-size: var(--text-xs); color: var(--color-text-muted); }
+</style>

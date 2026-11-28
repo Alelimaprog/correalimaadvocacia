@@ -69,7 +69,7 @@ function contentDates() {
     '/areas-de-atuacao/homologacao-de-sentenca-estrangeira/',
     '/areas-de-atuacao/inventario-com-herdeiro-no-exterior/',
   ]) map[pth] = '2026-11-25';
-  // Páginas criadas em 28/11/2026 (ferramentas, área marítima e seção em inglês).
+  // Páginas criadas em 28/11/2026 (ferramentas, área marítima e seções em inglês e espanhol).
   const novas = [
     '/ferramentas/',
     '/ferramentas/simulador-de-multas-aduaneiras/',
@@ -83,6 +83,7 @@ function contentDates() {
     '/ferramentas/simulador-de-partilha/',
     '/areas-de-atuacao/direito-maritimo-portuario/',
     '/en/',
+    '/es/',
   ];
   for (const pth of novas) map[pth] = '2026-11-28';
   return map;
@@ -111,7 +112,7 @@ function singleSitemap() {
           let priority = '0.7';
           if (path === '/') priority = '1.0';
           else if (path.startsWith('/areas-de-atuacao/')) priority = '0.8';
-          const prefixo = ['/areas-de-atuacao/direito-maritimo-portuario/', '/en/'].some((x) => path.startsWith(x)) ? '2026-11-28' : undefined;
+          const prefixo = ['/areas-de-atuacao/direito-maritimo-portuario/', '/en/', '/es/'].some((x) => path.startsWith(x)) ? '2026-11-28' : undefined;
           urls.push({ loc, priority, lastmod: dates[path] ?? prefixo });
         }
         // Home sempre primeiro; depois ordem alfabética estável.

@@ -58,6 +58,7 @@ export const footerInstitucional: NavLink[] = [
   { label: 'Ferramentas', href: '/ferramentas/' },
   { label: 'Contato', href: '/contato/' },
   { label: 'English', href: '/en/' },
+  { label: 'Español', href: '/es/' },
 ];
 
 /** Links legais do rodapé. */

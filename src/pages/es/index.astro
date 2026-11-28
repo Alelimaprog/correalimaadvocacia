@@ -1,0 +1,38 @@
+---
+/** /es/ — portada en español (28/11/2026). Datos en src/lib/es-pages.ts. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/Container.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import EsNotice from '@/components/EsNotice.astro';
+import { esPages } from '@/lib/es-pages';
+import { site } from '@/lib/site.config';
+const url = `${site.url}/es/`;
+const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Corrêa Lima Advocacia — Derecho brasileño en español', inLanguage: 'es', url, mainEntity: { '@type': 'ItemList', itemListElement: esPages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.h1, url: `${site.url}/es/${p.slug}/` })) } };
+const wa = `https://wa.me/${site.contact.whatsapp.number}?text=${encodeURIComponent('Hola, encontré el sitio de Corrêa Lima Advocacia y me gustaría hablar sobre un asunto en Brasil.')}`;
+---
+<BaseLayout title="Abogado brasileño en São Paulo: herencias, aduana y marítimo" description="Despacho de abogados en São Paulo: herencias en Brasil con herederos en el exterior, homologación de sentencias extranjeras, aduana, demurrage y derecho marítimo." canonical={url} lang="es">
+  <JsonLd schema={schema} />
+  <main id="conteudo-principal" class="enp">
+    <Container>
+      <p class="eyebrow"><span class="dot"></span>Español</p>
+      <h1>Derecho brasileño para personas y empresas con intereses en Brasil</h1>
+      <p class="lead">Corrêa Lima Advocacia es un despacho de abogados en São Paulo dirigido por Alexandre Corrêa Lima, abogado desde 2006. Atiende a importadores, exportadores, empresas de logística y familias en asuntos que deben resolverse en Brasil.</p>
+      <ul class="es-list">
+        {esPages.map((p) => (<li><h2><a href={`/es/${p.slug}/`}>{p.h1}</a></h2><p>{p.description}</p></li>))}
+      </ul>
+      <p class="pt">Versão em português: <a href="/" hreflang="pt-BR" lang="pt-BR">página inicial</a> · English: <a href="/en/" hreflang="en" lang="en">home</a>.</p>
+      <EsNotice wa={wa} />
+    </Container>
+  </main>
+</BaseLayout>
+<style>
+  .enp { padding-block: var(--section-y); }
+  .enp h1 { font-size: var(--text-4xl); color: var(--color-ink); margin-top: var(--space-3); max-width: 24ch; line-height: 1.1; }
+  .lead { margin-top: var(--space-4); max-width: 62ch; font-size: var(--text-md); line-height: var(--leading-normal); }
+  .es-list { margin-top: var(--space-8); display: grid; gap: var(--space-5); max-width: 52rem; list-style: none; padding: 0; }
+  .es-list li { border: 1px solid var(--color-border); padding: var(--space-5); background: var(--surface); }
+  .es-list h2 { font-family: var(--font-display); font-size: var(--text-xl); }
+  .es-list a, .pt a { color: var(--color-green-strong); }
+  .es-list p { margin-top: var(--space-2); color: var(--color-text); }
+  .pt { margin-top: var(--space-6); font-size: var(--text-sm); }
+</style>
