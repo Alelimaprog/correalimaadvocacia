@@ -194,6 +194,31 @@ try {
   await client.cd(cfg.remoteDir);
   relatar(`Publicando em ${cfg.host}:${cfg.remoteDir}`);
 
+  /* Remoções autorizadas pelo proprietário, uma por linha em
+     scripts/remover-do-servidor.txt (caminho relativo à raiz do site).
+     Só apaga o que estiver listado; caminho ausente é ignorado (idempotente).
+     Recusa caminhos vazios, absolutos, com ".." ou que façam parte do build. */
+  if (!dryRun && !inspecionar && existsSync('scripts/remover-do-servidor.txt')) {
+    const linhas = (await readFile('scripts/remover-do-servidor.txt', 'utf8'))
+      .split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+    for (const alvo of linhas) {
+      const rel = alvo.replace(/^\/+|\/+$/g, '');
+      if (!rel || rel.includes('..') || existsSync(join('dist', rel))) {
+        console.warn(`Remoção recusada: "${alvo}"`);
+        continue;
+      }
+      const caminho = posix.join(cfg.remoteDir, rel);
+      try {
+        await client.removeDir(caminho);
+        relatar(`Removido do servidor (pasta): ${rel}`);
+      } catch {
+        try { await client.remove(caminho); relatar(`Removido do servidor: ${rel}`); }
+        catch { relatar(`Já ausente no servidor: ${rel}`); }
+      }
+      await client.cd(cfg.remoteDir);
+    }
+  }
+
   if (inspecionar) {
     // Procura a pasta que o dominio REALMENTE serve. O sinal e o CSS que o
     // site no ar referencia: se ele estiver numa pasta, e aquela a raiz.

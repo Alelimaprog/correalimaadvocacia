@@ -1,0 +1,4 @@
+# Remoções no servidor autorizadas pelo proprietário (uma por linha, relativas à raiz do site).
+# Autorizado por Alexandre em 28/11/2026 (inventário AUDX-029).
+sistema/admin
+migracao-chatwoot-digisac
