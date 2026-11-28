@@ -29,7 +29,7 @@ const { head, jsonld, crumbs, showContact = true, variant } = Astro.props;
     {jsonld.map((schema) => <JsonLd schema={schema} />)}
   </Fragment>
 
-  <main id="conteudo-principal" class:list={['entry', variant && `entry--${variant}`]}>
+  <main id="conteudo-principal" data-pagefind-body class:list={['entry', variant && `entry--${variant}`]}>
     <Container>
       {crumbs.length > 0 && <Breadcrumb items={crumbs} class="entry-crumb" />}
       <article class="prose prose--wide">

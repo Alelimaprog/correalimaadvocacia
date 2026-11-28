@@ -367,6 +367,8 @@ export default function rehypeEditorial() {
       // ---- Linha de data/autor do artigo ("07/11/2026•6 min de leitura•Por …") ----
       if (seenH1 && !leadDone && isEl(node, 'p') && ENTRY_META.test(textOf(node))) {
         addClass(node, 'entry-meta');
+        // Busca interna: data/autor não entram no trecho do resultado.
+        node.properties = { ...(node.properties || {}), dataPagefindIgnore: '' };
         (function sep(x) {
           if (x.type === 'text') x.value = x.value.replace(/\s*•\s*/g, ' · ');
           if (x.children) x.children.forEach(sep);
@@ -407,7 +409,7 @@ export default function rehypeEditorial() {
       if (pub) parts.push(`Publicado em ${pub}`);
       if (upd && upd !== pub) parts.push(`Atualizado em ${upd}`);
       if (h1i !== -1 && parts.length) {
-        const meta = el('p', { className: ['entry-meta'] }, [
+        const meta = el('p', { className: ['entry-meta'], dataPagefindIgnore: '' }, [
           { type: 'text', value: parts.join(' · ') + ' · Por ' },
           el('a', { href: '/o-escritorio/#alexandre-correa-lima' }, [{ type: 'text', value: 'Alexandre Corrêa Lima' }]),
         ]);

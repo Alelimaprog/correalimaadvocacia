@@ -27,11 +27,19 @@ const telHref = `tel:+${site.contact.whatsapp.number}`;
   <div class="header-inner">
     <Logo variant="light" />
     <Navigation />
-    <div class="header-cta">
-      <a class="header-phone" href={telHref}>{site.contact.whatsapp.display}</a>
-      <a class="btn btn--primary btn--sm" href="/contato/" data-cta-position="header">Enviar meu caso</a>
+    <div class="header-end">
+      <a class="header-search" href="/busca/" aria-label="Buscar no site" title="Buscar no site">
+        <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 18 18">
+          <circle cx="7.5" cy="7.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+          <path d="M11.8 11.8L16.5 16.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+      </a>
+      <div class="header-cta">
+        <a class="header-phone" href={telHref}>{site.contact.whatsapp.display}</a>
+        <a class="btn btn--primary btn--sm" href="/contato/" data-cta-position="header">Enviar meu caso</a>
+      </div>
+      <MobileMenu />
     </div>
-    <MobileMenu />
   </div>
 </header>
 
@@ -62,6 +70,33 @@ const telHref = `tel:+${site.contact.whatsapp.number}`;
     justify-content: space-between;
     gap: var(--space-8);
     height: 4.875rem;
+  }
+
+  /* Busca (SEO-028): ícone discreto antes do telefone (desktop) ou do
+     hambúrguer (celular). Alvo de 44px, rótulo acessível e foco visível. */
+  .header-end {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+  @media (min-width: 1024px) {
+    .header-end { gap: var(--space-4); }
+  }
+  .header-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--color-text-muted);
+    border-radius: var(--radius-pill);
+    transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  .header-search:hover { color: var(--color-navy); background: var(--surface-cream); }
+  .header-search:focus-visible {
+    outline: 2px solid var(--ring-color);
+    outline-offset: 2px;
   }
 
   .header-cta .btn { white-space: nowrap; }

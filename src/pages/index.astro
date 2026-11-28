@@ -48,6 +48,12 @@ const jsonld = [
     url: canonical,
     inLanguage: 'pt-BR',
     publisher: { '@id': `${canonical}#organization` },
+    // Busca interna estática (/busca/ lê ?q= e executa a busca ao abrir).
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${site.url}/busca/?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
   },
   {
     '@context': 'https://schema.org',
@@ -138,7 +144,7 @@ const jsonld = [
     {jsonld.map((schema) => <JsonLd schema={schema} />)}
   </Fragment>
 
-  <main id="conteudo-principal">
+  <main id="conteudo-principal" data-pagefind-body>
     <HomeHero />
     <HomeContent />
     <HomeContact />

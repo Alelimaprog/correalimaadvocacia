@@ -15,7 +15,7 @@ interface Props {
 const { items, class: cls } = Astro.props;
 ---
 
-<nav class:list={['breadcrumb', cls]} aria-label="Você está em">
+<nav class:list={['breadcrumb', cls]} aria-label="Você está em" data-pagefind-ignore>
   <ol>
     {
       items.map((item, i) => {

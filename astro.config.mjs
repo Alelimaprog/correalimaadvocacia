@@ -10,6 +10,8 @@ const SITE = 'https://correalimaadvocacia.com.br';
 const EXCLUDE = [
   '/contato/obrigado/',
   '/404',
+  // Busca interna (noindex): página utilitária, resultados não devem ser indexados.
+  '/busca/',
   '/areas-de-atuacao/direito-aduaneiro-comercio-exterior/',
   // Rascunhos internos: estrutura pronta, conteúdo pendente de confirmação do
   // escritório. São noindex, não têm link de lugar nenhum e não entram aqui.

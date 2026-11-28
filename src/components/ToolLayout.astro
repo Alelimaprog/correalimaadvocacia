@@ -61,7 +61,7 @@ const schema = [
 
 <BaseLayout title={p.title} description={p.description} canonical={canonical}>
   <JsonLd schema={schema} />
-  <main id="conteudo-principal" class="tool calc" data-tool={p.slug}>
+  <main id="conteudo-principal" data-pagefind-body class="tool calc" data-tool={p.slug}>
     <Container>
       <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'Ferramentas', href: '/ferramentas/' }, { label: p.crumb }]} />
       <p class="eyebrow"><span class="dot"></span>{p.categoria}</p>

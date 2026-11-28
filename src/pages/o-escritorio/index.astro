@@ -69,7 +69,7 @@ const jsonldEnhanced = page.jsonld.map((s: Record<string, unknown>) => {
     {jsonldEnhanced.map((schema) => <JsonLd schema={schema} />)}
   </Fragment>
 
-  <main id="conteudo-principal" class="inst">
+  <main id="conteudo-principal" data-pagefind-body class="inst">
     <Container>
       <div class="doc doc--hero doc--escritorio" set:html={bodyEnhanced} />
     </Container>

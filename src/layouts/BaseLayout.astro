@@ -58,8 +58,10 @@ interface Props {
   footerCta?: boolean;
   /** Idioma da página (padrão pt-BR). */
   lang?: string;
+  /** false omite GA4/Clarity (ex.: /busca/, para o termo buscado não sair do navegador). */
+  analytics?: boolean;
 }
-const { head, title, description, canonical, noindex, noCanonical, footerCta = true, lang = site.locale } = Astro.props;
+const { head, title, description, canonical, noindex, noCanonical, footerCta = true, lang = site.locale, analytics = true } = Astro.props;
 const alternates = alternatesFor(Astro.url.pathname);
 ---
 
@@ -115,7 +117,7 @@ const alternates = alternatesFor(Astro.url.pathname);
     {/* Dados estruturados por página */}
     <slot name="jsonld" />
 
-    <Analytics />
+    {analytics && <Analytics />}
   </head>
   <body>
     <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo</a>

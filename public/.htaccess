@@ -68,7 +68,7 @@ RewriteRule ^areas-de-atuacao/maritimo-e-portuario/?$ - [G,L]
   Header always set Cross-Origin-Resource-Policy "same-origin"
   Header always set Cross-Origin-Embedder-Policy "unsafe-none"
   Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
-  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://formspree.io; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.clarity.ms https://c.bing.com https://formspree.io; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://formspree.io; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://*.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.clarity.ms https://c.bing.com https://formspree.io; upgrade-insecure-requests"
 </IfModule>
 
 # 4) Compressão (Core Web Vitals).
@@ -111,6 +111,15 @@ RewriteRule ^areas-de-atuacao/maritimo-e-portuario/?$ - [G,L]
   <FilesMatch "\.(?:html|xml)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
+  # Busca interna (Pagefind): pagefind.js, pagefind-ui.*, pagefind-entry.json e
+  # wasm.*.pagefind têm nome fixo e mudam a cada build; só os arquivos .pf_* têm
+  # hash no nome e podem ficar em cache longo. <If> é aplicado depois do FilesMatch.
+  <If "%{REQUEST_URI} =~ m#^/pagefind/# && ! %{REQUEST_URI} =~ m#\.pf_(?:fragment|index|meta)$#">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </If>
+</IfModule>
+<IfModule mod_mime.c>
+  AddType application/wasm .wasm
 </IfModule>
 
 # 6) Página de erro 404 personalizada.
