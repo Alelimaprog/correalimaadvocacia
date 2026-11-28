@@ -55,11 +55,12 @@ O manual acrescenta que a importadora deve ter capacidade econômica para pagar 
 | Papel da importadora | Prestadora de serviço (mandatária) | Compra e revende ao encomendante |
 | Quem é o "comprador de fato" | A adquirente | A importadora, com revenda predeterminada |
 | Base normativa | IN RFB 1.861/2018, art. 2º; Lei 10.637/2002, art. 27 | Lei 11.281/2006, art. 11; IN RFB 1.861/2018, art. 3º |
-| Responsabilidade pelos tributos | Adquirente solidária | Encomendante solidário |
+| Quem é o contribuinte do Imposto de Importação | A adquirente (desde a LC 227/2026) | A importadora |
+| Responsável solidário pelo Imposto de Importação | A importadora contratada | O encomendante |
 
 ## Responsabilidade solidária e obrigações comuns
 
-Nas duas modalidades, o adquirente ou o encomendante responde solidariamente pelos tributos da importação. A Lei nº 11.281/2006 (art. 12) incluiu essas figuras nos arts. 32 e 95 do Decreto-Lei nº 37/1966, e o manual da Receita cita também o art. 124 do Código Tributário Nacional. O art. 13 da mesma lei equipara a estabelecimento industrial, para fins de IPI, o atacadista ou varejista que adquire produto importado por encomenda ou por conta e ordem.
+A Lei Complementar nº 227/2026 (art. 176, com efeitos desde a publicação) mudou a regra do Imposto de Importação na conta e ordem. O novo parágrafo único do art. 31 do Decreto-Lei nº 37/1966 diz que, nessa modalidade, é o adquirente quem promove a entrada dos bens, ou seja, ele passa a ser o importador para esse imposto. Pelo art. 32, parágrafo único, na redação da mesma lei, responde solidariamente a pessoa que registra a declaração em seu nome para bens adquiridos por outra (inciso III, a importadora contratada) e, na encomenda, o encomendante predeterminado (inciso IV). Antes da LC 227, a regra vinha da Lei nº 11.281/2006 (art. 12), que tratava o adquirente como responsável solidário. Pelas infrações aduaneiras, adquirente e encomendante continuam respondendo, conjunta ou isoladamente (art. 95 do Decreto-Lei nº 37/1966), e o manual da Receita cita também o art. 124 do Código Tributário Nacional. Textos conferidos no Planalto em 28/11/2026. O art. 13 da Lei nº 11.281/2006 equipara a estabelecimento industrial, para fins de IPI, o atacadista ou varejista que adquire produto importado por encomenda ou por conta e ordem.
 
 Obrigações práticas comuns:
 
@@ -101,7 +102,7 @@ A operação com recursos de terceiro presume-se por conta e ordem deste (Lei n�
 
 **Quem responde pelos tributos?**
 
-A importadora é a contribuinte, e o adquirente ou o encomendante responde solidariamente, nos termos dos arts. 32 e 95 do Decreto-Lei nº 37/1966.
+Depende da modalidade. Desde a LC 227/2026, na conta e ordem o adquirente é quem promove a entrada dos bens para o Imposto de Importação, e a importadora contratada responde solidariamente. Na encomenda, a importadora é a contribuinte e o encomendante responde solidariamente (Decreto-Lei nº 37/1966, arts. 31 e 32, na redação da LC 227/2026).
 
 **Pessoa física pode ser adquirente por conta e ordem?**
 
