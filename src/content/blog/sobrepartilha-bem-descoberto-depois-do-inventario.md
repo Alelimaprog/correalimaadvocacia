@@ -1,10 +1,10 @@
 ---
-title: "Sobrepartilha: o Que É, Quando Cabe e Como Fazer em Cartório"
-description: "Bem descoberto depois do inventário? Veja quando cabe a sobrepartilha, se pode ser em cartório e como fica o ITCMD em São Paulo."
+title: "Sobrepartilha: o Que É, Quando Cabe, Prazo e Como Fazer"
+description: "Sobrepartilha é a partilha do bem que ficou fora do inventário. Veja quando cabe, a sobrepartilha extrajudicial em cartório, prazo e o ITCMD em SP."
 h1: "Sobrepartilha: o que fazer quando aparece um bem depois do inventário"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-08
-updatedDate: 2026-11-08
+updatedDate: 2026-11-28
 cluster: "inventario-e-patrimonio"
 readingMinutes: 7
 relacionados:
@@ -16,7 +16,9 @@ Inventário e Patrimônio
 
 # Sobrepartilha: o que fazer quando aparece um bem depois do inventário
 
-08/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+08/11/2026•Atualizado em 28/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+
+**O que é sobrepartilha:** é a partilha complementar dos bens da herança que ficaram de fora do inventário, porque foram descobertos depois, estavam ocultados por alguém, eram litigiosos ou ficavam em lugar distante (Código Civil, art. 2.022; CPC, art. 669). Ela divide só esses bens, sem desfazer a partilha já feita, e pode ser judicial, nos autos do inventário original, ou extrajudicial, por escritura em cartório, quando todos os herdeiros concordam e estão assistidos por advogado (Resolução CNJ 35/2007, art. 25).
 
 O inventário terminou, a partilha foi registrada e, meses ou anos depois, surge algo que ninguém tinha listado: uma conta esquecida, um terreno comprado e nunca registrado, um crédito em processo judicial, quotas de uma empresa. A família não precisa refazer o inventário inteiro. A lei prevê um procedimento próprio para isso, a sobrepartilha. Este texto explica quando ela cabe, como funciona na Justiça e em cartório e o que muda quando o bem foi escondido por alguém.
 
@@ -63,7 +65,7 @@ A recíproca também é verdadeira: se o inventário original foi feito em cart�
 
 O bem descoberto também foi transmitido aos herdeiros na data do óbito. Em São Paulo, a [Lei nº 10.705/2000](https://legislacao.fazenda.sp.gov.br/Paginas/Lei10705.aspx) considera como valor venal o valor de mercado do bem na data da abertura da sucessão (art. 9º, § 1º), com alíquota de 4% (art. 16). Para imóvel urbano, a base não pode ser inferior ao valor fixado para o IPTU (art. 13, I).
 
-O ITCMD do bem novo é apurado e recolhido para a sobrepartilha, e o recolhimento antecede a escritura, quando a via é o cartório (Resolução CNJ 35/2007, art. 15). Como o fato gerador é antigo, é importante calcular com cuidado eventuais acréscimos. Veja [ITCMD em São Paulo no inventário](/blog/itcmd-sp-inventario-como-calcular/).
+O ITCMD do bem novo é apurado e recolhido para a sobrepartilha. Na via do cartório, a Resolução CNJ 695/2026 alterou o art. 15 da Resolução CNJ 35/2007, e a lavratura da escritura deixou de depender da prova do recolhimento prévio; em São Paulo, porém, a Sefaz-SP sustenta que o pagamento continua devendo ser prévio. Veja [inventário em cartório sem ITCMD prévio](/blog/inventario-cartorio-sem-itcmd-previo-resolucao-cnj-695/). Como o fato gerador é antigo, é importante calcular com cuidado eventuais acréscimos. Veja [ITCMD em São Paulo no inventário](/blog/itcmd-sp-inventario-como-calcular/).
 
 ## Quando o bem foi escondido: sonegação
 
@@ -99,6 +101,10 @@ A sobrepartilha, judicial ou em cartório, exige advogado. A orientação é esp
 
 ## Perguntas frequentes
 
+**O que é sobrepartilha?**
+
+É a partilha complementar dos bens da herança que ficaram de fora do inventário: os sonegados, os descobertos depois da partilha, os litigiosos ou de liquidação difícil e os situados em lugar remoto (CPC, art. 669). Ela trata só desses bens, sem desfazer a partilha original.
+
 **Apareceu um bem depois do inventário. Preciso refazer tudo?**
 
 Não. Os bens descobertos após a partilha ficam sujeitos a sobrepartilha (Código Civil, art. 2.022), que trata só do que ficou de fora.
@@ -106,6 +112,10 @@ Não. Os bens descobertos após a partilha ficam sujeitos a sobrepartilha (Códi
 **A sobrepartilha pode ser feita em cartório?**
 
 Pode, se os herdeiros estiverem de acordo e assistidos por advogado, ainda que o inventário original tenha sido judicial (Resolução CNJ 35/2007, art. 25).
+
+**Como fazer a sobrepartilha extrajudicial?**
+
+Por escritura pública em cartório de notas, com todos os herdeiros de acordo e assistidos por advogado, a descrição do bem novo e o ITCMD correspondente a ele. Ela é possível mesmo que o inventário original tenha sido feito na Justiça (Resolução CNJ 35/2007, art. 25).
 
 **Há prazo para pedir a sobrepartilha?**
 

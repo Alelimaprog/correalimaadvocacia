@@ -1,5 +1,5 @@
 ---
-title: "Habilitação de Crédito em Recuperação Judicial | Corrêa Lima Advocacia"
+title: "Advogado para Habilitação e Impugnação de Crédito"
 description: "Advogado para habilitação e impugnação de crédito em recuperação judicial e falência: como reconhecer, comprovar e defender seu crédito dentro do processo."
 h1: "Habilitação e Impugnação de Crédito"
 author: "Alexandre Corrêa Lima"

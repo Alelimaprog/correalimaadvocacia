@@ -1,10 +1,10 @@
 ---
-title: "VGBL e PGBL no Inventário: Paga ITCMD em SP? | Corrêa Lima"
-description: "VGBL e PGBL entram no inventário? O STF afastou o ITCMD na morte do titular (Tema 1.214). Veja as ressalvas, a situação em SP e como resgatar."
+title: "VGBL e PGBL no Inventário: Paga ITCMD? O Que Decidiu o STF"
+description: "PGBL e VGBL entram no inventário? VGBL paga ITCMD? Na morte do titular, o STF afastou o imposto (Tema 1.214). Ressalvas, situação em SP e resgate."
 h1: "VGBL e PGBL no inventário: entram na herança e pagam ITCMD em São Paulo?"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-07
-updatedDate: 2026-11-07
+updatedDate: 2026-11-28
 cluster: "inventario-e-patrimonio"
 readingMinutes: 6
 relacionados:
@@ -17,7 +17,9 @@ Inventário e Patrimônio
 
 # VGBL e PGBL no inventário: entram na herança e pagam ITCMD em São Paulo?
 
-07/11/2026•6 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+07/11/2026•Atualizado em 28/11/2026•6 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+
+**Resposta direta:** na morte do titular, não incide ITCMD sobre o valor de VGBL ou PGBL repassado aos beneficiários, conforme a tese do STF no Tema 1.214, que vale também em São Paulo. E, havendo beneficiário indicado, o valor é pago diretamente a ele pela seguradora, fora do inventário. A ressalva é o uso do plano para planejamento fiscal abusivo, que o Fisco pode questionar, desde que prove o abuso.
 
 Planos de previdência privada aberta, como VGBL e PGBL, são muito usados em planejamento sucessório. Quando o titular morre, a família quer saber duas coisas: o dinheiro precisa passar pelo inventário? E paga ITCMD? Este texto resume o que o Supremo Tribunal Federal decidiu, as ressalvas da decisão e o que observar em São Paulo.
 
@@ -98,6 +100,10 @@ Se a seguradora exigir documentos do inventário, se houver aporte recente relev
 **VGBL entra no inventário?**
 
 Em regra, não. Havendo beneficiário indicado, o valor é pago diretamente a ele pela seguradora, fora da partilha. Sem beneficiário indicado, o contrato pode remeter à ordem sucessória.
+
+**PGBL entra no inventário?**
+
+Segue a mesma regra do VGBL. Havendo beneficiário indicado, o valor é pago diretamente a ele, fora da partilha; sem beneficiário indicado, o contrato e as regras do plano definem o destino, o que pode exigir documentos do inventário.
 
 **Paga ITCMD sobre VGBL ou PGBL em São Paulo?**
 

@@ -10,6 +10,7 @@ readingMinutes: 7
 relacionados:
   - { titulo: "Inventário com imóvel: transferência e regularização", href: "/blog/inventario-com-imovel-transferencia-e-regularizacao/", tipo: "Artigo" }
   - { titulo: "Herdeiro no exterior: procuração e documentos", href: "/blog/herdeiro-exterior-procuracao-documentos-inventario/", tipo: "Artigo" }
+  - { titulo: "Herdeiro no exterior: como receber a herança do Brasil", href: "/blog/herdeiro-no-exterior-como-receber-heranca/", tipo: "Artigo" }
 ---
 
 Inventário e Patrimônio

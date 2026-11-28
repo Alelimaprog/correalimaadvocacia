@@ -71,7 +71,7 @@ O rito depende do tipo de auto:
 
 O prazo conta da ciência, que pode ser eletrônica (e-CAC/DTE). Errar o rito ou o prazo pode tornar a autuação definitiva.
 
-**Perdimento e multa substitutiva.** Se a mercadoria não for localizada ou já tiver sido consumida ou revendida, o perdimento é substituído por multa igual ao valor aduaneiro (DL 1.455/1976, art. 23, §3º). Não é uma alternativa mais branda: o valor equivale ao da mercadoria.
+**Perdimento e multa substitutiva.** Se a mercadoria não for localizada ou já tiver sido consumida ou revendida, o perdimento é substituído por multa igual ao valor aduaneiro (DL 1.455/1976, art. 23, §3º). Não é uma alternativa mais branda: o valor equivale ao da mercadoria. Veja [multa substitutiva da pena de perdimento: o que significa](/blog/perdimento-convertido-em-multa-mercadoria-nao-localizada/).
 
 Perder na esfera administrativa não encerra a discussão: o caso pode ir ao Judiciário. No perdimento, porém, a mercadoria pode ser destinada após a decisão de primeira instância, mesmo com ação judicial em curso, salvo ordem judicial em contrário (DL 1.455/1976, art. 29, §1º). Por isso, a medida judicial às vezes precisa ser simultânea.
 

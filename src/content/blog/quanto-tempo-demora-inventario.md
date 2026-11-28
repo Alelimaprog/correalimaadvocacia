@@ -1,5 +1,5 @@
 ---
-title: "Quanto Tempo Demora um Inventário | Corrêa Lima"
+title: "Quanto Tempo Demora um Inventário em Cartório e na Justiça"
 description: "Quanto tempo leva um inventário em cartório e na Justiça, o que costuma atrasar (ITCMD, documentos, conflito, herdeiro no exterior) e como organizar."
 h1: "Quanto tempo demora um inventário extrajudicial e judicial"
 author: "Alexandre Corrêa Lima"

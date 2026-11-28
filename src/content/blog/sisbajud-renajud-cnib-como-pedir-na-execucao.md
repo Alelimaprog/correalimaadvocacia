@@ -1,10 +1,10 @@
 ---
-title: "Sisbajud, Renajud e CNIB: o Que São e Como Pedir na Execução"
-description: "O que são Sisbajud, Renajud e CNIB e como pedir o bloqueio de contas, veículos e imóveis do devedor na execução de título extrajudicial."
+title: "Sisbajud e Renajud: o Que São, CNIB e Como Pedir o Bloqueio"
+description: "O que são e o que significam Sisbajud e Renajud, para que serve a CNIB, como pedir o bloqueio na execução e o que fazer depois de um bloqueio."
 h1: "SISBAJUD, RENAJUD e CNIB: como funcionam na execução"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-07-05
-updatedDate: 2026-11-25
+updatedDate: 2026-11-28
 cluster: "recuperacao-de-credito"
 ---
 
@@ -12,7 +12,9 @@ Cobrança, Execução e Recuperação de Crédito
 
 # SISBAJUD, RENAJUD e CNIB: como funcionam na execução
 
-05/07/2026•Atualizado em 25/11/2026•8 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+05/07/2026•Atualizado em 28/11/2026•8 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+
+**Em resumo:** o SISBAJUD é o sistema pelo qual o juiz bloqueia valores em contas e aplicações financeiras do devedor; o RENAJUD é o sistema pelo qual o juiz registra restrições sobre veículos em nome do devedor; e a CNIB comunica a indisponibilidade de imóveis aos cartórios de registro de imóveis de todo o país. Nenhum deles é operado pelo credor: o pedido é feito por petição na execução ou no cumprimento de sentença, e quem executa a ordem é o juízo.
 
 ## Sistemas eletrônicos como ferramenta de constrição patrimonial
 
@@ -48,6 +50,10 @@ O SISBAJUD permite que a ordem de bloqueio seja repetida automaticamente por at�
 
 O Código de Processo Civil (art. 854) regula o caminho: o bloqueio é feito sem aviso prévio ao devedor, para evitar a retirada do dinheiro. Valores bloqueados acima do total da dívida devem ser liberados. Em seguida, o devedor é intimado e tem 5 dias para alegar que o valor é impenhorável ou que houve excesso. Se não houver impugnação, ou se ela for rejeitada, a indisponibilidade se converte em penhora e o valor pode ser transferido para conta judicial.
 
+## Houve bloqueio pelo SISBAJUD: o que acontece e o que fazer
+
+Para quem teve a conta bloqueada, o ponto de partida é o próprio processo: a ordem sai de uma execução ou de um cumprimento de sentença, e é nele que estão o valor cobrado e a decisão que determinou o bloqueio. Pelo art. 854 do CPC, o devedor é intimado depois do bloqueio e tem 5 dias para demonstrar que o valor é impenhorável (por exemplo, salário ou poupança dentro do limite legal, conforme o art. 833) ou que o bloqueio excedeu o necessário. Passado esse prazo sem impugnação, ou rejeitada a impugnação, o bloqueio se converte em penhora.
+
 ## O que não pode ser penhorado
 
 Nem todo dinheiro encontrado pode ficar com o credor. O art. 833 do CPC protege, por exemplo, salários e verbas de natureza alimentar e a quantia depositada em caderneta de poupança até 40 salários mínimos, com exceções previstas em lei e em decisões dos tribunais. Por isso, o resultado do bloqueio deve ser analisado antes de se contar com o valor.
@@ -73,6 +79,18 @@ Não. Pelo art. 854 do CPC, o bloqueio é feito sem ciência prévia do devedor.
 Esses pedidos têm custo para o credor?+
 
 Podem estar sujeitos a custas processuais específicas, conforme a tabela do tribunal e o número de consultas realizadas — ponto a confirmar caso a caso com o andamento processual.
+
+O que significa SISBAJUD e RENAJUD?+
+
+SISBAJUD é o Sistema de Busca de Ativos do Poder Judiciário, usado para bloquear valores em contas do devedor. RENAJUD é o sistema usado pelo juízo para registrar restrições sobre veículos em nome do devedor, como restrição de transferência, licenciamento e circulação.
+
+Para que serve a CNIB?+
+
+A Central Nacional de Indisponibilidade de Bens serve para comunicar, de forma centralizada, a indisponibilidade de imóveis do devedor aos cartórios de registro de imóveis de todo o país, para que o bem não seja vendido ou onerado durante o processo.
+
+Teve a conta bloqueada pelo SISBAJUD: o que fazer?+
+
+Verificar no processo qual é a dívida e a decisão que determinou o bloqueio. Pelo art. 854 do CPC, o devedor tem 5 dias, contados da intimação, para demonstrar que o valor é impenhorável ou que o bloqueio foi excessivo.
 
 Se nada for encontrado, o processo é arquivado?+
 

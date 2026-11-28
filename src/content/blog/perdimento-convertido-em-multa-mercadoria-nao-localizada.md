@@ -1,10 +1,10 @@
 ---
-title: "Multa Substitutiva do Perdimento: Mercadoria Não Localizada"
-description: "Quando a mercadoria já foi vendida ou não é localizada, o perdimento vira multa substitutiva igual ao valor aduaneiro. Quando se aplica e a defesa."
-h1: "Perdimento convertido em multa: quando a mercadoria já foi vendida ou não é localizada"
+title: "Multa Substitutiva da Pena de Perdimento: o Que Significa"
+description: "Multa substitutiva da pena de perdimento: o que significa, por que equivale a 100% do valor aduaneiro, quando se aplica e o prazo de defesa."
+h1: "Multa substitutiva da pena de perdimento: o que significa e quando se aplica"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-08
-updatedDate: 2026-11-08
+updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
@@ -13,9 +13,13 @@ relacionados:
 
 Direito Aduaneiro-Tributário
 
-# Perdimento convertido em multa: quando a mercadoria já foi vendida ou não é localizada
+# Multa substitutiva da pena de perdimento: o que significa e quando se aplica
 
-08/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+08/11/2026•Atualizado em 28/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+
+**O que significa:** a multa substitutiva da pena de perdimento é a multa equivalente ao valor aduaneiro da mercadoria (100% desse valor) que a Receita Federal aplica no lugar do perdimento quando a mercadoria não é localizada, já foi consumida ou foi revendida (Decreto-Lei 1.455/1976, art. 23, § 3º; Regulamento Aduaneiro, art. 689, § 1º). Ela só cabe nas mesmas hipóteses de dano ao erário que levariam ao perdimento e segue o rito do Decreto 70.235/1972, com impugnação em 20 dias úteis da ciência do auto de infração.
+
+A pena de perdimento, por sua vez, é a sanção aduaneira que retira do importador a propriedade da mercadoria, que passa para a União. Veja as hipóteses gerais na página sobre [pena de perdimento](/areas-de-atuacao/direito-aduaneiro-tributario/pena-de-perdimento/).
 
 A pena de perdimento costuma ser associada à mercadoria parada no porto ou no aeroporto. Mas muitas autuações chegam meses ou anos depois da importação, quando os produtos já foram vendidos, consumidos na produção ou simplesmente não estão mais com o importador. Nesses casos, a Receita Federal não tem o que apreender. A lei, então, troca o perdimento por uma multa equivalente ao valor aduaneiro da mercadoria. Este texto explica quando isso acontece, qual rito se aplica e quais pontos a defesa costuma discutir.
 
@@ -70,7 +74,7 @@ O prazo para a fiscalização impor a penalidade é de cinco anos contados da da
 6. **Decadência:** autuações que alcançam fatos com mais de cinco anos devem ser examinadas declaração por declaração.
 7. **Responsabilidade de cada autuado:** em operações com mais de uma empresa envolvida, é comum que vários sejam autuados; a participação de cada um deve ser examinada separadamente.
 
-Mais detalhes em [defesa administrativa aduaneira](/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/) e em [pena de perdimento](/areas-de-atuacao/direito-aduaneiro-tributario/pena-de-perdimento/).
+Para estimar o valor da multa substitutiva e compará-lo com outras penalidades, use o [simulador de multas aduaneiras](/ferramentas/simulador-de-multas-aduaneiras/). Mais detalhes em [defesa administrativa aduaneira](/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/) e em [pena de perdimento](/areas-de-atuacao/direito-aduaneiro-tributario/pena-de-perdimento/).
 
 ## Documentos para a primeira análise
 
@@ -85,6 +89,14 @@ Mais detalhes em [defesa administrativa aduaneira](/areas-de-atuacao/direito-adu
 Procure orientação assim que receber intimação em procedimento de fiscalização sobre importações já realizadas, ou o próprio auto de infração. Como a multa corresponde ao valor integral da mercadoria, a análise do enquadramento e da prova é decisiva. O escritório atua em [direito aduaneiro](/areas-de-atuacao/direito-aduaneiro-tributario/). Para uma análise, [envie as informações pelo formulário](/contato/?area=aduaneiro).
 
 ## Perguntas frequentes
+
+**O que significa multa substitutiva da pena de perdimento?**
+
+É a multa equivalente ao valor aduaneiro da mercadoria aplicada no lugar do perdimento quando a mercadoria não é localizada, foi consumida ou revendida. Em vez de perder a carga, o autuado é cobrado pelo valor integral dela.
+
+**O que é pena de perdimento?**
+
+É a sanção aduaneira que retira do importador a propriedade da mercadoria, aplicada nas infrações que a lei considera dano ao erário (Decreto-Lei 1.455/1976, art. 23, e Decreto-Lei 37/1966, art. 105).
 
 **O que acontece quando a mercadoria sujeita a perdimento já foi vendida?**
 

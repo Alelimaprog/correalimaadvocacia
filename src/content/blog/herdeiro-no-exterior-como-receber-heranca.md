@@ -1,10 +1,10 @@
 ---
-title: "Herdeiro no Exterior: Como Receber a Herança do Brasil"
-description: "Mora fora e tem herança no Brasil? CPF, procuração no consulado ou com apostila, assinatura digital, ITCMD, venda do imóvel e remessa do dinheiro."
+title: "Mora no Exterior? Como Receber a Herança Deixada no Brasil"
+description: "Como receber herança do Brasil morando no exterior, sem viajar: CPF, procuração no consulado, e-Notariado, ITCMD e remessa do dinheiro para fora."
 h1: "Herdeiro no exterior: como receber a herança deixada no Brasil"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-07
-updatedDate: 2026-11-07
+updatedDate: 2026-11-28
 cluster: "inventario-e-patrimonio"
 readingMinutes: 7
 relacionados:
@@ -16,7 +16,11 @@ Inventário e Patrimônio
 
 # Herdeiro no exterior: como receber a herança deixada no Brasil
 
-07/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+07/11/2026•Atualizado em 28/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+
+**Resposta direta:** quem mora no exterior recebe a herança deixada no Brasil pelo inventário brasileiro, em regra sem precisar viajar. O herdeiro tira ou regulariza o CPF, participa por procuração pública (feita no consulado brasileiro ou em notário estrangeiro, com apostila) ou assina a escritura a distância pelo e-Notariado, recolhe o ITCMD e, depois da partilha, envia o dinheiro para o país onde mora por banco ou instituição autorizada pelo Banco Central. Cada etapa está explicada abaixo.
+
+Este texto trata do herdeiro que mora **fora** e recebe bens que estão **no Brasil**. Se a situação é a inversa (bens deixados no exterior que a família quer trazer ao Brasil), veja [herança deixada no exterior: como trazer ao Brasil](/blog/bens-no-exterior-de-brasileiro-falecido-sucessao-internacional/#trazer-heranca).
 
 Morar fora do Brasil não impede ninguém de herdar. Mas exige alguns passos a mais: documento brasileiro, representação no inventário, recolhimento de imposto e, muitas vezes, envio do dinheiro para o exterior. Este texto organiza esses passos na ordem em que costumam aparecer. Ele trata apenas do inventário no Brasil, regido pela lei brasileira.
 
@@ -97,6 +101,10 @@ Herdeiros em países diferentes exigem coordenação de documentos e prazos. O e
 
 ## Perguntas frequentes
 
+**Como receber herança do Brasil morando no exterior?**
+
+Pelo inventário brasileiro: com CPF regular, o herdeiro participa por procuração pública ou assina a distância pelo e-Notariado, recolhe o ITCMD e, concluída a partilha, recebe os valores no Brasil ou os envia ao exterior por banco autorizado pelo Banco Central.
+
 **Herdeiro que mora no exterior precisa vir ao Brasil?**
 
 Em regra, não. Ele pode ser representado por procuração pública, feita no consulado ou em notário estrangeiro com apostila, ou assinar a escritura a distância pelo e-Notariado, conforme as exigências do cartório.
@@ -112,6 +120,10 @@ Sim, quando o falecido tinha domicílio no Brasil ou quando há imóvel no Brasi
 **Dá para mandar o dinheiro da herança para o exterior?**
 
 Sim. A remessa é feita por banco ou instituição autorizada, com base na Lei 14.286/2021, mediante documentos do inventário e do recolhimento do imposto.
+
+**Como trazer para o Brasil o dinheiro de uma herança recebida no exterior?**
+
+É a situação inversa à deste texto. Os bens que estão fora passam primeiro pelo procedimento sucessório do país onde estão; depois, o valor pode ser transferido ao Brasil por operação de câmbio em instituição autorizada, com os documentos da partilha estrangeira. O caminho está em [herança deixada no exterior: como trazer ao Brasil](/blog/bens-no-exterior-de-brasileiro-falecido-sucessao-internacional/#trazer-heranca).
 
 **Procuração feita em cartório estrangeiro vale no Brasil?**
 

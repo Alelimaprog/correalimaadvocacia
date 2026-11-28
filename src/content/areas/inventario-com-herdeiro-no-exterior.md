@@ -49,7 +49,7 @@ O ITCMD é estadual. Para bens no Brasil de falecido que morava aqui, em São Pa
 
 ## Herdeiro morando nos Estados Unidos ou em outro país
 
-O herdeiro que vive no exterior não precisa vir ao Brasil: participa por procuração, que pode ser lavrada no consulado brasileiro ou em notário local, com apostila. Também é preciso CPF ativo para cada herdeiro. Se houver bens fora do Brasil, a partilha desses bens segue, em regra, as regras do país onde estão, e pode ser preciso coordenar com um profissional habilitado lá.
+O herdeiro que vive no exterior não precisa vir ao Brasil: participa por procuração, que pode ser lavrada no consulado brasileiro ou em notário local, com apostila. Também é preciso CPF ativo para cada herdeiro. Se houver bens fora do Brasil, a partilha desses bens segue, em regra, as regras do país onde estão, e pode ser preciso coordenar com um profissional habilitado lá. O passo a passo para quem mora fora, do CPF à remessa do dinheiro, está em [herdeiro no exterior: como receber a herança](/blog/herdeiro-no-exterior-como-receber-heranca/).
 
 ## O que o herdeiro no exterior deve providenciar agora
 

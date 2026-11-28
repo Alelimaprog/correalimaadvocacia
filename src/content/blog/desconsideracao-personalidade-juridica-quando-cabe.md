@@ -26,7 +26,7 @@ A mera insolvência da empresa, isoladamente, não basta para justificar a desco
 
 ## Diferença em relação à simples busca de bens do devedor
 
-Localizar bens do devedor (por SISBAJUD, RENAJUD ou CNIB, por exemplo) pressupõe que os bens estão, formalmente, em nome da própria empresa devedora. Já a desconsideração é necessária quando os bens já não estão mais em nome dela — foram transferidos para sócios, familiares ou outras empresas —, exigindo autorização judicial específica para que a execução avance sobre esse patrimônio de terceiros.
+Localizar bens do devedor (por [SISBAJUD, RENAJUD ou CNIB](/blog/sisbajud-renajud-cnib-como-pedir-na-execucao/), por exemplo) pressupõe que os bens estão, formalmente, em nome da própria empresa devedora. Já a desconsideração é necessária quando os bens já não estão mais em nome dela — foram transferidos para sócios, familiares ou outras empresas —, exigindo autorização judicial específica para que a execução avance sobre esse patrimônio de terceiros.
 
 ## Como o pedido costuma ser instruído
 

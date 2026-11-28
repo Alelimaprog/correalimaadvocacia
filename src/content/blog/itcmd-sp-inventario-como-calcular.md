@@ -1,10 +1,10 @@
 ---
 title: "ITCMD SP: Valor, Alíquota de 4% e Cálculo no Inventário"
-description: "ITCMD paulista no inventário: base de cálculo, alíquota de 4%, prazo de pagamento, multa por atraso, isenções e o que a Reforma Tributária pode mudar."
+description: "Valor do ITCMD em SP no inventário: 4% sobre o valor dos bens (Lei 10.705/2000), como calcular, prazo, multa por atraso, isenções e a Reforma Tributária."
 h1: "ITCMD em São Paulo no inventário: como calcular e quando pagar"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-07
-updatedDate: 2026-11-25
+updatedDate: 2026-11-28
 cluster: "inventario-e-patrimonio"
 readingMinutes: 7
 relacionados:
@@ -18,7 +18,9 @@ Inventário e Patrimônio
 
 # ITCMD em São Paulo no inventário: como calcular e quando pagar
 
-07/11/2026•Atualizado em 25/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+07/11/2026•Atualizado em 28/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+
+**Quanto é o ITCMD em SP:** 4% sobre o valor de mercado, na data do óbito, dos bens transmitidos aos herdeiros, sem incluir a meação do cônjuge (Lei 10.705/2000, art. 16). Para imóvel urbano, a base não pode ser inferior ao valor do IPTU; algumas situações de menor valor são isentas; e, se o inventário não for aberto em 60 dias do óbito, o imposto tem multa de 10% (20% depois de 180 dias). Exemplo: herança de R$ 800.000 transmitida aos herdeiros, sem isenções, gera ITCMD de R$ 32.000. Para simular o seu caso, use a [calculadora de ITCMD SP](/ferramentas/calculadora-de-itcmd-sp/).
 
 O ITCMD (Imposto sobre Transmissão Causa Mortis e Doação) costuma ser o item mais pesado do custo de um inventário. Em São Paulo, ele é regido pela Lei estadual nº 10.705/2000. Este texto resume as regras paulistas vigentes na data de publicação e indica o que ainda depende de mudança legislativa.
 
@@ -69,9 +71,13 @@ A Emenda Constitucional nº 132/2023 tornou obrigatória a progressividade do IT
 
 Essas regras, porém, dependem de lei estadual para serem aplicadas. **Até a data desta publicação, não localizamos lei paulista que tenha alterado a alíquota de 4%**: há projetos de lei sobre alíquotas progressivas em tramitação na Assembleia Legislativa. Se uma lei for aprovada, as novas alíquotas só podem valer depois dos prazos constitucionais de anterioridade. Por isso, quem tem inventário a fazer deve confirmar a regra vigente na data do óbito, que é a que define o imposto.
 
+## Previdência privada (VGBL e PGBL)
+
+Na morte do titular, o valor de VGBL ou PGBL repassado aos beneficiários não sofre ITCMD, conforme a tese do STF no Tema 1.214. Veja as ressalvas em [VGBL e PGBL no inventário](/blog/vgbl-pgbl-inventario-itcmd-sao-paulo/).
+
 ## Herdeiro que mora no exterior
 
-Morar fora do Brasil não dispensa o herdeiro do ITCMD paulista quando o falecido tinha domicílio em São Paulo ou quando há imóvel no Estado. Quando o próprio falecido morava no exterior ou deixou bens fora do país, a competência para cobrar segue regras específicas, que passaram por mudanças recentes. Veja a página de [inventário com herdeiro no exterior](/areas-de-atuacao/inventario-com-herdeiro-no-exterior/).
+Morar fora do Brasil não dispensa o herdeiro do ITCMD paulista quando o falecido tinha domicílio em São Paulo ou quando há imóvel no Estado. Quando o próprio falecido morava no exterior ou deixou bens fora do país, a competência para cobrar segue regras específicas, que passaram por mudanças recentes. Veja [herdeiro no exterior: como receber a herança](/blog/herdeiro-no-exterior-como-receber-heranca/) e a página de [inventário com herdeiro no exterior](/areas-de-atuacao/inventario-com-herdeiro-no-exterior/).
 
 ## Documentos para a primeira análise
 
@@ -88,6 +94,10 @@ O cálculo do ITCMD envolve avaliação dos bens, isenções e a data de abertur
 
 ## Perguntas frequentes
 
+**Qual o valor do ITCMD em SP?**
+
+A alíquota vigente é de 4% sobre o valor de mercado, na data do óbito, dos bens transmitidos aos herdeiros (Lei 10.705/2000, art. 16). O valor final depende da avaliação dos bens, das isenções aplicáveis e de eventual multa por atraso na abertura do inventário.
+
 **Como calcular o ITCMD para inventário em São Paulo?**
 
 Some o valor de mercado, na data do óbito, dos bens transmitidos aos herdeiros (sem a meação do cônjuge), observe as regras de base mínima (como o valor do IPTU para imóvel urbano), desconte as isenções aplicáveis e aplique a alíquota de 4% prevista na lei paulista vigente.
@@ -98,7 +108,7 @@ A Lei Complementar nº 227/2026 trouxe normas gerais, e a Constituição exige a
 
 **Precisa pagar ITCMD no inventário extrajudicial?**
 
-Sim. O imposto é devido em qualquer via. No cartório, em regra, o recolhimento é feito antes da lavratura da escritura de inventário e partilha.
+Sim. O imposto é devido em qualquer via. No cartório, a Resolução CNJ 695/2026 deixou de condicionar a escritura à prova do recolhimento prévio, mas a Sefaz-SP sustenta que, em São Paulo, o pagamento continua devendo ser prévio.
 
 **O ITCMD pode ser parcelado em São Paulo?**
 

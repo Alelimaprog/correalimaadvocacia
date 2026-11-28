@@ -1,10 +1,10 @@
 ---
-title: "Canal Vermelho e Cinza na Importação: Prazos e o Que Fazer"
-description: "O que significa cair no canal vermelho ou cinza, quanto tempo pode levar a conferência, o que a fiscalização pede e como agir para não perder prazos."
+title: "Canal Vermelho e Canal Cinza na Importação: o Que É e Prazos"
+description: "O que é canal vermelho e canal cinza na importação, quanto tempo pode durar a conferência, os prazos de retenção no cinza e o que fazer."
 h1: "Canal vermelho e canal cinza na importação: prazos e o que fazer"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-07
-updatedDate: 2026-11-07
+updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
@@ -18,7 +18,9 @@ Direito Aduaneiro-Tributário
 
 # Canal vermelho e canal cinza na importação: prazos e o que fazer
 
-07/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+07/11/2026•Atualizado em 28/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+
+**Resposta direta:** canal vermelho é o canal de conferência em que a declaração de importação só é desembaraçada depois do exame dos documentos e da verificação física da mercadoria por um auditor-fiscal; não há prazo geral fixado em norma para concluir essa conferência. Canal cinza é o canal em que, além dessa conferência, a operação passa pelo procedimento especial de combate às fraudes aduaneiras (IN RFB 1.986/2020), com retenção da mercadoria por até 60 dias, prorrogáveis por mais 60, e risco de pena de perdimento.
 
 Depois do registro da DI ou da DUIMP, o sistema da Receita Federal seleciona a declaração para um dos canais de conferência. Cair no canal vermelho não significa, por si só, que houve irregularidade. Já o canal cinza indica que a fiscalização vê indícios de fraude e merece outro nível de atenção, porque pode terminar em pena de perdimento.
 
@@ -103,6 +105,10 @@ Não há um prazo geral fixado em norma para a conferência no canal vermelho. O
 **O que é o canal cinza?**
 
 É o canal em que, além da conferência documental e física, a operação passa pelo procedimento especial de combate às fraudes aduaneiras (IN RFB 1.986/2020), para apurar indícios como subfaturamento ou ocultação do real adquirente.
+
+**Quanto tempo a mercadoria pode ficar retida no canal cinza?**
+
+A IN RFB 1.986/2020 (art. 11) prevê retenção por até 60 dias contados da ciência do termo de retenção, prorrogáveis por mais 60 dias em situações justificadas. O prazo fica suspenso entre a ciência de uma intimação e o seu atendimento integral.
 
 **"Canal laranja" existe?**
 

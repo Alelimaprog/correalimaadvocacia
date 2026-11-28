@@ -1,6 +1,6 @@
 ---
-title: "Como Localizar Bens do Devedor: Sisbajud, Renajud e Infojud"
-description: "Como localizar bens do devedor na execução: Sisbajud, Renajud, CNIB e Infojud, o que fazer quando nada aparece e quando a execução fica suspensa."
+title: "Como Localizar Bens do Devedor e Saber se Ele Tem Patrimônio"
+description: "Como saber se o devedor tem bens e localizá-los na execução: pesquisas patrimoniais, pedidos ao juízo, o que fazer quando nada aparece e a suspensão."
 h1: "Como localizar bens do devedor em uma execução"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-07-03
