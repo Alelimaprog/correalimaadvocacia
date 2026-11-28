@@ -291,7 +291,7 @@ try {
     // que uma publicação que nunca chegou ao ar se esconde: o manifesto bate
     // com a pasta errada, e sem este passo o job termina verde.
     await conferirNoAr(local);
-    await client.close().catch(() => {});
+    client.close();
     process.exit(process.exitCode ?? 0);
   }
 

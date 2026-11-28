@@ -31,7 +31,7 @@ import { acumularArquivo, nomesCapitulos, montarPainel, janelaMeses, periodoAno,
 
 const SAIDA = process.env.COMEXSTAT_SAIDA ? new URL(process.env.COMEXSTAT_SAIDA, `file://${process.cwd()}/`) : new URL('../src/data/comexstat.json', import.meta.url);
 // As URLs podem ser trocadas só nos testes (servidor local).
-const BASE = process.env.COMEXSTAT_CSV_URL || 'https://balanca.mdic.gov.br/balanca/bd/';
+const BASE = process.env.COMEXSTAT_CSV_URL || 'https://balanca.mdic.gov.br/balanca/bd/comexstat-bd/';
 const API = process.env.COMEXSTAT_API_URL || 'https://api-comexstat.mdic.gov.br/general';
 // O cliente comexr (CRAN) espera 10 s entre tentativas, "based on errors from the API".
 const ESPERA_MS = Number(process.env.COMEXSTAT_ESPERA_MS ?? 10000);
