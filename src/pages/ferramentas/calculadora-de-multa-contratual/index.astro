@@ -1,0 +1,136 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+---
+
+<ToolLayout
+  slug="calculadora-de-multa-contratual"
+  title="Calculadora de multa contratual (cláusula penal) e limite do art. 412 do Código Civil"
+  description="Calcule a multa contratual em percentual, valor fixo ou por dia de atraso e confira se ela passa do valor da obrigação principal, limite do art. 412 do Código Civil. Com a regra de redução do art. 413."
+  h1="Calculadora de multa contratual"
+  lead="Informe o valor da obrigação principal e como a multa foi prevista no contrato: percentual, valor fixo ou percentual por dia ou mês de atraso. A calculadora mostra o valor da multa e se ela passa do limite do Código Civil."
+  crumb="Multa contratual"
+  categoria="Calculadora · contratos"
+  atualizado="2026-11-28"
+  area="empresarial"
+  premissas={[
+    'O valor da cláusula penal não pode exceder o da obrigação principal (Código Civil, art. 412). A calculadora compara a multa com o valor da obrigação que você informar.',
+    'A multa por atraso pode ser calculada sobre a obrigação inteira ou só sobre a parcela em atraso, conforme o contrato. O limite do art. 412 é sempre comparado com a obrigação principal.',
+    'A penalidade deve ser reduzida equitativamente pelo juiz se a obrigação tiver sido cumprida em parte, ou se o valor for manifestamente excessivo, considerando a natureza e a finalidade do negócio (art. 413). A lei não dá fórmula: o valor “proporcional” mostrado é só uma referência aritmética.',
+    'Para exigir a multa, o credor não precisa alegar prejuízo; indenização acima da multa só se o contrato permitir (art. 416).',
+    'Não há correção monetária nem juros no cálculo. Para atualizar o valor, use a <a href="/ferramentas/atualizacao-de-divida/">atualização de dívida</a>.',
+  ]}
+  fontes={[
+    { label: 'Código Civil (Lei nº 10.406/2002), arts. 408 a 416, texto compilado no Planalto, conferido em 28/11/2026', href: 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm' },
+  ]}
+  limitacoes={[
+    'Algumas relações têm limite próprio para a multa por atraso, menor que o do Código Civil, como as cotas de condomínio (veja a <a href="/ferramentas/calculadora-de-condominio-atrasado/">calculadora de condomínio</a>). Contratos de consumo e de trabalho também seguem regras próprias.',
+    'Se o contrato prevê mais de uma multa (por atraso e por rescisão, por exemplo), cada uma precisa ser examinada: a cumulação depende da redação do contrato (arts. 409 a 411).',
+    'Se a redução do art. 413 vai ocorrer, e em que medida, só o caso concreto e o juiz dirão.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Obrigação principal</legend>
+      <label>Valor da obrigação principal (R$) <small>preço do contrato ou valor da prestação a que a multa se refere</small>
+        <input type="text" inputmode="decimal" name="obrig" placeholder="ex.: 100.000,00" required />
+      </label>
+      <label>Parte já cumprida (%) <small>opcional, para a referência do art. 413</small>
+        <input type="text" inputmode="decimal" name="cumprido" placeholder="ex.: 60" />
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Como a multa foi prevista</legend>
+      <label>Tipo de multa
+        <select name="modo">
+          <option value="percentual">Percentual sobre a obrigação</option>
+          <option value="fixo">Valor fixo em reais</option>
+          <option value="periodica">Percentual por dia ou mês de atraso</option>
+        </select>
+      </label>
+      <label data-m="percentual periodica">Percentual (%) <small>no atraso: percentual por período</small>
+        <input type="text" inputmode="decimal" name="pct" placeholder="ex.: 10" />
+      </label>
+      <label data-m="fixo" hidden>Valor fixo da multa (R$)
+        <input type="text" inputmode="decimal" name="fixo" placeholder="ex.: 20.000,00" />
+      </label>
+      <label data-m="periodica" hidden>Dias ou meses de atraso
+        <input type="text" inputmode="numeric" name="periodos" placeholder="ex.: 45" />
+      </label>
+      <label data-m="periodica" hidden>Base da multa por atraso (R$) <small>deixe em branco para usar a obrigação inteira</small>
+        <input type="text" inputmode="decimal" name="base" placeholder="ex.: parcela em atraso" />
+      </label>
+    </fieldset>
+
+    <button class="btn btn--primary btn--lg" type="submit">Calcular</button>
+  </form>
+
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag" id="tag">Resultado</p>
+    <h2>Valor da multa pelo contrato</h2>
+    <p class="big" id="total"></p>
+    <table class="calc-table"><tbody id="linhas"></tbody></table>
+    <p id="limite"></p>
+    <p id="reducao"></p>
+  </div>
+
+  <section class="calc-explica" slot="explica" aria-labelledby="ex-t">
+    <h2 id="ex-t">Cláusula penal: o que conferir</h2>
+    <p>Antes de cobrar ou de pagar uma multa contratual, vale conferir a que obrigação ela se refere (o contrato inteiro ou uma parcela), se é multa por atraso ou por descumprimento total, se o contrato permite cobrar a multa junto com a obrigação e se há previsão de indenização além da multa.</p>
+    <p>Para cobrar valores em atraso, veja <a href="/blog/como-cobrar-judicialmente-cliente-inadimplente/">como cobrar judicialmente um cliente inadimplente</a>. Em contratos de comércio exterior, veja <a href="/blog/clausulas-importantes-contratos-de-importacao/">cláusulas importantes nos contratos de importação</a>.</p>
+    <p>Outras ferramentas: <a href="/ferramentas/atualizacao-de-divida/">atualização de dívida</a> e <a href="/ferramentas/simulador-de-parcelamento/">simulador de parcelamento</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { clausulaPenal } from '@/lib/calc/clausula-penal.js';
+  import { num } from '@/lib/calc/comex.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const g = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
+  const opt = (n: string) => (g(n).trim() === '' ? undefined : num(g(n)));
+  const brl = (n: number) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pc = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const modo = f.elements.namedItem('modo') as HTMLSelectElement;
+  const sync = () => f.querySelectorAll<HTMLElement>('[data-m]').forEach((el) => (el.hidden = !el.dataset.m!.split(' ').includes(modo.value)));
+  modo.addEventListener('change', sync); sync();
+
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const errosEl = document.getElementById('erros')!;
+    const res = document.getElementById('res')!;
+    const r = clausulaPenal({
+      obrigacao: num(g('obrig')), modo: modo.value as any, percentual: num(g('pct')), valorFixo: num(g('fixo')),
+      periodos: num(g('periodos')), baseParcial: opt('base'), cumprido: opt('cumprido'),
+    });
+    if (!r.ok) {
+      errosEl.innerHTML = '<strong>Confira os dados:</strong><ul>' + r.erros.map((x: string) => `<li>${esc(x)}</li>`).join('') + '</ul>';
+      errosEl.hidden = false; res.hidden = true; return;
+    }
+    errosEl.hidden = true;
+    document.getElementById('total')!.textContent = brl(r.multa);
+    document.getElementById('tag')!.textContent = r.excede ? 'Acima do limite do art. 412' : 'Dentro do limite do art. 412';
+    const linhas: [string, string][] = [
+      ['Obrigação principal (limite do art. 412)', brl(r.limite)],
+      ['Multa calculada pelo contrato', brl(r.multa)],
+      ['Multa em relação à obrigação', pc(r.percentualDaObrigacao)],
+    ];
+    if (modo.value === 'periodica') linhas.splice(1, 0, ['Base da multa por atraso', brl(r.base)]);
+    if (r.excede) linhas.push(['Excesso sobre o limite', brl(r.excesso)], ['Multa limitada ao valor da obrigação', brl(r.exigivelAteLimite)]);
+    document.getElementById('linhas')!.innerHTML = linhas.map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+    document.getElementById('limite')!.textContent = r.excede
+      ? `A multa calculada passa do valor da obrigação principal em ${brl(r.excesso)}. Pelo art. 412 do Código Civil, a cláusula penal não pode exceder a obrigação principal.`
+      : 'A multa calculada não passa do valor da obrigação principal.';
+    document.getElementById('reducao')!.textContent = r.referenciaProporcional != null
+      ? `Com ${pc(r.cumprido)} da obrigação cumprida, o art. 413 manda o juiz reduzir a multa de forma equitativa. Só como referência aritmética, a parte proporcional ao que falta cumprir seria ${brl(r.referenciaProporcional)}; a lei não obriga a esse cálculo.`
+      : 'Se a obrigação foi cumprida em parte, ou se a multa for manifestamente excessiva, o art. 413 do Código Civil manda o juiz reduzi-la de forma equitativa.';
+    res.hidden = false;
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+<style>
+  .calc-form label[hidden] { display: none; }
+</style>

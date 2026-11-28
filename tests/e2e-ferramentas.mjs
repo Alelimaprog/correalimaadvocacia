@@ -252,7 +252,52 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
   ok(`${nome} NCM avisa sobre RGI e consulta formal`, (await p.textContent('.calc-info')).includes('Regras Gerais de Interpretação') && (await p.textContent('.calc-info')).includes('consulta formal'));
   await p.unroute('**/dados/ncm.json');
 
-  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', '']) {
+  // AUDX-018: cronologia, modalidades, estadia de caminhão e multa contratual.
+  await p.goto(B + '/ferramentas/cronologia-da-importacao/');
+  for (const [n, v] of [['embarque', '2026-10-01'], ['chegada', '2026-10-31'], ['presenca', '2026-11-01'], ['registro', '2026-11-03'], ['parametrizacao', '2026-11-04'], ['desembaraco', '2026-11-10'], ['retirada', '2026-11-12'], ['devolucao', '2026-11-20'], ['hoje', '2026-11-28']]) await p.fill(`[name=${n}]`, v);
+  await p.fill('[name=free]', '14'); await p.fill('[name=periodo]', '7');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  const cf = await p.textContent('#free-res');
+  ok(`${nome} cronologia: free time até 13/11 e 7 dias além`, cf.includes('13/11/2026') && cf.includes('7 dia(s) além'), cf);
+  const ar = await p.textContent('#arm-res');
+  ok(`${nome} cronologia: 12 dias de armazenagem em 2 períodos`, ar.includes('12 dias') && ar.includes('2 período'), ar);
+  ok(`${nome} cronologia: registro ao desembaraço 7 dias e 8 marcos`, (await p.textContent('#linhas')).includes('Do registro ao desembaraço7') && (await p.$$('#linha li')).length === 8, await p.textContent('#linhas'));
+  await p.fill('[name=registro]', '2026-10-20'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} cronologia: registro antes da chegada gera aviso`, (await p.textContent('#avisos')).includes('registro antecipado'));
+  for (const n of ['embarque', 'chegada', 'presenca', 'registro', 'parametrizacao', 'desembaraco', 'retirada', 'devolucao']) await p.fill(`[name=${n}]`, '');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} cronologia: sem datas gera erro`, await p.isVisible('#erros'));
+
+  await p.goto(B + '/ferramentas/comparador-de-modalidades-de-importacao/');
+  ok(`${nome} modalidades: tabela com 3 modalidades`, (await p.$$('#tabela thead th[data-col]')).length === 3 && (await p.$$('#tabela tbody tr')).length >= 8);
+  await p.selectOption('[name=paraQuem]', 'terceiro'); await p.selectOption('[name=quemCompra]', 'importador'); await p.selectOption('[name=recursos]', 'importador');
+  ok(`${nome} modalidades: indica encomenda e destaca a coluna`, (await p.textContent('#mod')) === 'Por encomenda' && (await p.$$('#tabela td.destaque[data-col=encomenda]')).length > 0, await p.textContent('#mod'));
+  await p.selectOption('[name=recursos]', 'terceiro');
+  ok(`${nome} modalidades: recursos de terceiro indica conta e ordem`, (await p.textContent('#mod')) === 'Por conta e ordem de terceiro');
+  ok(`${nome} modalidades: cita IN RFB 1.861/2018 e marca as INs antigas como revogadas`, (await p.textContent('.calc-info')).includes('1.861/2018') && (await p.textContent('.calc-info')).includes('revogadas'));
+
+  await p.goto(B + '/ferramentas/calculadora-de-estadia-de-caminhao/');
+  await p.fill('[name=chegada]', '2026-11-28T06:00'); await p.fill('[name=saida]', '2026-11-28T14:10'); await p.fill('[name=cap]', '30');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} estadia: 4 h × 30 t × 1,38 = 165,60`, (await p.textContent('#total')).includes('165,60') && (await p.textContent('#aviso')).includes('INPC'), await p.textContent('#total'));
+  await p.fill('[name=valor]', '2'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} estadia: valor informado pelo usuário (240,00)`, (await p.textContent('#total')).includes('240,00'), await p.textContent('#total'));
+  await p.fill('[name=saida]', '2026-11-28T05:00'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} estadia: saída antes da chegada gera erro`, await p.isVisible('#erros'));
+
+  await p.goto(B + '/ferramentas/calculadora-de-multa-contratual/');
+  await p.fill('[name=obrig]', '10.000,00'); await p.selectOption('[name=modo]', 'periodica');
+  ok(`${nome} multa: campos do atraso aparecem`, (await p.isVisible('[name=periodos]')) && !(await p.isVisible('[name=fixo]')));
+  await p.fill('[name=pct]', '1'); await p.fill('[name=periodos]', '150');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} multa: 15.000 passa do limite de 10.000 (art. 412)`, (await p.textContent('#total')).includes('15.000,00') && (await p.textContent('#tag')).includes('Acima') && (await p.textContent('#linhas')).includes('5.000,00'), await p.textContent('#total'));
+  await p.selectOption('[name=modo]', 'percentual'); await p.fill('[name=pct]', '10'); await p.fill('[name=cumprido]', '60');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} multa: 10% dentro do limite e referência do art. 413`, (await p.textContent('#total')).includes('1.000,00') && (await p.textContent('#tag')).includes('Dentro') && (await p.textContent('#reducao')).includes('400,00'), await p.textContent('#reducao'));
+  await p.fill('[name=obrig]', ''); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} multa: sem obrigação gera erro`, await p.isVisible('#erros'));
+
+  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', '']) {
     await p.goto(B + '/ferramentas/' + (u ? u + '/' : ''));
     const w = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(`${nome} sem rolagem horizontal ${u || 'índice'}`, w <= 1, String(w));

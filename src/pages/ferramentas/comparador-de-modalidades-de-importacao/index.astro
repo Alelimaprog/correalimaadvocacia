@@ -1,0 +1,98 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { LINHAS, MODALIDADES, FONTES } from '@/lib/calc/modalidades-importacao.js';
+const cols = Object.entries(MODALIDADES) as [keyof typeof MODALIDADES, string][];
+---
+
+<ToolLayout
+  slug="comparador-de-modalidades-de-importacao"
+  title="Importação própria, por conta e ordem ou por encomenda: comparador"
+  description="Compare importação própria, por conta e ordem e por encomenda: quem compra, de quem são os recursos, quem registra a declaração, quem responde pelos tributos e quem precisa estar habilitado."
+  h1="Comparador de modalidades de importação"
+  lead="Veja lado a lado as três formas de importar: a importação própria, a importação por conta e ordem de terceiro e a importação por encomenda. Responda a três perguntas para destacar a coluna que descreve a sua operação."
+  crumb="Modalidades de importação"
+  categoria="Referência · comércio exterior"
+  atualizado="2026-11-28"
+  privacidade="a tabela funciona no seu navegador e nada do que você escolhe é enviado."
+  premissas={[
+    'Os resumos são do escritório, com palavras próprias. Cada linha indica o dispositivo em que se apoia; o texto oficial prevalece.',
+    'Textos conferidos em 28/11/2026 no Planalto (leis e decreto-lei) e no sistema Normas da Receita Federal (instrução normativa).',
+    'As antigas IN SRF nº 225/2002 e nº 634/2006 foram revogadas pela IN RFB nº 1.861/2018 (art. 12), que hoje traz os requisitos das duas modalidades com terceiro.',
+    'A LC nº 227/2026 mudou os arts. 31 e 32 do Decreto-Lei nº 37/1966: na conta e ordem, o adquirente passou a ser quem promove a entrada dos bens, e quem registra a declaração em nome próprio passou a responder solidariamente.',
+    'O indicador segue só as definições legais. Ele não substitui a análise do contrato, do fluxo financeiro e dos documentos.',
+  ]}
+  fontes={Object.values(FONTES)}
+  limitacoes={[
+    'A tabela trata do Imposto de Importação, das infrações aduaneiras e do IPI na revenda. Não cobre ICMS (que depende da legislação de cada estado), PIS/COFINS, IBS e CBS na revenda, preço de transferência nem regras cambiais.',
+    'Na prática, a classificação depende de quem negocia, de quem paga o fornecedor e de como o dinheiro circula, e não só do que está escrito no contrato.',
+    'Os procedimentos de vinculação e de informação na declaração são detalhados em ato da Coana e nas orientações do Portal Único, que mudam com frequência.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Qual modalidade descreve a sua operação?</legend>
+      <label>A mercadoria importada é para
+        <select name="paraQuem"><option value="">Escolha…</option><option value="proprio">O próprio importador</option><option value="terceiro">Outra pessoa, já definida antes da importação</option></select>
+      </label>
+      <label>Quem compra do fornecedor no exterior
+        <select name="quemCompra"><option value="">Escolha…</option><option value="importador">O importador, em nome próprio</option><option value="terceiro">Outra pessoa (o cliente do importador)</option></select>
+      </label>
+      <label>De quem é o dinheiro que paga o fornecedor e os tributos
+        <select name="recursos"><option value="">Escolha…</option><option value="importador">Do importador</option><option value="terceiro">Da outra pessoa (inclusive adiantado ao importador)</option></select>
+      </label>
+    </fieldset>
+  </form>
+
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Indicação</p>
+    <h2 id="mod"></h2>
+    <p id="motivo"></p>
+  </div>
+
+  <div class="mod-wrap" role="region" aria-label="Comparação das modalidades de importação" tabindex="0">
+    <table class="calc-table mod" id="tabela">
+      <caption class="sr-only">Importação própria, por conta e ordem e por encomenda</caption>
+      <thead><tr><th scope="col">Aspecto</th>{cols.map(([k, v]) => <th scope="col" data-col={k}>{v}</th>)}</tr></thead>
+      <tbody>
+        {LINHAS.map((l) => (
+          <tr>
+            <th scope="row">{l.aspecto}<br /><small>{l.ref}</small></th>
+            {cols.map(([k]) => <td data-col={k}>{l[k]}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <section class="calc-explica" slot="explica" aria-labelledby="ex-t">
+    <h2 id="ex-t">Por que a modalidade importa</h2>
+    <p>A modalidade define quem é tratado como importador, quem responde pelos tributos e pelas infrações e quais requisitos precisam estar cumpridos antes do registro da declaração. Declarar uma modalidade quando o fluxo real é de outra tem consequências aduaneiras e tributárias. O ponto de partida é saber de quem é o dinheiro: a lei presume que a importação feita com recursos de terceiro é por conta e ordem dele. Veja mais em <a href="/blog/importacao-conta-e-ordem-encomenda-diferencas/">diferenças entre importação por conta e ordem e por encomenda</a> e em <a href="/blog/clausulas-importantes-contratos-de-importacao/">cláusulas importantes nos contratos de importação</a>.</p>
+    <p>Outras ferramentas: <a href="/ferramentas/simulador-de-tributos-na-importacao/">simulador de tributos na importação</a>, <a href="/ferramentas/simulador-de-multas-aduaneiras/">simulador de multas na importação</a> e <a href="/ferramentas/cronologia-da-importacao/">cronologia da importação</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { indicarModalidade, MODALIDADES } from '@/lib/calc/modalidades-importacao.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const g = (n: string) => (f.elements.namedItem(n) as HTMLSelectElement).value;
+  const res = document.getElementById('res')!;
+  const atualizar = () => {
+    const r = indicarModalidade({ paraQuem: g('paraQuem') as any, quemCompra: g('quemCompra') as any, recursos: g('recursos') as any });
+    document.querySelectorAll('#tabela [data-col]').forEach((c) => c.classList.toggle('destaque', c.getAttribute('data-col') === r.modalidade));
+    const todas = g('paraQuem') && g('quemCompra') && g('recursos');
+    if (!todas) { res.hidden = true; return; }
+    document.getElementById('mod')!.textContent = r.modalidade ? (MODALIDADES as any)[r.modalidade] : 'Precisa de análise';
+    document.getElementById('motivo')!.textContent = r.motivo;
+    res.hidden = false;
+  };
+  f.addEventListener('change', atualizar);
+  f.addEventListener('submit', (e) => { e.preventDefault(); atualizar(); });
+</script>
+
+<style>
+  .mod-wrap { margin-top: var(--space-6); max-width: 100%; overflow-x: auto; }
+  .mod { min-width: 46rem; }
+  .mod th small { font-weight: 400; color: var(--color-text-muted); font-size: var(--text-xs); }
+  .mod th[scope='row'] { width: 22%; }
+  .mod :global(.destaque) { background: var(--surface-cream); box-shadow: inset 3px 0 0 var(--color-accent); }
+</style>
