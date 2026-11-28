@@ -1,0 +1,93 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+---
+
+<ToolLayout
+  slug="simulador-de-parcelamento"
+  title="Simulador de parcelamento de dívida: tabela Price ou juros sobre o saldo"
+  description="Simule o parcelamento de uma dívida: valor, entrada, número de parcelas e juros mensais, pela tabela Price ou com amortização constante e juros sobre o saldo. Grátis."
+  h1="Simulador de parcelamento"
+  lead="Antes de aceitar ou propor um acordo, veja quanto cada parcela custa e quanto do total é juros. Informe a dívida, a entrada, o número de parcelas e a taxa mensal."
+  crumb="Simulador de parcelamento"
+  categoria="Simulador · cobrança e acordos"
+  atualizado="2026-11-28"
+  area="recuperacao-de-credito"
+  premissas={[
+    '<strong>Tabela Price</strong>: parcelas iguais; os juros de cada mês incidem sobre o saldo devedor, e a amortização cresce ao longo do tempo.',
+    '<strong>Juros sobre o saldo (amortização constante)</strong>: o principal é dividido em partes iguais e, a cada mês, soma-se o juro simples do mês sobre o saldo que ainda falta; as parcelas começam maiores e diminuem.',
+    'A entrada é abatida antes do parcelamento e não tem juros. A primeira parcela vence um mês depois da entrada.',
+    'Valores arredondados aos centavos em cada linha; a última parcela absorve a diferença de arredondamento.',
+  ]}
+  fontes={[
+    { label: 'Fórmula da tabela Price (sistema francês de amortização): parcela = P × i ÷ [1 − (1 + i)^−n].' },
+    { label: 'Sistema de amortização constante: amortização = P ÷ n; juros do mês = saldo devedor × i.' },
+  ]}
+  limitacoes={[
+    'Não simula programas oficiais de parcelamento de tributos ou de dívida ativa, que têm regras, reduções e índices próprios definidos em lei e nos atos de cada órgão.',
+    'Não inclui correção monetária, multa, IOF, tarifas nem seguro. Se o acordo prevê algum deles, a parcela real será diferente.',
+    'Acordos judiciais e extrajudiciais podem ter cláusulas de vencimento antecipado e de multa por atraso que mudam o custo total.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Dívida e acordo</legend>
+      <label>Valor da dívida (R$) <input type="text" inputmode="decimal" name="divida" required placeholder="ex.: 10.000,00" /></label>
+      <label>Entrada (R$) <small>deixe 0 se não houver</small><input type="text" inputmode="decimal" name="entrada" value="0" /></label>
+      <label>Número de parcelas <input type="text" inputmode="numeric" name="n" value="12" required /></label>
+      <label>Juros ao mês (%) <input type="text" inputmode="decimal" name="taxa" value="1" required /></label>
+      <label>Sistema de cálculo
+        <select name="sistema"><option value="price">Tabela Price (parcelas iguais)</option><option value="saldo">Juros sobre o saldo (amortização constante)</option></select>
+      </label>
+      <label>Data da 1ª parcela <small>opcional, para datar a tabela</small><input type="date" name="data1" /></label>
+    </fieldset>
+    <button class="btn btn--primary btn--lg" type="submit">Simular</button>
+  </form>
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Simulação</p>
+    <h2>Resumo do parcelamento</h2>
+    <p class="big" id="total"></p>
+    <p id="resumo"></p>
+    <div style="overflow-x:auto">
+      <table class="calc-table">
+        <thead><tr><th>Parcela</th><th class="n">Valor</th><th class="n">Juros</th><th class="n">Amortização</th><th class="n">Saldo</th></tr></thead>
+        <tbody id="linhas"></tbody>
+        <tfoot><tr><td>Total</td><td class="n" id="tp"></td><td class="n" id="tj"></td><td class="n" id="ta"></td><td></td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+  <section class="calc-explica" slot="explica">
+    <h2>Antes de fechar um acordo</h2>
+    <p>Compare o total pago com o valor da dívida à vista e verifique se a taxa proposta é mensal ou anual. Uma taxa de 2% ao mês equivale a cerca de 26,8% ao ano, não 24%.</p>
+    <p>Se a dívida está em cobrança ou já virou processo, veja <a href="/blog/confissao-de-divida-cuidados-negociacao-formalizacao/">cuidados com a confissão de dívida</a> e <a href="/blog/quando-vale-a-pena-executar-confissao-de-divida/">quando vale executar uma confissão de dívida</a>. Para atualizar o valor antes de parcelar, use a <a href="/ferramentas/atualizacao-de-divida/">atualização de dívida</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { parcelamento } from '@/lib/calc/parcelamento.js';
+  import { num } from '@/lib/calc/comex.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const R = (n: number) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const somaMes = (iso: string, k: number) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    const ult = new Date(Date.UTC(y, m - 1 + k + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m - 1 + k, Math.min(d, ult))).toISOString().slice(0, 10).split('-').reverse().join('/');
+  };
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
+    const r = parcelamento({ divida: num(v('divida')), entrada: v('entrada').trim() === '' ? 0 : num(v('entrada')), parcelas: num(v('n')), taxa: num(v('taxa')), sistema: v('sistema') as any });
+    const er = document.getElementById('erros')!, res = document.getElementById('res')!;
+    if (!r.ok) { er.innerHTML = '<strong>Confira os dados:</strong><ul>' + r.erros.map((x: string) => `<li>${x}</li>`).join('') + '</ul>'; er.hidden = false; res.hidden = true; return; }
+    er.hidden = true;
+    const d1 = v('data1');
+    const l0 = r.linhas[0], lu = r.linhas[r.linhas.length - 1];
+    document.getElementById('total')!.textContent = r.linhas.length === 1 || l0.parcela === lu.parcela ? `${r.linhas.length}x de ${R(l0.parcela)}` : `${r.linhas.length} parcelas de ${R(l0.parcela)} a ${R(lu.parcela)}`;
+    document.getElementById('resumo')!.textContent = `Valor parcelado ${R(r.financiado)}${r.entrada ? ` (após entrada de ${R(r.entrada)})` : ''}. Juros totais ${R(r.totalJuros)}. Total pago, com a entrada: ${R(r.totalPago)}.`;
+    document.getElementById('linhas')!.innerHTML = r.linhas.map((l: any) => `<tr><td>${l.n}${d1 ? ' · ' + somaMes(d1, l.n - 1) : ''}</td><td class="n">${R(l.parcela)}</td><td class="n">${R(l.juros)}</td><td class="n">${R(l.amortizacao)}</td><td class="n">${R(l.saldo)}</td></tr>`).join('');
+    document.getElementById('tp')!.textContent = R(r.totalParcelas);
+    document.getElementById('tj')!.textContent = R(r.totalJuros);
+    document.getElementById('ta')!.textContent = R(r.financiado);
+    res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>

@@ -102,11 +102,93 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
   await p.fill('[name=netos]', ''); await p.fill('[name=comuns]', ''); await p.fill('[name=particulares]', '');
   await p.$eval('form#f', (f) => f.requestSubmit());
   ok(`${nome} partilha sem bens gera erro`, await p.isVisible('#erros'));
-  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', '']) {
+
+  // Armazenagem portuária (FER-006): tabela de exemplo, 20 dias, CIF 200.000.
+  await p.goto(B + '/ferramentas/calculadora-de-armazenagem-portuaria/');
+  ok(`${nome} armazenagem rotula o exemplo como ilustrativo`, (await p.textContent('.aviso-ex')).includes('Exemplo ilustrativo'));
+  await p.fill('[name=entrada]', '2026-11-01'); await p.fill('[name=saida]', '2026-11-20'); await p.fill('[name=valor]', '200.000,00');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} armazenagem 600 + 1.000 + 1.600 = 3.200,00`, (await p.textContent('#total')).includes('3.200,00') && (await p.$$('#linhas tr')).length === 3, await p.textContent('#total'));
+  await p.$eval('#add', (b) => b.click());
+  ok(`${nome} armazenagem adiciona linha de período`, (await p.$$('[data-per]')).length === 4);
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} armazenagem recusa período vazio`, await p.isVisible('#erros'));
+  await p.$$eval('[data-per] button', (bs) => bs[bs.length - 1].click());
+  ok(`${nome} armazenagem tira a linha`, (await p.$$('[data-per]')).length === 3);
+  await p.fill('[name=saida]', '2026-10-01'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} armazenagem datas invertidas gera erro`, await p.isVisible('#erros'));
+
+  // Parcelamento (FER-018).
+  await p.goto(B + '/ferramentas/simulador-de-parcelamento/');
+  await p.fill('[name=divida]', '10.000,00'); await p.fill('[name=n]', '12'); await p.fill('[name=taxa]', '1');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} parcelamento Price 12x de 888,49`, (await p.textContent('#total')).includes('888,49') && (await p.$$('#linhas tr')).length === 12, await p.textContent('#total'));
+  await p.selectOption('[name=sistema]', 'saldo'); await p.fill('[name=divida]', '12.000,00'); await p.fill('[name=data1]', '2027-01-31');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  const lin = await p.textContent('#linhas');
+  ok(`${nome} parcelamento juros sobre o saldo 1.120 a 1.010, juros 780`, (await p.textContent('#total')).includes('1.120,00') && (await p.textContent('#total')).includes('1.010,00') && (await p.textContent('#tj')).includes('780,00') && lin.includes('28/02/2027'), await p.textContent('#total'));
+  await p.fill('[name=entrada]', '12.000,00'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} parcelamento recusa entrada igual à dívida`, await p.isVisible('#erros'));
+
+  // Comparador de Incoterms (FER-012).
+  await p.goto(B + '/ferramentas/comparador-de-incoterms/');
+  ok(`${nome} incoterms mostra os 11 termos`, (await p.$$('#tabela tbody tr')).length === 11);
+  await p.selectOption('[name=modal]', 'maritimo');
+  ok(`${nome} incoterms filtro marítimo deixa 4`, (await p.$$('#tabela tbody tr:not([hidden])')).length === 4 && (await p.textContent('#contagem')).includes('4 de 11'));
+  await p.selectOption('[name=modal]', 'todos'); await p.selectOption('[name=transporte]', 'C');
+  ok(`${nome} incoterms comprador contrata frete: EXW, FCA, FAS, FOB`, (await p.$$eval('#tabela tbody tr:not([hidden])', (rs) => rs.map((r) => r.dataset.sigla).join())) === 'EXW,FCA,FAS,FOB');
+  await p.selectOption('[name=termo]', 'CIF');
+  ok(`${nome} incoterms detalha CIF com seguro do vendedor`, (await p.isVisible('#det')) && (await p.textContent('#det')).includes('Vendedor (cobertura mínima'));
+  ok(`${nome} incoterms cita a ICC e linka o artigo`, (await p.content()).includes('Incoterms® 2020, ICC') && (await p.$$('a[href="/blog/incoterms-responsabilidade-contratual-importadores/"]')).length > 0);
+
+  // Conversor PTAX (FER-016): a rede do BCB é simulada com page.route no formato do Olinda.
+  const pedidas = [];
+  await p.route('https://olinda.bcb.gov.br/**', (route) => {
+    const u = decodeURIComponent(route.request().url()); pedidas.push(u);
+    const val = u.includes("'11-27-2026'")
+      ? (u.includes('CotacaoDolarDia') ? [{ cotacaoCompra: 5.5424, cotacaoVenda: 5.543, dataHoraCotacao: '2026-11-27 13:21:50.538' }]
+        : [{ paridadeCompra: 1.0965, paridadeVenda: 1.0966, cotacaoCompra: 6.0316, cotacaoVenda: 6.0328, dataHoraCotacao: '2026-11-27 10:10:12.442', tipoBoletim: 'Abertura' }, { paridadeCompra: 1.094, paridadeVenda: 1.0941, cotacaoCompra: 6.0634, cotacaoVenda: 6.0646, dataHoraCotacao: '2026-11-27 13:21:50.538', tipoBoletim: 'Fechamento PTAX' }])
+      : [];
+    route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ '@odata.context': 'x', value: val }) });
+  });
+  await p.goto(B + '/ferramentas/conversor-de-cambio-ptax/');
+  await p.selectOption('[name=moeda]', 'USD'); await p.fill('[name=data]', '2026-11-27'); await p.fill('[name=valor]', '1.000,00');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  await p.waitForSelector('#res:not([hidden])', { timeout: 5000 }).catch(() => {});
+  ok(`${nome} PTAX dólar 27/11: compra 5,5424, venda 5,5430, R$ 5.543,00`, (await p.textContent('#pc')) === '5,5424' && (await p.textContent('#pv')) === '5,5430' && (await p.textContent('#linhas')).includes('5.543,00') && pedidas.some((u) => u.includes('CotacaoDolarDia')), await p.textContent('#linhas'));
+  await p.selectOption('[name=moeda]', 'EUR'); await p.fill('[name=data]', '2026-11-29');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  await p.waitForFunction(() => (document.querySelector('#aviso')?.textContent || '').includes('29/11/2026'), null, { timeout: 5000 }).catch(() => {});
+  ok(`${nome} PTAX euro no domingo volta à sexta e avisa; usa o fechamento`, (await p.textContent('#aviso')).includes('27/11/2026') && (await p.textContent('#pv')) === '6,0646' && pedidas.some((u) => u.includes("@moeda='EUR'")), await p.textContent('#aviso'));
+  await p.unroute('https://olinda.bcb.gov.br/**');
+  // Resposta inválida (sem derrubar a requisição, para não sujar o console): cai no mesmo tratamento de falha.
+  await p.route('https://olinda.bcb.gov.br/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<html>fora do ar</html>' }));
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  await p.waitForSelector('#erros:not([hidden])', { timeout: 5000 }).catch(() => {});
+  ok(`${nome} PTAX sem rede mostra erro amigável`, (await p.textContent('#erros')).includes('Não foi possível consultar'));
+  await p.unroute('https://olinda.bcb.gov.br/**');
+
+  // Checklists imprimíveis (FER-013/023): marcação salva só no navegador.
+  await p.goto(B + '/ferramentas/checklists-imprimiveis/');
+  ok(`${nome} checklists: 4 listas`, (await p.$$('[data-lista]')).length === 4);
+  await p.$eval('#demurrage input[data-item=bl]', (i) => i.click());
+  await p.$eval('#avaria input[data-item=vistoria]', (i) => i.click());
+  ok(`${nome} checklists conta marcados`, (await p.textContent('#demurrage [data-conta]')) === '1');
+  await p.reload();
+  ok(`${nome} checklists recupera marcação do localStorage`, (await p.$eval('#demurrage input[data-item=bl]', (i) => i.checked)) && (await p.$eval('#avaria input[data-item=vistoria]', (i) => i.checked)) && (await p.evaluate(() => localStorage.getItem('clc-checklists-v1') || '')).includes('vistoria'));
+  await p.$eval('[data-limpar=demurrage]', (b) => b.click());
+  ok(`${nome} checklists limpa só a lista escolhida`, !(await p.$eval('#demurrage input[data-item=bl]', (i) => i.checked)) && (await p.$eval('#avaria input[data-item=vistoria]', (i) => i.checked)));
+  await p.evaluate(() => { window.print = () => { window.__impresso = [...document.querySelectorAll('[data-lista]')].filter((s) => !s.classList.contains('ck-fora')).map((s) => s.id); }; });
+  await p.$eval('[data-imprimir=avaria]', (b) => b.click());
+  ok(`${nome} checklists imprime só a lista escolhida`, (await p.evaluate(() => (window.__impresso || []).join())) === 'avaria');
+  await p.emulateMedia({ media: 'print' });
+  ok(`${nome} checklists esconde botões na impressão`, !(await p.isVisible('[data-imprimir=avaria]')) && (await p.isVisible('#avaria .ck')));
+  await p.emulateMedia({ media: 'screen' });
+  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', '']) {
     await p.goto(B + '/ferramentas/' + (u ? u + '/' : ''));
     const w = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(`${nome} sem rolagem horizontal ${u || 'índice'}`, w <= 1, String(w));
-    const semRotulo = await p.evaluate(() => [...document.querySelectorAll('.calc-form input, .calc-form select, .calc-form textarea')].filter((i) => !i.closest('label')).length);
+    const semRotulo = await p.evaluate(() => [...document.querySelectorAll('.calc-form input, .calc-form select, .calc-form textarea, .ck input')].filter((i) => !i.closest('label')).length);
     ok(`${nome} todos os campos com rótulo ${u || 'índice'}`, semRotulo === 0, String(semRotulo));
   }
 

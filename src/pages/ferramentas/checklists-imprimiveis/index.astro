@@ -1,0 +1,122 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { CHECKLISTS } from '@/lib/calc/checklists-comex.js';
+---
+
+<ToolLayout
+  slug="checklists-imprimiveis"
+  title="Checklists de documentos para imprimir: desembaraço, defesa aduaneira, demurrage e avaria"
+  description="Checklists imprimíveis de documentos de comércio exterior: desembaraço de importação, defesa em retenção ou auto de infração, contestação de demurrage e avaria ou extravio de carga."
+  h1="Checklists de documentos de comércio exterior"
+  lead="Quatro listas para reunir a papelada antes de cada etapa: desembaraço de importação, defesa em retenção ou auto de infração, contestação de demurrage e avaria ou extravio de carga. Marque o que já tem e imprima."
+  crumb="Checklists imprimíveis"
+  categoria="Checklist · comércio exterior"
+  atualizado="2026-11-28"
+  privacidade="as marcações ficam salvas só neste navegador e nada é enviado."
+  premissas={[
+    'As marcações ficam salvas só neste navegador (armazenamento local do próprio navegador). Nada é enviado ao escritório; para apagar, use “Limpar marcações”.',
+    'Cada lista traz documentos comuns da prática do comércio exterior. Onde há uma norma ao lado do item, ela foi conferida no texto oficial publicado no Planalto em 28/11/2026.',
+    'O botão “Imprimir esta lista” imprime só a lista escolhida; o botão do fim da página imprime todas.',
+  ]}
+  fontes={[
+    { label: 'Decreto 6.759/2009 (Regulamento Aduaneiro), arts. 553, 557 e 660 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm' },
+    { label: 'Decreto 70.235/1972 (processo administrativo fiscal), arts. 15 e 16 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm' },
+    { label: 'Código Civil, art. 754 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm' },
+    { label: 'Lei 15.040/2024 (normas de seguro privado), art. 94 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15040.htm' },
+  ]}
+  limitacoes={[
+    'Cada operação pode exigir outros documentos, conforme a mercadoria, o órgão anuente, o regime aduaneiro e o contrato. A lista não é exaustiva.',
+    'Prazos de defesa e de reclamação não aparecem aqui: confira-os na intimação, no contrato e na lei, e conte-os desde a ciência.',
+  ]}
+>
+  <nav class="ck-nav no-print" aria-label="Listas desta página">
+    <ul>{CHECKLISTS.map((c) => <li><a href={`#${c.id}`}>{c.titulo}</a></li>)}</ul>
+  </nav>
+
+  {CHECKLISTS.map((c) => (
+    <section class="ck-sec" id={c.id} data-lista={c.id} aria-labelledby={`${c.id}-t`}>
+      <h2 id={`${c.id}-t`}>{c.titulo}</h2>
+      <p class="ck-intro">{c.intro}</p>
+      <p class="ck-prog" aria-live="polite"><strong data-conta>0</strong> de {c.itens.length} reunidos</p>
+      <ul class="ck">
+        {c.itens.map(([id, txt, norma]) => (
+          <li>
+            <label>
+              <input type="checkbox" data-item={id} />
+              <span>{txt}{norma && <small class="ck-norma"> ({norma})</small>}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <div class="ck-acoes no-print">
+        <button type="button" class="btn btn--secondary" data-imprimir={c.id}>Imprimir esta lista</button>
+        <button type="button" class="btn btn--secondary" data-limpar={c.id}>Limpar marcações</button>
+      </div>
+    </section>
+  ))}
+
+  <section class="calc-explica" slot="explica">
+    <h2>Depois de reunir os documentos</h2>
+    <p>Veja também <a href="/blog/mercadoria-retida-receita-federal-o-que-fazer/">mercadoria retida pela Receita Federal: o que fazer</a>, <a href="/blog/impugnacao-recurso-carf-processo-administrativo-aduaneiro/">impugnação e recurso no processo administrativo aduaneiro</a>, a <a href="/ferramentas/calculadora-de-demurrage/">calculadora de demurrage</a> e o <a href="/ferramentas/comparador-de-incoterms/">comparador de Incoterms</a>, que ajuda a ver quem corria o risco quando a carga foi danificada.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  const CHAVE = 'clc-checklists-v1';
+  const ler = (): Record<string, string[]> => { try { return JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch { return {}; } };
+  const gravar = (d: Record<string, string[]>) => { try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch { /* navegador sem armazenamento: só não salva */ } };
+  const secs = [...document.querySelectorAll<HTMLElement>('[data-lista]')];
+  const salvo = ler();
+  const conta = (s: HTMLElement) => { s.querySelector('[data-conta]')!.textContent = String(s.querySelectorAll('input:checked').length); };
+  for (const s of secs) {
+    const id = s.dataset.lista!;
+    const marcados = new Set(salvo[id] || []);
+    s.querySelectorAll<HTMLInputElement>('input[data-item]').forEach((i) => { i.checked = marcados.has(i.dataset.item!); });
+    conta(s);
+    s.addEventListener('change', () => {
+      const d = ler();
+      d[id] = [...s.querySelectorAll<HTMLInputElement>('input[data-item]:checked')].map((i) => i.dataset.item!);
+      if (!d[id].length) delete d[id];
+      gravar(d); conta(s);
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    if (b.dataset.limpar) {
+      const s = document.querySelector<HTMLElement>(`[data-lista="${b.dataset.limpar}"]`)!;
+      s.querySelectorAll<HTMLInputElement>('input[data-item]').forEach((i) => (i.checked = false));
+      const d = ler(); delete d[b.dataset.limpar]; gravar(d); conta(s);
+    }
+    if (b.dataset.imprimir) {
+      secs.forEach((s) => s.classList.toggle('ck-fora', s.dataset.lista !== b.dataset.imprimir));
+      document.body.classList.add('ck-so-uma');
+      const fim = () => { secs.forEach((s) => s.classList.remove('ck-fora')); document.body.classList.remove('ck-so-uma'); window.removeEventListener('afterprint', fim); };
+      window.addEventListener('afterprint', fim);
+      window.print();
+      setTimeout(fim, 1000);
+    }
+  });
+</script>
+
+<style>
+  .ck-nav ul { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); }
+  .ck-nav a { color: var(--color-green-strong); text-decoration: underline; }
+  .ck-sec { margin-top: var(--space-8); max-width: 52rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); background: var(--surface); scroll-margin-top: 6rem; }
+  .ck-sec h2 { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-ink); }
+  .ck-intro { margin-top: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+  .ck-prog { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+  .ck { list-style: none; padding: 0; margin-top: var(--space-4); display: grid; gap: var(--space-2); }
+  .ck label { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-snug); cursor: pointer; }
+  .ck input { width: 1.1rem; height: 1.1rem; flex: none; margin-top: 0.15rem; accent-color: var(--color-green-strong); }
+  .ck-norma { color: var(--color-text-muted); }
+  .ck-acoes { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  @media print {
+    .ck-sec { border: 0; padding: 0; margin-top: 1.2rem; break-inside: auto; }
+    .ck li { break-inside: avoid; }
+    .ck input { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .ck-sec + .ck-sec { break-before: page; }
+    body.ck-so-uma .ck-fora, body.ck-so-uma .calc-info, body.ck-so-uma .calc-explica, body.ck-so-uma .calc-meta, body.ck-so-uma .lead { display: none !important; }
+    body.ck-so-uma .ck-sec { break-before: auto; }
+  }
+</style>

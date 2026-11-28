@@ -1,0 +1,101 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { MOEDAS } from '@/lib/calc/ptax.js';
+---
+
+<ToolLayout
+  slug="conversor-de-cambio-ptax"
+  title="Conversor de câmbio pela PTAX do Banco Central (compra e venda por data)"
+  description="Consulte a PTAX de compra e de venda de uma data, direto na API pública do Banco Central, e converta valores em dólar, euro e outras moedas. Fim de semana e feriado: dia útil anterior."
+  h1="Conversor de câmbio pela PTAX"
+  lead="Escolha a moeda e a data e veja a PTAX de compra e de venda publicada pelo Banco Central. Útil para conferir faturas de frete, demurrage e contratos que usam a PTAX como referência."
+  crumb="Conversor PTAX"
+  categoria="Consulta · comércio exterior"
+  atualizado="2026-11-28"
+  privacidade="a consulta vai do seu navegador direto ao Banco Central, só com a moeda e a data; o valor a converter não sai do seu computador e o escritório não recebe nada."
+  premissas={[
+    'A consulta usa o boletim de <strong>fechamento PTAX</strong> do dia, que o Banco Central publica depois dos boletins intermediários. Os boletins de abertura e intermediários não são usados.',
+    'Sem boletim na data (fim de semana, feriado ou antes da publicação do fechamento do dia), a ferramenta volta dia a dia até achar o último dia com cotação, e avisa qual data usou.',
+    'A cotação é em reais por uma unidade da moeda estrangeira. A conversão de moeda estrangeira para real e de real para moeda estrangeira é mostrada pelas duas taxas, compra e venda.',
+    'A consulta sai do seu navegador direto para o Banco Central. O escritório não recebe nem guarda a data, a moeda ou o valor.',
+  ]}
+  fontes={[
+    { label: 'Banco Central do Brasil — Taxas de câmbio, todos os boletins diários (dados abertos, API Olinda)', href: 'https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios' },
+    { label: 'Documentação da API PTAX (Olinda)', href: 'https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/documentacao' },
+    { label: 'Banco Central do Brasil — Cotações e boletins (consulta oficial)', href: 'https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes' },
+  ]}
+  limitacoes={[
+    'Qual taxa usar (compra ou venda, de que data) depende do contrato, da fatura ou da norma aplicável ao caso. A ferramenta mostra as duas e não escolhe por você.',
+    'Para tributos na importação, a taxa de câmbio segue regra própria da legislação aduaneira e do Siscomex; confira qual se aplica antes de usar a PTAX de um dia.',
+    'Se o Banco Central estiver fora do ar ou o navegador bloquear a consulta, digite a taxa manualmente no campo de cotação.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Cotação</legend>
+      <label>Moeda
+        <select name="moeda">{Object.entries(MOEDAS).map(([k, n]) => <option value={k}>{n} ({k})</option>)}</select>
+      </label>
+      <label>Data da cotação <input type="date" name="data" required /></label>
+    </fieldset>
+    <fieldset>
+      <legend>Conversão (opcional)</legend>
+      <label>Valor <input type="text" inputmode="decimal" name="valor" placeholder="ex.: 12.500,00" /></label>
+      <label>Sentido
+        <select name="sentido"><option value="para-real">Moeda estrangeira → reais</option><option value="do-real">Reais → moeda estrangeira</option></select>
+      </label>
+    </fieldset>
+    <button class="btn btn--primary btn--lg" type="submit">Consultar o Banco Central</button>
+    <p id="status" role="status" aria-live="polite" style="font-size:var(--text-sm);color:var(--color-text-muted);margin:0"></p>
+  </form>
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">PTAX de fechamento · fonte: Banco Central do Brasil</p>
+    <h2 id="titulo"></h2>
+    <table class="calc-table">
+      <thead><tr><th>Taxa</th><th class="n">R$ por unidade</th><th class="n" id="thconv">Conversão</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table>
+    <p id="aviso"></p>
+    <p style="font-size:var(--text-xs)">Confira no <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes" target="_blank" rel="noopener">site oficial do Banco Central</a>.</p>
+  </div>
+  <section class="calc-explica" slot="explica">
+    <h2>PTAX de compra e de venda</h2>
+    <p>A PTAX é a taxa de referência calculada pelo Banco Central a partir de consultas diárias ao mercado. O boletim de fechamento corresponde à média dos boletins do dia, segundo a descrição do próprio Banco Central no portal de dados abertos. A taxa de compra é a referência para quem vende a moeda estrangeira; a de venda, para quem compra. Em importação, faturas em moeda estrangeira costumam ser convertidas pela de venda, mas o que vale é o que o contrato diz.</p>
+    <p>Para aplicar o câmbio a uma cobrança, veja a <a href="/ferramentas/calculadora-de-demurrage/">calculadora de demurrage</a>, a <a href="/ferramentas/calculadora-de-armazenagem-portuaria/">calculadora de armazenagem</a> e o <a href="/ferramentas/simulador-de-tributos-na-importacao/">simulador de tributos na importação</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { buscarPtax, converter, MOEDAS } from '@/lib/calc/ptax.js';
+  import { num } from '@/lib/calc/comex.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const g = (n: string) => (f.elements.namedItem(n) as HTMLInputElement);
+  const BR = (s: string) => s.split('-').reverse().join('/');
+  const tx = (n: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 6 });
+  const din = (n: number, m: string) => (m === 'BRL' ? 'R$ ' : m + ' ') + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const hoje = new Date();
+  g('data').value = new Date(hoje.getTime() - hoje.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const er = document.getElementById('erros')!, res = document.getElementById('res')!, st = document.getElementById('status')!;
+    const moeda = g('moeda').value, data = g('data').value, vt = g('valor').value.trim();
+    const valor = vt === '' ? NaN : num(vt);
+    er.hidden = true;
+    if (vt !== '' && !(valor >= 0)) { er.innerHTML = '<strong>Confira os dados:</strong> valor inválido.'; er.hidden = false; return; }
+    st.textContent = 'Consultando o Banco Central…';
+    let r: any;
+    try { r = await buscarPtax(fetch.bind(window), moeda, data); }
+    catch { st.textContent = ''; er.innerHTML = 'Não foi possível consultar o Banco Central agora. Tente de novo em alguns minutos ou consulte o <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes" target="_blank" rel="noopener">site oficial</a>.'; er.hidden = false; res.hidden = true; return; }
+    st.textContent = '';
+    if (!r.ok) { er.innerHTML = '<strong>Sem cotação:</strong> ' + r.erro; er.hidden = false; res.hidden = true; return; }
+    const sent = g('sentido').value;
+    const destino = sent === 'para-real' ? 'BRL' : moeda;
+    document.getElementById('titulo')!.textContent = `${(MOEDAS as any)[moeda]} (${moeda}) em ${BR(r.data)}`;
+    document.getElementById('thconv')!.textContent = Number.isNaN(valor) ? 'Conversão' : `${din(valor, sent === 'para-real' ? moeda : 'BRL')} =`;
+    const cel = (c: number) => (Number.isNaN(valor) ? '—' : din(converter(valor, c, sent), destino));
+    document.getElementById('linhas')!.innerHTML = `<tr><td>Compra</td><td class="n" id="pc">${tx(r.compra)}</td><td class="n">${cel(r.compra)}</td></tr><tr><td>Venda</td><td class="n" id="pv">${tx(r.venda)}</td><td class="n">${cel(r.venda)}</td></tr>`;
+    document.getElementById('aviso')!.textContent = r.voltou ? `Não há boletim de fechamento para ${BR(r.pedida)} (fim de semana, feriado ou fechamento ainda não publicado). Foi usada a PTAX de ${BR(r.data)}, o último dia com cotação.` : `Boletim de fechamento publicado em ${BR(r.data)}${r.dataHora ? ', às ' + String(r.dataHora).slice(11, 16) : ''}.`;
+    res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
