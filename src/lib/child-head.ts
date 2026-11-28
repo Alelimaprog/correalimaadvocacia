@@ -31,7 +31,8 @@ export function buildChildHead(
     canonical,
     robots: 'index, follow',
     author: data.author ?? site.attorney.name,
-    authorLink: `${site.url}/o-escritorio/`,
+    // SEO-022: artigos do advogado apontam para a página de autor.
+    authorLink: (data.author ?? site.attorney.name) === site.attorney.name ? `${site.url}/autor/alexandre-correa-lima/` : `${site.url}/o-escritorio/`,
     og: {
       title: data.title,
       description: data.description,

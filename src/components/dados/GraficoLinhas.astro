@@ -1,0 +1,102 @@
+---
+/**
+ * Gráfico de linhas em SVG gerado no build (sem JavaScript nem biblioteca).
+ * Acessibilidade: <title>/<desc> ligados por aria-labelledby/aria-describedby,
+ * legenda em texto, rótulo direto no último ponto, segunda série tracejada
+ * (identidade não depende só da cor), dica nativa (<title>) em cada ponto e a
+ * tabela com os mesmos números logo abaixo (passada pelo slot pela página).
+ * Uma só escala no eixo Y.
+ */
+import { marcasEixo, mesCurto } from '@/lib/dados';
+
+interface Serie { nome: string; valores: number[]; classe: 's1' | 's2' }
+interface Props {
+  id: string;
+  titulo: string;
+  descricao: string;
+  meses: string[];
+  series: Serie[];
+  eixo: (n: number) => string;
+  valor: (n: number) => string;
+  zeroNaBase?: boolean;
+}
+const { id, titulo, descricao, meses, series, eixo, valor, zeroNaBase = false } = Astro.props;
+
+const L = 600, A = 300, mE = 60, mD = 84, mT = 16, mB = 40;
+const todos = series.flatMap((s) => s.valores);
+const minV = zeroNaBase ? 0 : Math.min(...todos);
+const marcas = marcasEixo(minV, Math.max(...todos));
+const y0 = marcas[0], y1 = marcas[marcas.length - 1];
+const x = (i: number) => mE + (i * (L - mE - mD)) / Math.max(1, meses.length - 1);
+const y = (v: number) => mT + (A - mT - mB) * (1 - (v - y0) / (y1 - y0 || 1));
+const caminho = (vs: number[]) => vs.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+// Rótulos diretos no fim das linhas, afastados se ficarem colados.
+const finais = series.map((s) => ({ s, yy: y(s.valores[s.valores.length - 1]) }));
+if (finais.length === 2 && Math.abs(finais[0].yy - finais[1].yy) < 26) {
+  const [a, b] = finais[0].yy <= finais[1].yy ? [finais[0], finais[1]] : [finais[1], finais[0]];
+  const meio = (a.yy + b.yy) / 2; a.yy = meio - 13; b.yy = meio + 13;
+}
+---
+<figure class="graf" aria-labelledby={`${id}-cap`}>
+  <figcaption id={`${id}-cap`} class="graf-titulo">{titulo}</figcaption>
+  <ul class="graf-legenda" aria-hidden="true">
+    {series.map((s) => <li><span class={`graf-chave ${s.classe}`}></span>{s.nome}</li>)}
+  </ul>
+  <svg viewBox={`0 0 ${L} ${A}`} role="img" aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`} preserveAspectRatio="xMidYMid meet">
+    <title id={`${id}-t`}>{titulo}</title>
+    <desc id={`${id}-d`}>{descricao}</desc>
+    <g class="graf-grade">
+      {marcas.map((m) => (
+        <g>
+          <line x1={mE} x2={L - mD} y1={y(m)} y2={y(m)} />
+          <text x={mE - 8} y={y(m) + 4} text-anchor="end">{eixo(m)}</text>
+        </g>
+      ))}
+    </g>
+    <g class="graf-x">
+      {meses.map((m, i) => (i % 6 === 0 || i === meses.length - 1) && (
+        <text x={x(i)} y={A - mB + 20} text-anchor="middle">{mesCurto(m)}</text>
+      ))}
+    </g>
+    {series.map((s) => (
+      <g class={`graf-serie ${s.classe}`}>
+        <path d={caminho(s.valores)} />
+        {s.valores.map((v, i) => (
+          <circle cx={x(i)} cy={y(v)} r="4"><title>{`${s.nome}, ${mesCurto(meses[i])}: ${valor(v)}`}</title></circle>
+        ))}
+      </g>
+    ))}
+    <g class="graf-rotulos">
+      {finais.map(({ s, yy }) => <text x={L - mD + 10} y={yy + 4}>{s.nome}</text>)}
+    </g>
+  </svg>
+  <slot />
+</figure>
+
+<style>
+  .graf { margin: 1.5rem 0 2rem; --s1: #257de0; --s2: #f47230; }
+  .graf-titulo { font-weight: 600; color: var(--color-ink, #141c26); margin-bottom: 0.4rem; }
+  .graf-legenda { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; padding: 0; margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--color-text, #2c3134); }
+  .graf-legenda li { display: flex; align-items: center; gap: 0.45rem; }
+  .graf-chave { display: inline-block; width: 22px; height: 0; border-top: 2px solid var(--s1); }
+  .graf-chave.s2 { border-top: 2px dashed var(--s2); }
+  .graf svg { width: 100%; max-width: 760px; height: auto; display: block; overflow: visible; }
+  .graf-grade line { stroke: #e2e2df; stroke-width: 1; }
+  .graf-grade text, .graf-x text { font-size: 14px; fill: var(--color-text-muted, #5f6462); }
+  .graf-serie path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .graf-serie.s1 path { stroke: var(--s1); }
+  .graf-serie.s2 path { stroke: var(--s2); stroke-dasharray: 6 4; }
+  .graf-serie circle { stroke: #fff; stroke-width: 2; }
+  .graf-serie.s1 circle { fill: var(--s1); }
+  .graf-serie.s2 circle { fill: var(--s2); }
+  .graf-serie circle:hover { r: 6; }
+  .graf-rotulos text { font-size: 14px; fill: var(--color-ink, #141c26); font-weight: 600; }
+  @media (max-width: 640px) {
+    .graf-grade text, .graf-x text { font-size: 22px; }
+    .graf-rotulos { display: none; }
+  }
+  @media (forced-colors: active) {
+    .graf-serie path, .graf-chave { stroke: CanvasText; border-color: CanvasText; }
+    .graf-serie circle { fill: CanvasText; }
+  }
+</style>

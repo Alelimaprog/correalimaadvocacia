@@ -1,0 +1,60 @@
+---
+/**
+ * /dados/ — índice dos painéis de dados públicos (DAD-004).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/Container.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import Icon from '@/components/Icon.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { paineis, dataBr } from '@/lib/dados';
+import comex from '@/data/comexstat.json';
+import ptax from '@/data/ptax.json';
+import { site } from '@/lib/site.config';
+
+const base = site.url.replace(/\/$/, '');
+const canonical = `${base}/dados/`;
+const atualizacao: Record<string, string | null> = { '/dados/comercio-exterior/': comex.atualizadoEm, '/dados/cambio-ptax/': ptax.atualizadoEm };
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Painéis de dados públicos', url: canonical, mainEntity: { '@type': 'ItemList', itemListElement: paineis.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.titulo, url: base + p.href })) } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: base + '/' }, { '@type': 'ListItem', position: 2, name: 'Dados', item: canonical }] },
+];
+---
+<BaseLayout
+  title="Painéis de dados públicos: comércio exterior e câmbio | Corrêa Lima Advocacia"
+  description="Painéis com dados públicos oficiais: exportações e importações do Brasil (Comex Stat, MDIC) e PTAX do dólar e do euro (Banco Central), com fonte e data de atualização."
+  canonical={canonical}
+>
+  <JsonLd schema={schema} />
+  <main id="conteudo-principal" data-pagefind-body class="cx">
+    <section class="cx-hero">
+      <Container>
+        <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'Dados' }]} />
+        <p class="eyebrow"><span class="dot"></span>Dados</p>
+        <h1>Painéis de dados públicos</h1>
+        <p class="cx-hero-desc">
+          Séries oficiais de comércio exterior e de câmbio, baixadas das fontes públicas a cada
+          publicação do site. Cada painel informa a fonte, os termos de uso, a frequência de
+          atualização e a data em que os dados foram obtidos.
+        </p>
+      </Container>
+    </section>
+    <section class="cx-section cx-section--muted">
+      <Container>
+        <ul class="cx-grid cx-grid--3">
+          {paineis.map((p) => (
+            <li class="cx-card">
+              <span class="cx-card-ic"><Icon name={p.icon} size={20} /></span>
+              <div class="cx-card-top"><span class="cx-card-tag">{p.tag}</span></div>
+              <h2 class="cx-card-title"><a href={p.href}>{p.titulo}</a></h2>
+              <p class="cx-card-desc">{p.desc}</p>
+              <p class="cx-card-meta">{atualizacao[p.href] ? `Atualizado em ${dataBr(atualizacao[p.href]!)}` : 'Dados ainda não carregados'}</p>
+              <div class="cx-card-foot"><span class="cx-card-more">Abrir painel<Icon name="arrow-right" size={15} /></span></div>
+            </li>
+          ))}
+        </ul>
+        <p style="margin-top:1.5rem">Procura calculadoras? Veja as <a href="/ferramentas/">ferramentas de orientação</a>.</p>
+      </Container>
+    </section>
+  </main>
+</BaseLayout>

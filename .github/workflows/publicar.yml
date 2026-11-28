@@ -27,7 +27,7 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,6 +39,16 @@ jobs:
         run: npm test
       - name: Atualizar índices do Banco Central (IPCA, INPC, IGP-M, Selic)
         run: node scripts/atualizar-indices.mjs
+      # Painéis de /dados/. Cada script mantém o arquivo anterior se a fonte
+      # falhar; continue-on-error cobre também o corte por tempo.
+      - name: Atualizar câmbio PTAX do dólar e do euro (Banco Central, Olinda)
+        run: node scripts/atualizar-ptax.mjs
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Atualizar comércio exterior (Comex Stat, MDIC)
+        run: node scripts/atualizar-comexstat.mjs
+        timeout-minutes: 15
+        continue-on-error: true
       - run: npm run build
       - name: Validar dados estruturados (JSON-LD) do build
         run: node scripts/validar-jsonld.mjs dist

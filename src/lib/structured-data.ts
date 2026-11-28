@@ -106,7 +106,7 @@ export function buildAreaJsonLd(opts: {
       '@type': 'Attorney',
       '@id': `${base}/o-escritorio/#alexandre-correa-lima`,
       name: site.attorney.name,
-      url: `${base}/o-escritorio/`,
+      url: `${base}/autor/alexandre-correa-lima/`,
     },
   };
   const breadcrumb: Schema = {

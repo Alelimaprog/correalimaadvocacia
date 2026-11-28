@@ -24,6 +24,8 @@ function classAfterHeading(html: string, headingText: string, cls: string) {
 }
 let bodyEnhanced = classAfterHeading(body, 'Áreas de atuação', 'oe-cards');
 bodyEnhanced = classAfterHeading(bodyEnhanced, 'Guias por tema', 'oe-cards');
+// SEO-022: link para a página de autor ao fim do bloco do advogado (antes de "Como funciona").
+bodyEnhanced = bodyEnhanced.replace('</div><div id="como-funciona">', '<p><a href="/autor/alexandre-correa-lima/">Perfil e artigos de Alexandre Corrêa Lima</a></p></div><div id="como-funciona">');
 
 const officeAddress = {
   '@type': 'PostalAddress',
@@ -50,6 +52,7 @@ const jsonldEnhanced = page.jsonld.map((s: Record<string, unknown>) => {
         name: 'OAB/SP 234.511',
         recognizedBy: { '@type': 'Organization', name: 'Ordem dos Advogados do Brasil, Seção de São Paulo' },
       },
+      url: `${site.url}/autor/alexandre-correa-lima/`,
       worksFor: { '@id': `${site.url}/#organization` },
       sameAs: ['https://www.linkedin.com/in/alexandre-corr%C3%AAa-lima-3611623a3/'],
       // Formação acadêmica confirmada pelo escritório (Sprint 6).

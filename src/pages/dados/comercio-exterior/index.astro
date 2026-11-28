@@ -1,0 +1,161 @@
+---
+/**
+ * /dados/comercio-exterior/ — DAD-001. Painel com dados públicos do Comex Stat
+ * (MDIC/Secex), gravados em src/data/comexstat.json no CI por
+ * scripts/atualizar-comexstat.mjs. Sem dados (atualizadoEm null), mostra o aviso
+ * "dados ainda não carregados".
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/Container.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import GraficoLinhas from '@/components/dados/GraficoLinhas.astro';
+import GraficoBarras from '@/components/dados/GraficoBarras.astro';
+import FichaFonte from '@/components/dados/FichaFonte.astro';
+import dados from '@/data/comexstat.json';
+import { fichaComex, mesCurto, mesLongo, usdBi, usdMi, num } from '@/lib/dados';
+import { site } from '@/lib/site.config';
+import '@/styles/dados.css';
+
+interface Mes { mes: string; exportacoes: number; importacoes: number }
+interface Cap { codigo: string; nome: string; fob: number }
+const d = dados as unknown as {
+  atualizadoEm: string | null;
+  periodo: { inicio: string; fim: string } | null;
+  mensal: Mes[];
+  capitulosImportados: { inicio: string; fim: string; totalImportado: number; itens: Cap[] } | null;
+};
+const carregado = !!d.atualizadoEm && d.mensal.length > 0 && !!d.periodo;
+const base = site.url.replace(/\/$/, '');
+const canonical = `${base}/dados/comercio-exterior/`;
+const titulo = 'Painel de comércio exterior do Brasil: exportações e importações mensais';
+const descricao = 'Exportações e importações brasileiras mensais em US$ FOB nos últimos 24 meses e os 10 capítulos do Sistema Harmonizado mais importados no último ano, com dados públicos do Comex Stat (MDIC).';
+
+const meses = d.mensal.map((m) => m.mes);
+const exp = d.mensal.map((m) => m.exportacoes);
+const imp = d.mensal.map((m) => m.importacoes);
+const soma = (a: number[]) => a.reduce((s, v) => s + v, 0);
+const caps = d.capitulosImportados;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Comércio exterior do Brasil: exportações e importações mensais (US$ FOB)',
+    description: descricao + ' Somas mensais dos arquivos abertos oficiais, sem ajuste de inflação nem de câmbio.',
+    url: canonical,
+    isAccessibleForFree: true,
+    inLanguage: 'pt-BR',
+    ...(carregado && d.periodo ? { temporalCoverage: `${d.periodo.inicio}/${d.periodo.fim}`, dateModified: d.atualizadoEm } : {}),
+    spatialCoverage: { '@type': 'Place', name: 'Brasil' },
+    isBasedOn: fichaComex.fonteHref,
+    creator: { '@type': 'GovernmentOrganization', name: 'Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC) — Secretaria de Comércio Exterior', url: 'https://www.gov.br/mdic/' },
+    publisher: { '@type': 'LegalService', name: site.name },
+    variableMeasured: ['Valor FOB das exportações (US$)', 'Valor FOB das importações (US$)'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: base + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Dados', item: `${base}/dados/` },
+      { '@type': 'ListItem', position: 3, name: 'Comércio exterior', item: canonical },
+    ],
+  },
+];
+---
+<BaseLayout title="Painel de comércio exterior do Brasil (Comex Stat) | Corrêa Lima Advocacia" description={descricao} canonical={canonical}>
+  <JsonLd schema={schema} />
+  <main id="conteudo-principal" data-pagefind-body class="cx dados">
+    <section class="cx-hero">
+      <Container>
+        <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'Dados', href: '/dados/' }, { label: 'Comércio exterior' }]} />
+        <p class="eyebrow"><span class="dot"></span>Dados públicos</p>
+        <h1>{titulo}</h1>
+        <p class="cx-hero-desc">{descricao}</p>
+      </Container>
+    </section>
+
+    <section class="cx-section">
+      <Container>
+        <div class="dados-corpo">
+          {!carregado ? (
+            <p class="dados-vazio" role="status"><strong>Dados ainda não carregados.</strong> Os números são baixados do Comex Stat na próxima publicação do site. Enquanto isso, consulte a fonte oficial no link abaixo.</p>
+          ) : (
+            <>
+              <p>Período: {mesLongo(d.periodo!.inicio)} a {mesLongo(d.periodo!.fim)}. Nos 24 meses, as exportações somaram {usdBi(soma(exp))} e as importações, {usdBi(soma(imp))} (valores FOB, em dólares correntes).</p>
+
+              <h2>Exportações e importações por mês</h2>
+              <GraficoLinhas
+                id="g-balanca"
+                titulo={`Exportações e importações brasileiras por mês, US$ FOB, ${mesCurto(d.periodo!.inicio)} a ${mesCurto(d.periodo!.fim)}`}
+                descricao={`Duas linhas mensais. No mês mais recente (${mesLongo(d.periodo!.fim)}), exportações de ${usdBi(exp[exp.length - 1])} e importações de ${usdBi(imp[imp.length - 1])}. A tabela a seguir traz todos os valores.`}
+                meses={meses}
+                series={[{ nome: 'Exportações', valores: exp, classe: 's1' }, { nome: 'Importações', valores: imp, classe: 's2' }]}
+                eixo={(n) => num(n / 1e9, 0)}
+                valor={usdBi}
+                zeroNaBase
+              >
+                <p class="dados-nota">Eixo vertical em bilhões de US$.</p>
+                <details class="dados-tabela">
+                  <summary>Ver os dados em tabela</summary>
+                  <div class="dados-rolagem" tabindex="0" role="region" aria-label="Tabela de exportações e importações por mês">
+                    <table>
+                      <caption>Exportações e importações por mês, em milhões de US$ FOB</caption>
+                      <thead><tr><th scope="col">Mês</th><th scope="col">Exportações</th><th scope="col">Importações</th><th scope="col">Saldo</th></tr></thead>
+                      <tbody>
+                        {d.mensal.map((m) => (
+                          <tr><th scope="row">{mesCurto(m.mes)}</th><td>{usdMi(m.exportacoes)}</td><td>{usdMi(m.importacoes)}</td><td>{usdMi(m.exportacoes - m.importacoes)}</td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </GraficoLinhas>
+
+              {caps && (
+                <>
+                  <h2>Os 10 capítulos mais importados no último ano</h2>
+                  <p>De {mesLongo(caps.inicio)} a {mesLongo(caps.fim)}, por capítulo do Sistema Harmonizado (os dois primeiros dígitos da NCM). O total importado no período foi de {usdBi(caps.totalImportado)}.</p>
+                  <GraficoBarras
+                    id="g-capitulos"
+                    titulo={`Importações por capítulo do SH, ${mesCurto(caps.inicio)} a ${mesCurto(caps.fim)}, US$ FOB`}
+                    descricao={`Barras horizontais com os 10 capítulos de maior valor importado. O primeiro é o capítulo ${caps.itens[0].codigo} (${caps.itens[0].nome}), com ${usdBi(caps.itens[0].fob)}.`}
+                    itens={caps.itens.map((c) => ({ rotulo: `${c.codigo} — ${c.nome}`, valor: c.fob }))}
+                    valor={usdBi}
+                  >
+                    <details class="dados-tabela">
+                      <summary>Ver os dados em tabela</summary>
+                      <div class="dados-rolagem" tabindex="0" role="region" aria-label="Tabela dos capítulos mais importados">
+                        <table>
+                          <caption>Capítulos do SH mais importados, em milhões de US$ FOB</caption>
+                          <thead><tr><th scope="col">Capítulo</th><th scope="col">Descrição</th><th scope="col">Importações</th><th scope="col">% do total</th></tr></thead>
+                          <tbody>
+                            {caps.itens.map((c) => (
+                              <tr><th scope="row">{c.codigo}</th><td class="txt">{c.nome}</td><td>{usdMi(c.fob)}</td><td>{num((100 * c.fob) / caps.totalImportado, 1)}%</td></tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </details>
+                  </GraficoBarras>
+                </>
+              )}
+            </>
+          )}
+
+          <h2>Como ler estes números</h2>
+          <ul>
+            <li>Valor FOB é o valor da mercadoria no local de embarque, sem o frete e o seguro internacionais. Os tributos da importação incidem sobre o valor aduaneiro, que em regra inclui esses custos; por isso o FOB não é a base de cálculo.</li>
+            <li>Os valores estão em dólares correntes, sem correção pela inflação nem conversão para reais.</li>
+            <li>O MDIC pode revisar meses já publicados; a cada atualização, o painel recalcula todo o período.</li>
+          </ul>
+          <p>Para estimar os tributos de uma importação, use o <a href="/ferramentas/simulador-de-tributos-na-importacao/">simulador de tributos na importação</a>. Para o câmbio usado nas conversões, veja o <a href="/dados/cambio-ptax/">painel da PTAX</a>.</p>
+
+          <FichaFonte ficha={fichaComex} atualizadoEm={d.atualizadoEm} ultimoMes={d.periodo?.fim ?? null} />
+        </div>
+      </Container>
+    </section>
+  </main>
+</BaseLayout>
+

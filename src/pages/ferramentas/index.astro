@@ -10,6 +10,7 @@ import Breadcrumb from '@/components/Breadcrumb.astro';
 import Icon from '@/components/Icon.astro';
 import JsonLd from '@/components/JsonLd.astro';
 import { site, whatsappHrefForPath } from '@/lib/site.config';
+import { paineis } from '@/lib/dados';
 
 const canonical = `${site.url.replace(/\/$/, '')}/ferramentas/`;
 
@@ -135,6 +136,28 @@ const ferrWaHref = whatsappHrefForPath('/ferramentas/');
               <p class="cx-card-desc">{f.desc}</p>
               <div class="cx-card-foot">
                 <span class="cx-card-more">Abrir ferramenta<Icon name="arrow-right" size={15} /></span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+
+    <section class="cx-section" aria-labelledby="sec-dados">
+      <Container>
+        <div class="cx-section-head">
+          <h2 id="sec-dados">Dados públicos</h2>
+          <p>Painéis com séries oficiais de comércio exterior e de câmbio, com fonte e data de atualização. <a href="/dados/">Ver todos os painéis</a>.</p>
+        </div>
+        <ul class="cx-grid cx-grid--3">
+          {paineis.map((f) => (
+            <li class="cx-card">
+              <span class="cx-card-ic"><Icon name={f.icon} size={20} /></span>
+              <div class="cx-card-top"><span class="cx-card-tag">{f.tag}</span></div>
+              <h3 class="cx-card-title"><a href={f.href}>{f.titulo}</a></h3>
+              <p class="cx-card-desc">{f.desc}</p>
+              <div class="cx-card-foot">
+                <span class="cx-card-more">Abrir painel<Icon name="arrow-right" size={15} /></span>
               </div>
             </li>
           ))}
