@@ -9,7 +9,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/Container.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import JsonLd from '@/components/JsonLd.astro';
-import { site, whatsappHrefForPath } from '@/lib/site.config';
+import { site, whatsappHrefForPath, contactHref } from '@/lib/site.config';
 
 interface Fonte { label: string; href?: string }
 interface Props {
@@ -93,7 +93,7 @@ const schema = [
       <aside class="calc-cta no-print">
         <p>Se a conta não fecha com a cobrança que você recebeu, ou se há prazo correndo, vale conversar com um advogado antes de pagar ou assinar qualquer acordo.</p>
         <div class="result-cta">
-          <a class="btn btn--primary" href={`/contato/?area=${p.area ?? 'aduaneiro'}`} data-cta-position="ferramenta">Enviar meu caso</a>
+          <a class="btn btn--primary" href={contactHref(p.area ?? 'aduaneiro')} data-cta-position="ferramenta">Enviar meu caso</a>
           <a class="btn btn--secondary" href={waHref} target="_blank" rel="noopener noreferrer" data-cta-position="ferramenta">Falar no WhatsApp</a>
         </div>
       </aside>

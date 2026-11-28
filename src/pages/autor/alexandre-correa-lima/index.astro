@@ -5,6 +5,13 @@
  * author "Alexandre Corrêa Lima". Formação, inscrição e atividade vêm SOMENTE do
  * que já está publicado em src/partials/institucional/o-escritorio.html; sameAs
  * só com o perfil pessoal que já consta do site (LinkedIn).
+ *
+ * AUDX-027 (28/11/2026): dados conferidos com /o-escritorio/ e com o CNA (consulta
+ * pública de 28/11/2026: OAB/SP 234511, situação regular, endereço igual ao do
+ * site). O CNA não mostra formação, início da atividade nem palestras. Saiu
+ * "advogado desde 2006", que diverge do LinkedIn pessoal (2005). Formação e
+ * atividade institucional seguem iguais a /o-escritorio/ até o advogado confirmar.
+ * Não acrescentar idiomas, associações, prêmios ou anos de prática sem confirmação.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/Container.astro';
@@ -85,7 +92,7 @@ const schema = [
 ---
 <BaseLayout
   title={`${NOME}, advogado (OAB/SP 234.511): perfil e artigos | Corrêa Lima Advocacia`}
-  description={`Perfil do advogado ${NOME} (OAB/SP 234.511): formação, inscrição na OAB e os ${artigos.length} artigos que escreveu sobre direito aduaneiro, inventário, homologação de sentença estrangeira e empresas.`}
+  description={`Perfil do advogado ${NOME} (OAB/SP 234.511): formação, inscrição na OAB e os ${artigos.length} artigos assinados por ele sobre direito aduaneiro, inventário, homologação de sentença estrangeira e empresas.`}
   canonical={canonical}
 >
   <JsonLd schema={schema} />
@@ -98,7 +105,7 @@ const schema = [
           <img src="/brand/alexandre-correa-lima-480.webp" width="480" height="480" alt={`${NOME}, advogado, OAB/SP 234.511`} decoding="async" />
           <div>
             <h1>{NOME}</h1>
-            <p class="cx-hero-desc">Advogado responsável pela {site.name} · OAB/SP 234.511 · advogado desde 2006.</p>
+            <p class="cx-hero-desc">Advogado responsável pela {site.name} · OAB/SP 234.511.</p>
           </div>
         </div>
       </Container>
@@ -115,7 +122,7 @@ const schema = [
           </ul>
 
           <h2>Inscrição profissional</h2>
-          <p>OAB/SP 234.511 — inscrição ativa e regular. A inscrição pode ser conferida por qualquer pessoa no <a href={CNA} target="_blank" rel="noopener">Cadastro Nacional dos Advogados (CNA)</a> do Conselho Federal da OAB, pelo nome ou pelo número.</p>
+          <p>OAB/SP 234.511 — situação regular no Cadastro Nacional dos Advogados em consulta de 28/11/2026. A inscrição pode ser conferida por qualquer pessoa no <a href={CNA} target="_blank" rel="noopener">Cadastro Nacional dos Advogados (CNA)</a> do Conselho Federal da OAB, pelo nome ou pelo número.</p>
 
           <h2>Atividade institucional</h2>
           <p>Palestrante convidado em evento da Ordem dos Advogados do Brasil, Seção de São Paulo, sobre Direito do Consumidor.</p>

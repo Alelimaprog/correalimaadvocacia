@@ -222,7 +222,7 @@ export function canonicalUrl(pathname: string): string {
  */
 export interface ContactArea { slug: string; label: string; keys: string[] }
 export const contactAreas: ContactArea[] = [
-  { slug: 'aduaneiro', label: 'Mercadoria retida, perdimento ou outra questão aduaneira', keys: ['aduane', 'importa', 'mercadoria', 'perdimento', 'comercio exterior', 'ncm'] },
+  { slug: 'aduaneiro', label: 'Mercadoria retida, perdimento ou outra questão aduaneira', keys: ['aduane', 'importa', 'mercadoria', 'perdimento', 'comercio exterior', 'ncm', 'maritim', 'portuari', 'demurrage', 'conteiner'] },
   { slug: 'inventario', label: 'Inventário, herança e sucessões', keys: ['invent', 'sucess', 'heranca', 'herdeiro', 'patrimon', 'planejamento'] },
   { slug: 'homologacao', label: 'Homologação de sentença ou divórcio estrangeiro', keys: ['homolog', 'estrangeir', 'divorcio', 'internacional', 'reconhecimento'] },
   { slug: 'credito', label: 'Cobrança, execução, crédito e condomínio', keys: ['credito', 'cobranca', 'execu', 'condomin', 'habilita', 'falencia', 'recuperacao judicial'] },
@@ -230,3 +230,21 @@ export const contactAreas: ContactArea[] = [
   { slug: 'ambiental', label: 'Direito ambiental', keys: ['ambiental'] },
   { slug: 'outro', label: 'Outro assunto', keys: [] },
 ];
+
+/**
+ * AUDX-028 — parâmetro ?area= padronizado: sempre um dos slugs de contactAreas.
+ * Recebe um slug, um cluster, um caminho ou um nome por extenso e devolve o link
+ * do formulário com o assunto certo; sem correspondência, /contato/ sem parâmetro.
+ */
+export function contactAreaSlug(hint?: string): string | undefined {
+  if (!hint) return undefined;
+  const v = hint.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const exact = contactAreas.find((a) => a.slug === v);
+  if (exact) return exact.slug;
+  const loose = v.replace(/[-_/]+/g, ' ');
+  return contactAreas.find((a) => a.keys.some((k) => v.includes(k) || loose.includes(k)))?.slug;
+}
+export function contactHref(hint?: string): string {
+  const slug = contactAreaSlug(hint);
+  return slug ? `/contato/?area=${slug}` : '/contato/';
+}

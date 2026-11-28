@@ -187,14 +187,18 @@ const EARLY_DEFAULT = {
   wa: 'Olá! Vim pelo site e gostaria de orientação sobre um assunto que li no blog.',
 };
 function buildEarlyCta(cluster) {
+  // AUDX-028 (28/11/2026): caixa discreta, sem botões. É o único contato no meio
+  // do artigo; o bloco com formulário fica no fim (ContactCTA) e o atalho fixo
+  // (FloatingWhatsApp) cobre o resto. Texto informativo, sem urgência nem promessa.
   const c = EARLY_CTA[cluster] || EARLY_DEFAULT;
   return el('aside', { className: ['early-cta'], ariaLabel: 'Contato' }, [
     el('p', { className: ['early-cta-t'] }, [txt(c.t)]),
-    el('p', { className: ['early-cta-d'] }, [txt(c.d)]),
-    el('p', { className: ['early-cta-a'] }, [
-      el('a', { className: ['btn', 'btn--primary'], href: '#ccta-title', dataCtaPosition: 'artigo-topo' }, [txt('Enviar meu caso')]),
-      txt(' '),
-      el('a', { className: ['btn', 'btn--secondary'], href: WA + encodeURIComponent(c.wa), target: '_blank', rel: ['noopener', 'noreferrer'], dataCtaPosition: 'artigo-topo' }, [txt('Falar no WhatsApp')]),
+    el('p', { className: ['early-cta-d'] }, [
+      txt(c.d + ' '),
+      el('a', { href: '#ccta-title', dataCtaPosition: 'artigo-meio' }, [txt('Formulário de contato')]),
+      txt(' ou '),
+      el('a', { href: WA + encodeURIComponent(c.wa), target: '_blank', rel: ['noopener', 'noreferrer'], dataCtaPosition: 'artigo-meio' }, [txt('WhatsApp')]),
+      txt('.'),
     ]),
   ]);
 }
