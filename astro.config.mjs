@@ -7,7 +7,11 @@ import rehypeEditorial from './scripts/rehype-editorial.mjs';
 const SITE = 'https://correalimaadvocacia.com.br';
 
 // URLs excluídas do sitemap (páginas utilitárias e URL antiga aposentada com 301).
+// Painéis de dados só entram no sitemap depois que o CI carregar os dados.
+const semDados = (arq) => { try { return !JSON.parse(readFileSync(new URL(`./src/data/${arq}`, import.meta.url), 'utf8')).atualizadoEm; } catch { return true; } };
 const EXCLUDE = [
+  ...(semDados('ptax.json') ? ['/dados/cambio-ptax/'] : []),
+  ...(semDados('comexstat.json') ? ['/dados/comercio-exterior/'] : []),
   '/contato/obrigado/',
   '/404',
   // Busca interna (noindex): página utilitária, resultados não devem ser indexados.

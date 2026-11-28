@@ -7,7 +7,7 @@ const ult = indices.ultimo?.ipca ? indices.ultimo.ipca.split('-').reverse().join
 <ToolLayout
   slug="calculadora-de-condominio-atrasado"
   title="Calculadora de condomínio atrasado: multa de 2%, juros e correção"
-  description="Calcule cotas de condomínio em atraso com multa de até 2%, juros de 1% ao mês (ou os da convenção) e correção monetária, parcela por parcela."
+  description="Calcule cotas de condomínio em atraso com multa de até 2%, juros da convenção ou a taxa legal (Selic menos IPCA) e correção monetária, parcela por parcela."
   h1="Calculadora de condomínio atrasado"
   lead="Some as cotas condominiais vencidas com multa, juros e correção, parcela por parcela. Serve ao síndico, à administradora e ao condômino que quer conferir um boleto de acordo."
   crumb="Condomínio atrasado"
@@ -15,8 +15,9 @@ const ult = indices.ultimo?.ipca ? indices.ultimo.ipca.split('-').reverse().join
   atualizado="2026-11-28"
   area="cobranca-condominial"
   premissas={[
-    'Código Civil, art. 1.336, § 1º: o condômino em atraso paga os juros previstos na convenção ou, se ela não previr, 1% ao mês, e multa de até 2% sobre o débito.',
-    'Cada cota é atualizada do seu vencimento até a data escolhida: correção composta pelo índice escolhido, juros simples pro rata (dias ÷ 30) e multa sobre o valor corrigido.',
+    'Código Civil, art. 1.336, § 1º (redação da Lei 14.905/2024): o condômino em atraso paga correção monetária e os juros da convenção ou, se ela não os previr, os juros do art. 406 (taxa legal: Selic menos IPCA, nunca negativa), além de multa de até 2%.',
+    'Para atrasos anteriores a 30/08/2024 (início da vigência da Lei 14.905/2024), a regra antiga previa juros de 1% ao mês quando a convenção era omissa: use o campo de juros da convenção com 1% para esse período.',
+    'Cada cota é atualizada do seu vencimento até a data escolhida: correção composta pelo índice escolhido, juros pro rata (dias ÷ 30) e multa sobre o valor corrigido.',
     'Honorários, se informados, incidem sobre o total.',
   ]}
   fontes={[
@@ -29,7 +30,7 @@ const ult = indices.ultimo?.ipca ? indices.ultimo.ipca.split('-').reverse().join
     'A cobrança de cotas prescreve; veja o <a href="/blog/prazo-prescricional-cobranca-taxa-condominial/">prazo prescricional da taxa condominial</a>.',
   ]}
 >
-  <script type="application/json" id="indices" set:html={JSON.stringify({ ultimo: indices.ultimo, series: { ipca: indices.series.ipca, inpc: indices.series.inpc, igpm: indices.series.igpm } })} />
+  <script type="application/json" id="indices" set:html={JSON.stringify({ ultimo: indices.ultimo, series: { ipca: indices.series.ipca, inpc: indices.series.inpc, igpm: indices.series.igpm, selic: indices.series.selic } })} />
   <p class="calc-meta">{ult ? `Índices do Banco Central disponíveis até ${ult}.` : 'Índices do Banco Central indisponíveis nesta versão: a correção não será aplicada.'}</p>
   <form class="calc-form" id="f" novalidate>
     <fieldset id="cotas">
@@ -42,7 +43,8 @@ const ult = indices.ultimo?.ipca ? indices.ultimo.ipca.split('-').reverse().join
       <legend>Encargos</legend>
       <label>Atualizar até <input type="date" name="fim" required /></label>
       <label>Índice de correção <select name="indice"><option value="ipca">IPCA</option><option value="inpc">INPC</option><option value="igpm">IGP-M</option><option value="">Sem correção</option></select></label>
-      <label>Juros (% ao mês) <input type="text" inputmode="decimal" name="juros" value="1" /></label>
+      <label>Juros <select name="jtipo"><option value="taxaLegal">Taxa legal, art. 406 (convenção omissa)</option><option value="simples">Percentual da convenção</option><option value="nenhum">Sem juros</option></select></label>
+      <label>Juros da convenção (% ao mês) <input type="text" inputmode="decimal" name="juros" value="1" /></label>
       <label>Multa (%) <small>limite legal: 2%</small><input type="text" inputmode="decimal" name="multa" value="2" /></label>
       <label>Honorários (%) <input type="text" inputmode="decimal" name="hon" value="0" /></label>
     </fieldset>
@@ -94,7 +96,7 @@ const ult = indices.ultimo?.ipca ? indices.ultimo.ipca.split('-').reverse().join
     if (multa > 2) erros.push('Multa: o Código Civil limita a multa por atraso a 2%.');
     box.querySelectorAll('[data-cota]').forEach((row, i) => {
       const venc = (row.querySelector('[name=venc]') as HTMLInputElement).value; const val = num((row.querySelector('[name=val]') as HTMLInputElement).value);
-      const r = atualizarDivida({ valor: val, inicio: venc, fim: v('fim'), indice: ind ? idx.series?.[ind] || {} : null, juros: { tipo: 'simples', taxaMes: num(v('juros')) }, multaPct: multa, honorariosPct: 0 });
+      const r = atualizarDivida({ valor: val, inicio: venc, fim: v('fim'), indice: ind ? idx.series?.[ind] || {} : null, juros: v('jtipo') === 'taxaLegal' ? { tipo: 'taxaLegal', selic: idx.series?.selic || {}, ipca: idx.series?.ipca || {} } : v('jtipo') === 'simples' ? { tipo: 'simples', taxaMes: num(v('juros')) } : { tipo: 'nenhum' }, multaPct: multa, honorariosPct: 0 });
       if (!r.ok) erros.push(`Cota ${i + 1}: ${r.erros.join(' ')}`); else linhas.push({ venc, val, ...r });
     });
     if (erros.length) { er.innerHTML = '<strong>Confira os dados:</strong><ul>' + erros.map((x) => `<li>${x}</li>`).join('') + '</ul>'; er.hidden = false; res.hidden = true; return; }
