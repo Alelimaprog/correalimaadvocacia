@@ -121,4 +121,15 @@ No processo administrativo fiscal, a impugnação deve ser apresentada em 20 dia
 
 Procure orientação quando houver auto de infração pendente com multa de 1%, reclassificação fiscal em discussão ou dúvida sobre a NCM de produtos importados com frequência. O escritório atua em [direito aduaneiro](/areas-de-atuacao/direito-aduaneiro-tributario/). Para uma análise, [envie as informações pelo formulário](/contato/?area=aduaneiro).
 
+## Fontes
+
+- [Lei Complementar nº 227/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm), arts. 181 e 182
+- [Medida Provisória nº 2.158-35/2001](https://www.planalto.gov.br/ccivil_03/mpv/2158-35.htm), art. 84 (revogado)
+- [Lei nº 10.833/2003](https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm), art. 69 (revogado)
+- [Lei nº 9.430/1996](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm), art. 44
+- [Lei Complementar nº 214/2025](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm), art. 341-G
+- [Código Tributário Nacional (Lei nº 5.172/1966)](https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm), art. 106, II
+- [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm), arts. 15 e 33
+- [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm)
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

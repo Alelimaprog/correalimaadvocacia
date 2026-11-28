@@ -103,4 +103,10 @@ No rito do DL 1.455/1976, alterado pela Lei 14.651/2023, a impugnação deve ser
 
 Se a mercadoria está perto de completar os prazos de abandono, se há exigência sem resposta ou se já chegou auto de infração por abandono, a análise deve ser imediata. Veja como funciona a atuação em [retenção de mercadorias](/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/) e em [defesa administrativa aduaneira](/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/), ou [envie o seu caso](/contato/?area=aduaneiro).
 
+## Fontes
+
+- [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm), arts. 23, II, 27-A, 27-C e 27-D
+- [Regulamento Aduaneiro (Decreto nº 6.759/2009)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 642, 643 e 689, XXI
+- [Lei nº 14.651/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14651.htm)
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

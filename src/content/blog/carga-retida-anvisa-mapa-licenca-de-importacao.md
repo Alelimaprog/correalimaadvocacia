@@ -118,4 +118,13 @@ A carga pode ficar sujeita a perdimento, e, nos casos sanitários e fitossanitá
 
 Indeferimento de licença, exigência que o fornecedor não consegue atender, licença parada sem análise ou ordem de devolução são sinais de que a análise jurídica deve começar já. Veja como funciona a atuação em [retenção de mercadorias](/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/), em [defesa administrativa aduaneira](/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/) e no [advogado aduaneiro](/areas-de-atuacao/direito-aduaneiro-tributario/), ou [envie o seu caso](/contato/?area=aduaneiro).
 
+## Fontes
+
+- [Portaria Secex nº 249/2023, texto consolidado](https://www.gov.br/siscomex/pt-br/legislacao/PortariaSecex249de2023TextoConsolidado.pdf)
+- [Lei nº 9.784/1999](https://www.planalto.gov.br/ccivil_03/leis/l9784.htm), art. 59
+- [Lei nº 12.016/2009](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm), art. 23
+- [Instrução Normativa RFB nº 1.984/2020](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=113361)
+- [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm), com a redação da LC nº 227/2026
+- [Lei Complementar nº 227/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm)
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

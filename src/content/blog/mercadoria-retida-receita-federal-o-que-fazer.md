@@ -117,4 +117,9 @@ O despachante conduz o despacho e responde a exigências operacionais. Quando h�
 
 Procure orientação jurídica quando houver termo de retenção ou de apreensão, exigência de diferença de tributo ou multa que a empresa considera indevida, intimação para comprovar a origem dos recursos ou carga parada sem exigência formal. Você pode [enviar o seu caso](/contato/?area=aduaneiro) com os documentos acima para uma primeira análise.
 
+## Fontes
+
+- [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm), art. 23, II
+- Instrução Normativa RFB nº 1.986/2020
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

@@ -81,6 +81,20 @@ Empresas que enfrentam retenções ou multas recorrentes costumam se beneficiar 
 
 Para o quadro completo, veja o [guia de direito aduaneiro-tributário](/guias/direito-aduaneiro-tributario-guia-completo/).
 
+## Fontes
+
+- [Instrução Normativa SRF nº 680/2006](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=15618), arts. 21 e 48, § 1º
+- Instrução Normativa RFB nº 1.986/2020
+- [Regulamento Aduaneiro (Decreto nº 6.759/2009)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 702, 703, 706, 715 e 728
+- [Medida Provisória nº 2.158-35/2001](https://www.planalto.gov.br/ccivil_03/mpv/2158-35.htm), arts. 84 (revogado pela LC nº 227/2026) e 88
+- [Lei nº 9.430/1996](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm), art. 44
+- [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm), arts. 23, 27-A e seguintes e 29
+- [Lei nº 14.651/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14651.htm)
+- [Lei Complementar nº 227/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm)
+- [Lei Complementar nº 214/2025](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm), art. 341-G
+- [Código Tributário Nacional (Lei nº 5.172/1966)](https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm), art. 106, II
+- [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm)
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.
 
 Assunto relacionado a este artigo:

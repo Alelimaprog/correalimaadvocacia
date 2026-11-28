@@ -117,4 +117,14 @@ Esse é um ponto de alto risco. Usar terceiro sem a estrutura legal correta pode
 
 Intimação para comprovar origem de recursos, revisão de ofício da habilitação, termo de desabilitação, representação para inaptidão do CNPJ ou cargas sem possibilidade de registro são sinais de que a análise jurídica deve começar já. Veja como funciona a atuação em [advogado aduaneiro](/areas-de-atuacao/direito-aduaneiro-tributario/), em [defesa administrativa aduaneira](/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/) e em [retenção de mercadorias](/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/), ou [envie o seu caso](/contato/?area=aduaneiro).
 
+## Fontes
+
+- [Instrução Normativa RFB nº 1.984/2020](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=113361)
+- Instrução Normativa RFB nº 2.292/2025
+- [Lei nº 10.833/2003](https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm), art. 76
+- [Lei nº 9.430/1996](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm), art. 81
+- [Lei nº 11.488/2007](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11488.htm), art. 33
+- [Lei nº 12.016/2009](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm), art. 23
+- Instrução Normativa RFB nº 1.986/2020
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

@@ -115,4 +115,16 @@ Em várias situações, mediante garantia. As exceções e os limites do Tema 1.
 
 Intimação para justificar preço, retenção no canal cinza, auto de infração com multa sobre diferença de valor ou proposta de perdimento são sinais de que a análise jurídica deve começar já. Para cargas em Santos, veja também [mercadoria retida no Porto de Santos](/blog/mercadoria-retida-porto-de-santos-como-liberar/). Veja como funciona a atuação em [retenção de mercadorias](/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/) e no [advogado aduaneiro](/areas-de-atuacao/direito-aduaneiro-tributario/), ou [envie o seu caso](/contato/?area=aduaneiro).
 
+## Fontes
+
+- [Decreto nº 1.355/1994 (Acordo de Valoração Aduaneira)](https://www.planalto.gov.br/ccivil_03/decreto/Antigos/D1355.htm)
+- [Medida Provisória nº 2.158-35/2001](https://www.planalto.gov.br/ccivil_03/mpv/2158-35.htm), art. 88
+- [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm), arts. 23, IV e § 1º, e 27-A e seguintes
+- [Decreto-Lei nº 37/1966](https://www.planalto.gov.br/ccivil_03/decreto-lei/del0037.htm), art. 105, VI
+- Instrução Normativa RFB nº 1.986/2020, art. 12
+- [Lei nº 14.651/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14651.htm)
+- [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm), com a redação da LC nº 227/2026
+- [Lei Complementar nº 227/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm)
+- [Lei nº 12.016/2009](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm), art. 23
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

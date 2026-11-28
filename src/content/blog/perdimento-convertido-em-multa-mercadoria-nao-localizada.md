@@ -118,4 +118,13 @@ Quando a única falsidade é o preço declarado a menor, o Regulamento Aduaneiro
 
 Depende da operação. Em casos de ocultação do real adquirente, a fiscalização costuma autuar mais de uma empresa, e a responsabilidade de cada uma deve ser examinada na defesa.
 
+## Fontes
+
+- [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm), arts. 23, § 3º, e 27-A a 27-D, na redação da Lei nº 14.651/2023
+- [Decreto-Lei nº 37/1966](https://www.planalto.gov.br/ccivil_03/decreto-lei/del0037.htm), art. 105
+- [Regulamento Aduaneiro (Decreto nº 6.759/2009)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 689 e 753
+- [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm), com a redação da LC nº 227/2026
+- [Lei nº 14.651/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14651.htm)
+- [Lei Complementar nº 227/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm)
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

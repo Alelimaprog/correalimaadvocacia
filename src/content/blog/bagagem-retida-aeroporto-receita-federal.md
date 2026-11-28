@@ -119,4 +119,10 @@ Sim, com autorização expressa do viajante, que pode ser dada no verso do termo
 
 Sim, em casos de ocultação, de clara destinação comercial ou de bens proibidos. Cabe impugnação em 20 dias da ciência (Decreto-Lei 1.455/1976, art. 27-A).
 
+## Fontes
+
+- [Regulamento Aduaneiro (Decreto nº 6.759/2009)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 155, 157, 164 e 165
+- [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm), arts. 27-A a 27-D
+- [Lei nº 14.651/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14651.htm)
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

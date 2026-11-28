@@ -108,4 +108,13 @@ No processo administrativo fiscal federal, 20 dias úteis da ciência, conforme 
 
 Não. Ela foi revogada pela LC 227/2026, e autuações ainda não definitivamente julgadas podem ser revistas. A diferença de tributo, os juros e a multa de ofício continuam.
 
+## Fontes
+
+- [Regulamento Aduaneiro (Decreto nº 6.759/2009)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 638, 689, § 1º, 752 e 753
+- [Decreto-Lei nº 37/1966](https://www.planalto.gov.br/ccivil_03/decreto-lei/del0037.htm), art. 54
+- [Código Tributário Nacional (Lei nº 5.172/1966)](https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm), art. 146
+- [Lei nº 9.430/1996](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm), art. 44
+- [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm), com a redação da LC nº 227/2026
+- [Lei Complementar nº 227/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm)
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

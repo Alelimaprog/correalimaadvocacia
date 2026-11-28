@@ -131,4 +131,13 @@ Sim. A apreensão para perdimento é formalizada em auto de infração, e cabe i
 
 Na maioria das revisões de imposto, o próprio comprador consegue fazer o pedido. A orientação jurídica passa a fazer diferença quando há auto de infração com apreensão, acusação de uso comercial, valor alto envolvido ou compras repetidas de uma empresa. O escritório atua em [direito aduaneiro](/areas-de-atuacao/direito-aduaneiro-tributario/). Para uma análise, [envie as informações pelo formulário](/contato/?area=aduaneiro).
 
+## Fontes
+
+- [Decreto-Lei nº 1.804/1980](https://www.planalto.gov.br/ccivil_03/decreto-lei/1965-1988/del1804.htm)
+- [Medida Provisória nº 1.357/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1357.htm)
+- [Lei nº 15.502/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15502.htm)
+- [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm), arts. 27, 27-A, 27-C e 27-D, na redação da Lei nº 14.651/2023
+- [Lei nº 14.651/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14651.htm)
+- [Lei nº 9.279/1996 (Lei de Propriedade Industrial)](https://www.planalto.gov.br/ccivil_03/leis/l9279.htm), art. 198
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.
