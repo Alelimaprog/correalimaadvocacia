@@ -1,0 +1,102 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { URL_NCM, PAGINA_RFB } from '@/lib/calc/ncm.js';
+---
+
+<ToolLayout
+  slug="consulta-ncm"
+  title="Consulta NCM: busque o código ou a descrição na tabela oficial vigente"
+  description="Pesquise códigos NCM por número ou por palavras da descrição na tabela vigente publicada pelo Portal Único Siscomex, com a hierarquia de capítulo e posição e a data da tabela."
+  h1="Consulta NCM"
+  lead="Busque um código da Nomenclatura Comum do Mercosul pelo número (com ou sem pontos) ou por palavras da descrição. A tabela é a vigente no sistema Classif do Portal Único Siscomex, copiada para este site a cada publicação."
+  crumb="Consulta NCM"
+  categoria="Consulta · comércio exterior"
+  atualizado="2026-11-28"
+  privacidade="a busca é feita no seu navegador e nada do que você digita é enviado."
+  premissas={[
+    'A tabela vem do arquivo JSON público da NCM vigente no sistema Classif do Portal Único Siscomex, o endereço indicado pela Receita Federal na página "Download NCM". A data de vigência e o ato legal aparecem acima dos resultados.',
+    'Busca por número: mostra os códigos que começam com os dígitos digitados (capítulo, posição, subposição ou item). Busca por texto: todas as palavras precisam aparecer na descrição do código ou dos níveis acima dele; acentos e maiúsculas não importam.',
+    'Os resultados mostram a hierarquia (capítulo, posição e desdobramentos), porque a descrição de um item, sozinha, costuma ser só "Outros" ou um travessão.',
+  ]}
+  fontes={[
+    { label: 'Portal Único Siscomex — sistema Classif, tabela NCM vigente (arquivo JSON público)', href: URL_NCM },
+    { label: 'Receita Federal — Download NCM (Nomenclatura Comum do Mercosul)', href: PAGINA_RFB },
+  ]}
+  limitacoes={[
+    'A classificação fiscal correta depende das Regras Gerais de Interpretação do Sistema Harmonizado (RGI/SH), das Regras Gerais Complementares, das Notas de Seção e de Capítulo e das Notas Explicativas. Achar uma descrição parecida não garante que o código seja o correto.',
+    'Em caso de dúvida, a classificação pode exigir laudo técnico ou consulta formal à Receita Federal sobre classificação fiscal de mercadorias.',
+    'A cópia neste site é atualizada quando o site é publicado; confira a vigência no Classif antes de registrar a declaração. Alíquotas (TEC, IPI), ex-tarifários e tratamento administrativo não aparecem aqui.',
+  ]}
+>
+  <p class="ncm-meta" id="meta" aria-live="polite">Carregando a tabela NCM…</p>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Buscar</legend>
+      <label>Código ou descrição <input type="text" name="q" autocomplete="off" placeholder="ex.: 8471.30 ou cafe torrado" /></label>
+      <label class="chk"><input type="checkbox" name="itens" /> Mostrar só códigos completos (8 dígitos)</label>
+    </fieldset>
+    <button class="btn btn--primary btn--lg" type="submit">Buscar</button>
+  </form>
+
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Resultado da busca</p>
+    <h2 id="contagem"></h2>
+    <ol class="ncm-lista" id="lista"></ol>
+    <p id="mais"></p>
+  </div>
+
+  <section class="calc-explica" slot="explica">
+    <h2>Da busca à classificação</h2>
+    <p>Use a busca para localizar o capítulo e a posição prováveis e, a partir daí, ler as notas e aplicar as regras de interpretação na ordem. Classificação errada pode gerar multa e diferença de tributos na revisão aduaneira: veja o <a href="/ferramentas/simulador-de-multas-aduaneiras/">simulador de multas na importação</a> e o <a href="/ferramentas/simulador-de-tributos-na-importacao/">simulador de tributos na importação</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { indexar, buscar } from '@/lib/calc/ncm.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const meta = document.getElementById('meta')!;
+  const er = document.getElementById('erros')!, res = document.getElementById('res')!;
+  const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  const BR = (s: string) => (s ? s.split('-').reverse().join('/') : '');
+  let indice: any[] | null = null;
+  let estado: 'carregando' | 'pronto' | 'vazio' | 'erro' = 'carregando';
+  const falha = (html: string) => { er.innerHTML = html; er.hidden = false; res.hidden = true; };
+  fetch('/dados/ncm.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then((d) => {
+      if (d?.estado !== 'carregado' || !Array.isArray(d.itens) || !d.itens.length) {
+        estado = 'vazio';
+        meta.innerHTML = `<strong>A tabela NCM ainda não foi carregada nesta publicação do site.</strong> Enquanto isso, consulte diretamente no <a href="https://portalunico.siscomex.gov.br/classif/" target="_blank" rel="noopener">sistema Classif do Portal Único Siscomex</a>.`;
+        meta.dataset.estado = 'vazio';
+        return;
+      }
+      indice = indexar(d.itens);
+      estado = 'pronto';
+      meta.dataset.estado = 'pronto';
+      meta.innerHTML = `Tabela NCM: <strong>${esc(d.vigencia)}</strong>${d.ato ? ' — ' + esc(d.ato) : ''}. ${Number(d.total).toLocaleString('pt-BR')} códigos, copiados do Portal Único Siscomex em ${esc(BR(d.baixadoEm))}.`;
+    })
+    .catch(() => { estado = 'erro'; meta.dataset.estado = 'erro'; meta.textContent = 'Não foi possível carregar a tabela NCM agora. Tente de novo mais tarde ou consulte o sistema Classif do Portal Único Siscomex.'; });
+
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (estado !== 'pronto' || !indice) return falha(estado === 'carregando' ? 'A tabela ainda está carregando. Tente de novo em instantes.' : 'A tabela NCM não está disponível nesta publicação. Use o sistema Classif do Portal Único Siscomex.');
+    const q = (f.elements.namedItem('q') as HTMLInputElement).value;
+    const r = buscar(indice, q, { limite: 50, soItens: (f.elements.namedItem('itens') as HTMLInputElement).checked });
+    if (r.tipo === 'vazia') return falha('Digite ao menos 2 caracteres: um código (ex.: 0901) ou palavras da descrição.');
+    er.hidden = true;
+    document.getElementById('contagem')!.textContent = r.total === 0 ? 'Nenhum código encontrado' : `${r.total.toLocaleString('pt-BR')} código(s) encontrado(s)`;
+    document.getElementById('lista')!.innerHTML = r.resultados.map((x: any) => `<li data-ncm="${esc(x.c)}"><span class="ncm-c">${esc(x.c)}</span> <span class="ncm-d">${esc(x.d)}</span>${x.pais.length ? `<small class="ncm-h">${x.pais.map((p: any) => esc(p.c) + ' ' + esc(p.d)).join(' › ')}</small>` : ''}</li>`).join('');
+    document.getElementById('mais')!.textContent = r.total > r.resultados.length ? `Mostrando os primeiros ${r.resultados.length}. Refine a busca para ver os demais.` : '';
+    res.hidden = false;
+  });
+</script>
+
+<style>
+  .ncm-meta { margin-top: var(--space-6); max-width: 52rem; font-size: var(--text-sm); border-left: 3px solid var(--color-accent); padding-left: var(--space-3); }
+  .ncm-meta a { color: var(--color-green-strong); text-decoration: underline; }
+  .ncm-lista { margin-top: var(--space-4); display: grid; gap: var(--space-3); padding: 0; list-style: none; }
+  .ncm-lista li { border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2); font-size: var(--text-sm); overflow-wrap: anywhere; }
+  .ncm-c { font-family: var(--font-mono, monospace); font-weight: var(--weight-bold); color: var(--color-ink); white-space: nowrap; }
+  .ncm-h { display: block; margin-top: 0.2rem; color: var(--color-text-muted); font-size: var(--text-xs); }
+</style>

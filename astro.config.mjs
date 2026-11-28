@@ -88,6 +88,11 @@ function contentDates() {
     '/ferramentas/conversor-de-cambio-ptax/',
     '/ferramentas/simulador-de-parcelamento/',
     '/ferramentas/checklists-imprimiveis/',
+    // FER-008, FER-022, FER-014, FER-015 (28/11/2026).
+    '/ferramentas/calculadora-de-itcmd-sp/',
+    '/ferramentas/estimador-de-custos-de-inventario/',
+    '/ferramentas/calculadora-de-verbas-rescisorias-empregador/',
+    '/ferramentas/consulta-ncm/',
     '/areas-de-atuacao/direito-maritimo-portuario/',
     '/en/',
     '/es/',

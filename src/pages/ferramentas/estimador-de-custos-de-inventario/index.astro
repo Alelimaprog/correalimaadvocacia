@@ -1,0 +1,144 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+---
+
+<ToolLayout
+  slug="estimador-de-custos-de-inventario"
+  title="Estimador de custos do inventário: ITCMD, cartório, certidões e herdeiro no exterior"
+  description="Some os custos do inventário em SP: ITCMD estimado pela Lei 10.705/2000, emolumentos ou custas, registro, certidões e, com herdeiro no exterior, tradução juramentada e apostila. Não inclui honorários."
+  h1="Estimador de custos do inventário"
+  lead="Monte o orçamento do inventário item por item. O ITCMD pode ser estimado aqui mesmo, pela regra paulista; os demais valores você digita a partir dos orçamentos do cartório, do tradutor e das tabelas que recebeu. Esta página não informa honorários advocatícios, que não entram na conta."
+  crumb="Custos do inventário"
+  categoria="Estimador · inventário e sucessões"
+  atualizado="2026-11-28"
+  area="inventario"
+  premissas={[
+    'ITCMD calculado pela Lei SP 10.705/2000: 4% sobre a base informada (art. 16) e multa de 10% ou 20% se o inventário for requerido depois de 60 ou 180 dias do óbito (art. 21, I). Para conferir isenções em UFESP, use a <a href="/ferramentas/calculadora-de-itcmd-sp/">calculadora de ITCMD SP</a> e informe aqui o valor encontrado.',
+    'Emolumentos, custas, registro, certidões, tradução juramentada e apostila são digitados por você. A ferramenta não traz tabela de emolumentos de cartório nem preços de tradutor, porque variam conforme o valor dos bens, o cartório, o número de páginas e a data.',
+    'Quantidade × valor unitário vale para certidões, páginas de tradução e apostilas.',
+    'Honorários advocatícios não entram no total. A página não informa honorários.',
+  ]}
+  fontes={[
+    { label: 'Lei SP 10.705/2000, arts. 16 e 21 (texto consolidado, Sefaz-SP)', href: 'https://legislacao.fazenda.sp.gov.br/Paginas/lei10705.aspx' },
+    { label: 'Emolumentos: orçamento do tabelionato de notas e do registro de imóveis escolhidos (fonte primária dos valores digitados).' },
+    { label: 'Tradução juramentada e apostila: orçamento do tradutor público e do cartório que apostila (fonte primária dos valores digitados).' },
+  ]}
+  limitacoes={[
+    'Não calcula emolumentos, custas judiciais, taxa de apostilamento nem preço de tradução: só soma o que você informa.',
+    'O ITCMD daqui não aplica isenções e não calcula juros; para isenções, use a calculadora de ITCMD SP.',
+    'Não inclui honorários advocatícios, imposto de renda sobre ganho de capital, ITBI de eventual cessão nem despesas com bens fora de São Paulo.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>ITCMD (São Paulo)</legend>
+      <label>Como informar <select name="modoItcmd"><option value="calcular">Calcular 4% sobre a base</option><option value="informar">Digitar o valor já calculado</option></select></label>
+      <label data-modo="calcular">Base tributável (R$) <small>bens transmitidos, sem a meação e sem os isentos</small><input type="text" inputmode="decimal" name="baseItcmd" placeholder="ex.: 800.000,00" /></label>
+      <label data-modo="calcular">Data do óbito <input type="date" name="obito" /></label>
+      <label data-modo="calcular">Data do pedido do inventário <small>opcional, para a multa</small><input type="date" name="pedido" /></label>
+      <label data-modo="informar" hidden>ITCMD (R$) <input type="text" inputmode="decimal" name="itcmd" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Cartório ou processo</legend>
+      <label>Escritura (emolumentos) ou custas judiciais (R$) <input type="text" inputmode="decimal" name="emolumentos" /></label>
+      <label>Registro e averbações nos imóveis (R$) <input type="text" inputmode="decimal" name="registro" /></label>
+      <label>Certidões (quantidade) <input type="text" inputmode="numeric" name="certQtd" /></label>
+      <label>Valor médio por certidão (R$) <input type="text" inputmode="decimal" name="certUnit" /></label>
+      <label>Avaliação dos bens e outras despesas (R$) <input type="text" inputmode="decimal" name="outros" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Herdeiro no exterior</legend>
+      <label class="chk"><input type="checkbox" name="exterior" /> Há herdeiro ou documento no exterior</label>
+      <label data-ext hidden>Páginas de tradução juramentada <input type="text" inputmode="numeric" name="tradPag" /></label>
+      <label data-ext hidden>Preço por página (R$) <input type="text" inputmode="decimal" name="tradUnit" /></label>
+      <label data-ext hidden>Documentos apostilados (quantidade) <input type="text" inputmode="numeric" name="apoQtd" /></label>
+      <label data-ext hidden>Preço por apostila (R$) <input type="text" inputmode="decimal" name="apoUnit" /></label>
+      <label data-ext hidden>Procuração, consulado e envio de documentos (R$) <input type="text" inputmode="decimal" name="extOutros" /></label>
+    </fieldset>
+    <button class="btn btn--primary btn--lg" type="submit">Somar custos</button>
+  </form>
+
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Estimativa</p>
+    <h2>Custo estimado do inventário (sem honorários)</h2>
+    <p class="big" id="total"></p>
+    <p id="resumo"></p>
+    <div style="overflow-x:auto">
+      <table class="calc-table">
+        <thead><tr><th>Item</th><th class="n">Valor</th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="calc-table">
+        <thead><tr><th>Grupo</th><th class="n">Valor</th><th class="n">% do total</th></tr></thead>
+        <tbody id="grupos"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="calc-explica" slot="explica">
+    <h2>O que costuma pesar no custo</h2>
+    <p>O ITCMD tende a ser o maior item. Antes de estimar, separe a meação do cônjuge com o <a href="/ferramentas/simulador-de-partilha/">simulador de partilha</a> e confira as isenções na <a href="/ferramentas/calculadora-de-itcmd-sp/">calculadora de ITCMD SP</a>. Atraso de mais de 60 dias para requerer o inventário gera multa sobre o imposto.</p>
+    <p>Com herdeiro no exterior, documentos estrangeiros costumam precisar de apostila (ou legalização) e tradução juramentada, e a procuração do herdeiro pode ter de ser feita no consulado ou apostilada. Veja também se o caso admite a via extrajudicial em <a href="/ferramentas/inventario-em-cartorio/">meu inventário pode ser feito em cartório?</a> e organize os papéis com o <a href="/ferramentas/checklist-documentos-inventario/">checklist de documentos</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { estimarCustos } from '@/lib/calc/custos-inventario.js';
+  import { itcmdSP } from '@/lib/calc/itcmd-sp.js';
+  import { num } from '@/lib/calc/comex.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const R = (n: number) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const g = (n: string) => f.elements.namedItem(n) as HTMLInputElement;
+  const v = (n: string) => (g(n).value.trim() === '' ? undefined : num(g(n).value));
+  const q = (n: string) => (g(n).value.trim() === '' ? undefined : Number(g(n).value.trim()));
+  const modo = () => (g('modoItcmd') as unknown as HTMLSelectElement).value;
+  const sync = () => {
+    f.querySelectorAll<HTMLElement>('[data-modo]').forEach((el) => (el.hidden = el.dataset.modo !== modo()));
+    f.querySelectorAll<HTMLElement>('[data-ext]').forEach((el) => (el.hidden = !g('exterior').checked));
+  };
+  g('modoItcmd').addEventListener('change', sync); g('exterior').addEventListener('change', sync); sync();
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const er = document.getElementById('erros')!, res = document.getElementById('res')!;
+    const falha = (xs: string[]) => { er.innerHTML = '<strong>Confira os dados:</strong><ul>' + xs.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>'; er.hidden = false; res.hidden = true; };
+    const itens: any[] = [];
+    let notaItcmd = '';
+    if (modo() === 'calcular') {
+      const base = v('baseItcmd');
+      if (base !== undefined) {
+        const r = itcmdSP({ tipo: 'causa-mortis', data: g('obito').value, outrosBens: base, pedido: g('pedido').value || undefined });
+        if (!r.ok) return falha(r.erros);
+        itens.push({ grupo: 'ITCMD', item: 'ITCMD (4%)', valor: r.imposto });
+        if (r.multa) itens.push({ grupo: 'ITCMD', item: `Multa por atraso (${r.multaPercentual}%)`, valor: r.multa });
+        notaItcmd = ` ITCMD: ${R(base)} × 4%${r.multa ? ' + multa de ' + r.multaPercentual + '%' : ''}, sem isenções e sem juros.`;
+      }
+    } else itens.push({ grupo: 'ITCMD', item: 'ITCMD (informado)', valor: v('itcmd') });
+    itens.push({ grupo: 'Cartório e registro', item: 'Escritura ou custas', valor: v('emolumentos') });
+    itens.push({ grupo: 'Cartório e registro', item: 'Registro e averbações', valor: v('registro') });
+    itens.push({ grupo: 'Documentos', item: 'Certidões', quantidade: q('certQtd'), unitario: v('certUnit') });
+    itens.push({ grupo: 'Documentos', item: 'Avaliação e outras despesas', valor: v('outros') });
+    if (g('exterior').checked) {
+      itens.push({ grupo: 'Herdeiro no exterior', item: 'Tradução juramentada', quantidade: q('tradPag'), unitario: v('tradUnit') });
+      itens.push({ grupo: 'Herdeiro no exterior', item: 'Apostilas', quantidade: q('apoQtd'), unitario: v('apoUnit') });
+      itens.push({ grupo: 'Herdeiro no exterior', item: 'Procuração, consulado e envio', valor: v('extOutros') });
+    }
+    const r = estimarCustos(itens);
+    if (!r.ok) return falha(r.erros);
+    er.hidden = true;
+    document.getElementById('total')!.textContent = R(r.total);
+    document.getElementById('resumo')!.textContent = `${r.linhas.length} item(ns) somado(s). Honorários advocatícios não estão incluídos.` + notaItcmd;
+    document.getElementById('linhas')!.innerHTML = r.linhas.map((l: any) => `<tr><td>${esc(l.item)}${l.quantidade ? ` (${l.quantidade} × ${R(l.unitario)})` : ''}</td><td class="n">${R(l.valor)}</td></tr>`).join('') + `<tr><td><strong>Total</strong></td><td class="n"><strong>${R(r.total)}</strong></td></tr>`;
+    document.getElementById('grupos')!.innerHTML = r.porGrupo.map((x: any) => `<tr><td>${esc(x.grupo)}</td><td class="n">${R(x.valor)}</td><td class="n">${x.pct.toLocaleString('pt-BR')}%</td></tr>`).join('');
+    res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+<style>
+  .calc-form label[hidden] { display: none; }
+</style>

@@ -1,0 +1,140 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { UFESP, LIMITES } from '@/lib/calc/itcmd-sp.js';
+const LEI = 'https://legislacao.fazenda.sp.gov.br/Paginas/lei10705.aspx';
+const R = (n: number) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const u26 = UFESP[2026].valor;
+---
+
+<ToolLayout
+  slug="calculadora-de-itcmd-sp"
+  title="Calculadora de ITCMD SP: herança e doação pela Lei 10.705/2000 (4%)"
+  description="Estime o ITCMD de São Paulo na herança e na doação: alíquota de 4%, isenções em UFESP (valor de 2026), multa por atraso no inventário e o aviso sobre a progressividade da EC 132/2023."
+  h1="Calculadora de ITCMD de São Paulo"
+  lead="Informe os bens transmitidos (sem a meação do cônjuge) ou o valor da doação. A calculadora aplica a alíquota da lei paulista, confere as isenções medidas em UFESP e, na herança, a multa por atraso na abertura do inventário."
+  crumb="ITCMD SP"
+  categoria="Calculadora · inventário e sucessões"
+  atualizado="2026-11-28"
+  area="inventario"
+  premissas={[
+    'Alíquota de 4% sobre a base de cálculo (Lei 10.705/2000, art. 16, na redação da Lei 10.992/2001), conferida no texto consolidado publicado pela Sefaz-SP e pela Alesp em 28/11/2026.',
+    'Base de cálculo: valor de mercado do bem na data do óbito ou da doação (art. 9º, § 1º). Para imóvel, a base não pode ser menor que o valor do IPTU (urbano) ou o declarado no ITR (rural) (art. 13).',
+    `Isenções do art. 6º medidas em UFESP: imóvel de residência até ${LIMITES.residencia.toLocaleString('pt-BR')} (se a família mora nele e não tem outro imóvel), imóvel único até ${LIMITES.imovelUnico.toLocaleString('pt-BR')}, móveis que guarnecem esses imóveis até ${LIMITES.moveisGuarnecem.toLocaleString('pt-BR')}, depósitos e aplicações até ${LIMITES.depositos.toLocaleString('pt-BR')}, FGTS, PIS-PASEP e verbas não recebidas em vida; na doação, até ${LIMITES.doacao.toLocaleString('pt-BR')} UFESPs. Se o valor passa do limite, a ferramenta tributa o valor inteiro, como diz a redação da lei.`,
+    `UFESP do ano da data informada, pela tabela oficial da Sefaz-SP (2026: ${R(u26)}, Comunicado DICAR-88/25). Para anos fora da tabela, informe o valor.`,
+    'Multa por atraso (art. 21, I): 10% do imposto se o inventário for requerido depois de 60 dias do óbito e 20% depois de 180 dias.',
+    'Doação: soma as doações do mesmo doador ao mesmo donatário no mesmo ano civil e desconta o imposto já recolhido (art. 9º, § 3º).',
+  ]}
+  fontes={[
+    { label: 'Lei SP 10.705/2000, texto consolidado (Sefaz-SP, legislação), arts. 6º, 9º, 13, 16, 17 e 21', href: LEI },
+    { label: 'Lei SP 10.705/2000 no repositório da Assembleia Legislativa (Alesp)', href: 'https://www.al.sp.gov.br/repositorio/legislacao/lei/2000/lei-10705-28.12.2000.html' },
+    { label: 'Sefaz-SP, portal do ITCMD — declaração e cálculo', href: 'https://portal.fazenda.sp.gov.br/servicos/itcmd/Paginas/declaracao-e-calculo.aspx' },
+    { label: 'Sefaz-SP, Valores da UFESP e Comunicado DICAR-88/25 (UFESP de 2026: R$ 38,42)', href: 'https://legislacao.fazenda.sp.gov.br/Paginas/ValoresDaUFESP.aspx' },
+    { label: 'Emenda Constitucional 132/2023 (Planalto) — art. 155, § 1º, VI, da Constituição', href: 'https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm' },
+  ]}
+  limitacoes={[
+    'Não calcula juros de mora (art. 20) nem o desconto que o Poder Executivo pode conceder para pagamento em 90 dias (art. 17, § 2º).',
+    'Não trata usufruto, nua-propriedade e domínio útil (art. 9º, § 2º), bens no exterior, doador ou falecido com domicílio fora de SP, VGBL e PGBL, nem imunidades e isenções de entidades.',
+    'A isenção do imóvel único (art. 6º, I, "b") foi aplicada só quando o imóvel é o único bem tributável da herança, leitura conservadora do texto "desde que seja o único transmitido".',
+    'O cálculo oficial é feito na declaração do ITCMD no sistema da Sefaz-SP. Use esta estimativa para planejar e confira o valor na declaração.',
+  ]}
+>
+  <aside class="aviso-ec" role="note">
+    <h2>Progressividade do ITCMD (EC 132/2023)</h2>
+    <p>A Emenda Constitucional 132/2023 passou a exigir que o ITCMD seja progressivo em razão do valor do quinhão, do legado ou da doação (Constituição, art. 155, § 1º, VI). <strong>Na consulta de 28/11/2026, o texto consolidado da Lei 10.705/2000 publicado pela Sefaz-SP e pela Alesp mantinha a alíquota única de 4% (art. 16), e o portal do ITCMD da Sefaz-SP informava que a alíquota de 4% vale para todos os casos.</strong> Nessas fontes oficiais não encontramos lei paulista com alíquotas progressivas. Como o imposto segue a lei vigente na data do óbito ou da doação, confira essa lei antes de pagar.</p>
+  </aside>
+
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Tipo de transmissão</legend>
+      <label class="chk"><input type="radio" name="tipo" value="causa-mortis" checked /> Herança (causa mortis)</label>
+      <label class="chk"><input type="radio" name="tipo" value="doacao" /> Doação</label>
+      <label><span data-rot-data>Data do óbito</span> <input type="date" name="data" required /></label>
+      <label>UFESP (R$) <small>em branco: valor oficial do ano da data (2022 a 2026)</small><input type="text" inputmode="decimal" name="ufesp" placeholder={`2026: ${String(u26).replace('.', ',')}`} /></label>
+    </fieldset>
+
+    <fieldset data-grupo="causa-mortis">
+      <legend>Bens da herança (parte transmitida, sem a meação)</legend>
+      <label>Imóvel de residência da família (R$) <input type="text" inputmode="decimal" name="residencia" placeholder="ex.: 180.000,00" /></label>
+      <label class="chk"><input type="checkbox" name="residenciaCondicoes" /> Os familiares que recebem moram nesse imóvel e não têm outro imóvel</label>
+      <label>Outros imóveis (R$, soma) <input type="text" inputmode="decimal" name="outrosImoveis" /></label>
+      <label>Quantos outros imóveis <input type="text" inputmode="numeric" name="qtdOutrosImoveis" placeholder="0" /></label>
+      <label>Móveis que guarnecem a casa (R$) <input type="text" inputmode="decimal" name="moveis" /></label>
+      <label>Depósitos e aplicações financeiras (R$) <input type="text" inputmode="decimal" name="depositos" /></label>
+      <label>FGTS, PIS-PASEP e verbas não recebidas em vida (R$) <input type="text" inputmode="decimal" name="fgts" /></label>
+      <label>Demais bens e direitos (R$) <small>veículos, quotas, ações, créditos</small><input type="text" inputmode="decimal" name="outrosBens" /></label>
+      <label>Data do pedido do inventário <small>opcional, para a multa por atraso</small><input type="date" name="pedido" /></label>
+    </fieldset>
+
+    <fieldset data-grupo="doacao" hidden>
+      <legend>Doação</legend>
+      <label>Valor da doação (R$) <input type="text" inputmode="decimal" name="valorDoacao" /></label>
+      <label>Doações anteriores no mesmo ano, do mesmo doador ao mesmo donatário (R$) <input type="text" inputmode="decimal" name="doacoesAnteriores" /></label>
+      <label>ITCMD já recolhido sobre essas doações (R$) <input type="text" inputmode="decimal" name="impostoAnterior" /></label>
+    </fieldset>
+    <button class="btn btn--primary btn--lg" type="submit">Calcular</button>
+  </form>
+
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Estimativa</p>
+    <h2>ITCMD estimado</h2>
+    <p class="big" id="total"></p>
+    <p id="resumo"></p>
+    <div style="overflow-x:auto">
+      <table class="calc-table">
+        <thead><tr><th>Bem</th><th class="n">Valor</th><th>Situação</th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+    </div>
+    <ul id="avisos" class="res-avisos"></ul>
+  </div>
+
+  <section class="calc-explica" slot="explica">
+    <h2>Como usar o resultado</h2>
+    <p>O ITCMD é declarado e pago por quem recebe os bens. Na herança, a base é a parte de cada herdeiro somada; a meação do cônjuge ou companheiro não é herança e fica fora. Para separar meação e quinhões, use o <a href="/ferramentas/simulador-de-partilha/">simulador de partilha</a>.</p>
+    <p>Previdência privada (VGBL e PGBL) tem tratamento próprio: veja <a href="/blog/vgbl-pgbl-inventario-itcmd-sao-paulo/">VGBL e PGBL no inventário e o ITCMD em São Paulo</a>. Sobre prazos, multa e avaliação dos bens, veja <a href="/blog/itcmd-sp-inventario-como-calcular/">como calcular o ITCMD no inventário em SP</a>.</p>
+    <p>Para somar o imposto aos demais custos (cartório, certidões, tradução e apostila de documentos de herdeiro no exterior), use o <a href="/ferramentas/estimador-de-custos-de-inventario/">estimador de custos do inventário</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { itcmdSP } from '@/lib/calc/itcmd-sp.js';
+  import { num } from '@/lib/calc/comex.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const R = (n: number) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const g = (n: string) => f.elements.namedItem(n) as HTMLInputElement;
+  const opt = (n: string) => (g(n).value.trim() === '' ? undefined : num(g(n).value));
+  const tipo = () => (f.querySelector('input[name=tipo]:checked') as HTMLInputElement).value;
+  const troca = () => {
+    const t = tipo();
+    f.querySelectorAll<HTMLElement>('[data-grupo]').forEach((el) => (el.hidden = el.dataset.grupo !== t));
+    document.querySelector('[data-rot-data]')!.textContent = t === 'doacao' ? 'Data da doação' : 'Data do óbito';
+  };
+  f.querySelectorAll('input[name=tipo]').forEach((i) => i.addEventListener('change', troca));
+  troca();
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = tipo();
+    const q = opt('qtdOutrosImoveis');
+    const r = itcmdSP(t === 'doacao'
+      ? { tipo: t, data: g('data').value, ufesp: opt('ufesp'), valorDoacao: opt('valorDoacao'), doacoesAnteriores: opt('doacoesAnteriores'), impostoAnterior: opt('impostoAnterior') }
+      : { tipo: t, data: g('data').value, ufesp: opt('ufesp'), residencia: opt('residencia'), residenciaCondicoes: g('residenciaCondicoes').checked, outrosImoveis: opt('outrosImoveis'), qtdOutrosImoveis: q === undefined ? (opt('outrosImoveis') ? 1 : 0) : q, moveis: opt('moveis'), depositos: opt('depositos'), fgts: opt('fgts'), outrosBens: opt('outrosBens'), pedido: g('pedido').value || undefined });
+    const er = document.getElementById('erros')!, res = document.getElementById('res')!;
+    if (!r.ok) { er.innerHTML = '<strong>Confira os dados:</strong><ul>' + r.erros.map((x: string) => `<li>${esc(x)}</li>`).join('') + '</ul>'; er.hidden = false; res.hidden = true; return; }
+    er.hidden = true;
+    document.getElementById('total')!.textContent = R(r.total);
+    document.getElementById('resumo')!.textContent = `Base tributável ${R(r.base)} × ${r.aliquota}% = ${R(r.impostoBruto)}` + (r.deducao ? `, menos ${R(r.deducao)} já recolhido` : '') + (r.multa ? `, mais multa de ${r.multaPercentual}% (${R(r.multa)})` : '') + `. UFESP usada: ${R(r.ufesp)}.`;
+    document.getElementById('linhas')!.innerHTML = r.linhas.map((l: any) => `<tr><td>${esc(l.item)}</td><td class="n">${R(l.valor)}</td><td>${l.isento ? 'Isento' + (l.regra ? ' (' + l.regra + ')' : '') : 'Tributado'}</td></tr>`).join('');
+    document.getElementById('avisos')!.innerHTML = r.avisos.map((a: string) => `<li>${esc(a)}</li>`).join('');
+    res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+<style>
+  .aviso-ec { margin-top: var(--space-6); max-width: 52rem; border-left: 3px solid var(--color-accent); background: var(--surface-cream); padding: var(--space-4) var(--space-5); }
+  .aviso-ec h2 { font-size: var(--text-lg); color: var(--color-ink); }
+  .aviso-ec p { margin-top: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+  fieldset[hidden] { display: none !important; }
+  .res-avisos { margin-top: var(--space-4); padding-left: 1.2rem; list-style: disc; font-size: var(--text-sm); display: grid; gap: var(--space-2); }
+</style>

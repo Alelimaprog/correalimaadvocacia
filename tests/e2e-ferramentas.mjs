@@ -184,7 +184,74 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
   await p.emulateMedia({ media: 'print' });
   ok(`${nome} checklists esconde botões na impressão`, !(await p.isVisible('[data-imprimir=avaria]')) && (await p.isVisible('#avaria .ck')));
   await p.emulateMedia({ media: 'screen' });
-  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', '']) {
+  // ITCMD SP (FER-008).
+  await p.goto(B + '/ferramentas/calculadora-de-itcmd-sp/');
+  ok(`${nome} ITCMD mostra aviso da EC 132 e a situação em SP`, (await p.textContent('.aviso-ec')).includes('Emenda Constitucional 132') && (await p.textContent('.aviso-ec')).includes('4%'));
+  await p.fill('[name=data]', '2026-01-01'); await p.fill('[name=outrosImoveis]', '800.000,00'); await p.fill('[name=qtdOutrosImoveis]', '1'); await p.fill('[name=outrosBens]', '200.000,00'); await p.fill('[name=pedido]', '2026-07-01');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} ITCMD 4% de 1.000.000 + multa 20% = 48.000,00`, (await p.textContent('#total')).includes('48.000,00') && (await p.textContent('#resumo')).includes('38,42'), await p.textContent('#total'));
+  await p.fill('[name=residencia]', '190.000,00'); await p.$eval('[name=residenciaCondicoes]', (i) => { i.checked = true; });
+  await p.fill('[name=outrosImoveis]', ''); await p.fill('[name=qtdOutrosImoveis]', ''); await p.fill('[name=outrosBens]', ''); await p.fill('[name=pedido]', '');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} ITCMD residência até 5.000 UFESPs isenta`, (await p.textContent('#total')) === 'R$ 0,00' && (await p.textContent('#linhas')).includes('Isento'), await p.textContent('#linhas'));
+  await p.$eval('input[name=tipo][value=doacao]', (i) => { i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); });
+  ok(`${nome} ITCMD troca para doação`, (await p.isVisible('[name=valorDoacao]')) && !(await p.isVisible('[name=residencia]')));
+  await p.fill('[name=valorDoacao]', '110.000,00'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} ITCMD doação 110.000 = 4.400,00`, (await p.textContent('#total')).includes('4.400,00'), await p.textContent('#total'));
+  await p.fill('[name=data]', '2019-05-01'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} ITCMD ano sem UFESP pede o valor`, (await p.isVisible('#erros')) && (await p.textContent('#erros')).includes('UFESP'));
+  ok(`${nome} ITCMD linka VGBL/PGBL e partilha`, (await p.$$('a[href="/blog/vgbl-pgbl-inventario-itcmd-sao-paulo/"]')).length > 0 && (await p.$$('a[href="/ferramentas/simulador-de-partilha/"]')).length > 0);
+
+  // Custos do inventário (FER-022).
+  await p.goto(B + '/ferramentas/estimador-de-custos-de-inventario/');
+  ok(`${nome} custos diz que não informa honorários`, (await p.textContent('.lead')).includes('não informa honorários'));
+  await p.fill('[name=baseItcmd]', '800.000,00'); await p.fill('[name=obito]', '2026-06-01'); await p.fill('[name=emolumentos]', '8.000,00'); await p.fill('[name=certQtd]', '10'); await p.fill('[name=certUnit]', '50');
+  ok(`${nome} custos esconde campos do exterior`, !(await p.isVisible('[name=tradPag]')));
+  await p.$eval('[name=exterior]', (i) => i.click());
+  await p.fill('[name=apoQtd]', '3'); await p.fill('[name=apoUnit]', '500'); await p.fill('[name=tradPag]', '10'); await p.fill('[name=tradUnit]', '100');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} custos 32.000 + 8.000 + 500 + 1.000 + 1.500 = 43.000,00`, (await p.textContent('#total')).includes('43.000,00') && (await p.$$('#grupos tr')).length === 4, await p.textContent('#total'));
+  await p.fill('[name=certQtd]', '1,5'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} custos recusa quantidade fracionada`, await p.isVisible('#erros'));
+
+  // Rescisão, visão do empregador (FER-014).
+  await p.goto(B + '/ferramentas/calculadora-de-verbas-rescisorias-empregador/');
+  await p.selectOption('[name=modalidade]', 'sem-justa-causa'); await p.fill('[name=admissao]', '2023-01-02'); await p.fill('[name=desligamento]', '2026-06-15'); await p.fill('[name=salario]', '3.000,00'); await p.fill('[name=saldoFgts]', '10.000,00');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  const rl = await p.textContent('#linhas');
+  ok(`${nome} rescisão: aviso 39 dias 3.900, multa 40% 4.104,00`, rl.includes('3.900,00') && rl.includes('4.104,00') && (await p.textContent('#resumo')).includes('24/07/2026'), rl.slice(0, 300));
+  ok(`${nome} rescisão avisa que não calcula INSS/IRRF`, (await p.textContent('#resumo')).includes('Sem INSS e IRRF'));
+  await p.selectOption('[name=modalidade]', 'acordo'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} rescisão acordo: aviso 1.950 e multa 20%`, (await p.textContent('#linhas')).includes('1.950,00') && (await p.textContent('#linhas')).includes('20%'));
+  await p.selectOption('[name=modalidade]', 'pedido');
+  ok(`${nome} rescisão pedido mostra desconto do aviso e esconde o tipo de aviso`, (await p.isVisible('[name=descontarAviso]')) && !(await p.isVisible('[name=aviso]')));
+  await p.$eval('[name=descontarAviso]', (i) => { i.checked = true; }); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} rescisão pedido desconta 30 dias e sem multa`, (await p.textContent('#linhas')).includes('− R$ 3.000,00') && !(await p.textContent('#linhas')).includes('Multa do FGTS'));
+  await p.selectOption('[name=modalidade]', 'justa-causa'); await p.fill('[name=feriasVencidas]', '1'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} rescisão justa causa sem 13º proporcional`, !(await p.textContent('#linhas')).includes('13º') && (await p.textContent('#linhas')).includes('Férias vencidas'));
+  await p.fill('[name=desligamento]', '2022-01-01'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} rescisão datas invertidas gera erro`, await p.isVisible('#erros'));
+
+  // Consulta NCM (FER-015): primeiro o arquivo publicado (estado "não carregado" ou tabela), depois uma amostra simulada.
+  await p.goto(B + '/ferramentas/consulta-ncm/');
+  await p.waitForFunction(() => !!document.querySelector('#meta')?.dataset.estado, null, { timeout: 5000 }).catch(() => {});
+  const est = await p.$eval('#meta', (m) => m.dataset.estado);
+  ok(`${nome} NCM trata o arquivo publicado (${est})`, est === 'vazio' ? (await p.textContent('#meta')).includes('ainda não foi carregada') : est === 'pronto', await p.textContent('#meta'));
+  if (est === 'vazio') { await p.fill('[name=q]', 'cavalo'); await p.$eval('form#f', (f) => f.requestSubmit()); ok(`${nome} NCM sem tabela avisa na busca`, (await p.isVisible('#erros')) && !(await p.isVisible('#res'))); }
+  await p.route('**/dados/ncm.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ estado: 'carregado', fonte: 'x', url: 'x', vigencia: 'Vigente em 28/11/2026', ato: 'Resolução Gecex nº 926/2026', baixadoEm: '2026-11-28', total: 6, itens: [['01', 'Animais vivos.'], ['01.01', 'Cavalos, asininos e muares, vivos.'], ['0101.2', '- Cavalos:'], ['0101.21.00', '-- Reprodutores de raça pura'], ['0101.29.00', '-- Outros'], ['0102.21.10', '<img src=x onerror=alert(1)> Prenhes']] }) }));
+  await p.goto(B + '/ferramentas/consulta-ncm/');
+  await p.waitForFunction(() => document.querySelector('#meta')?.dataset.estado === 'pronto', null, { timeout: 5000 }).catch(() => {});
+  ok(`${nome} NCM mostra data e ato da tabela`, (await p.textContent('#meta')).includes('Vigente em 28/11/2026') && (await p.textContent('#meta')).includes('926/2026'));
+  await p.fill('[name=q]', 'cavalos RACA'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} NCM busca por texto sem acento acha 0101.21.00 com hierarquia`, (await p.$$eval('#lista li', (ls) => ls.map((l) => l.dataset.ncm).join())) === '0101.21.00' && (await p.textContent('#lista')).includes('Animais vivos'));
+  await p.fill('[name=q]', '0101'); await p.$eval('[name=itens]', (i) => { i.checked = true; }); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} NCM busca por código, só 8 dígitos`, (await p.$$('#lista li')).length === 2);
+  await p.fill('[name=q]', '0102'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} NCM não injeta HTML da tabela`, (await p.$$('#lista img')).length === 0 && (await p.textContent('#lista')).includes('<img'));
+  ok(`${nome} NCM avisa sobre RGI e consulta formal`, (await p.textContent('.calc-info')).includes('Regras Gerais de Interpretação') && (await p.textContent('.calc-info')).includes('consulta formal'));
+  await p.unroute('**/dados/ncm.json');
+
+  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', '']) {
     await p.goto(B + '/ferramentas/' + (u ? u + '/' : ''));
     const w = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(`${nome} sem rolagem horizontal ${u || 'índice'}`, w <= 1, String(w));

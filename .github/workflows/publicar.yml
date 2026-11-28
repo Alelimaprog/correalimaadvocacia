@@ -49,6 +49,10 @@ jobs:
         run: node scripts/atualizar-comexstat.mjs
         timeout-minutes: 15
         continue-on-error: true
+      - name: Atualizar tabela NCM vigente (Portal Único Siscomex, Classif)
+        run: node scripts/atualizar-ncm.mjs
+        timeout-minutes: 5
+        continue-on-error: true
       - run: npm run build
       - name: Validar dados estruturados (JSON-LD) do build
         run: node scripts/validar-jsonld.mjs dist

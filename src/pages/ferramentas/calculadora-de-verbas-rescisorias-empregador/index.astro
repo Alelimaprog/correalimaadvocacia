@@ -1,0 +1,118 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { MODALIDADES } from '@/lib/calc/rescisao-empregador.js';
+const CLT = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm';
+---
+
+<ToolLayout
+  slug="calculadora-de-verbas-rescisorias-empregador"
+  title="Custo da rescisão para o empregador: verbas rescisórias e multa do FGTS (CLT)"
+  description="Estime quanto a empresa paga na rescisão: saldo de salário, aviso prévio proporcional, 13º, férias com 1/3 e multa do FGTS na dispensa sem justa causa, pedido de demissão, justa causa e acordo (art. 484-A)."
+  h1="Calculadora do custo da rescisão para o empregador"
+  lead="Para a empresa que vai desligar um empregado e precisa provisionar o pagamento. Informe as datas, a remuneração e a modalidade de saída e veja as verbas, o depósito de FGTS do mês e a multa rescisória, com a base legal de cada linha."
+  crumb="Custo da rescisão (empregador)"
+  categoria="Calculadora · empresas e trabalhista"
+  atualizado="2026-11-28"
+  area="empresarial"
+  premissas={[
+    'Saldo de salário: remuneração ÷ 30 × dias trabalhados no mês do desligamento.',
+    'Aviso prévio de 30 dias mais 3 dias por ano completo de serviço, até 90 dias (Lei 12.506/2011). Indenizado, integra o tempo de serviço (CLT, art. 487, § 1º): a ferramenta projeta a data de saída para contar 13º e férias. No acordo, o aviso indenizado é pago pela metade (art. 484-A, I, "a").',
+    'Pedido de demissão: se o empregado não cumprir o aviso, o empregador pode descontar o salário do prazo (art. 487, § 2º); a ferramenta usa 30 dias.',
+    '13º proporcional: 1/12 por mês do ano, contando como mês inteiro a fração de 15 dias ou mais (Lei 4.090/1962, art. 1º, §§ 1º e 2º, e art. 3º), em qualquer extinção do contrato, salvo justa causa (Decreto 10.854/2021, art. 82).',
+    'Férias vencidas com 1/3 em qualquer modalidade, em dobro se o prazo de concessão passou (CLT, arts. 137 e 146; Constituição, art. 7º, XVII). Proporcionais: 1/12 por mês ou fração superior a 14 dias, salvo justa causa (art. 146, parágrafo único); antes de 12 meses, a CLT só as prevê na dispensa sem justa causa (art. 147).',
+    'FGTS: depósito de 8% sobre o saldo de salário e o 13º do mês da rescisão (Lei 8.036/1990, arts. 15 e 18) e multa de 40% na dispensa sem justa causa (art. 18, § 1º) ou de 20% no acordo (CLT, art. 484-A, I, "b"), sobre todos os depósitos do contrato.',
+    'Pagamento das verbas e entrega dos documentos em até 10 dias do término do contrato (CLT, art. 477, § 6º); o atraso gera multa a favor do empregado no valor de um salário (art. 477, § 8º).',
+  ]}
+  fontes={[
+    { label: 'CLT, arts. 130, 137, 146, 147, 477, 484-A e 487 (Planalto)', href: CLT },
+    { label: 'Lei 12.506/2011 — aviso prévio proporcional (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm' },
+    { label: 'Lei 4.090/1962 — gratificação de Natal (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/l4090.htm' },
+    { label: 'Decreto 10.854/2021, art. 82 — 13º na extinção do contrato (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/decreto/d10854.htm' },
+    { label: 'Lei 8.036/1990 (FGTS), arts. 15 e 18 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm' },
+  ]}
+  limitacoes={[
+    'Não calcula INSS, IRRF, contribuições patronais nem outros encargos sobre a folha.',
+    'Usa só a remuneração mensal informada: médias de horas extras, comissões e adicionais (que integram o aviso, art. 487, § 5º) devem ser somadas a ela por você.',
+    'Não reduz as férias por faltas (CLT, art. 130), não trata contrato por prazo determinado, estabilidades, rescisão indireta, culpa recíproca, convenção coletiva nem empregado doméstico.',
+    'Pontos em que a jurisprudência trabalhista vai além da letra da lei (FGTS sobre o aviso indenizado e férias proporcionais no pedido de demissão antes de 12 meses) ficam como opções, desligadas por padrão.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Contrato</legend>
+      <label>Modalidade de desligamento <select name="modalidade">{Object.entries(MODALIDADES).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+      <label>Data de admissão <input type="date" name="admissao" required /></label>
+      <label>Último dia trabalhado <input type="date" name="desligamento" required /></label>
+      <label>Remuneração mensal (R$) <input type="text" inputmode="decimal" name="salario" required placeholder="ex.: 4.500,00" /></label>
+      <label data-so="sem-justa-causa acordo">Aviso prévio <select name="aviso"><option value="indenizado">Indenizado</option><option value="trabalhado">Trabalhado</option></select></label>
+      <label class="chk" data-so="pedido" hidden><input type="checkbox" name="descontarAviso" /> O empregado não cumpriu o aviso (descontar 30 dias)</label>
+    </fieldset>
+    <fieldset>
+      <legend>Férias, 13º e FGTS</legend>
+      <label>Períodos de férias vencidas não gozadas <input type="text" inputmode="numeric" name="feriasVencidas" placeholder="0" /></label>
+      <label>Desses, com prazo de concessão esgotado <small>pagos em dobro</small><input type="text" inputmode="numeric" name="feriasEmDobro" placeholder="0" /></label>
+      <label>13º já adiantado no ano (R$) <input type="text" inputmode="decimal" name="adiantamento13" /></label>
+      <label>Depósitos de FGTS do contrato (R$) <small>extrato da conta vinculada, base da multa</small><input type="text" inputmode="decimal" name="saldoFgts" /></label>
+      <label class="chk"><input type="checkbox" name="fgtsSobreAviso" /> Incluir o aviso prévio indenizado na base do FGTS do mês (entendimento da jurisprudência trabalhista; a lei não trata disso expressamente)</label>
+      <label class="chk"><input type="checkbox" name="feriasPropPedidoMenos12" /> No pedido de demissão antes de 12 meses, pagar férias proporcionais (entendimento da jurisprudência; a CLT não prevê)</label>
+    </fieldset>
+    <button class="btn btn--primary btn--lg" type="submit">Calcular</button>
+  </form>
+
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Estimativa</p>
+    <h2>Custo estimado da rescisão</h2>
+    <p class="big" id="total"></p>
+    <p id="resumo"></p>
+    <div style="overflow-x:auto">
+      <table class="calc-table">
+        <thead><tr><th>Verba</th><th>Base legal</th><th class="n">Valor</th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+    </div>
+    <ul id="avisos" class="res-avisos"></ul>
+  </div>
+
+  <section class="calc-explica" slot="explica">
+    <h2>Para que serve esta estimativa</h2>
+    <p>A conta ajuda a empresa a provisionar o desligamento e a comparar modalidades antes de decidir. O valor final depende do cartão de ponto, das médias variáveis, da convenção coletiva e dos descontos legais, que entram na folha de pagamento.</p>
+    <p>Quem fecha acordo de desligamento ou recebe uma reclamação trabalhista costuma precisar rever o histórico do contrato. Veja <a href="/blog/passivo-trabalhista-como-identificar-prevenir-riscos/">passivo trabalhista: como identificar e prevenir riscos</a> e a área de <a href="/areas-de-atuacao/trabalhista-empresarial/">trabalhista empresarial</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { rescisaoEmpregador } from '@/lib/calc/rescisao-empregador.js';
+  import { num } from '@/lib/calc/comex.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const R = (n: number) => (n < 0 ? '− ' : '') + 'R$ ' + Math.abs(n).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const BR = (s: string) => s.split('-').reverse().join('/');
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const g = (n: string) => f.elements.namedItem(n) as HTMLInputElement;
+  const v = (n: string) => (g(n).value.trim() === '' ? undefined : num(g(n).value));
+  const i = (n: string) => (g(n).value.trim() === '' ? 0 : Number(g(n).value.trim()));
+  const sync = () => f.querySelectorAll<HTMLElement>('[data-so]').forEach((el) => (el.hidden = !el.dataset.so!.split(' ').includes(g('modalidade').value)));
+  g('modalidade').addEventListener('change', sync); sync();
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const r = rescisaoEmpregador({ modalidade: g('modalidade').value, admissao: g('admissao').value, desligamento: g('desligamento').value, salario: num(g('salario').value), aviso: g('aviso').value as any, descontarAviso: g('descontarAviso').checked, feriasVencidas: i('feriasVencidas'), feriasEmDobro: i('feriasEmDobro'), adiantamento13: v('adiantamento13'), saldoFgts: v('saldoFgts'), fgtsSobreAviso: g('fgtsSobreAviso').checked, feriasPropPedidoMenos12: g('feriasPropPedidoMenos12').checked });
+    const er = document.getElementById('erros')!, res = document.getElementById('res')!;
+    if (!r.ok) { er.innerHTML = '<strong>Confira os dados:</strong><ul>' + r.erros.map((x: string) => `<li>${esc(x)}</li>`).join('') + '</ul>'; er.hidden = false; res.hidden = true; return; }
+    er.hidden = true;
+    document.getElementById('total')!.textContent = R(r.total);
+    document.getElementById('resumo')!.textContent = `${r.anosCompletos} ano(s) completo(s) de serviço.` + (r.avisoTipo === 'indenizado' ? ` Aviso de ${r.diasAviso} dias; saída projetada para ${BR(r.dataProjetada)}.` : '') + ` Prazo para pagar: até ${BR(r.prazoPagamento)} (10 dias do término). Sem INSS e IRRF.`;
+    const extra = [['FGTS do mês (8%)', 'Lei 8.036/1990, arts. 15 e 18', r.fgtsMes]];
+    if (r.pctMulta) extra.push([`Multa do FGTS (${r.pctMulta}% de ${R(r.baseMulta)})`, r.pctMulta === 40 ? 'Lei 8.036/1990, art. 18, § 1º' : 'CLT, art. 484-A, I, "b"', r.multaFgts]);
+    document.getElementById('linhas')!.innerHTML = r.linhas.map((l: any) => `<tr><td>${esc(l.item)}</td><td>${esc(l.base)}</td><td class="n">${R(l.valor)}</td></tr>`).join('')
+      + `<tr><td><strong>Subtotal das verbas</strong></td><td></td><td class="n"><strong>${R(r.verbas)}</strong></td></tr>`
+      + extra.map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td class="n">${R(c as number)}</td></tr>`).join('')
+      + `<tr><td><strong>Custo total estimado</strong></td><td></td><td class="n"><strong>${R(r.total)}</strong></td></tr>`;
+    document.getElementById('avisos')!.innerHTML = r.avisos.map((a: string) => `<li>${esc(a)}</li>`).join('');
+    res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+<style>
+  .calc-form label[hidden] { display: none; }
+  .res-avisos { margin-top: var(--space-4); padding-left: 1.2rem; list-style: disc; font-size: var(--text-sm); display: grid; gap: var(--space-2); }
+</style>
