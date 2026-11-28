@@ -49,7 +49,7 @@ const schema = [
     ...(carregado && d.periodo ? { temporalCoverage: `${d.periodo.inicio}/${d.periodo.fim}`, dateModified: d.atualizadoEm } : {}),
     spatialCoverage: { '@type': 'Place', name: 'Brasil' },
     isBasedOn: fichaComex.fonteHref,
-    creator: { '@type': 'GovernmentOrganization', name: 'Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC) — Secretaria de Comércio Exterior', url: 'https://www.gov.br/mdic/' },
+    creator: { '@type': 'Organization', name: 'Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC) — Secretaria de Comércio Exterior', url: 'https://www.gov.br/mdic/' },
     publisher: { '@type': 'LegalService', name: site.name },
     variableMeasured: ['Valor FOB das exportações (US$)', 'Valor FOB das importações (US$)'],
   },

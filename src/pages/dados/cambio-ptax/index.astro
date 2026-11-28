@@ -39,7 +39,7 @@ const schema = [
     license: 'https://opendatacommons.org/licenses/odbl/',
     ...(carregado && d.periodo ? { temporalCoverage: `${d.periodo.inicio}/${d.periodo.fim}`, dateModified: d.atualizadoEm } : {}),
     isBasedOn: ficha.fonteHref,
-    creator: { '@type': 'GovernmentOrganization', name: 'Banco Central do Brasil', url: 'https://www.bcb.gov.br/' },
+    creator: { '@type': 'Organization', name: 'Banco Central do Brasil', url: 'https://www.bcb.gov.br/' },
     publisher: { '@type': 'LegalService', name: site.name },
     variableMeasured: ['PTAX de venda do dólar americano (R$/US$)', 'PTAX de venda do euro (R$/€)'],
   },

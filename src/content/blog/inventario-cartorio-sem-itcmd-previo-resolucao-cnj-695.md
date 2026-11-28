@@ -20,7 +20,7 @@ Até agosto de 2026, a escritura de inventário em cartório só podia ser lavra
 
 ## O que a Resolução CNJ 695/2026 mudou
 
-A resolução, publicada em 26 de agosto de 2026, alterou o art. 15 da Resolução CNJ 35/2007, que regula o inventário em cartório. Pelo novo texto:
+A resolução, de 26 de agosto de 2026 e publicada no DJe do CNJ em 28 de agosto de 2026, alterou o art. 15 da Resolução CNJ 35/2007, que regula o inventário em cartório. Pelo novo texto:
 
 - a escritura de inventário e partilha **não depende** da prova de que o ITCMD foi pago antes;
 - a escritura deve registrar a declaração dos herdeiros, orientados pelos advogados, de que conhecem a obrigação tributária e a forma de apuração e pagamento do imposto pela lei do estado, inclusive isenções;
