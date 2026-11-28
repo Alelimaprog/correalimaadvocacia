@@ -107,4 +107,9 @@ Depende do motivo da apreensão. Quando já há auto de infração com proposta 
 
 Se a carga está parada e a empresa avalia ir ao Judiciário, a análise deve começar pelos documentos e pela data da ciência do ato. Veja como funciona a atuação em [liberação de mercadoria retida](/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/) ou [envie o seu caso](/contato/?area=aduaneiro).
 
+## Fontes
+
+- [Lei nº 12.016/2009](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm), arts. 7º e 23
+- Instrução Normativa RFB nº 1.986/2020
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

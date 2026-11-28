@@ -118,4 +118,14 @@ O despacho fica parado e a carga pode ser considerada abandonada, com risco de p
 
 Termo de retenção, início de procedimento especial, exigência de valor relevante, carga parada sem andamento ou custos de terminal subindo são sinais de que a análise jurídica deve começar logo. Veja como funciona a atuação em [retenção de mercadorias](/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/) e no [advogado aduaneiro](/areas-de-atuacao/direito-aduaneiro-tributario/), ou [envie o seu caso](/contato/?area=aduaneiro).
 
+## Fontes
+
+- Instrução Normativa RFB nº 1.986/2020, arts. 11 e 12
+- [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm), arts. 23 e 27-A e seguintes
+- [Lei nº 14.651/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14651.htm)
+- [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm), com a redação da LC nº 227/2026
+- [Lei Complementar nº 227/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm)
+- [Constituição Federal](https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm), art. 109, § 2º
+- [Lei nº 12.016/2009](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm), art. 23
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

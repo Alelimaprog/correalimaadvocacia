@@ -126,4 +126,10 @@ Não. O procedimento pode terminar sem infração, com a liberação da carga. M
 
 Exigência de diferença de tributo relevante, termo de retenção no canal cinza, intimação para comprovar capacidade financeira ou carga parada sem exigência formal são sinais de que a análise jurídica deve começar já. Veja como funciona a atuação em [retenção de mercadorias](/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/) e na [defesa administrativa aduaneira](/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/), ou [envie o seu caso](/contato/?area=aduaneiro).
 
+## Fontes
+
+- [Instrução Normativa SRF nº 680/2006](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=15618), art. 21
+- Instrução Normativa RFB nº 1.986/2020, arts. 11 e 12
+- [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm), art. 23, II, "b"
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

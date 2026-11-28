@@ -111,4 +111,14 @@ No rito do DL 1.455/1976, alterado pela Lei 14.651/2023, a impugnação deve ser
 
 Intimação para comprovar a origem dos recursos, operação no canal cinza ou auto de infração por interposição fraudulenta são situações que pedem análise imediata, porque os prazos são curtos e a prova precisa ser organizada. Veja a página de [pena de perdimento](/areas-de-atuacao/direito-aduaneiro-tributario/pena-de-perdimento/) ou [envie o seu caso](/contato/?area=aduaneiro). Para mercadoria ainda parada no despacho, veja também [retenção de mercadorias](/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/).
 
+## Fontes
+
+- [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm), arts. 23, V e §§ 1º a 3º, 27, 27-A, 27-C e 27-D
+- [Lei nº 10.637/2002](https://www.planalto.gov.br/ccivil_03/leis/2002/l10637.htm), art. 59
+- [Lei nº 12.350/2010](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12350.htm)
+- [Lei nº 14.651/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14651.htm)
+- [Regulamento Aduaneiro (Decreto nº 6.759/2009)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), art. 689, XXII
+- [Lei nº 11.488/2007](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11488.htm), art. 33
+- [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm)
+
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.
