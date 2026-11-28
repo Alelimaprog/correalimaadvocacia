@@ -71,7 +71,7 @@ import AuthorNote from '@/components/AuthorNote.astro';
 <BaseLayout head={head} footerCta={false}>
   <Fragment slot="jsonld">{jsonld.map((schema) => <JsonLd schema={schema} />)}</Fragment>
 
-  <main id="conteudo-principal" class="sub">
+  <main id="conteudo-principal" data-pagefind-body class="sub">
     <!-- Hero — primeira dobra padronizada (ver src/styles/first-fold.css) -->
     <section class="s-hero internal-first-fold">
       <div class="wrap">

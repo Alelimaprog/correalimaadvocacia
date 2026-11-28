@@ -18,7 +18,7 @@ const page = getPage('/termos-de-uso/');
     {page.jsonld.map((schema) => <JsonLd schema={schema} />)}
   </Fragment>
 
-  <main id="conteudo-principal" class="inst">
+  <main id="conteudo-principal" data-pagefind-body class="inst">
     <Container>
       <div class="doc doc--reading" set:html={body} />
     </Container>

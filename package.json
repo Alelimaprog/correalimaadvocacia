@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
@@ -33,8 +33,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "basic-ftp": "^5.3.1",
+    "pagefind": "^1.6.0",
     "playwright": "^1.63.0",
-    "typescript": "^5.9.0",
-    "basic-ftp": "^5.3.1"
+    "typescript": "^5.9.0"
   }
 }

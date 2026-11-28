@@ -109,6 +109,42 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
     const semRotulo = await p.evaluate(() => [...document.querySelectorAll('.calc-form input, .calc-form select, .calc-form textarea')].filter((i) => !i.closest('label')).length);
     ok(`${nome} todos os campos com rótulo ${u || 'índice'}`, semRotulo === 0, String(semRotulo));
   }
+
+  // Busca interna (Pagefind, SEO-028). O cabeçalho fixo e o banner de cookies
+  // interceptam cliques: navega pelo href do ícone e preenche o campo com fill.
+  // (A home fica de fora: hoje ela pede /brand/alexandre-correa-lima-480.webp e
+  // -760.webp, que não estão no repositório, e o 404 contaria como erro de JS.)
+  await p.goto(B + '/ferramentas/');
+  const hrefBusca = await p.$eval('.site-header a.header-search', (a) => a.getAttribute('href'));
+  const rotuloBusca = await p.$eval('.site-header a.header-search', (a) => a.getAttribute('aria-label') || '');
+  ok(`${nome} cabeçalho tem link de busca acessível`, hrefBusca === '/busca/' && rotuloBusca.length > 0, `${hrefBusca} ${rotuloBusca}`);
+  ok(`${nome} ícone de busca visível no cabeçalho`, await p.isVisible('.site-header a.header-search'));
+  const wHome = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  ok(`${nome} sem rolagem horizontal com o ícone de busca no cabeçalho`, wHome <= 1, String(wHome));
+  await p.goto(B + hrefBusca);
+  ok(`${nome} busca é noindex`, /noindex/.test(await p.$eval('meta[name=robots]', (m) => m.content)));
+  ok(`${nome} busca sem medição de terceiros`, (await p.$$('script[src*="googletagmanager"], script[src*="clarity"]')).length === 0 && !(await p.content()).includes('gtag('));
+  for (const [termo, esperado] of [['drawback', /^\/(blog|guias|areas-de-atuacao)\//], ['homologação', /homologacao/]]) {
+    await p.waitForSelector('.pagefind-ui__search-input');
+    await p.fill('.pagefind-ui__search-input', termo);
+    // Espera a mensagem do termo atual (os resultados do termo anterior ficam na tela até lá).
+    await p.waitForFunction((t) => (document.querySelector('.pagefind-ui__message')?.textContent || '').includes(t) && document.querySelectorAll('.pagefind-ui__result-link').length > 0, termo, { timeout: 10000 }).catch(() => {});
+    const links = await p.$$eval('.pagefind-ui__result-link', (as) => as.map((a) => a.getAttribute('href')));
+    const bemFormados = links.every((h) => h.startsWith('/') && !h.includes('.html'));
+    ok(`${nome} busca "${termo}" traz resultados com link correto`, links.length > 0 && bemFormados && links.some((h) => esperado.test(h)), links.slice(0, 5).join(' '));
+    if (links[0]) {
+      const r = await p.request.get(B + links[0].split('#')[0]);
+      ok(`${nome} 1º resultado de "${termo}" abre (200)`, r.status() === 200, `${links[0]} ${r.status()}`);
+    }
+    await p.waitForTimeout(600);
+    ok(`${nome} busca "${termo}" grava ?q= na URL`, new URL(p.url()).searchParams.get('q') === termo, p.url());
+  }
+  await p.goto(B + '/busca/?q=' + encodeURIComponent('homologação'));
+  await p.waitForSelector('.pagefind-ui__result-link', { timeout: 10000 }).catch(() => {});
+  ok(`${nome} busca lê ?q= ao abrir (SearchAction)`, (await p.$$('.pagefind-ui__result-link')).length > 0 && (await p.inputValue('.pagefind-ui__search-input')) === 'homologação');
+  const wBusca = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  ok(`${nome} sem rolagem horizontal na busca`, wBusca <= 1, String(wBusca));
+
   ok(`${nome} sem erros de JavaScript`, errs.length === 0, errs.join(' | '));
   await ctx.close();
 }

@@ -63,7 +63,7 @@ const jsonld = page.jsonld.map((sch: Record<string, unknown>) =>
 <BaseLayout head={page.head}>
   <Fragment slot="jsonld">{jsonld.map((schema) => <JsonLd schema={schema} />)}</Fragment>
 
-  <main id="conteudo-principal" class="cx">
+  <main id="conteudo-principal" data-pagefind-body class="cx">
     <section class="cx-hero">
       <Container>
         <nav class="crumbs" aria-label="Você está em">

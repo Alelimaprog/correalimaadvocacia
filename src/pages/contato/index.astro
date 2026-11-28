@@ -20,7 +20,7 @@ const page = getPage('/contato/');
     {page.jsonld.map((schema) => <JsonLd schema={schema} />)}
   </Fragment>
 
-  <main id="conteudo-principal" class="contato">
+  <main id="conteudo-principal" data-pagefind-body class="contato">
     <Container>
       <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'Contato' }]} />
 

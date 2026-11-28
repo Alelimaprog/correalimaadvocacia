@@ -1,0 +1,137 @@
+---
+/**
+ * /busca/ — busca interna do site (SEO-028).
+ *
+ * Índice estático gerado pelo Pagefind depois do `astro build` (ver o script
+ * "build" em package.json). Tudo roda no navegador do visitante: o índice e o
+ * buscador são arquivos do próprio site em /pagefind/, nenhum termo buscado é
+ * enviado a terceiros nem registrado pelo escritório.
+ *
+ * Só o conteúdo marcado com data-pagefind-body (o <main> das páginas) entra no
+ * índice; cabeçalho, rodapé, banner de cookies, formulários e trilhas de
+ * navegação ficam de fora. A página é noindex e não entra no sitemap.
+ *
+ * Aceita ?q=termo (link compartilhável e SearchAction do JSON-LD da home).
+ * LGPD: esta página não carrega GA4/Clarity (analytics={false}) e usa
+ * referrer strict-origin, para o termo buscado não sair do navegador.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Container from '@/components/Container.astro';
+import { site } from '@/lib/site.config';
+---
+
+<BaseLayout
+  title="Buscar no site"
+  description="Busque nos artigos, guias, áreas de atuação e ferramentas do site da Corrêa Lima Advocacia."
+  canonical={`${site.url}/busca/`}
+  noindex
+  footerCta={false}
+  analytics={false}
+>
+  <Fragment slot="jsonld">
+    <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+    {/* O termo buscado fica em ?q=; com strict-origin a página seguinte recebe
+        só o domínio como referrer, e o termo não chega à medição de audiência. */}
+    <meta name="referrer" content="strict-origin" />
+  </Fragment>
+  <main id="conteudo-principal" class="busca">
+    <PageHeader
+      title="Buscar no site"
+      description="Digite um assunto, como drawback, inventário ou homologação, para encontrar artigos, guias, áreas de atuação e ferramentas."
+    />
+    <Container>
+      <div id="busca" class="busca-ui" data-busca>
+        <noscript>
+          <p class="busca-aviso">A busca precisa de JavaScript ativado. Você também pode navegar pelos
+            <a href="/assuntos/">assuntos</a>, pelos <a href="/blog/">artigos</a> e pelos <a href="/guias/">guias</a>.</p>
+        </noscript>
+      </div>
+      <p class="busca-nota">A busca roda no seu navegador, com um índice do próprio site. Os termos digitados não são enviados a terceiros nem registrados.</p>
+    </Container>
+    <script is:inline src="/pagefind/pagefind-ui.js"></script>
+    <script is:inline>
+      (function () {
+        var alvo = document.querySelector('[data-busca]');
+        if (!alvo) return;
+        if (typeof window.PagefindUI !== 'function') {
+          alvo.innerHTML = '<p class="busca-aviso">A busca não pôde ser carregada agora. Tente de novo em instantes ou navegue pelos <a href="/assuntos/">assuntos</a>.</p>';
+          return;
+        }
+        var ui = new window.PagefindUI({
+          element: '#busca',
+          showImages: false,
+          showSubResults: true,
+          resetStyles: false,
+          autofocus: false,
+          excerptLength: 24,
+          translations: {
+            placeholder: 'Buscar no site',
+            zero_results: 'Nenhum resultado para [SEARCH_TERM]',
+          },
+        });
+        var q = new URLSearchParams(location.search).get('q');
+        if (q && q.trim()) ui.triggerSearch(q.trim());
+
+        // Mantém ?q= na barra de endereço (link compartilhável), sem recarregar.
+        var t;
+        alvo.addEventListener('input', function (e) {
+          var el = e.target;
+          if (!el || el.tagName !== 'INPUT') return;
+          clearTimeout(t);
+          t = setTimeout(function () {
+            var u = new URL(location.href);
+            if (el.value.trim()) u.searchParams.set('q', el.value.trim());
+            else u.searchParams.delete('q');
+            history.replaceState(null, '', u.pathname + u.search);
+          }, 400);
+        });
+      })();
+    </script>
+  </main>
+</BaseLayout>
+
+
+<style>
+  .busca { padding-bottom: var(--section-y); }
+  .busca-ui {
+    margin-top: var(--space-8);
+    max-width: 48rem;
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--color-navy);
+    --pagefind-ui-text: var(--color-text);
+    --pagefind-ui-background: var(--surface);
+    --pagefind-ui-border: var(--color-border);
+    --pagefind-ui-tag: var(--surface-cream);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: var(--radius-md);
+    --pagefind-ui-font: var(--font-ui);
+  }
+  .busca-ui :global(.pagefind-ui__search-input:focus-visible),
+  .busca-ui :global(.pagefind-ui__search-clear:focus-visible),
+  .busca-ui :global(.pagefind-ui__button:focus-visible),
+  .busca-ui :global(.pagefind-ui__result-link:focus-visible) {
+    outline: 2px solid var(--ring-color);
+    outline-offset: 2px;
+  }
+  .busca-ui :global(.pagefind-ui__search-clear) {
+    border: 0;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    padding-inline: var(--space-4);
+    cursor: pointer;
+  }
+  .busca-ui :global(.pagefind-ui__search-clear:hover) { color: var(--color-navy); }
+  .busca-ui :global(.pagefind-ui__result-title) { font-family: var(--font-display); }
+  .busca-ui :global(.pagefind-ui__result-link) { color: var(--color-navy); }
+  .busca-ui :global(mark) { background: #f3e6cf; color: inherit; }
+  .busca-ui :global(.pagefind-ui__result-excerpt) { overflow-wrap: anywhere; }
+  .busca-aviso, .busca-nota {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    max-width: 48rem;
+  }
+  .busca-nota { margin-top: var(--space-8); }
+</style>
