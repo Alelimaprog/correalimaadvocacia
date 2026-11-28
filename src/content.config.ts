@@ -24,6 +24,7 @@ const base = z.object({
       'direito-internacional',
       'inventario-e-patrimonio',
       'direito-do-trabalho',
+      'direito-maritimo-portuario',
     ])
     .optional(),
   relacionados: z

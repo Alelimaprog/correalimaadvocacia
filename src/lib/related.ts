@@ -37,6 +37,12 @@ const toolByCluster: Record<string, RelLink> = {
     tipo: 'Ferramenta',
     desc: 'Verificador rápido da via extrajudicial.',
   },
+  'direito-maritimo-portuario': {
+    label: 'Calculadora de demurrage e detention',
+    href: '/ferramentas/calculadora-de-demurrage/',
+    tipo: 'Ferramenta',
+    desc: 'Estimativa das diárias de contêiner pelo free time e pela tabela do contrato.',
+  },
   'direito-internacional': {
     label: 'Preciso homologar minha decisão estrangeira?',
     href: '/ferramentas/preciso-homologar-sentenca-estrangeira/',
