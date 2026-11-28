@@ -45,6 +45,21 @@ jobs:
         run: node scripts/atualizar-ptax.mjs
         timeout-minutes: 5
         continue-on-error: true
+      - name: Completar a cadeia de certificados do MDIC (servidor não envia o intermediário)
+        # Baixa o certificado intermediário indicado no próprio certificado do servidor (AIA)
+        # e o acrescenta aos confiáveis do Node. A validação TLS continua ativa e ancorada
+        # nas raízes do sistema; nada é desligado.
+        run: |
+          set -e
+          echo | openssl s_client -connect balanca.mdic.gov.br:443 -servername balanca.mdic.gov.br 2>/dev/null | openssl x509 > /tmp/folha.pem
+          AIA=$(openssl x509 -in /tmp/folha.pem -noout -text | grep -o 'CA Issuers - URI:[^ ]*' | head -1 | sed 's/CA Issuers - URI://')
+          echo "Intermediário: $AIA"
+          curl -fsSL "$AIA" -o /tmp/inter.crt
+          (openssl x509 -inform DER -in /tmp/inter.crt -out /tmp/mdic-inter.pem 2>/dev/null || openssl x509 -in /tmp/inter.crt -out /tmp/mdic-inter.pem)
+          openssl verify -untrusted /tmp/mdic-inter.pem /tmp/folha.pem
+          echo "NODE_EXTRA_CA_CERTS=/tmp/mdic-inter.pem" >> "$GITHUB_ENV"
+        timeout-minutes: 2
+        continue-on-error: true
       - name: Atualizar comércio exterior (Comex Stat, MDIC)
         run: node scripts/atualizar-comexstat.mjs
         timeout-minutes: 15
