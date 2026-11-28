@@ -16,7 +16,7 @@ export const esPages: EsPage[] = [
     title: 'Herencia en Brasil con herederos en el exterior, sin viajar',
     description: 'Cómo reclamar una herencia en Brasil viviendo en el exterior: sucesión judicial o ante notario, poder, apostilla, impuesto ITCMD y envío de fondos.',
     h1: 'Herencia en Brasil para herederos que viven en el exterior',
-    lead: 'Los bienes situados en Brasil se heredan mediante un procedimiento sucesorio brasileño (inventário), aunque el fallecido o los herederos vivieran en el exterior. Los herederos no necesitan viajar: el proceso puede tramitarse mediante un poder.',
+    lead: 'Los bienes situados en Brasil se heredan mediante un procedimiento sucesorio brasileño (inventário), aunque el fallecido o los herederos vivieran en el exterior. Por regla general, los herederos no necesitan viajar: el proceso puede tramitarse mediante un poder.',
     sections: [
       {
         h2: 'Vía judicial o ante notario',
@@ -34,7 +34,7 @@ export const esPages: EsPage[] = [
       },
     ],
     faq: [
-      { q: '¿Tengo que viajar a Brasil para recibir la herencia?', a: 'No. Los herederos pueden actuar mediante un poder firmado en un consulado de Brasil o ante un notario local con apostilla, y el procedimiento lo tramita un abogado en Brasil.' },
+      { q: '¿Tengo que viajar a Brasil para recibir la herencia?', a: 'Por regla general, no. Los herederos pueden actuar mediante un poder firmado en un consulado de Brasil o ante un notario local con apostilla, y el procedimiento lo tramita un abogado en Brasil.' },
       { q: '¿Se puede enviar al exterior el dinero de una cuenta bancaria en Brasil después del inventario?', a: 'Sí. Una vez transferidos los bienes a los herederos, los fondos pueden remitirse al exterior por el sistema bancario, con sujeción a las normas tributarias y cambiarias.' },
     ],
     ptHref: '/areas-de-atuacao/inventario-com-herdeiro-no-exterior/',
@@ -66,7 +66,7 @@ export const esPages: EsPage[] = [
       },
     ],
     faq: [
-      { q: '¿Necesito viajar a Brasil?', a: 'No. El procedimiento lo tramita un abogado brasileño, y los documentos pueden firmarse y apostillarse en el exterior.' },
+      { q: '¿Necesito viajar a Brasil?', a: 'Por regla general, no. El procedimiento lo tramita un abogado brasileño, y los documentos pueden firmarse y apostillarse en el exterior.' },
       { q: 'Después de la homologación, ¿cómo se ejecuta la sentencia?', a: 'La sentencia homologada se ejecuta ante el juzgado federal competente en Brasil, como una sentencia nacional, incluido el embargo de bienes.' },
     ],
     ptHref: '/areas-de-atuacao/homologacao-de-sentenca-estrangeira/',

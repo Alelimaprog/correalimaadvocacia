@@ -4,7 +4,7 @@ description: "Renúncia à herança: exige escritura ou termo judicial, é irrev
 h1: "Renúncia à herança: como fazer, quais os efeitos e quando há ITCMD"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-08
-updatedDate: 2026-11-08
+updatedDate: 2026-11-28
 cluster: "inventario-e-patrimonio"
 readingMinutes: 7
 relacionados:
@@ -16,7 +16,9 @@ Inventário e Patrimônio
 
 # Renúncia à herança: como fazer, quais os efeitos e quando há ITCMD
 
-08/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+08/11/2026•Atualizado em 28/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+
+**Resposta direta:** para renunciar à herança, o herdeiro declara a renúncia por escritura pública em cartório de notas ou por termo nos autos do inventário judicial (Código Civil, art. 1.806); declaração particular, e-mail ou mensagem não valem. Quem renuncia é tratado como se nunca tivesse sido herdeiro daquela herança. "Renunciar a favor de alguém" não é renúncia, e sim cessão de direitos hereditários, com efeitos próprios, inclusive no ITCMD.
 
 "Quero abrir mão da minha parte para a minha mãe." "Meu irmão vai ficar com a casa, eu não quero nada." Frases como essas aparecem em quase todo inventário. O problema é que, juridicamente, elas podem significar coisas diferentes, com efeitos diferentes para a família e para o imposto. Este texto explica o que é a renúncia à herança, como ela é feita, para quem vai a parte renunciada e por que "renunciar a favor de alguém" costuma não ser renúncia.
 

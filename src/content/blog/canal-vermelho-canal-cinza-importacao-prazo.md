@@ -122,6 +122,10 @@ Não. A seleção é feita por critérios de risco e pode atingir importadores r
 
 Não. O procedimento pode terminar sem infração, com a liberação da carga. Mas o risco de perdimento existe, e a prova da origem dos recursos e da operação deve ser preparada desde o início.
 
+**Como evitar multa por erro de classificação fiscal (NCM)?**
+
+A multa de 1% sobre o valor aduaneiro por erro de NCM foi revogada pela Lei Complementar nº 227/2026, mas a classificação incorreta continua gerando diferença de tributos, juros e multa de ofício. Para reduzir o risco, descreva a mercadoria de forma completa e, quando a NCM for duvidosa e a operação se repetir, avalie a consulta formal à Receita Federal sobre classificação fiscal (IN RFB nº 2.057/2021). Veja [multa de 1% por erro de NCM](/blog/multa-1-por-cento-erro-ncm-revogada-lc-227/) e [solução de consulta sobre NCM](/blog/solucao-de-consulta-classificacao-fiscal-ncm-efeitos/).
+
 ## Quando procurar um advogado
 
 Exigência de diferença de tributo relevante, termo de retenção no canal cinza, intimação para comprovar capacidade financeira ou carga parada sem exigência formal são sinais de que a análise jurídica deve começar já. Veja como funciona a atuação em [retenção de mercadorias](/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/) e na [defesa administrativa aduaneira](/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/), ou [envie o seu caso](/contato/?area=aduaneiro).

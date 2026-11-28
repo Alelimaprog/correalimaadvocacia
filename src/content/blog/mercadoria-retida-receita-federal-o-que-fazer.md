@@ -4,7 +4,7 @@ description: "Sua importação ficou retida pela Receita Federal? Entenda os mot
 h1: "Mercadoria retida pela Receita Federal: o que fazer"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-07
-updatedDate: 2026-11-07
+updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
@@ -18,9 +18,11 @@ Direito Aduaneiro-Tributário
 
 # Mercadoria retida pela Receita Federal: o que fazer
 
-07/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
+07/11/2026•Atualizado em 28/11/2026•7 min de leitura•Por [Alexandre Corrêa Lima](/o-escritorio/#alexandre-correa-lima)
 
 Quando a carga importada fica parada na alfândega, cada dia gera armazenagem, cobrança pelo contêiner e atraso com clientes. O primeiro passo é descobrir em que etapa do despacho a mercadoria parou e qual é o motivo formal da retenção. A partir daí, define-se se basta responder à fiscalização ou se é preciso uma defesa ou uma medida judicial.
+
+**Resposta direta:** com a mercadoria retida, identifique no Siscomex ou com o despachante o canal de conferência, a exigência feita e a data da ciência. Depois, avalie se a exigência pode ser atendida ou se precisa ser contestada. Se houver termo de retenção, de início de procedimento ou de apreensão, é esse documento que define o procedimento e o prazo da defesa. Evite retificar a declaração ou pagar multa sem antes entender o fundamento.
 
 ## Para quem é este texto
 
@@ -112,6 +114,10 @@ A Súmula 323 do STF veda a apreensão como meio coercitivo para cobrar tributos
 **Preciso de advogado ou o despachante resolve?**
 
 O despachante conduz o despacho e responde a exigências operacionais. Quando há auto de infração, discussão de classificação ou valor, risco de perdimento ou necessidade de medida judicial, a análise jurídica passa a ser recomendável.
+
+**A Receita pode reter produto com marca falsificada?**
+
+Sim. Durante a conferência aduaneira, a autoridade pode reter, de ofício ou a pedido do interessado, produtos com marcas falsificadas, alteradas ou imitadas ou com falsa indicação de procedência (Lei 9.279/1996, art. 198; Regulamento Aduaneiro, art. 605). O titular da marca é notificado para, em dez dias úteis, prorrogáveis uma vez por igual período, apresentar a queixa e pedir a apreensão judicial (art. 606). Se a aduana não for informada dessas medidas no prazo, o despacho pode prosseguir, cumpridas as demais condições (art. 607).
 
 ## Quando procurar um advogado
 

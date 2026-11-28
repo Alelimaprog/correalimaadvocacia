@@ -71,7 +71,7 @@ export const subtopics: SubTopic[] = [
       'Seguradora que indenizou e quer cobrar o responsável (ação regressiva)',
     ],
     atuacao: [
-      'Orientação imediata sobre ressalvas, vistoria e preservação de provas',
+      'Orientação sobre ressalvas, vistoria e preservação de provas na chegada da carga',
       'Identificação do responsável na cadeia logística',
       'Reclamação formal e negociação com transportador e seguradoras',
       'Ação de indenização ou ação regressiva da seguradora sub-rogada',
