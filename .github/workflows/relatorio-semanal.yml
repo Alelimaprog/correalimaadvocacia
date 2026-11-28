@@ -10,7 +10,9 @@
 #   2. scripts/validar-jsonld.mjs dist (dados estruturados do build);
 #   3. scripts/monitor.mjs contra o site real (sitemap, status, title, canonical, links);
 #   4. scripts/conteudo-desatualizado.mjs (RAD-002: revisão > 12 meses e normas alteradas);
-#   5. scripts/radar.mjs (RAD-001: notícias oficiais da semana com palavras-chave).
+#   5. scripts/radar.mjs (RAD-001: notícias oficiais da semana com palavras-chave);
+#   6. tests/e2e-producao.mjs (AUDX-008: navegador contra o site real, só leitura; nunca
+#      envia o formulário de contato, aborta toda requisição que não seja GET/HEAD).
 # Tudo vai numa única issue "Relatório semanal do site — AAAA-MM-DD"; a issue da semana
 # anterior é fechada com um link para a nova. Se o monitor encontrar falha, também abre
 # (ou comenta) a issue "Monitor do site: falhas encontradas", como fazia o monitor.yml.
@@ -88,6 +90,22 @@ jobs:
           RADAR_RELATORIO: radar-relatorio.md
         run: node scripts/radar.mjs > /dev/null
 
+      - name: Instalar o Chromium do Playwright
+        id: chromium
+        if: steps.deps.outcome == 'success'
+        continue-on-error: true
+        run: npx playwright install --with-deps chromium > chromium.log 2>&1 || { tail -n 40 chromium.log; exit 1; }
+
+      - name: Teste de navegador em produção (só leitura)
+        id: e2e
+        if: steps.chromium.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          BASE_URL: https://correalimaadvocacia.com.br
+          E2E_RELATORIO: e2e-relatorio.md
+        run: node tests/e2e-producao.mjs > e2e.log 2>&1 || { tail -n 80 e2e.log; exit 1; }
+
       - name: Montar o relatório
         if: always()
         env:
@@ -97,6 +115,7 @@ jobs:
           S_MONITOR: ${{ steps.monitor.outcome }}
           S_DESAT: ${{ steps.desatualizado.outcome }}
           S_RADAR: ${{ steps.radar.outcome }}
+          S_E2E: ${{ steps.e2e.outcome }}
           EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           sit() { case "$1" in success) echo "ok";; failure) echo "**falhou**";; skipped) echo "não rodou";; *) echo "${1:-não rodou}";; esac; }
@@ -114,6 +133,7 @@ jobs:
             echo "| Monitor do site real | $(sit "$S_MONITOR") |"
             echo "| Conteúdo desatualizado | $(sit "$S_DESAT") |"
             echo "| Radar normativo | $(sit "$S_RADAR") |"
+            echo "| Teste de navegador em produção | $(sit "$S_E2E") |"
             echo
             if [ "$S_BUILD" = failure ] && [ -f build.log ]; then
               echo "## Build: fim do log"; echo; echo '```'; tail -n 40 build.log; echo '```'; echo
@@ -131,6 +151,8 @@ jobs:
             fi
             [ -f desatualizado.md ] && { cat desatualizado.md; echo; } || { echo "## Conteúdo desatualizado"; echo; echo "Não gerado; veja o log."; echo; }
             [ -f radar-relatorio.md ] && { cat radar-relatorio.md; echo; } || { echo "## Radar normativo"; echo; echo "Não gerado; veja o log."; echo; }
+            if [ -f e2e-relatorio.md ]; then cat e2e-relatorio.md; echo
+            else echo "## Teste de navegador em produção (e2e)"; echo; echo "Não gerado; veja o log."; [ -f e2e.log ] && { echo; echo '```'; tail -n 30 e2e.log; echo '```'; }; echo; fi
           } > relatorio.md
           cat relatorio.md >> "$GITHUB_STEP_SUMMARY"
           # Corpo de issue tem limite de 65 536 caracteres.
