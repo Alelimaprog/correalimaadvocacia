@@ -21,21 +21,23 @@
  * variant 'dark'  = para fundo escuro (rodapé): tinta branca.
  * variant 'light' = para fundo claro  (header): tinta navy.
  */
-import { site } from '@/lib/site.config';
+import { type Lang, langFromPath, ui } from '@/i18n/ui';
 
 interface Props {
   variant?: 'dark' | 'light';
   class?: string;
   /** Mantido por compatibilidade com as chamadas existentes; sem efeito em texto. */
   loading?: 'eager' | 'lazy';
+  lang?: Lang;
 }
 const { variant = 'dark', class: cls } = Astro.props;
+const t = ui(Astro.props.lang ?? langFromPath(Astro.url.pathname));
 ---
 
-<a class:list={['logo', `logo--${variant}`, cls]} href="/">
+<a class:list={['logo', `logo--${variant}`, cls]} href={t.homeHref}>
   <span class="logo-rule" aria-hidden="true"></span>
   <span class="logo-text">
-    <span class="logo-name">Corrêa Lima</span> <span class="logo-kicker">Advocacia</span><span class="sr-only"> — página inicial</span>
+    <span class="logo-name">Corrêa Lima</span> <span class="logo-kicker">Advocacia</span><span class="sr-only">{t.logoHome}</span>
   </span>
 </a>
 

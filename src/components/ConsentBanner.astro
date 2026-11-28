@@ -7,6 +7,11 @@
  * Analytics.astro escuta para (des)bloquear a medição. `window.clOpenConsent()`
  * reabre as preferências.
  */
+import { type Lang, langFromPath, ui } from '@/i18n/ui';
+
+interface Props { lang?: Lang }
+const lang = Astro.props.lang ?? langFromPath(Astro.url.pathname);
+const c = ui(lang).cookie;
 ---
 
 <div id="cl-consent" class="cl-consent" hidden>
@@ -14,40 +19,40 @@
     <div class="cl-main">
       <p id="cl-title" class="cl-title">Cookies</p>
       <p id="cl-desc" class="cl-desc">
-        Cookies de estatística (Google Analytics e Clarity) só com o seu consentimento.{' '}
-        <a href="/politica-de-privacidade/">Política de Privacidade</a>.
+        {c.desc}{' '}
+        <a href="/politica-de-privacidade/" hreflang={lang === 'pt' ? undefined : 'pt-BR'}>{c.policy}</a>.
       </p>
     </div>
     <div class="cl-actions">
-      <button type="button" class="cl-link" data-cl="prefs">Preferências</button>
-      <button type="button" class="cl-btn cl-btn--ghost" data-cl="deny">Recusar</button>
-      <button type="button" class="cl-btn cl-btn--solid" data-cl="accept">Aceitar</button>
+      <button type="button" class="cl-link" data-cl="prefs">{c.prefs}</button>
+      <button type="button" class="cl-btn cl-btn--ghost" data-cl="deny">{c.deny}</button>
+      <button type="button" class="cl-btn cl-btn--solid" data-cl="accept">{c.accept}</button>
     </div>
   </div>
 
   <div class="cl-prefs" data-cl-prefs hidden>
     <div class="cl-prefs-card" role="dialog" aria-modal="true" aria-labelledby="cl-prefs-title">
-      <h2 id="cl-prefs-title" class="cl-prefs-title">Preferências de cookies</h2>
+      <h2 id="cl-prefs-title" class="cl-prefs-title">{c.prefsTitle}</h2>
       <div class="cl-row">
         <div>
-          <p class="cl-row-t">Essenciais</p>
-          <p class="cl-row-d">Necessários para o funcionamento do site. Sempre ativos.</p>
+          <p class="cl-row-t">{c.essential}</p>
+          <p class="cl-row-d">{c.essentialDesc}</p>
         </div>
-        <span class="cl-fixed">Sempre ativo</span>
+        <span class="cl-fixed">{c.always}</span>
       </div>
       <div class="cl-row">
         <div>
-          <p class="cl-row-t">Estatísticas</p>
-          <p class="cl-row-d">Google Analytics e Microsoft Clarity — medição de uso, anônima e agregada.</p>
+          <p class="cl-row-t">{c.stats}</p>
+          <p class="cl-row-d">{c.statsDesc}</p>
         </div>
         <label class="cl-switch">
-          <input type="checkbox" data-cl-analytics aria-label="Ativar cookies de estatísticas" />
+          <input type="checkbox" data-cl-analytics aria-label={c.statsToggle} />
           <span class="cl-slider" aria-hidden="true"></span>
         </label>
       </div>
       <div class="cl-prefs-actions">
-        <button type="button" class="cl-btn cl-btn--ghost" data-cl="close">Cancelar</button>
-        <button type="button" class="cl-btn cl-btn--solid" data-cl="save">Salvar preferências</button>
+        <button type="button" class="cl-btn cl-btn--ghost" data-cl="close">{c.cancel}</button>
+        <button type="button" class="cl-btn cl-btn--solid" data-cl="save">{c.save}</button>
       </div>
     </div>
   </div>

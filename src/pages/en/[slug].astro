@@ -1,5 +1,6 @@
 ---
-/** /en/<slug>/ — English informational pages (28/11/2026). Data in src/lib/en-pages.ts; hreflang in src/lib/hreflang.ts. */
+/** /en/<slug>/ — English informational pages (28/11/2026). Data in src/lib/en-pages.ts; hreflang in src/lib/hreflang.ts.
+ * AUDX-006: texto da equipe (não revisado pelo advogado) -> autor Organization "Equipe Corrêa Lima Advocacia". */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/Container.astro';
 import JsonLd from '@/components/JsonLd.astro';
@@ -13,7 +14,7 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 const url = `${site.url}/en/${page.slug}/`;
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: page.h1, description: page.description, inLanguage: 'en', url, datePublished: '2026-11-28', dateModified: '2026-11-28', author: { '@type': 'Person', name: 'Alexandre Corrêa Lima' }, publisher: { '@type': 'LegalService', name: site.name } },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: page.h1, description: page.description, inLanguage: 'en', url, datePublished: '2026-11-28', dateModified: '2026-11-28', author: { '@type': 'Organization', name: 'Equipe Corrêa Lima Advocacia', url: `${site.url}/o-escritorio/` }, publisher: { '@type': 'LegalService', name: site.name } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'English', item: `${site.url}/en/` },
     { '@type': 'ListItem', position: 2, name: page.h1, item: url },
@@ -29,7 +30,7 @@ const wa = `https://wa.me/${site.contact.whatsapp.number}?text=${encodeURICompon
       <p class="eyebrow"><span class="dot"></span>Brazilian law · English</p>
       <h1>{page.h1}</h1>
       <p class="lead">{page.lead}</p>
-      <p class="meta">Updated <time datetime="2026-11-28">28 November 2026</time> · By Alexandre Corrêa Lima, lawyer admitted in Brazil (OAB/SP 234,511) · <a href={page.ptHref} hreflang="pt-BR" lang="pt-BR">{page.ptLabel}</a></p>
+      <p class="meta">Updated <time datetime="2026-11-28">28 November 2026</time> · By the Corrêa Lima Advocacia team · <a href={page.ptHref} hreflang="pt-BR" lang="pt-BR">{page.ptLabel}</a></p>
       <article class="prose">
         {page.sections.map((s) => (
           <section>

@@ -4,6 +4,8 @@
  * página atual (sem link). Apenas visual nesta fase — o BreadcrumbList (JSON-LD)
  * será emitido na fase de SEO/estruturação.
  */
+import { type Lang, langFromPath, ui } from '@/i18n/ui';
+
 export interface Crumb {
   label: string;
   href?: string;
@@ -11,11 +13,13 @@ export interface Crumb {
 interface Props {
   items: Crumb[];
   class?: string;
+  lang?: Lang;
 }
 const { items, class: cls } = Astro.props;
+const t = ui(Astro.props.lang ?? langFromPath(Astro.url.pathname));
 ---
 
-<nav class:list={['breadcrumb', cls]} aria-label="Você está em" data-pagefind-ignore>
+<nav class:list={['breadcrumb', cls]} aria-label={t.breadcrumb} data-pagefind-ignore>
   <ol>
     {
       items.map((item, i) => {

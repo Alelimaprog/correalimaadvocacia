@@ -47,6 +47,7 @@ import ConsentBanner from '@/components/ConsentBanner.astro';
 import { site } from '@/lib/site.config';
 import type { PageHead } from '@/lib/institucional';
 import { alternatesFor } from '@/lib/hreflang';
+import { resolveLang, ui } from '@/i18n/ui';
 
 interface Props {
   head?: PageHead;
@@ -64,6 +65,9 @@ interface Props {
 }
 const { head, title, description, canonical, noindex, noCanonical, footerCta = true, lang = site.locale, analytics = true } = Astro.props;
 const alternates = alternatesFor(Astro.url.pathname);
+// AUDX-019: textos do chrome no idioma da página (prop lang ou prefixo /en/, /es/).
+const uiLang = resolveLang(lang, Astro.url.pathname);
+const t = ui(uiLang);
 ---
 
 <!doctype html>
@@ -124,12 +128,12 @@ const alternates = alternatesFor(Astro.url.pathname);
     {analytics && <Analytics />}
   </head>
   <body>
-    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo</a>
-    <Header />
+    <a href="#conteudo-principal" class="skip-link">{t.skip}</a>
+    <Header lang={uiLang} />
     <slot />
-    <Footer showCta={footerCta} />
-    <aside aria-label="WhatsApp do escritório"><FloatingWhatsApp /></aside>
-    <ConsentBanner />
+    <Footer showCta={footerCta} lang={uiLang} />
+    <aside aria-label={t.waAside}><FloatingWhatsApp lang={uiLang} /></aside>
+    <ConsentBanner lang={uiLang} />
     <script>
       // Revelação sutil ao rolar — aplica-se a [data-reveal] e, de forma
       // automática, aos cartões/itens repetidos usados em todo o site

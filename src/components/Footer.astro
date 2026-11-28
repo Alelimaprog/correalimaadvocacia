@@ -8,11 +8,14 @@
 import Container from '@/components/Container.astro';
 import Logo from '@/components/Logo.astro';
 import WhatsAppButton from '@/components/WhatsAppButton.astro';
-import { site, whatsappHrefForPath } from '@/lib/site.config';
-import { footerInstitucional, footerNucleos, legalNav } from '@/lib/navigation';
+import { site } from '@/lib/site.config';
+import { type Lang, langFromPath, navFor, ui, whatsappHrefFor } from '@/i18n/ui';
 
-interface Props { showCta?: boolean }
+interface Props { showCta?: boolean; lang?: Lang }
 const { showCta = true } = Astro.props;
+const lang = Astro.props.lang ?? langFromPath(Astro.url.pathname);
+const t = ui(lang);
+const { footerInstitucional, footerNucleos, legalNav } = navFor(lang);
 const year = new Date().getFullYear();
 ---
 
@@ -20,52 +23,52 @@ const year = new Date().getFullYear();
   <Container>
     {showCta && (
       <div class="f-cta" data-reveal>
-        <h2>Apresente a demanda e entenda o caminho jurídico possível</h2>
-        <a class="btn btn--on-dark" href="/contato/" data-cta-position="rodape">Enviar meu caso</a>
+        <h2>{t.footerCta}</h2>
+        <a class="btn btn--on-dark" href={t.ctaHref} data-cta-position="rodape">{t.cta}</a>
       </div>
     )}
 
     <div class="f-brand">
       <div class="f-brand-id">
-        <Logo variant="dark" class="footer-logo" loading="lazy" />
+        <Logo variant="dark" class="footer-logo" loading="lazy" lang={lang} />
         <p class="oab">{site.attorney.name} — {site.attorney.oab}</p>
         <p class="f-social"><a href="https://www.instagram.com/correalima.adv/" target="_blank" rel="noopener noreferrer me">Instagram @correalima.adv</a> · <a href="https://www.linkedin.com/company/correalimaadvocacia/" target="_blank" rel="noopener noreferrer me">LinkedIn</a></p>
       </div>
       <div class="f-brand-cta">
-        <WhatsAppButton class="footer-wa" />
+        <WhatsAppButton class="footer-wa" lang={lang} />
       </div>
     </div>
 
     <div class="f-links">
-      <nav class="col" aria-label="Navegação do rodapé">
-        <h2 class="col-title">Navegação</h2>
+      <nav class="col" aria-label={t.footerNav}>
+        <h2 class="col-title">{t.footerNavTitle}</h2>
         <ul>
           {footerInstitucional.map((l) => (
             <li>
-              <a href={l.href}>{l.label}</a>
+              <a href={l.href} hreflang={l.hreflang}>{l.label}</a>
             </li>
           ))}
         </ul>
       </nav>
 
-      <nav class="col" aria-label="Áreas de atuação">
-        <h2 class="col-title">Áreas de atuação</h2>
+      <nav class="col" aria-label={t.footerAreas}>
+        <h2 class="col-title">{t.footerAreas}</h2>
         <ul>
           {footerNucleos.map((g) => (
             <li>
-              <a href={g.href}>{g.label}</a>
+              <a href={g.href} hreflang={g.hreflang}>{g.label}</a>
             </li>
           ))}
         </ul>
       </nav>
 
       <div class="col">
-        <h2 class="col-title">Contato</h2>
+        <h2 class="col-title">{t.footerContact}</h2>
         <ul class="contact">
-          <li><a href={whatsappHrefForPath(Astro.url.pathname)} target="_blank" rel="noopener noreferrer">{site.contact.whatsapp.display}</a></li>
+          <li><a href={whatsappHrefFor(lang, Astro.url.pathname)} target="_blank" rel="noopener noreferrer">{site.contact.whatsapp.display}</a></li>
           <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
-          <li><span>Atendimento nacional e online</span></li>
-          <li><a href="https://correalimaadv.com.br/">Atendimento trabalhista ao trabalhador: correalimaadv.com.br</a></li>
+          <li><span>{t.footerNational}</span></li>
+          <li><a href="https://correalimaadv.com.br/" hreflang={lang === 'pt' ? undefined : 'pt-BR'}>{t.footerWorker}</a></li>
           <li class="f-address"><span>{site.contact.address.street} — {site.contact.address.detail}<br />{site.contact.address.district} · {site.contact.address.city} – {site.contact.address.state} · CEP {site.contact.address.cep}</span></li>
         </ul>
       </div>
@@ -73,23 +76,22 @@ const year = new Date().getFullYear();
 
     <div class="bottom">
       <p class="copy">
-        © {year} {site.name}. Todos os direitos reservados. {site.attorney.oab}
+        © {year} {site.name}. {t.rights} {site.attorney.oab}
       </p>
       <ul class="legal">
         {legalNav.map((l) => (
           <li>
-            <a href={l.href}>{l.label}</a>
+            <a href={l.href} hreflang={l.hreflang}>{l.label}</a>
           </li>
         ))}
         <li>
-          <button type="button" class="legal-cookies" onclick="window.clOpenConsent && window.clOpenConsent()">Preferências de cookies</button>
+          <button type="button" class="legal-cookies" onclick="window.clOpenConsent && window.clOpenConsent()">{t.cookiePrefs}</button>
         </li>
       </ul>
     </div>
 
     <p class="disclaimer">
-      As informações deste site têm caráter exclusivamente informativo e não substituem
-      a análise individual do caso por advogado.
+      {t.disclaimer}
     </p>
   </Container>
 </footer>
