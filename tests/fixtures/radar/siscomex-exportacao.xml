@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Exemplo reduzido de .../noticias-siscomex-exportacao/noticias-siscomex-exportacao/rss.xml conferido em 28/11/2026. -->
+<rss version="2.0"><channel><title>Notícias Siscomex Exportação</title>
+    <item>
+      <title>Exportação n° 029/2026</title>
+      <description>Exemplo de teste: comunicado sem palavra-chave</description>
+      <pubDate>Fri, 27 Nov 2026 18:01:50 -0300</pubDate>
+      <guid>https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/comunicados/exemplo-teste-029</guid>
+    </item>
+</channel></rss>

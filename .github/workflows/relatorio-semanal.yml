@@ -1,0 +1,180 @@
+# Relatório semanal do site (AUT-003). Substitui o antigo monitor.yml (AUT-001).
+#
+# Atenção: o GitHub só executa gatilhos `schedule` a partir do arquivo de workflow
+# que está no ramo PADRÃO do repositório (hoje `main`). Para o agendamento valer,
+# este arquivo precisa existir no `main`. O código usado vem sempre do ramo-fonte
+# `fonte-2026-11` (checkout com ref explícita abaixo).
+#
+# O que roda, sem interromper o relatório se uma etapa falhar:
+#   1. npm ci + npm run build (o build do ramo-fonte compila?);
+#   2. scripts/validar-jsonld.mjs dist (dados estruturados do build);
+#   3. scripts/monitor.mjs contra o site real (sitemap, status, title, canonical, links);
+#   4. scripts/conteudo-desatualizado.mjs (RAD-002: revisão > 12 meses e normas alteradas);
+#   5. scripts/radar.mjs (RAD-001: notícias oficiais da semana com palavras-chave).
+# Tudo vai numa única issue "Relatório semanal do site — AAAA-MM-DD"; a issue da semana
+# anterior é fechada com um link para a nova. Se o monitor encontrar falha, também abre
+# (ou comenta) a issue "Monitor do site: falhas encontradas", como fazia o monitor.yml.
+# Nada é publicado no site: o radar é só uma fila de leitura.
+#
+# Não usa segredos: só o GITHUB_TOKEN automático (ler o código e escrever issues).
+name: Relatório semanal do site
+
+on:
+  schedule:
+    - cron: '17 9 * * 1' # segundas, 09:17 UTC (06:17 em Brasília)
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: 'Janela do radar normativo, em dias'
+        default: '7'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: relatorio-semanal
+  cancel-in-progress: false
+
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fonte-2026-11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        id: deps
+        continue-on-error: true
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        id: build
+        if: steps.deps.outcome == 'success'
+        continue-on-error: true
+        run: npm run build > build.log 2>&1 || { tail -n 60 build.log; exit 1; }
+
+      - name: Validar JSON-LD do build
+        id: jsonld
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/validar-jsonld.mjs dist > jsonld.log 2>&1 || { tail -n 80 jsonld.log; exit 1; }
+
+      - name: Monitor do site real
+        id: monitor
+        continue-on-error: true
+        env:
+          MONITOR_BASE: https://correalimaadvocacia.com.br
+          MONITOR_CONCORRENCIA: '4'
+          MONITOR_RELATORIO: monitor-relatorio.md
+        run: node scripts/monitor.mjs > /dev/null
+
+      - name: Conteúdo desatualizado
+        id: desatualizado
+        continue-on-error: true
+        run: node scripts/conteudo-desatualizado.mjs --saida desatualizado.md > /dev/null
+
+      - name: Radar normativo
+        id: radar
+        continue-on-error: true
+        env:
+          RADAR_DIAS: ${{ inputs.dias || '7' }}
+          RADAR_RELATORIO: radar-relatorio.md
+        run: node scripts/radar.mjs > /dev/null
+
+      - name: Montar o relatório
+        if: always()
+        env:
+          S_DEPS: ${{ steps.deps.outcome }}
+          S_BUILD: ${{ steps.build.outcome }}
+          S_JSONLD: ${{ steps.jsonld.outcome }}
+          S_MONITOR: ${{ steps.monitor.outcome }}
+          S_DESAT: ${{ steps.desatualizado.outcome }}
+          S_RADAR: ${{ steps.radar.outcome }}
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          sit() { case "$1" in success) echo "ok";; failure) echo "**falhou**";; skipped) echo "não rodou";; *) echo "${1:-não rodou}";; esac; }
+          commit=$(git rev-parse --short HEAD)
+          {
+            echo "# Relatório semanal do site — $(TZ=America/Sao_Paulo date +%F)"
+            echo
+            echo "Ramo \`fonte-2026-11\` em \`$commit\`. Execução: $EXECUCAO"
+            echo
+            echo "| Etapa | Situação |"
+            echo "|---|---|"
+            echo "| npm ci | $(sit "$S_DEPS") |"
+            echo "| Build | $(sit "$S_BUILD") |"
+            echo "| JSON-LD do build | $(sit "$S_JSONLD") |"
+            echo "| Monitor do site real | $(sit "$S_MONITOR") |"
+            echo "| Conteúdo desatualizado | $(sit "$S_DESAT") |"
+            echo "| Radar normativo | $(sit "$S_RADAR") |"
+            echo
+            if [ "$S_BUILD" = failure ] && [ -f build.log ]; then
+              echo "## Build: fim do log"; echo; echo '```'; tail -n 40 build.log; echo '```'; echo
+            fi
+            if [ -f jsonld.log ]; then
+              echo "## JSON-LD"; echo
+              tail -n 3 jsonld.log | sed 's/^/- /'
+              if grep -q '^ERRO' jsonld.log; then echo; echo '```'; grep '^ERRO' jsonld.log | head -n 40; echo '```'; fi
+              echo
+            fi
+            if [ -f monitor-relatorio.md ]; then
+              sed '1s/^# /## /; s/^## Falhas/### Falhas/; s/^## Avisos/### Avisos/' monitor-relatorio.md; echo
+            else
+              echo "## Monitor do site"; echo; echo "O script falhou antes de gerar o relatório; veja o log da execução."; echo
+            fi
+            [ -f desatualizado.md ] && { cat desatualizado.md; echo; } || { echo "## Conteúdo desatualizado"; echo; echo "Não gerado; veja o log."; echo; }
+            [ -f radar-relatorio.md ] && { cat radar-relatorio.md; echo; } || { echo "## Radar normativo"; echo; echo "Não gerado; veja o log."; echo; }
+          } > relatorio.md
+          cat relatorio.md >> "$GITHUB_STEP_SUMMARY"
+          # Corpo de issue tem limite de 65 536 caracteres.
+          if [ "$(wc -c < relatorio.md)" -gt 60000 ]; then
+            { head -c 58000 relatorio.md | iconv -f utf-8 -t utf-8 -c; printf '\n\n(Relatório cortado por tamanho; a versão completa está no resumo da execução: %s)\n' "$EXECUCAO"; } > corpo.md
+          else
+            cp relatorio.md corpo.md
+          fi
+
+      - name: Publicar a issue da semana e fechar a anterior
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ -f corpo.md ] || echo "# Relatório semanal: falhou antes de montar o relatório. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > corpo.md
+          prefixo="Relatório semanal do site — "
+          titulo="${prefixo}$(TZ=America/Sao_Paulo date +%F)"
+          abertas=$(gh issue list --state open --limit 50 --search "in:title \"Relatório semanal do site\"" --json number,title)
+          hoje=$(echo "$abertas" | jq -r --arg t "$titulo" '.[] | select(.title == $t) | .number' | head -n1)
+          if [ -n "$hoje" ]; then
+            gh issue comment "$hoje" --body-file corpo.md
+            url=$(gh issue view "$hoje" --json url --jq .url)
+          else
+            url=$(gh issue create --title "$titulo" --body-file corpo.md)
+          fi
+          echo "Issue: $url"
+          echo "$abertas" | jq -r --arg p "$prefixo" --arg t "$titulo" '.[] | select((.title | startswith($p)) and .title != $t) | .number' | while read -r n; do
+            gh issue close "$n" --comment "Substituída pelo relatório desta semana: $url"
+          done
+
+      - name: Abrir (ou comentar) issue de falha do monitor
+        if: steps.monitor.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ -f monitor-relatorio.md ] || echo "# Monitor do site: o script falhou antes de gerar o relatório." > monitor-relatorio.md
+          printf '\n\nExecução: %s/%s/actions/runs/%s\n' "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}" >> monitor-relatorio.md
+          head -c 60000 monitor-relatorio.md | iconv -f utf-8 -t utf-8 -c > corpo-monitor.md
+          titulo="Monitor do site: falhas encontradas"
+          existente=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number // empty')
+          if [ -n "$existente" ]; then
+            gh issue comment "$existente" --body-file corpo-monitor.md
+          else
+            gh issue create --title "$titulo" --body-file corpo-monitor.md
+          fi

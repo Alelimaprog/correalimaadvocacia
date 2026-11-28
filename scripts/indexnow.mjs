@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
  * IndexNow — envia as URLs do sitemap de produção ao endpoint IndexNow.
- * Node nativo (sem dependências). Executar MANUALMENTE após o deploy de produção.
+ * Node nativo (sem dependências). Roda automaticamente no fim de .github/workflows/publicar.yml
+ * (AUT-002), depois do envio por FTP, só com as URLs de scripts/indexnow-urls.txt
+ * (INDEXNOW_URLS). Também pode ser executado à mão após um deploy de produção.
  *
  *   node scripts/indexnow.mjs          # envia apenas URLs novas/alteradas (usa cache)
  *   node scripts/indexnow.mjs --all    # reenvia TODAS as URLs do sitemap

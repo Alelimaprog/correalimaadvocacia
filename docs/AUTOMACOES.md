@@ -1,0 +1,61 @@
+# Automações do site
+
+Nenhuma automação usa segredo novo. As que publicam ou escrevem algo usam só o `GITHUB_TOKEN` automático do GitHub Actions ou os segredos de FTP que já existiam.
+
+## Onde cada workflow precisa estar
+
+O GitHub só dispara gatilhos `schedule` a partir de arquivos de workflow que estão no ramo padrão (`main`). Por isso:
+
+- `.github/workflows/relatorio-semanal.yml` precisa estar no `main` para rodar toda semana. Ele faz checkout de `fonte-2026-11` e usa os scripts desse ramo; o resto do `main` pode continuar desatualizado.
+- `.github/workflows/publicar.yml` dispara com push no ramo `publicar` e roda a partir do arquivo que está nesse ramo. Não precisa estar no `main`.
+
+## AUT-003 Relatório semanal (`relatorio-semanal.yml`)
+
+Toda segunda às 09:17 UTC (06:17 em Brasília). Também pode ser disparado à mão em Actions > Relatório semanal do site > Run workflow, com a janela do radar em dias. Substitui o antigo `monitor.yml` (AUT-001).
+
+Etapas, cada uma com `continue-on-error`, para que uma falha não impeça as outras:
+
+1. `npm ci` e `npm run build` (o ramo-fonte compila?);
+2. `node scripts/validar-jsonld.mjs dist` (dados estruturados do build);
+3. `node scripts/monitor.mjs` contra `https://correalimaadvocacia.com.br` (sitemap, status 200, `<title>`, canonical e links internos);
+4. `node scripts/conteudo-desatualizado.mjs` (RAD-002);
+5. `node scripts/radar.mjs` (RAD-001).
+
+O resultado vai numa issue chamada `Relatório semanal do site — AAAA-MM-DD`. A issue aberta da semana anterior é fechada, com um comentário que aponta para a nova. Se o workflow rodar de novo no mesmo dia, o relatório entra como comentário na issue do dia. Quando o monitor encontra falha, o workflow também abre a issue `Monitor do site: falhas encontradas`, ou comenta nela se já estiver aberta, como fazia o `monitor.yml`. As permissões são só `contents: read` e `issues: write`.
+
+## RAD-002 Detector de conteúdo desatualizado (`scripts/conteudo-desatualizado.mjs`)
+
+Lê `src/content/blog` e `src/content/guias` e lista:
+
+- (a) os textos cuja última revisão (`updatedDate`, ou `pubDate` se não houver) tem mais de 12 meses;
+- (b) os textos que citam um dispositivo de `src/data/normas-alteradas.json` e não foram revistos depois da data da alteração. Um texto com `updatedDate` posterior à norma é ignorado. É o caso de `/blog/multa-1-por-cento-erro-ncm-revogada-lc-227/`.
+
+Uma citação é um "art. N" ligado à norma mais próxima no mesmo parágrafo. Se outra norma estiver mais perto (CF, Decreto 70.235, outra lei), a citação não conta. Assim o "art. 150 da CF" não é confundido com o art. 150 do CTN.
+
+Antes de incluir uma norma no JSON, confira-a na fonte oficial e anote a data da conferência no campo `conferido`. Em 28/11/2026, o texto da LC 236/2026 no Planalto alterava os arts. 150 (§§ 5º e 6º) e 174 do CTN, mas não o art. 173, que por isso ficou de fora.
+
+```
+node scripts/conteudo-desatualizado.mjs [--hoje AAAA-MM-DD] [--meses 12] [--saida arquivo.md]
+```
+
+## RAD-001 Radar normativo (`scripts/radar.mjs`)
+
+Lê as fontes de `scripts/radar-fontes.json` e guarda os itens dos últimos 7 dias que têm alguma palavra-chave no título, na descrição ou nas tags. As palavras-chave são: aduan, alfândega, importação, Siscomex, DUIMP, AFRMM, demurrage, porto, ANTAQ, LC 214, IBS e CBS. O radar só monta uma fila de leitura na issue semanal e não publica nada no site.
+
+Fontes, conferidas no navegador em 28/11/2026:
+
+| Fonte | URL | Formato |
+|---|---|---|
+| Receita Federal, notícias | `https://www.gov.br/receitafederal/pt-br/assuntos/noticias` (30 por página, `?b_start:int=30`) | HTML do Plone clássico: `ul.noticias > li`, `h2.titulo > a`, `span.data` DD/MM/AAAA, `span.descricao`. Os feeds `RSS`, `rss.xml` e `atom.xml` dessa pasta listam o conteúdo da pasta, e não as últimas notícias, por isso não servem. |
+| Siscomex Importação | `https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/rss.xml` | RSS 2.0 com 15 itens: `title`, `description`, `pubDate` e `guid`, sem `link` |
+| Siscomex Exportação | `.../noticias-siscomex-exportacao/noticias-siscomex-exportacao/rss.xml` | RSS 2.0, igual ao anterior |
+| Siscomex Sistemas | `.../noticias-siscomex-sistemas/noticias-siscomex-sistemas/rss.xml` | RSS 2.0, igual ao anterior |
+| ANTAQ, notícias | `https://www.gov.br/antaq/++api++/pt-br/central-de-conteudos/noticias/@search?portal_type=News%20Item&sort_on=effective&sort_order=reverse&b_size=40&metadata_fields=effective&metadata_fields=Subject` | JSON da API REST do Plone 6. A página pública é montada por JavaScript e vem sem notícias no HTML. |
+
+Se uma fonte falhar (rede, HTTP, formato mudado), o relatório mostra o aviso e as outras fontes seguem normalmente. Os testes usam os exemplos de `tests/fixtures/radar` (com `RADAR_FIXTURES`) e não acessam a internet.
+
+## AUT-002 IndexNow depois do deploy (`publicar.yml`)
+
+Já está funcionando. O passo "Avisar buscadores (IndexNow)" roda depois do envio por FTP, exceto na simulação. Ele envia só as URLs de `scripts/indexnow-urls.txt`, por meio de `INDEXNOW_URLS`. A chave é o arquivo `public/<32 hex>.txt`, que o site publica e que não é segredo. O passo tem `continue-on-error`, então uma falha do IndexNow não desfaz a publicação. Conferido em 28/11/2026 na execução 46186650242 (commit "Retratos 480/760..."): 27 URLs enviadas e resposta `HTTP 200`.
+
+Para avisar sobre páginas novas ou alteradas, ponha as URLs em `scripts/indexnow-urls.txt` antes de publicar. Um arquivo vazio pula o passo.

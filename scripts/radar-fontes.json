@@ -1,0 +1,58 @@
+{
+  "_leia": "Fontes do radar normativo (RAD-001), conferidas no navegador em 28/11/2026. 'formato': rfb-html (listagem HTML do Plone clássico da Receita: ul.noticias > li, h2.titulo > a, span.data DD/MM/AAAA, span.descricao), rss2 (RSS 2.0 do Plone: item/title/description/pubDate/guid) ou plone-json (API REST do Plone 6/Volto: @search com Accept: application/json; items[].title/description/effective/@id/Subject). 'fixture' é o arquivo de exemplo em tests/fixtures/radar usado nos testes (RADAR_FIXTURES). As palavras-chave são comparadas sem acento e sem diferenciar maiúsculas; cada uma é uma expressão regular.",
+  "palavrasChave": [
+    { "rotulo": "aduan", "re": "aduan" },
+    { "rotulo": "alfândega", "re": "alfandeg" },
+    { "rotulo": "importação", "re": "importa[cç]" },
+    { "rotulo": "Siscomex", "re": "siscomex" },
+    { "rotulo": "DUIMP", "re": "\\bduimp" },
+    { "rotulo": "AFRMM", "re": "\\bafrmm" },
+    { "rotulo": "demurrage", "re": "demurrage|sobre-?estadia" },
+    { "rotulo": "porto", "re": "\\bporto|\\bportuari" },
+    { "rotulo": "ANTAQ", "re": "\\bantaq\\b" },
+    { "rotulo": "LC 214", "re": "\\b(lc|lei complementar)\\s*(n[ºo°.]*\\s*)?214\\b" },
+    { "rotulo": "IBS", "re": "\\b(cg)?ibs\\b" },
+    { "rotulo": "CBS", "re": "\\bcbs\\b" }
+  ],
+  "fontes": [
+    {
+      "id": "rfb",
+      "nome": "Receita Federal — Notícias",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias",
+      "formato": "rfb-html",
+      "paginacao": "?b_start:int={n}",
+      "porPagina": 30,
+      "maxPaginas": 3,
+      "fixture": "rfb-noticias.html"
+    },
+    {
+      "id": "siscomex-importacao",
+      "nome": "Siscomex — Notícias Importação",
+      "url": "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/rss.xml",
+      "formato": "rss2",
+      "fixture": "siscomex-importacao.xml"
+    },
+    {
+      "id": "siscomex-exportacao",
+      "nome": "Siscomex — Notícias Exportação",
+      "url": "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/noticias-siscomex-exportacao/rss.xml",
+      "formato": "rss2",
+      "fixture": "siscomex-exportacao.xml"
+    },
+    {
+      "id": "siscomex-sistemas",
+      "nome": "Siscomex — Notícias Sistemas",
+      "url": "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-sistemas/noticias-siscomex-sistemas/rss.xml",
+      "formato": "rss2",
+      "fixture": "siscomex-sistemas.xml"
+    },
+    {
+      "id": "antaq",
+      "nome": "ANTAQ — Notícias",
+      "url": "https://www.gov.br/antaq/++api++/pt-br/central-de-conteudos/noticias/@search?portal_type=News%20Item&sort_on=effective&sort_order=reverse&b_size=40&metadata_fields=effective&metadata_fields=Subject",
+      "link": "https://www.gov.br/antaq/pt-br/central-de-conteudos/noticias",
+      "formato": "plone-json",
+      "fixture": "antaq-search.json"
+    }
+  ]
+}

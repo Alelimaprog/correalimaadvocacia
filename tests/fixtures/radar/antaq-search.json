@@ -1,0 +1,31 @@
+{
+  "@id": "https://www.gov.br/antaq/++api++/pt-br/central-de-conteudos/noticias/@search?portal_type=News%20Item&sort_on=effective&sort_order=reverse&b_size=40&metadata_fields=effective&metadata_fields=Subject",
+  "_leia": "Exemplo reduzido da resposta conferida em 28/11/2026 (API REST do Plone 6); títulos e descrições resumidos e o último item é fictício, para teste.",
+  "items_total": 1875,
+  "items": [
+    {
+      "@id": "https://www.gov.br/antaq/pt-br/central-de-conteudos/noticias/2026/antaq-e-setor-de-cruzeiros-discutem-propostas-para-ampliar-a-atividade-no-brasil",
+      "@type": "News Item",
+      "title": "ANTAQ e setor de cruzeiros discutem propostas para ampliar a atividade no Brasil",
+      "description": "Encontro reuniu representantes do segmento para tratar de regulação, infraestrutura e outorgas.",
+      "effective": "2026-11-26T18:32:03+00:00",
+      "Subject": ["Regulação", "Cruzeiros", "Outorgas", "Setor Aquaviário"]
+    },
+    {
+      "@id": "https://www.gov.br/antaq/pt-br/central-de-conteudos/noticias/2026/antaq-discute-o-equilibrio-entre-estabilidade-e-adaptacao-dos-contratos-portuarios",
+      "@type": "News Item",
+      "title": "Discussão sobre o equilíbrio entre estabilidade e adaptação dos contratos portuários",
+      "description": "Debate integrou o Summit ANTAQ 2026.",
+      "effective": "2026-11-24T12:58:05+00:00",
+      "Subject": ["Setor Aquaviário", "Infraestrutura"]
+    },
+    {
+      "@id": "https://www.gov.br/antaq/pt-br/central-de-conteudos/noticias/2026/exemplo-antigo",
+      "@type": "News Item",
+      "title": "ANTAQ: exemplo fora da janela",
+      "description": "Item de teste antigo.",
+      "effective": "2026-11-03T18:24:49+00:00",
+      "Subject": []
+    }
+  ]
+}

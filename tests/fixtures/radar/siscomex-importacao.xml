@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Exemplo reduzido de https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/rss.xml conferido em 28/11/2026 (RSS 2.0 do Plone; o item tem guid e não tem link). O item 110 é fictício, para teste. -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link rel="self" type="application/rss+xml" href="https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao/rss.xml" />
+    <title>Notícias Siscomex Importação</title>
+    <link>https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/noticias-siscomex-importacao</link>
+    <description></description>
+    <language>pt-br</language>
+    <generator>Plone</generator>
+    <item>
+      <title>Importação nº 110/2026</title>
+      <description>Exemplo de teste dentro da janela: novo tratamento administrativo na DUIMP</description>
+      <pubDate>Tue, 24 Nov 2026 17:00:00 -0300</pubDate>
+      <guid>https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/Comunicados/exemplo-teste-110</guid>
+    </item>
+    <item>
+      <title>Importação n° 109/2026</title>
+      <description>Alteração de tratamento administrativo do INMETRO</description>
+      <pubDate>Wed, 18 Nov 2026 18:13:31 -0300</pubDate>
+      <guid>https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-importacao/Comunicados/importacao-no-2026-109</guid>
+    </item>
+  </channel>
+</rss>
