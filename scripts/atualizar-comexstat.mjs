@@ -32,6 +32,8 @@ import { acumularArquivo, nomesCapitulos, montarPainel, janelaMeses, periodoAno,
 const SAIDA = process.env.COMEXSTAT_SAIDA ? new URL(process.env.COMEXSTAT_SAIDA, `file://${process.cwd()}/`) : new URL('../src/data/comexstat.json', import.meta.url);
 // As URLs podem ser trocadas só nos testes (servidor local).
 const BASE = process.env.COMEXSTAT_CSV_URL || 'https://balanca.mdic.gov.br/balanca/bd/comexstat-bd/';
+// As tabelas auxiliares ficam em bd/tabelas/, fora de bd/comexstat-bd/ (página oficial "Base de dados bruta" do MDIC).
+const TABELAS = process.env.COMEXSTAT_TABELAS_URL || (process.env.COMEXSTAT_CSV_URL ? BASE : 'https://balanca.mdic.gov.br/balanca/bd/');
 const API = process.env.COMEXSTAT_API_URL || 'https://api-comexstat.mdic.gov.br/general';
 // O cliente comexr (CRAN) espera 10 s entre tentativas, "based on errors from the API".
 const ESPERA_MS = Number(process.env.COMEXSTAT_ESPERA_MS ?? 10000);
@@ -55,7 +57,7 @@ async function abrirLinhas(caminho) {
     if (restante <= 0) throw new Error('prazo esgotado');
     let r;
     // "fetch failed" sem status no CI: registra a causa (TLS, DNS, conexão) para diagnóstico.
-    try { r = await fetch(BASE + caminho, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(restante) }); } catch (e) { throw new Error(`${caminho}: ${e.message}${causa(e)}`); }
+    try { r = await fetch((caminho.startsWith('tabelas/') ? TABELAS : BASE) + caminho, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(restante) }); } catch (e) { throw new Error(`${caminho}: ${e.message}${causa(e)}`); }
     if (r.status === 404) throw new NaoExiste(caminho);
     if (!r.ok) throw new Error(`${caminho}: HTTP ${r.status}`);
     fluxo = Readable.fromWeb(r.body);
