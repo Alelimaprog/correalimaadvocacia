@@ -4,16 +4,23 @@
  * Início · O Escritório · Áreas de Atuação (dropdown com os 6 núcleos) ·
  * Conteúdos (dropdown) · Contato. Consome src/lib/navigation.ts (DRY).
  */
-import { mainNav, areasMenu, conteudosMenu, contatoLink, isActive } from '@/lib/navigation';
+import { isActive } from '@/lib/navigation';
 import Icon from '@/components/Icon.astro';
+import { type Lang, langFromPath, navFor, ui } from '@/i18n/ui';
 
+interface Props { lang?: Lang }
+const lang = Astro.props.lang ?? langFromPath(Astro.url.pathname);
+const { mainNav, areasMenu, conteudosMenu, contatoLink } = navFor(lang);
+const t = ui(lang);
 const current = Astro.url.pathname;
+// Nas versões en/es, "Início" (/en/, /es/) só fica ativo na própria home do idioma.
+const ativo = (href: string) => (href === '/en/' || href === '/es/' ? current === href : isActive(current, href));
 ---
 
-<nav class="nav" aria-label="Navegação principal">
+<nav class="nav" aria-label={t.navMain}>
   {
     mainNav.map((link) => (
-      <a class="nav-link" href={link.href} aria-current={isActive(current, link.href) ? 'page' : undefined}>
+      <a class="nav-link" href={link.href} hreflang={link.hreflang} aria-current={ativo(link.href) ? 'page' : undefined}>
         {link.label}
       </a>
     ))
@@ -28,7 +35,7 @@ const current = Astro.url.pathname;
       <div class="mega-grid">
         {
           areasMenu.items.map((n) => (
-            <a class="mega-item" href={n.href}>
+            <a class="mega-item" href={n.href} hreflang={n.hreflang}>
               <span class="mega-ic"><Icon name={n.icon} size={20} /></span>
               <span class="mega-tx">
                 <span class="mega-title">{n.label}</span>
@@ -38,7 +45,7 @@ const current = Astro.url.pathname;
           ))
         }
       </div>
-      <a class="dd-viewall" href={areasMenu.viewAll.href}>{areasMenu.viewAll.label} &rarr;</a>
+      <a class="dd-viewall" href={areasMenu.viewAll.href} hreflang={areasMenu.viewAll.hreflang}>{areasMenu.viewAll.label} &rarr;</a>
     </div>
   </div>
 
@@ -48,11 +55,11 @@ const current = Astro.url.pathname;
       <svg class="caret" aria-hidden="true" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
     </button>
     <div class="dd-panel" id="conteudos-menu">
-      {conteudosMenu.items.map((l) => <a class="dd-item" href={l.href}>{l.label}</a>)}
+      {conteudosMenu.items.map((l) => <a class="dd-item" href={l.href} hreflang={l.hreflang}>{l.label}</a>)}
     </div>
   </div>
 
-  <a class="nav-link" href={contatoLink.href} aria-current={isActive(current, contatoLink.href) ? 'page' : undefined}>
+  <a class="nav-link" href={contatoLink.href} hreflang={contatoLink.hreflang} aria-current={ativo(contatoLink.href) ? 'page' : undefined}>
     {contatoLink.label}
   </a>
 </nav>

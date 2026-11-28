@@ -5,12 +5,17 @@
  * (6 núcleos) · Conteúdos (Artigos/Guias/Assuntos) · Contato + CTA WhatsApp.
  * Trava scroll, fecha no Escape, no overlay e ao navegar. DRY via navigation.ts.
  */
-import { mainNav, areasMenu, conteudosMenu, contatoLink } from '@/lib/navigation';
 import WhatsAppButton from '@/components/WhatsAppButton.astro';
+import { type Lang, langFromPath, navFor, ui } from '@/i18n/ui';
+
+interface Props { lang?: Lang }
+const lang = Astro.props.lang ?? langFromPath(Astro.url.pathname);
+const { mainNav, areasMenu, conteudosMenu, contatoLink } = navFor(lang);
+const t = ui(lang);
 ---
 
 <div class="mobile" data-mobile-menu>
-  <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-panel">
+  <button class="burger" type="button" aria-label={t.menuOpen} aria-expanded="false" aria-controls="mobile-panel">
     <svg aria-hidden="true" width="22" height="16" viewBox="0 0 22 16">
       <line x1="0" y1="1" x2="22" y2="1" stroke="currentColor" stroke-width="2"></line>
       <line x1="0" y1="8" x2="22" y2="8" stroke="currentColor" stroke-width="2"></line>
@@ -20,12 +25,12 @@ import WhatsAppButton from '@/components/WhatsAppButton.astro';
 
   <div class="overlay" data-overlay hidden></div>
 
-  <div class="panel" id="mobile-panel" role="dialog" aria-modal="true" aria-label="Navegação móvel" hidden>
-    <button class="panel-close" type="button" aria-label="Fechar menu" data-close>
+  <div class="panel" id="mobile-panel" role="dialog" aria-modal="true" aria-label={t.navMobile} hidden>
+    <button class="panel-close" type="button" aria-label={t.menuClose} data-close>
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2" fill="none"></path></svg>
     </button>
-    <nav class="panel-nav" aria-label="Navegação móvel">
-      {mainNav.map((l) => <a class="m-link" href={l.href}>{l.label}</a>)}
+    <nav class="panel-nav" aria-label={t.navMobile}>
+      {mainNav.map((l) => <a class="m-link" href={l.href} hreflang={l.hreflang}>{l.label}</a>)}
 
       <details class="m-acc">
         <summary class="m-acc-sum">
@@ -33,8 +38,8 @@ import WhatsAppButton from '@/components/WhatsAppButton.astro';
           <svg class="m-chev" aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
         </summary>
         <div class="m-acc-body">
-          <a class="m-sub" href={areasMenu.viewAll.href}>{areasMenu.viewAll.label}</a>
-          {areasMenu.items.map((n) => <a class="m-sub" href={n.href}>{n.label}</a>)}
+          <a class="m-sub" href={areasMenu.viewAll.href} hreflang={areasMenu.viewAll.hreflang}>{areasMenu.viewAll.label}</a>
+          {areasMenu.items.map((n) => <a class="m-sub" href={n.href} hreflang={n.hreflang}>{n.label}</a>)}
         </div>
       </details>
 
@@ -44,16 +49,16 @@ import WhatsAppButton from '@/components/WhatsAppButton.astro';
           <svg class="m-chev" aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
         </summary>
         <div class="m-acc-body">
-          {conteudosMenu.items.map((l) => <a class="m-sub" href={l.href}>{l.label}</a>)}
+          {conteudosMenu.items.map((l) => <a class="m-sub" href={l.href} hreflang={l.hreflang}>{l.label}</a>)}
         </div>
       </details>
 
-      <a class="m-link" href={contatoLink.href}>{contatoLink.label}</a>
+      <a class="m-link" href={contatoLink.href} hreflang={contatoLink.hreflang}>{contatoLink.label}</a>
     </nav>
 
     <div class="panel-cta">
-      <a class="btn btn--on-dark panel-form" href="/contato/" data-cta-position="menu">Enviar meu caso</a>
-      <WhatsAppButton />
+      <a class="btn btn--on-dark panel-form" href={t.ctaHref} data-cta-position="menu">{t.cta}</a>
+      <WhatsAppButton lang={lang} />
     </div>
   </div>
 </div>
@@ -167,6 +172,9 @@ import WhatsAppButton from '@/components/WhatsAppButton.astro';
     const panel = root.querySelector('.panel') as HTMLElement | null;
     const overlay = root.querySelector('[data-overlay]') as HTMLElement | null;
     if (!burger || !panel || !overlay) return;
+    // Rótulos no idioma da página (AUDX-019): lidos do HTML renderizado.
+    const labelOpen = burger.getAttribute('aria-label') || '';
+    const labelClose = panel.querySelector('[data-close]')?.getAttribute('aria-label') || labelOpen;
 
     // CORREÇÃO DO BUG DO MENU MOBILE
     // ------------------------------------------------------------------
@@ -195,7 +203,7 @@ import WhatsAppButton from '@/components/WhatsAppButton.astro';
 
     const setOpen = (open: boolean) => {
       burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      burger.setAttribute('aria-label', open ? labelClose : labelOpen);
       panel.hidden = !open;
       overlay.hidden = !open;
       lockScroll(open);

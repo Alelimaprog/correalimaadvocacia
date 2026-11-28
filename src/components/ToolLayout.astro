@@ -45,7 +45,8 @@ const schema = [
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
     dateModified: p.atualizado,
-    author: { '@type': 'Person', name: 'Alexandre Corrêa Lima' },
+    // AUDX-006: ferramentas feitas pela equipe, sem revisão do advogado -> autor é a equipe (Organization).
+    author: { '@type': 'Organization', name: 'Equipe Corrêa Lima Advocacia', url: `${site.url.replace(/\/$/, '')}/o-escritorio/` },
     publisher: { '@type': 'LegalService', name: site.name },
   },
   {

@@ -13,20 +13,22 @@
  * redor, com o ícone como único sinal da plataforma. 'pill' segue aceito como
  * apelido de 'solid' para não quebrar chamadas existentes.
  */
-import { whatsappHrefForPath } from '@/lib/site.config';
+import { type Lang, langFromPath, ui, whatsappHrefFor } from '@/i18n/ui';
 
 interface Props {
   label?: string;
   variant?: 'solid' | 'pill' | 'inline';
   class?: string;
+  lang?: Lang;
 }
-const { label = 'Falar no WhatsApp', variant = 'solid', class: cls } = Astro.props;
+const lang = Astro.props.lang ?? langFromPath(Astro.url.pathname);
+const { label = ui(lang).whatsapp, variant = 'solid', class: cls } = Astro.props;
 const estilo = variant === 'inline' ? 'inline' : 'solid';
 ---
 
 <a
   class:list={['wa', `wa--${estilo}`, cls]}
-  href={whatsappHrefForPath(Astro.url.pathname)}
+  href={whatsappHrefFor(lang, Astro.url.pathname)}
   target="_blank"
   rel="noopener noreferrer"
 >

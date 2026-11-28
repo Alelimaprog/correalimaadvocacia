@@ -12,15 +12,18 @@
  * O ícone sozinho obriga a decifrar; o rótulo diz o que acontece ao clicar. Em
  * telas estreitas o rótulo some e sobra só o ícone, para não cobrir o conteúdo.
  */
-import { whatsappHrefForPath } from '@/lib/site.config';
+import { type Lang, langFromPath, ui, whatsappHrefFor } from '@/i18n/ui';
 
-const href = whatsappHrefForPath(Astro.url.pathname);
+interface Props { lang?: Lang }
+const lang = Astro.props.lang ?? langFromPath(Astro.url.pathname);
+const t = ui(lang);
+const href = whatsappHrefFor(lang, Astro.url.pathname);
 // Rodada 3 (A7): barra fixa no celular com os dois canais. O assunto do formulário
 // é deduzido do caminho (preselectArea casa o slug com as palavras-chave de cada assunto).
 const segs = Astro.url.pathname.split('/').filter(Boolean);
 const isContato = segs[0] === 'contato';
 const areaSlug = segs.length > 1 ? segs[segs.length - 1] : '';
-const contatoHref = areaSlug ? `/contato/?area=${areaSlug}` : '/contato/';
+const contatoHref = lang !== 'pt' ? t.ctaHref : areaSlug ? `/contato/?area=${areaSlug}` : '/contato/';
 ---
 
 <a
@@ -29,7 +32,7 @@ const contatoHref = areaSlug ? `/contato/?area=${areaSlug}` : '/contato/';
   target="_blank"
   rel="noopener noreferrer"
   data-cta-position="floating"
-  aria-label="Falar no WhatsApp com a Corrêa Lima Advocacia"
+  aria-label={t.waFab}
 >
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path
@@ -43,9 +46,9 @@ const contatoHref = areaSlug ? `/contato/?area=${areaSlug}` : '/contato/';
 </a>
 
 {!isContato && (
-  <nav class="mbar" aria-label="Contato rápido" data-mbar>
-    <a href={href} target="_blank" rel="noopener noreferrer" data-cta-position="sticky-bar">Falar no WhatsApp</a>
-    <a href={contatoHref} data-cta-position="sticky-bar">Enviar meu caso</a>
+  <nav class="mbar" aria-label={t.quickContact} data-mbar>
+    <a href={href} target="_blank" rel="noopener noreferrer" data-cta-position="sticky-bar">{t.whatsapp}</a>
+    <a href={contatoHref} data-cta-position="sticky-bar">{t.cta}</a>
   </nav>
 )}
 
