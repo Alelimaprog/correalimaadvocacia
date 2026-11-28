@@ -1,0 +1,29 @@
+---
+/** Ficha da fonte de um painel (DAD-004): fonte, termos, frequência e última atualização. */
+import type { FichaFonte } from '@/lib/dados';
+import { dataBr, mesLongo } from '@/lib/dados';
+interface Props { ficha: FichaFonte; atualizadoEm: string | null; ultimoMes?: string | null }
+const { ficha, atualizadoEm, ultimoMes } = Astro.props;
+---
+<section class="ficha" aria-labelledby="ficha-titulo">
+  <h2 id="ficha-titulo">Fonte e atualização</h2>
+  <dl>
+    <dt>Fonte</dt>
+    <dd><a href={ficha.fonteHref} target="_blank" rel="noopener">{ficha.fonte}</a></dd>
+    <dt>Licença e termos de uso</dt>
+    <dd>{ficha.termos.map((t) => <p>{t.texto}{t.href && <> <a href={t.href} target="_blank" rel="noopener">Ler os termos</a>.</>}</p>)}</dd>
+    <dt>Frequência de atualização</dt>
+    <dd><p>Na fonte: {ficha.frequenciaFonte}</p><p>Neste site: {ficha.frequenciaSite}</p></dd>
+    <dt>Última atualização</dt>
+    <dd>{atualizadoEm ? <>Dados baixados em <time datetime={atualizadoEm}>{dataBr(atualizadoEm)}</time>{ultimoMes && <>; mês mais recente: {mesLongo(ultimoMes)}</>}.</> : 'Dados ainda não carregados.'}</dd>
+  </dl>
+</section>
+<style>
+  .ficha { margin: 2.5rem 0 1rem; padding: 1.25rem 1.4rem; border: 1px solid var(--color-border, #e2e2df); background: var(--color-surface-1, #f6f4f0); }
+  .ficha h2 { margin-top: 0; font-size: 1.25rem; }
+  .ficha dl { margin: 0; display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 0.6rem 1.2rem; }
+  .ficha dt { font-weight: 600; }
+  .ficha dd { margin: 0; overflow-wrap: anywhere; }
+  .ficha dd p { margin: 0 0 0.35rem; }
+  @media (max-width: 640px) { .ficha dl { grid-template-columns: minmax(0, 1fr); } .ficha dd { margin-bottom: 0.6rem; } }
+</style>

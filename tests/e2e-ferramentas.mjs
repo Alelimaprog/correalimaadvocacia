@@ -192,6 +192,32 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
     ok(`${nome} todos os campos com rótulo ${u || 'índice'}`, semRotulo === 0, String(semRotulo));
   }
 
+  // Painéis de dados (DAD-001, DAD-002, DAD-004) e página de autor (SEO-022).
+  for (const u of ['/dados/', '/dados/comercio-exterior/', '/dados/cambio-ptax/', '/autor/alexandre-correa-lima/']) {
+    await p.goto(B + u);
+    const w = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    ok(`${nome} sem rolagem horizontal ${u}`, w <= 1, String(w));
+    const semRotulo = await p.evaluate(() => [...document.querySelectorAll('main input, main select, main textarea')].filter((i) => !i.closest('label') && !i.getAttribute('aria-label')).length);
+    ok(`${nome} todos os campos com rótulo ${u}`, semRotulo === 0, String(semRotulo));
+    if (u.startsWith('/dados/') && u !== '/dados/') {
+      const r = await p.evaluate(() => {
+        const vazio = !!document.querySelector('.dados-vazio');
+        const svgs = [...document.querySelectorAll('main figure svg[role=img]')];
+        const acessiveis = svgs.every((s) => s.querySelector('title')?.textContent.trim() && s.querySelector('desc')?.textContent.trim() && s.closest('figure').querySelector('table caption'));
+        const ficha = [...document.querySelectorAll('.ficha dt')].map((d) => d.textContent.trim());
+        return { vazio, n: svgs.length, acessiveis, ficha };
+      });
+      ok(`${nome} ${u} mostra gráfico acessível com tabela ou aviso de dados não carregados`, r.vazio ? r.n === 0 : r.n > 0 && r.acessiveis, JSON.stringify(r));
+      ok(`${nome} ${u} informa fonte, termos, frequência e última atualização`, ['Fonte', 'Licença e termos de uso', 'Frequência de atualização', 'Última atualização'].every((t) => r.ficha.includes(t)), r.ficha.join('|'));
+    }
+  }
+  ok(`${nome} rodapé tem link Dados`, (await p.$$('footer a[href="/dados/"]')).length > 0);
+  await p.goto(B + '/ferramentas/');
+  ok(`${nome} índice de ferramentas tem seção de dados`, (await p.$$('#sec-dados')).length === 1 && (await p.$$('a[href="/dados/cambio-ptax/"]')).length > 0);
+  // Bylines antigas (/o-escritorio/#alexandre-correa-lima) continuam com destino.
+  await p.goto(B + '/o-escritorio/#alexandre-correa-lima');
+  ok(`${nome} âncora antiga da byline existe e liga à página de autor`, (await p.$$('#alexandre-correa-lima')).length === 1 && (await p.$$('#alexandre-correa-lima a[href="/autor/alexandre-correa-lima/"]')).length === 1);
+
   // Busca interna (Pagefind, SEO-028). O cabeçalho fixo e o banner de cookies
   // interceptam cliques: navega pelo href do ícone e preenche o campo com fill.
   // (A home fica de fora: hoje ela pede /brand/alexandre-correa-lima-480.webp e

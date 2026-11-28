@@ -56,6 +56,7 @@ export const footerInstitucional: NavLink[] = [
   { label: 'Conteúdos', href: '/blog/' },
   { label: 'Guias', href: '/guias/' },
   { label: 'Ferramentas', href: '/ferramentas/' },
+  { label: 'Dados', href: '/dados/' },
   { label: 'Contato', href: '/contato/' },
   { label: 'English', href: '/en/' },
   { label: 'Español', href: '/es/' },

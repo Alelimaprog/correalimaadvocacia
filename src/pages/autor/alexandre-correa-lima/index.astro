@@ -1,0 +1,150 @@
+---
+/**
+ * /autor/alexandre-correa-lima/ — SEO-022. Página de autor: ProfilePage com o
+ * Person do advogado (mesmo @id usado em todo o site) e a lista dos artigos com
+ * author "Alexandre Corrêa Lima". Formação, inscrição e atividade vêm SOMENTE do
+ * que já está publicado em src/partials/institucional/o-escritorio.html; sameAs
+ * só com o perfil pessoal que já consta do site (LinkedIn).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/Container.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { getCollection } from 'astro:content';
+import { site } from '@/lib/site.config';
+
+const NOME = 'Alexandre Corrêa Lima';
+const base = site.url.replace(/\/$/, '');
+const caminho = '/autor/alexandre-correa-lima/';
+const canonical = base + caminho;
+const LINKEDIN = 'https://www.linkedin.com/in/alexandre-corr%C3%AAa-lima-3611623a3/';
+const CNA = 'https://cna.oab.org.br/';
+
+const artigos = (await getCollection('blog'))
+  .filter((e) => e.data.author === NOME)
+  .sort((a, b) => (b.data.pubDate?.getTime() ?? 0) - (a.data.pubDate?.getTime() ?? 0));
+const dataBr = (d: Date) => d.toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+
+const formacao = [
+  { curso: 'Pós-Graduação em Direito Marítimo e Portuário', instituicao: 'Universidade Católica de Santos', periodo: '2007–2011', nivel: 'Pós-graduação' },
+  { curso: 'Pós-Graduação em Direito Processual Civil', instituicao: 'Pontifícia Universidade Católica de São Paulo', sigla: 'PUC-SP', periodo: '2007–2009', nivel: 'Pós-graduação' },
+  { curso: 'Bacharelado em Direito', instituicao: 'Universidade Paulista', sigla: 'UNIP', periodo: '2000–2004', nivel: 'Bacharelado' },
+];
+
+const pessoa = {
+  '@type': 'Person',
+  '@id': `${base}/o-escritorio/#alexandre-correa-lima`,
+  name: NOME,
+  url: canonical,
+  image: `${base}/brand/alexandre-correa-lima-760.webp`,
+  jobTitle: 'Advogado — direito aduaneiro, inventário e homologação de sentença estrangeira',
+  worksFor: { '@type': 'LegalService', '@id': `${base}/#organization`, name: site.name, url: `${base}/` },
+  identifier: { '@type': 'PropertyValue', propertyID: 'OAB/SP', value: '234511' },
+  alumniOf: formacao.map((f) => ({ '@type': 'CollegeOrUniversity', name: f.instituicao })),
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Inscrição na Ordem dos Advogados do Brasil',
+      name: 'OAB/SP 234.511',
+      recognizedBy: { '@type': 'Organization', name: 'Ordem dos Advogados do Brasil, Seção de São Paulo' },
+    },
+    ...formacao.map((f) => ({
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: f.nivel,
+      name: f.curso,
+      recognizedBy: { '@type': 'CollegeOrUniversity', name: f.instituicao },
+    })),
+  ],
+  sameAs: [LINKEDIN],
+};
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: canonical,
+    name: `${NOME} — autor`,
+    inLanguage: 'pt-BR',
+    mainEntity: pessoa,
+    hasPart: {
+      '@type': 'ItemList',
+      name: `Artigos de ${NOME}`,
+      itemListElement: artigos.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.data.h1, url: `${base}/blog/${a.id}/` })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: base + '/' },
+      { '@type': 'ListItem', position: 2, name: 'O Escritório', item: `${base}/o-escritorio/` },
+      { '@type': 'ListItem', position: 3, name: NOME, item: canonical },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={`${NOME}, advogado (OAB/SP 234.511): perfil e artigos | Corrêa Lima Advocacia`}
+  description={`Perfil do advogado ${NOME} (OAB/SP 234.511): formação, inscrição na OAB e os ${artigos.length} artigos que escreveu sobre direito aduaneiro, inventário, homologação de sentença estrangeira e empresas.`}
+  canonical={canonical}
+>
+  <JsonLd schema={schema} />
+  <main id="conteudo-principal" data-pagefind-body class="cx autor">
+    <section class="cx-hero">
+      <Container>
+        <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'O Escritório', href: '/o-escritorio/' }, { label: NOME }]} />
+        <p class="eyebrow"><span class="dot"></span>Autor</p>
+        <div class="autor-topo">
+          <img src="/brand/alexandre-correa-lima-480.webp" width="480" height="480" alt={`${NOME}, advogado, OAB/SP 234.511`} decoding="async" />
+          <div>
+            <h1>{NOME}</h1>
+            <p class="cx-hero-desc">Advogado responsável pela {site.name} · OAB/SP 234.511 · advogado desde 2006.</p>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="cx-section">
+      <Container>
+        <div class="autor-corpo">
+          <p>Atua como advogado de negócios internacionais e transações transfronteiriças, com atuação técnica concentrada em direito aduaneiro e comércio exterior, inventário e sucessões, homologação de sentença estrangeira e demandas internacionais, e advocacia empresarial (contratos, recuperação de crédito e execução).</p>
+
+          <h2>Formação acadêmica</h2>
+          <ul>
+            {formacao.map((f) => <li>{f.curso} — {f.instituicao}{f.sigla ? `, ${f.sigla}` : ''} ({f.periodo})</li>)}
+          </ul>
+
+          <h2>Inscrição profissional</h2>
+          <p>OAB/SP 234.511 — inscrição ativa e regular. A inscrição pode ser conferida por qualquer pessoa no <a href={CNA} target="_blank" rel="noopener">Cadastro Nacional dos Advogados (CNA)</a> do Conselho Federal da OAB, pelo nome ou pelo número.</p>
+
+          <h2>Atividade institucional</h2>
+          <p>Palestrante convidado em evento da Ordem dos Advogados do Brasil, Seção de São Paulo, sobre Direito do Consumidor.</p>
+
+          <p>Mais sobre a atuação do escritório em <a href="/o-escritorio/#alexandre-correa-lima">O Escritório</a>. Perfil no <a href={LINKEDIN} target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+          <h2 id="artigos">Artigos de {NOME} ({artigos.length})</h2>
+          <p>Artigos assinados por ele, do mais recente ao mais antigo. Os textos são informativos e não substituem a análise do caso concreto.</p>
+          <ul class="autor-artigos">
+            {artigos.map((a) => (
+              <li>
+                <a href={`/blog/${a.id}/`}>{a.data.h1}</a>
+                <span class="autor-data">{a.data.updatedDate ? `atualizado em ${dataBr(a.data.updatedDate)}` : `publicado em ${dataBr(a.data.pubDate)}`}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .autor-topo { display: flex; gap: 1.5rem; align-items: center; margin-top: 1rem; }
+  .autor-topo img { width: 140px; height: 140px; object-fit: cover; object-position: top; flex: none; }
+  .autor-corpo { max-width: 52rem; }
+  .autor-corpo h2 { margin-top: 2rem; }
+  .autor-artigos { list-style: none; padding: 0; }
+  .autor-artigos li { padding: 0.6rem 0; border-bottom: 1px solid var(--color-border, #e2e2df); display: flex; flex-direction: column; gap: 0.15rem; }
+  .autor-data { font-size: 0.85rem; color: var(--color-text-muted, #5f6462); }
+  @media (max-width: 560px) { .autor-topo { flex-direction: column; align-items: flex-start; } .autor-topo img { width: 112px; height: 112px; } }
+</style>

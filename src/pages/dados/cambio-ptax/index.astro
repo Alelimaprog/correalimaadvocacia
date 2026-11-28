@@ -1,0 +1,118 @@
+---
+/**
+ * /dados/cambio-ptax/ — DAD-002. Média mensal da PTAX de venda do dólar e do
+ * euro nos últimos 24 meses completos, gravada em src/data/ptax.json no CI por
+ * scripts/atualizar-ptax.mjs (API Olinda do Banco Central). Sem dados
+ * (atualizadoEm null), mostra o aviso "dados ainda não carregados".
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/Container.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import GraficoLinhas from '@/components/dados/GraficoLinhas.astro';
+import FichaFonte from '@/components/dados/FichaFonte.astro';
+import dados from '@/data/ptax.json';
+import { fichaPtax, mesCurto, mesLongo, brl, num } from '@/lib/dados';
+import { site } from '@/lib/site.config';
+import '@/styles/dados.css';
+
+interface Mes { mes: string; dolar: number; euro: number; diasDolar: number; diasEuro: number }
+const d = dados as unknown as { atualizadoEm: string | null; periodo: { inicio: string; fim: string } | null; mensal: Mes[] };
+const carregado = !!d.atualizadoEm && d.mensal.length > 0 && !!d.periodo;
+const base = site.url.replace(/\/$/, '');
+const canonical = `${base}/dados/cambio-ptax/`;
+const titulo = 'Câmbio PTAX do dólar e do euro: média mensal';
+const descricao = 'Média mensal da taxa PTAX de venda do dólar americano e do euro nos últimos 24 meses completos, calculada com os boletins de fechamento publicados pelo Banco Central.';
+const meses = d.mensal.map((m) => m.mes);
+const ult = d.mensal[d.mensal.length - 1];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'PTAX de venda do dólar e do euro: média mensal (R$)',
+    description: descricao + ' A média é a média aritmética simples das cotações de venda dos dias úteis do mês.',
+    url: canonical,
+    isAccessibleForFree: true,
+    inLanguage: 'pt-BR',
+    license: 'https://opendatacommons.org/licenses/odbl/',
+    ...(carregado && d.periodo ? { temporalCoverage: `${d.periodo.inicio}/${d.periodo.fim}`, dateModified: d.atualizadoEm } : {}),
+    isBasedOn: fichaPtax.fonteHref,
+    creator: { '@type': 'GovernmentOrganization', name: 'Banco Central do Brasil', url: 'https://www.bcb.gov.br/' },
+    publisher: { '@type': 'LegalService', name: site.name },
+    variableMeasured: ['PTAX de venda do dólar americano (R$/US$)', 'PTAX de venda do euro (R$/€)'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: base + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Dados', item: `${base}/dados/` },
+      { '@type': 'ListItem', position: 3, name: 'Câmbio PTAX', item: canonical },
+    ],
+  },
+];
+---
+<BaseLayout title="PTAX do dólar e do euro: média mensal (Banco Central) | Corrêa Lima Advocacia" description={descricao} canonical={canonical}>
+  <JsonLd schema={schema} />
+  <main id="conteudo-principal" data-pagefind-body class="cx dados">
+    <section class="cx-hero">
+      <Container>
+        <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'Dados', href: '/dados/' }, { label: 'Câmbio PTAX' }]} />
+        <p class="eyebrow"><span class="dot"></span>Dados públicos</p>
+        <h1>{titulo}</h1>
+        <p class="cx-hero-desc">{descricao}</p>
+      </Container>
+    </section>
+
+    <section class="cx-section">
+      <Container>
+        <div class="dados-corpo">
+          {!carregado ? (
+            <p class="dados-vazio" role="status"><strong>Dados ainda não carregados.</strong> As cotações são baixadas do Banco Central na próxima publicação do site. Enquanto isso, consulte a fonte oficial no link abaixo.</p>
+          ) : (
+            <>
+              <p>Período: {mesLongo(d.periodo!.inicio)} a {mesLongo(d.periodo!.fim)}. Em {mesLongo(ult.mes)}, a média da PTAX de venda foi de {brl(ult.dolar)} por dólar e {brl(ult.euro)} por euro.</p>
+              <h2>Média mensal da PTAX de venda</h2>
+              <GraficoLinhas
+                id="g-ptax"
+                titulo={`PTAX de venda, média mensal, dólar e euro, em reais, ${mesCurto(d.periodo!.inicio)} a ${mesCurto(d.periodo!.fim)}`}
+                descricao={`Duas linhas mensais. Em ${mesLongo(ult.mes)}, ${brl(ult.dolar)} por dólar e ${brl(ult.euro)} por euro. A tabela a seguir traz todos os valores.`}
+                meses={meses}
+                series={[{ nome: 'Dólar', valores: d.mensal.map((m) => m.dolar), classe: 's1' }, { nome: 'Euro', valores: d.mensal.map((m) => m.euro), classe: 's2' }]}
+                eixo={(n) => num(n, 2)}
+                valor={(n) => brl(n)}
+              >
+                <p class="dados-nota">Eixo vertical em reais por unidade da moeda estrangeira. O eixo não começa em zero.</p>
+                <details class="dados-tabela">
+                  <summary>Ver os dados em tabela</summary>
+                  <div class="dados-rolagem" tabindex="0" role="region" aria-label="Tabela da PTAX média mensal">
+                    <table>
+                      <caption>PTAX de venda, média mensal, em reais</caption>
+                      <thead><tr><th scope="col">Mês</th><th scope="col">Dólar (R$/US$)</th><th scope="col">Euro (R$/€)</th><th scope="col">Dias úteis</th></tr></thead>
+                      <tbody>
+                        {d.mensal.map((m) => (
+                          <tr><th scope="row">{mesCurto(m.mes)}</th><td>{num(m.dolar, 4)}</td><td>{num(m.euro, 4)}</td><td>{m.diasDolar}</td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </GraficoLinhas>
+            </>
+          )}
+
+          <h2>Como ler estes números</h2>
+          <ul>
+            <li>A PTAX é a taxa de câmbio calculada e divulgada pelo Banco Central em cada dia útil, no boletim de fechamento. É a referência usada em muitos contratos e cálculos.</li>
+            <li>Aqui aparece a média do mês, não a cotação de um dia. Para converter um valor de uma data específica, use a PTAX daquele dia (ou a que o contrato ou a norma indicar).</li>
+            <li>Mostramos a cotação de venda. A PTAX também tem cotação de compra, um pouco menor.</li>
+          </ul>
+          <p>A <a href="/ferramentas/calculadora-de-demurrage/">calculadora de demurrage</a> converte a cobrança do armador para reais e consulta a PTAX de venda da data escolhida. Veja também o <a href="/dados/comercio-exterior/">painel de comércio exterior</a>.</p>
+
+          <FichaFonte ficha={fichaPtax} atualizadoEm={d.atualizadoEm} ultimoMes={d.periodo?.fim ?? null} />
+        </div>
+      </Container>
+    </section>
+  </main>
+</BaseLayout>

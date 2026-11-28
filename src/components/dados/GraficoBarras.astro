@@ -1,0 +1,43 @@
+---
+/**
+ * Barras horizontais em SVG gerado no build. Uma série, uma cor; o valor vai
+ * escrito ao lado de cada barra (o número não depende de ler o comprimento).
+ * Título e descrição acessíveis; a tabela com os dados vem pelo slot.
+ */
+interface Item { rotulo: string; valor: number }
+interface Props { id: string; titulo: string; descricao: string; itens: Item[]; valor: (n: number) => string }
+const { id, titulo, descricao, itens, valor } = Astro.props;
+const L = 480, linha = 34, topo = 4, rotW = 0; // rótulos ficam acima de cada barra
+const A = topo + itens.length * (linha + 16);
+const max = Math.max(...itens.map((i) => i.valor)) || 1;
+const larguraUtil = L - 120;
+---
+<figure class="grafb" aria-labelledby={`${id}-cap`}>
+  <figcaption id={`${id}-cap`} class="grafb-titulo">{titulo}</figcaption>
+  <svg viewBox={`0 0 ${L} ${A}`} role="img" aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`}>
+    <title id={`${id}-t`}>{titulo}</title>
+    <desc id={`${id}-d`}>{descricao}</desc>
+    {itens.map((it, i) => {
+      const yy = topo + i * (linha + 16);
+      const w = Math.max(4, (it.valor / max) * larguraUtil);
+      return (
+        <g>
+          <text class="grafb-rot" x={rotW} y={yy + 14}>{it.rotulo.length > 58 ? it.rotulo.slice(0, 56) + '…' : it.rotulo}</text>
+          <rect x={rotW} y={yy + 22} width={w} height="14" rx="3"><title>{`${it.rotulo}: ${valor(it.valor)}`}</title></rect>
+          <text class="grafb-val" x={rotW + w + 8} y={yy + 34}>{valor(it.valor)}</text>
+        </g>
+      );
+    })}
+  </svg>
+  <slot />
+</figure>
+<style>
+  .grafb { margin: 1.5rem 0 2rem; }
+  .grafb-titulo { font-weight: 600; color: var(--color-ink, #141c26); margin-bottom: 0.6rem; }
+  .grafb svg { width: 100%; max-width: 640px; height: auto; display: block; }
+  @media (max-width: 640px) { .grafb-rot, .grafb-val { font-size: 16px; } }
+  .grafb rect { fill: #257de0; }
+  .grafb-rot { font-size: 14px; fill: var(--color-text, #2c3134); }
+  .grafb-val { font-size: 14px; font-weight: 600; fill: var(--color-ink, #141c26); }
+  @media (forced-colors: active) { .grafb rect { fill: CanvasText; } }
+</style>

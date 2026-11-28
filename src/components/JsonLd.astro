@@ -21,7 +21,8 @@ const { schema } = Astro.props;
 const ORG_ID = 'https://correalimaadvocacia.com.br/#organization';
 const ORG_URL = 'https://correalimaadvocacia.com.br/';
 const PERSON_ID = 'https://correalimaadvocacia.com.br/o-escritorio/#alexandre-correa-lima';
-const PERSON_URL = 'https://correalimaadvocacia.com.br/o-escritorio/';
+// SEO-022: a página do autor é a URL do Person (o @id continua o mesmo).
+const PERSON_URL = 'https://correalimaadvocacia.com.br/autor/alexandre-correa-lima/';
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => !!v && typeof v === 'object' && !Array.isArray(v);
 function autor(a: Obj): Obj {

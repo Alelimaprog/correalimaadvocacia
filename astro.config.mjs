@@ -91,6 +91,11 @@ function contentDates() {
     '/areas-de-atuacao/direito-maritimo-portuario/',
     '/en/',
     '/es/',
+    // DAD-001/002/004 e SEO-022 (28/11/2026).
+    '/dados/',
+    '/dados/comercio-exterior/',
+    '/dados/cambio-ptax/',
+    '/autor/alexandre-correa-lima/',
   ];
   for (const pth of novas) map[pth] = '2026-11-28';
   return map;
