@@ -15,11 +15,19 @@ test('regras básicas de cada termo', () => {
   assert.equal(filtrar({ modal: 'maritimo' }).length, 4); assert.equal(filtrar({ modal: 'qualquer' }).length, 7);
   assert.deepEqual(filtrar({ transporte: 'C' }).map((t) => t.sigla), ['EXW', 'FCA', 'FAS', 'FOB']);
 });
-test('checklists: quatro listas, ids únicos, norma só onde indicada', () => {
-  assert.deepEqual(CHECKLISTS.map((c) => c.id), ['desembaraco', 'defesa', 'demurrage', 'avaria']);
+test('checklists: nove listas, ids únicos, norma só onde indicada', () => {
+  assert.deepEqual(CHECKLISTS.map((c) => c.id), ['desembaraco', 'defesa', 'demurrage', 'avaria', 'conferencia', 'canal', 'frete', 'chegada', 'auto']);
   for (const c of CHECKLISTS) {
     const ids = c.itens.map((i) => i[0]);
     assert.equal(new Set(ids).size, ids.length, c.id);
-    for (const i of c.itens) { assert.ok(i[1].length > 10); if (i[2]) assert.match(i[2], /^(Decreto|Código Civil|Lei)/); }
+    for (const i of c.itens) { assert.ok(i[1].length > 10); if (i[2]) assert.match(i[2], /^(Decreto|Código Civil|Lei|IN SRF)/); }
+    assert.ok(c.titulo && c.intro.length > 30, c.id);
   }
+});
+test('checklists: prazos citados nas listas novas batem com o texto oficial conferido', () => {
+  const g = (id, item) => CHECKLISTS.find((c) => c.id === id).itens.find((i) => i[0] === item);
+  assert.match(g('auto', 'prazo')[1], /20 dias úteis/); assert.equal(g('auto', 'prazo')[2], 'Decreto 70.235/1972, art. 15');
+  assert.equal(g('chegada', 'prescricao')[2], 'Decreto-Lei 116/1967, art. 8º');
+  // Sem norma conferida, sem número de dias: free time, canal e conferência não trazem prazo legal.
+  for (const id of ['frete', 'canal', 'conferencia']) for (const i of CHECKLISTS.find((c) => c.id === id).itens) assert.doesNotMatch(i[1], /\d+ dias/, `${id}/${i[0]}`);
 });

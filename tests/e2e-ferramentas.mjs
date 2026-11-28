@@ -170,7 +170,8 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
 
   // Checklists imprimíveis (FER-013/023): marcação salva só no navegador.
   await p.goto(B + '/ferramentas/checklists-imprimiveis/');
-  ok(`${nome} checklists: 4 listas`, (await p.$$('[data-lista]')).length === 4);
+  ok(`${nome} checklists: 9 listas`, (await p.$$('[data-lista]')).length === 9);
+  ok(`${nome} checklists: lista do auto aduaneiro traz 20 dias úteis`, (await p.textContent('#auto')).includes('20 dias úteis'));
   await p.$eval('#demurrage input[data-item=bl]', (i) => i.click());
   await p.$eval('#avaria input[data-item=vistoria]', (i) => i.click());
   ok(`${nome} checklists conta marcados`, (await p.textContent('#demurrage [data-conta]')) === '1');
