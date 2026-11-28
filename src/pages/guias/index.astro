@@ -15,7 +15,8 @@ import { site } from '@/lib/site.config';
 import type { PageHead } from '@/lib/institucional';
 
 // Rodada 4 (13/11/2026): as três frentes principais primeiro; as demais em ordem alfabética.
-const PRIORIDADE = ['direito-aduaneiro-tributario-guia-completo', 'glossario-aduaneiro', 'inventario-guia-completo', 'homologacao-de-sentenca-estrangeira-no-brasil'];
+// AUDX-017 (28/11/2026): guias de problemas na importação e de direito marítimo logo após o guia aduaneiro.
+const PRIORIDADE = ['direito-aduaneiro-tributario-guia-completo', 'problemas-na-importacao-da-chegada-da-carga-a-defesa', 'direito-maritimo-e-transporte-de-cargas', 'glossario-aduaneiro', 'inventario-guia-completo', 'homologacao-de-sentenca-estrangeira-no-brasil'];
 const rank = (id: string) => (PRIORIDADE.includes(id) ? PRIORIDADE.indexOf(id) : PRIORIDADE.length);
 const entries = (await getCollection('guias')).sort(
   (a, b) => rank(a.id) - rank(b.id) || (a.data.h1 ?? a.data.title).localeCompare(b.data.h1 ?? b.data.title, 'pt-BR')
@@ -24,7 +25,7 @@ const entries = (await getCollection('guias')).sort(
 const url = `${site.url}/guias/`;
 const title = `Guias Jurídicos | ${site.name}`;
 const description =
-  'Guias informativos sobre recuperação de crédito, cobrança condominial, direito ambiental, aduaneiro-tributário, internacional e inventário.';
+  'Guias informativos sobre recuperação de crédito, cobrança condominial, direito ambiental, aduaneiro-tributário, marítimo e transporte de cargas, internacional e inventário.';
 const ogImage = `${site.url}${site.ogImage}`;
 
 const head: PageHead = {

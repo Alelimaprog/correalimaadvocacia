@@ -29,6 +29,7 @@ const guideForNucleo: Record<string, { slug: string; label: string }> = {
   'direito-aduaneiro-tributario': { slug: 'direito-aduaneiro-tributario-guia-completo', label: 'Guia completo do direito aduaneiro-tributário' },
   'direito-internacional': { slug: 'homologacao-de-sentenca-estrangeira-no-brasil', label: 'Guia completo da homologação de sentença estrangeira' },
   'inventario-e-patrimonio': { slug: 'inventario-guia-completo', label: 'Guia completo do inventário' },
+  'direito-maritimo-portuario': { slug: 'direito-maritimo-e-transporte-de-cargas', label: 'Guia de direito marítimo e transporte de cargas' },
 };
 const guide = guideForNucleo[slug];
 // Rodada 3 (A4): checklist objetivo no cartão do hero, que qualifica o contato sem prometer nada.
@@ -280,7 +281,10 @@ import AuthorNote from '@/components/AuthorNote.astro';
             <h2>{guide.label}</h2>
             <p class="p-lead">Um material de referência, organizado do básico ao avançado, para entender o tema com profundidade antes de decidir os próximos passos.</p>
             {slug === 'direito-aduaneiro-tributario' && (
-              <p class="p-lead p-guide-extra">Termos técnicos da importação explicados em linguagem simples: <a href="/guias/glossario-aduaneiro/">glossário aduaneiro</a>.</p>
+              <p class="p-lead p-guide-extra">Problemas em ordem, da chegada da carga à defesa: <a href="/guias/problemas-na-importacao-da-chegada-da-carga-a-defesa/">guia de problemas na importação</a>. Termos técnicos da importação explicados em linguagem simples: <a href="/guias/glossario-aduaneiro/">glossário aduaneiro</a>.</p>
+            )}
+            {slug === 'direito-maritimo-portuario' && (
+              <p class="p-lead p-guide-extra">Siglas como BL, free time e demurrage explicadas no <a href="/guias/glossario-aduaneiro/">glossário aduaneiro</a>.</p>
             )}
           </div>
           <a class="btn btn--primary" href={`/guias/${guide.slug}/`}>Ler o guia completo</a>
