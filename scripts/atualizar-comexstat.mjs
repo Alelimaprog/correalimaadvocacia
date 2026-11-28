@@ -10,7 +10,11 @@
  * Reserva: API pública api-comexstat.mdic.gov.br (POST /general). A documentação
  * oficial (/docs) não pôde ser lida daqui; o corpo e os campos da resposta
  * (data.list, year, monthNumber, metricFOB) seguem o cliente comexr (CRAN) e a
- * resposta é validada: se não bater, nada é gravado.
+ * resposta é validada: se não bater, nada é gravado. O período pedido nunca
+ * passa do mês anterior (o pedido jan–dez do ano corrente recebia HTTP 500 no
+ * CI); em 5xx há novas tentativas com espera crescente e, persistindo, recua-se
+ * o último mês (até 2 vezes). Falhas de rede registram a causa (TLS/DNS); o
+ * comexr avisa que alguns sistemas não reconhecem a cadeia ICP-Brasil do MDIC.
  *
  * Roda no GitHub Actions antes do build. Se tudo falhar, mantém o arquivo
  * anterior e sai com código 0 (o site continua publicável).
@@ -23,11 +27,17 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 import { createReadStream, existsSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import readline from 'node:readline';
-import { acumularArquivo, nomesCapitulos, montarPainel, janelaMeses } from './lib/comexstat.mjs';
+import { acumularArquivo, nomesCapitulos, montarPainel, janelaMeses, periodoAno, mesAntes } from './lib/comexstat.mjs';
 
 const SAIDA = process.env.COMEXSTAT_SAIDA ? new URL(process.env.COMEXSTAT_SAIDA, `file://${process.cwd()}/`) : new URL('../src/data/comexstat.json', import.meta.url);
-const BASE = 'https://balanca.mdic.gov.br/balanca/bd/';
-const API = 'https://api-comexstat.mdic.gov.br/general';
+// As URLs podem ser trocadas só nos testes (servidor local).
+const BASE = process.env.COMEXSTAT_CSV_URL || 'https://balanca.mdic.gov.br/balanca/bd/';
+const API = process.env.COMEXSTAT_API_URL || 'https://api-comexstat.mdic.gov.br/general';
+// O cliente comexr (CRAN) espera 10 s entre tentativas, "based on errors from the API".
+const ESPERA_MS = Number(process.env.COMEXSTAT_ESPERA_MS ?? 10000);
+const UA = 'correalimaadvocacia.com.br (atualizacao de dados publicos)';
+const causa = (e) => { const c = e?.cause; if (!c) return ''; const t = [c.code, c.message].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(': '); return t ? ` [${t.slice(0, 200)}]` : ''; };
+const dormir = (ms) => new Promise((s) => setTimeout(s, ms));
 const FIXTURE = process.env.COMEXSTAT_FIXTURE;
 const HOJE = process.env.COMEXSTAT_HOJE || new Date().toISOString().slice(0, 10);
 const PRAZO = Date.now() + Number(process.env.COMEXSTAT_PRAZO_MS || 12 * 60 * 1000);
@@ -43,7 +53,9 @@ async function abrirLinhas(caminho) {
   } else {
     const restante = PRAZO - Date.now();
     if (restante <= 0) throw new Error('prazo esgotado');
-    const r = await fetch(BASE + caminho, { signal: AbortSignal.timeout(restante) });
+    let r;
+    // "fetch failed" sem status no CI: registra a causa (TLS, DNS, conexão) para diagnóstico.
+    try { r = await fetch(BASE + caminho, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(restante) }); } catch (e) { throw new Error(`${caminho}: ${e.message}${causa(e)}`); }
     if (r.status === 404) throw new NaoExiste(caminho);
     if (!r.ok) throw new Error(`${caminho}: HTTP ${r.status}`);
     fluxo = Readable.fromWeb(r.body);
@@ -84,28 +96,52 @@ async function viaCsv() {
   return montarPainel({ exp, imp, capImp, nomes, fim, metodo: 'csv', hoje: HOJE });
 }
 
+class ErroHttp extends Error { constructor(status) { super('HTTP ' + status); this.status = status; } }
+
+/** POST /general com até 4 tentativas; espera crescente em 429, 5xx e falha de rede. */
 async function consultaApi(corpo) {
   for (let t = 1; ; t++) {
     try {
-      const r = await fetch(API + '?language=pt', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(60000) });
-      if (r.status === 429 && t < 4) { await new Promise((s) => setTimeout(s, 15000)); continue; }
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const j = await r.json();
-      const lista = j?.data?.list;
+      const r = await fetch(API + '?language=pt', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': UA }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(90000) });
+      if (!r.ok) throw new ErroHttp(r.status);
+      const texto = await r.text();
+      if (/^\s*</.test(texto)) throw new Error('resposta em HTML, não JSON');
+      const lista = JSON.parse(texto)?.data?.list;
       if (!Array.isArray(lista)) throw new Error('resposta sem data.list');
       return lista;
-    } catch (e) { if (t >= 3) throw e; await new Promise((s) => setTimeout(s, 3000 * t)); }
+    } catch (e) {
+      const repetivel = !(e instanceof ErroHttp) || e.status === 429 || e.status >= 500;
+      if (!repetivel || t >= 4) { if (!(e instanceof ErroHttp)) e.message += causa(e); throw e; }
+      await dormir(ESPERA_MS * 2 ** (t - 1));
+    }
+  }
+}
+
+/**
+ * Pede um período; se a API responder 5xx, tenta de novo terminando um mês antes
+ * (o último mês pode ainda não ter sido publicado), até 2 vezes.
+ */
+async function consultaPeriodo(corpo) {
+  let { from, to } = corpo.period;
+  for (let recuo = 0; ; recuo++) {
+    try { return await consultaApi({ ...corpo, period: { from, to } }); } catch (e) {
+      if (!(e instanceof ErroHttp && e.status >= 500) || recuo >= 2 || to <= from) throw e;
+      console.warn(`Comex Stat (API): ${e.message} para ${from}..${to}; tentando até ${mesAntes(to)}`);
+      to = mesAntes(to);
+    }
   }
 }
 
 async function viaApi() {
-  if (FIXTURE) throw new Error('API desativada no modo fixture');
+  if (FIXTURE && !process.env.COMEXSTAT_API_URL) throw new Error('API desativada no modo fixture');
   const ano = Number(HOJE.slice(0, 4));
   const exp = {}; const imp = {}; const capImp = {}; const nomes = {};
   const chave = (r) => `${Number(r.year)}-${String(Number(r.monthNumber)).padStart(2, '0')}`;
   async function anoMensal(a) {
+    const period = periodoAno(a, HOJE);
+    if (!period) return;
     for (const [flow, alvo] of [['export', exp], ['import', imp]]) {
-      const lista = await consultaApi({ flow, monthDetail: true, period: { from: `${a}-01`, to: `${a}-12` }, filters: [], details: [], metrics: ['metricFOB'] });
+      const lista = await consultaPeriodo({ flow, monthDetail: true, period, filters: [], details: [], metrics: ['metricFOB'] });
       for (const r of lista) {
         if (!('year' in r) || !('monthNumber' in r) || !Number.isFinite(Number(r.metricFOB))) throw new Error('campos year/monthNumber/metricFOB ausentes');
         alvo[chave(r)] = (alvo[chave(r)] || 0) + Number(r.metricFOB);

@@ -2,7 +2,7 @@
 /**
  * /dados/cambio-ptax/ — DAD-002. Média mensal da PTAX de venda do dólar e do
  * euro nos últimos 24 meses completos, gravada em src/data/ptax.json no CI por
- * scripts/atualizar-ptax.mjs (API Olinda do Banco Central). Sem dados
+ * scripts/atualizar-ptax.mjs (API Olinda do Banco Central; reserva no SGS). Sem dados
  * (atualizadoEm null), mostra o aviso "dados ainda não carregados".
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -12,13 +12,14 @@ import JsonLd from '@/components/JsonLd.astro';
 import GraficoLinhas from '@/components/dados/GraficoLinhas.astro';
 import FichaFonte from '@/components/dados/FichaFonte.astro';
 import dados from '@/data/ptax.json';
-import { fichaPtax, mesCurto, mesLongo, brl, num } from '@/lib/dados';
+import { fichaPtax, fichaPtaxSgs, mesCurto, mesLongo, brl, num } from '@/lib/dados';
 import { site } from '@/lib/site.config';
 import '@/styles/dados.css';
 
 interface Mes { mes: string; dolar: number; euro: number; diasDolar: number; diasEuro: number }
-const d = dados as unknown as { atualizadoEm: string | null; periodo: { inicio: string; fim: string } | null; mensal: Mes[] };
+const d = dados as unknown as { metodo?: string | null; atualizadoEm: string | null; periodo: { inicio: string; fim: string } | null; mensal: Mes[] };
 const carregado = !!d.atualizadoEm && d.mensal.length > 0 && !!d.periodo;
+const ficha = d.metodo === 'sgs' ? fichaPtaxSgs : fichaPtax;
 const base = site.url.replace(/\/$/, '');
 const canonical = `${base}/dados/cambio-ptax/`;
 const titulo = 'Câmbio PTAX do dólar e do euro: média mensal';
@@ -37,7 +38,7 @@ const schema = [
     inLanguage: 'pt-BR',
     license: 'https://opendatacommons.org/licenses/odbl/',
     ...(carregado && d.periodo ? { temporalCoverage: `${d.periodo.inicio}/${d.periodo.fim}`, dateModified: d.atualizadoEm } : {}),
-    isBasedOn: fichaPtax.fonteHref,
+    isBasedOn: ficha.fonteHref,
     creator: { '@type': 'GovernmentOrganization', name: 'Banco Central do Brasil', url: 'https://www.bcb.gov.br/' },
     publisher: { '@type': 'LegalService', name: site.name },
     variableMeasured: ['PTAX de venda do dólar americano (R$/US$)', 'PTAX de venda do euro (R$/€)'],
@@ -110,7 +111,7 @@ const schema = [
           </ul>
           <p>A <a href="/ferramentas/calculadora-de-demurrage/">calculadora de demurrage</a> converte a cobrança do armador para reais e consulta a PTAX de venda da data escolhida. Veja também o <a href="/dados/comercio-exterior/">painel de comércio exterior</a>.</p>
 
-          <FichaFonte ficha={fichaPtax} atualizadoEm={d.atualizadoEm} ultimoMes={d.periodo?.fim ?? null} />
+          <FichaFonte ficha={ficha} atualizadoEm={d.atualizadoEm} ultimoMes={d.periodo?.fim ?? null} />
         </div>
       </Container>
     </section>
