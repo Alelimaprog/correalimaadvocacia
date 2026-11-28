@@ -62,6 +62,13 @@ export const fichaPtax: FichaFonte = {
   frequenciaSite: 'a cada publicação do site, os 24 meses completos mais recentes são baixados de novo. Se a fonte estiver fora do ar, o painel mantém a versão anterior.',
 };
 
+/** Mesma PTAX, quando o CI precisou usar a reserva (séries SGS 1 e 21619). */
+export const fichaPtaxSgs: FichaFonte = {
+  ...fichaPtax,
+  fonte: 'Banco Central do Brasil — PTAX de venda, Sistema Gerenciador de Séries Temporais (SGS): série 1 (dólar americano, venda, diário) e série 21619 (euro, venda, diário).',
+  fonteHref: 'https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario',
+};
+
 export const paineis = [
   {
     titulo: 'Comércio exterior do Brasil',

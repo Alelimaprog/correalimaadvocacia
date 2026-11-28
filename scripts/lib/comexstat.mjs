@@ -10,6 +10,29 @@
  * O capítulo do SH são os dois primeiros dígitos da NCM.
  */
 
+/** Mês anterior ao de `hoje` (AAAA-MM-DD), isto é, o último mês que pode estar completo. */
+export function mesAnterior(hoje) {
+  let [a, m] = hoje.split('-').map(Number);
+  if (--m === 0) { m = 12; a--; }
+  return `${a}-${String(m).padStart(2, '0')}`;
+}
+
+/**
+ * Período de um ano civil para a API (POST /general), sem meses futuros: a API
+ * respondeu HTTP 500 no CI para o pedido de jan–dez do ano corrente. Devolve
+ * null se o ano ainda não tem mês completo.
+ */
+export function periodoAno(ano, hoje) {
+  const teto = mesAnterior(hoje);
+  const from = `${ano}-01`;
+  if (from > teto) return null;
+  const to = `${ano}-12` < teto ? `${ano}-12` : teto;
+  return { from, to };
+}
+
+/** Mês anterior a 'AAAA-MM'. */
+export const mesAntes = (m) => mesAnterior(`${m}-01`);
+
 /** Divide uma linha "a";"b";3 em campos, sem aspas. */
 export function campos(linha) {
   return linha.replace(/\r$/, '').split(';').map((c) => c.trim().replace(/^"(.*)"$/, '$1'));
