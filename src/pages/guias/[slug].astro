@@ -7,10 +7,7 @@ import { getCollection, render } from 'astro:content';
 import EntryPage from '@/layouts/EntryPage.astro';
 import { buildChildHead } from '@/lib/child-head';
 import { getJsonLd, getBreadcrumb, buildFaqJsonLd } from '@/lib/structured-data';
-import ContextualCta from '@/components/editorial/ContextualCta.astro';
 import RelatedHub from '@/components/content/RelatedHub.astro';
-import { getNucleo } from '@/lib/nucleos';
-import { moneyPage } from '@/lib/related';
 
 export async function getStaticPaths() {
   const entries = await getCollection('guias');
@@ -66,8 +63,6 @@ if (jsonld.length === 0) {
   const faqGuia = buildFaqJsonLd(entry.body ?? '');
   if (faqGuia) jsonld = [...jsonld, faqGuia];
 }
-const nucleo = entry.data.cluster ? getNucleo(entry.data.cluster) : undefined;
-const money = entry.data.cluster ? moneyPage[entry.data.cluster] : undefined;
 const relacionados = entry.data.relacionados ?? [];
 // AUDX-017: o glossário tem versão para impressão (botão + estilos de impressão abaixo).
 const imprimivel = entry.id === 'glossario-aduaneiro';
@@ -96,12 +91,6 @@ const imprimivel = entry.id === 'glossario-aduaneiro';
   )}
   <Content />
   <RelatedHub cluster={entry.data.cluster} currentPath={path} curated={relacionados} />
-  <ContextualCta
-    titulo={nucleo ? `Precisa de orientação em ${nucleo.label}?` : 'Precisa avaliar a sua situação?'}
-    texto="Apresente o caso e entenda quais podem ser os próximos passos."
-    areaHref={money?.href ?? nucleo?.href}
-    areaLabel={money?.label}
-  />
 </EntryPage>
 
 {imprimivel && (
@@ -113,7 +102,7 @@ const imprimivel = entry.id === 'glossario-aduaneiro';
 <style is:global>
   /* AUDX-017: guias imprimíveis (glossário e demais) sem cabeçalho, rodapé e chamadas. */
   @media print {
-    header, footer, .no-print, .breadcrumb, .entry-crumb, .floating-whatsapp, .fab, [data-consent], .ec-cta, .rhub, .ccta { display: none !important; }
+    header, footer, .no-print, .breadcrumb, .entry-crumb, .floating-whatsapp, .fab, [data-consent], .rhub, .ccta { display: none !important; }
     .prose a { color: inherit; text-decoration: none; }
     .prose { max-width: none; }
   }

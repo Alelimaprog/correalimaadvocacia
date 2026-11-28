@@ -9,7 +9,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import JsonLd from '@/components/JsonLd.astro';
 import Icon from '@/components/Icon.astro';
-import { site, whatsappHrefForPath } from '@/lib/site.config';
+import { site, whatsappHrefForPath, contactAreaSlug } from '@/lib/site.config';
 import { getNucleo } from '@/lib/nucleos';
 import RelatedHub from '@/components/content/RelatedHub.astro';
 import { getSubtopic } from '@/lib/subtopics';
@@ -22,7 +22,9 @@ const n = getNucleo(nucleo)!;
 const s = getSubtopic(nucleo, sub)!;
 const waHref = whatsappHrefForPath(Astro.url.pathname); // ETAPA 18 (referência da própria subpágina)
 // O formulário recebe o assunto da subpágina (preselectArea casa pelas palavras-chave).
-const contatoHref = `/contato/?area=${nucleo}--${sub}`;
+// AUDX-028: ?area= sempre com um slug de contactAreas (antes: nucleo--sub, que o formulário não reconhecia).
+const areaSlug = contactAreaSlug(nucleo) ?? contactAreaSlug(sub);
+const contatoHref = areaSlug ? `/contato/?area=${areaSlug}` : '/contato/';
 const ex = subtopicExtras[`${nucleo}/${sub}`];
 
 const url = `${site.url}/areas-de-atuacao/${nucleo}/${sub}/`;
@@ -84,10 +86,7 @@ import AuthorNote from '@/components/AuthorNote.astro';
         <p class="eyebrow"><span class="dot"></span>{n.label}</p>
         <h1>{s.h1}</h1>
         <p class="s-hero-desc">{s.heroDescription}</p>
-        <div class="cta-row">
-          <a class="btn btn--primary" href={waHref} target="_blank" rel="noopener noreferrer" data-cta-position="hero">Falar no WhatsApp</a>
-          <a class="btn btn--secondary" href={contatoHref} data-cta-position="hero">Enviar meu caso</a>
-        </div>
+        <!-- AUDX-028: sem botões no topo; o contato fica no meio (discreto), no fim e no atalho fixo. -->
       </div>
     </section>
 
@@ -157,7 +156,7 @@ import AuthorNote from '@/components/AuthorNote.astro';
     <section class="s-sec s-sec--white">
       <div class="wrap">
         <p class="eyebrow"><span class="dot"></span>Prazos e custos</p>
-        <h2>Por que o tempo importa</h2>
+        <h2>Prazos e riscos</h2>
         <ul class="risk-grid">
           {s.risks.map((r) => <li><Icon name="shield" size={18} class="rk" /><span>{r}</span></li>)}
         </ul>
@@ -224,8 +223,6 @@ import AuthorNote from '@/components/AuthorNote.astro';
   .s-hero .crumbs { margin-bottom: var(--space-5); }
   .s-hero h1 { font-size: var(--text-3xl); color: var(--color-ink); margin-top: var(--space-3); max-width: 20ch; }
   .s-hero-desc { margin-top: var(--space-4); color: var(--color-text); font-size: var(--text-md); line-height: var(--leading-relaxed); max-width: var(--measure-narrow); }
-  .cta-row { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  @media (max-width: 519.98px) { .cta-row { flex-direction: column; } .cta-row .btn { width: 100%; } }
 
   .s-sec { padding-block: var(--section-y); }
   .s-sec--white { background: var(--surface); }

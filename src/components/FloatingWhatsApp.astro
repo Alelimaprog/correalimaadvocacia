@@ -13,6 +13,7 @@
  * telas estreitas o rótulo some e sobra só o ícone, para não cobrir o conteúdo.
  */
 import { type Lang, langFromPath, ui, whatsappHrefFor } from '@/i18n/ui';
+import { contactHref } from '@/lib/site.config';
 
 interface Props { lang?: Lang }
 const lang = Astro.props.lang ?? langFromPath(Astro.url.pathname);
@@ -22,8 +23,9 @@ const href = whatsappHrefFor(lang, Astro.url.pathname);
 // é deduzido do caminho (preselectArea casa o slug com as palavras-chave de cada assunto).
 const segs = Astro.url.pathname.split('/').filter(Boolean);
 const isContato = segs[0] === 'contato';
-const areaSlug = segs.length > 1 ? segs[segs.length - 1] : '';
-const contatoHref = lang !== 'pt' ? t.ctaHref : areaSlug ? `/contato/?area=${areaSlug}` : '/contato/';
+// AUDX-028: ?area= padronizado (slug de contactAreas); nas áreas, vale o núcleo (2º segmento).
+const areaHint = segs.length < 2 ? '' : segs[0] === 'areas-de-atuacao' ? segs[1] : segs.slice(1).join('/');
+const contatoHref = lang !== 'pt' ? t.ctaHref : contactHref(areaHint);
 ---
 
 <a
