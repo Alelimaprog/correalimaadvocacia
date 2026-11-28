@@ -28,6 +28,7 @@ import '@fontsource/inter/latin-600.css';
 // URLs com hash dos arquivos de fonte, para a pré-carga no <head>.
 import serif600 from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2?url';
 import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
 import '@/styles/ui.css';
@@ -96,8 +97,9 @@ const alternates = alternatesFor(Astro.url.pathname);
 
     {/* Favicons e manifest (martelo verde) — ?v= força atualização de cache */}
     {/*
-      Pré-carga das duas faces que a primeira tela usa: a serifa 600 do h1 e a
-      Inter 400 do corpo. Sem isto o navegador só descobre as fontes depois de
+      Pré-carga das faces que a primeira tela usa: a serifa 600 do h1, a
+      Inter 400 do corpo e a serifa 400 do subtítulo do hero (elemento LCP da
+      home; sem ela o Lighthouse móvel media CLS 0,057 na troca de fonte). Sem isto o navegador só descobre as fontes depois de
       baixar e interpretar o CSS, e o texto pisca na troca da fonte de sistema
       pela definitiva. As demais faces continuam em carga normal.
     */}
@@ -105,6 +107,8 @@ const alternates = alternatesFor(Astro.url.pathname);
           href={serif600} />
     <link rel="preload" as="font" type="font/woff2" crossorigin
           href={inter400} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href={serif400} />
 
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
