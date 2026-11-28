@@ -311,7 +311,35 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
   await p.fill('[name=obrig]', ''); await p.$eval('form#f', (f) => f.requestSubmit());
   ok(`${nome} multa: sem obrigação gera erro`, await p.isVisible('#erros'));
 
-  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', 'consulta-de-piso-minimo-de-frete', '']) {
+  // FER-017: inventário em cartório (Res. CNJ 35/2007 com as Res. 571/2024 e 695/2026).
+  await p.goto(B + '/ferramentas/inventario-em-cartorio/');
+  const marca = async (pares) => { for (const [n, v] of pares) await p.check(`input[name=${n}][value="${v}"]`); await p.$eval('form#quiz', (f) => f.requestSubmit()); };
+  ok(`${nome} cartório: perguntas do testamento escondidas no início`, !(await p.isVisible('#fs-testamento')));
+  await marca([['consenso', 'sim'], ['incapaz', 'nao'], ['testamento', 'nao'], ['uniao', 'nao'], ['exterior', 'nao']]);
+  ok(`${nome} cartório: caso simples dá via extrajudicial e nota da Res. 695`, (await p.textContent('#rtag')).includes('extrajudicial') && (await p.textContent('#ritcmd')).includes('695/2026') && (await p.$$('#rpassos li')).length >= 3, await p.textContent('#rtag'));
+  await marca([['incapaz', 'sim']]);
+  ok(`${nome} cartório: menor dá condições (parte ideal e MP)`, (await p.textContent('#rtag')).includes('condições') && (await p.textContent('#rbody')).includes('Ministério Público'), await p.textContent('#rtag'));
+  await p.check('input[name=testamento][value="sim"]');
+  ok(`${nome} cartório: testamento mostra as perguntas extras`, await p.isVisible('#fs-testamento'));
+  await p.$eval('form#quiz', (f) => f.requestSubmit());
+  ok(`${nome} cartório: testamento sem responder as extras gera erro`, (await p.isVisible('#erros')) && (await p.textContent('#erros')).includes('testamento'));
+  await marca([['sentenca', 'nao'], ['irrevogavel', 'nao']]);
+  ok(`${nome} cartório: testamento sem sentença pede etapa judicial antes`, (await p.textContent('#rtag')).includes('Etapa judicial') && (await p.textContent('#rbody')).includes('12-B, II'), await p.textContent('#rtag'));
+  await marca([['sentenca', 'sim'], ['irrevogavel', 'sim']]);
+  ok(`${nome} cartório: testamento que reconhece filho dá via judicial`, (await p.textContent('#rtag')).includes('judicial') && (await p.textContent('#ritcmd')) === '', await p.textContent('#rtag'));
+  await marca([['irrevogavel', 'nao'], ['incapaz', 'nao'], ['testamento', 'nao'], ['uniao', 'controversa']]);
+  ok(`${nome} cartório: união estável não reconhecida dá via judicial`, (await p.textContent('#rtag')).includes('judicial') && (await p.textContent('#rbody')).includes('art. 18'));
+  await marca([['uniao', 'nao'], ['exterior', 'sim']]);
+  ok(`${nome} cartório: bens no exterior citam o art. 29`, (await p.textContent('#rbody')).includes('art. 29'));
+  const ldInv = await p.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent).join(''));
+  ok(`${nome} cartório: JSON-LD com autor Organization e dateModified`, ldInv.includes('"Equipe Corrêa Lima Advocacia"') && !ldInv.includes('"Person"') && ldInv.includes('"dateModified"'));
+  ok(`${nome} cartório: fontes oficiais listadas`, (await p.$$('.info a[href*="atos.cnj.jus.br/atos/detalhar/7010"]')).length === 1 && (await p.$$('.info a[href*="l13105"]')).length === 1);
+  await p.goto(B + '/ferramentas/checklist-documentos-inventario/');
+  const ldChk = await p.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent).join(''));
+  const txtChk = await p.textContent('main');
+  ok(`${nome} checklist inventário: itens de testamento e CCIR, autor Organization`, txtChk.includes('CCIR') && txtChk.includes('abertura e cumprimento') && ldChk.includes('"Equipe Corrêa Lima Advocacia"') && !ldChk.includes('"Person"'));
+
+  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', 'consulta-de-piso-minimo-de-frete', 'inventario-em-cartorio', 'checklist-documentos-inventario', '']) {
     await p.goto(B + '/ferramentas/' + (u ? u + '/' : ''));
     const w = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(`${nome} sem rolagem horizontal ${u || 'índice'}`, w <= 1, String(w));

@@ -15,7 +15,7 @@
     "indexnow": "node scripts/indexnow.mjs",
     "indexnow:all": "node scripts/indexnow.mjs --all",
     "deploy": "node scripts/deploy.mjs",
-    "test": "node --test tests/calc.test.mjs tests/divida.test.mjs tests/multas.test.mjs tests/prescricao.test.mjs tests/partilha.test.mjs tests/automacoes.test.mjs tests/armazenagem.test.mjs tests/parcelamento.test.mjs tests/ptax.test.mjs tests/incoterms-checklists.test.mjs tests/dados.test.mjs tests/dados-fontes.test.mjs tests/itcmd-sp.test.mjs tests/custos-inventario.test.mjs tests/rescisao.test.mjs tests/ncm.test.mjs tests/ferramentas-5.test.mjs tests/registro-fontes.test.mjs tests/piso-frete.test.mjs",
+    "test": "node --test tests/calc.test.mjs tests/divida.test.mjs tests/multas.test.mjs tests/prescricao.test.mjs tests/partilha.test.mjs tests/automacoes.test.mjs tests/armazenagem.test.mjs tests/parcelamento.test.mjs tests/ptax.test.mjs tests/incoterms-checklists.test.mjs tests/dados.test.mjs tests/dados-fontes.test.mjs tests/itcmd-sp.test.mjs tests/custos-inventario.test.mjs tests/rescisao.test.mjs tests/ncm.test.mjs tests/ferramentas-5.test.mjs tests/registro-fontes.test.mjs tests/piso-frete.test.mjs tests/inventario-cartorio.test.mjs",
     "test:e2e": "node tests/e2e-ferramentas.mjs"
   },
   "dependencies": {
