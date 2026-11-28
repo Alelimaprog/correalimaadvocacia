@@ -6,6 +6,8 @@ author: "Alexandre Corrêa Lima"
 pubDate: 2026-07-03
 updatedDate: 2026-11-26
 cluster: "direito-aduaneiro-tributario"
+relacionados:
+  - { titulo: "Simulador de multas na importação", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }
 ---
 
 Direito Aduaneiro-Tributário

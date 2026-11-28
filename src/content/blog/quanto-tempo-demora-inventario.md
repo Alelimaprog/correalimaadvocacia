@@ -8,6 +8,7 @@ updatedDate: 2026-11-07
 cluster: "inventario-e-patrimonio"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Prazo para abrir inventário e o custo do atraso", href: "/blog/prazo-para-abrir-inventario-e-consequencias-do-atraso/", tipo: "Artigo" }
   - { titulo: "ITCMD em São Paulo no inventário: como calcular", href: "/blog/itcmd-sp-inventario-como-calcular/", tipo: "Artigo" }
   - { titulo: "Inventário em cartório com herdeiro menor ou testamento", href: "/blog/inventario-extrajudicial-com-menor-ou-testamento/", tipo: "Artigo" }
   - { titulo: "Herdeiros em conflito: quando o inventário trava", href: "/blog/herdeiros-em-conflito-inventario-travado/", tipo: "Artigo" }
