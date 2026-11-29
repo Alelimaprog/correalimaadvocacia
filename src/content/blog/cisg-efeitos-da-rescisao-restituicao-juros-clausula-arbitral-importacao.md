@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 5
 relacionados:
+  - { titulo: "CISG: direito do vendedor de sanar e entregas parciais", href: "/blog/cisg-direito-do-vendedor-de-sanar-entrega-parcial-antecipada-quantidade-excedente/", tipo: "Artigo" }
   - { titulo: "CISG (Convenção de Viena) na importação", href: "/blog/cisg-convencao-de-viena-compra-e-venda-internacional-importacao-decreto-8327/", tipo: "Artigo" }
   - { titulo: "CISG: violação antecipada e entregas sucessivas", href: "/blog/cisg-violacao-antecipada-suspensao-do-cumprimento-entregas-sucessivas-importacao/", tipo: "Artigo" }
   - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }
