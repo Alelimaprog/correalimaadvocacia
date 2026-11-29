@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "PIS/Cofins na importação de cigarros: importador como substituto", href: "/blog/pis-cofins-na-importacao-de-cigarros-importador-contribuinte-substituto-dos-varejistas-arts-293-297-regulamento-aduaneiro-lei-9532/", tipo: "Artigo" }
   - { titulo: "Cigarro estrangeiro irregular: perdimento e multa por maço", href: "/blog/cigarros-e-fumo-estrangeiros-sem-controle-fiscal-perdimento-e-multa-de-2-reais-por-maco-arts-693-716-regulamento-aduaneiro-decreto-lei-399/", tipo: "Artigo" }
   - { titulo: "Importação de OGM e de biodiesel (RA, arts. 616 e 617)", href: "/blog/importacao-de-ogm-transgenicos-ctnbio-e-de-biodiesel-registro-especial-anp-arts-616-617-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Diamantes brutos e Processo de Kimberley (RA, arts. 633 a 636)", href: "/blog/diamantes-brutos-importacao-exportacao-certificado-processo-de-kimberley-arts-633-636-regulamento-aduaneiro/", tipo: "Artigo" }

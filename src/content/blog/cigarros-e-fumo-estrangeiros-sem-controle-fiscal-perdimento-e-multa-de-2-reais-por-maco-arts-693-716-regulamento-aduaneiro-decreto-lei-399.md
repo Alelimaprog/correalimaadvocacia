@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "PIS/Cofins na importação de cigarros: importador como substituto", href: "/blog/pis-cofins-na-importacao-de-cigarros-importador-contribuinte-substituto-dos-varejistas-arts-293-297-regulamento-aduaneiro-lei-9532/", tipo: "Artigo" }
   - { titulo: "Importação e exportação de cigarros: registro especial e selo", href: "/blog/importacao-e-exportacao-de-cigarros-registro-especial-selo-de-controle-marca-arts-599-604-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Contrabando e descaminho (Código Penal, arts. 334 e 334-A)", href: "/blog/contrabando-e-descaminho-codigo-penal-art-334-334-a-importacao/", tipo: "Artigo" }
   - { titulo: "Hipóteses de perdimento de mercadoria (DL 37, art. 105)", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "PIS/Cofins na importação de cigarros: importador como substituto", href: "/blog/pis-cofins-na-importacao-de-cigarros-importador-contribuinte-substituto-dos-varejistas-arts-293-297-regulamento-aduaneiro-lei-9532/", tipo: "Artigo" }
   - { titulo: "Exportadora: insumos importados com suspensão do PIS/Cofins", href: "/blog/pis-cofins-importacao-com-suspensao-para-empresa-preponderantemente-exportadora-insumos-art-276-regulamento-aduaneiro-lei-10865-art-40/", tipo: "Artigo" }
   - { titulo: "Zona Franca de Manaus: suspensão do PIS/Cofins-Importação", href: "/blog/zona-franca-de-manaus-suspensao-do-pis-cofins-importacao-insumos-e-bens-do-ativo-imobilizado-arts-261-263-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Repes: importação de bens com suspensão para exportadoras de TI", href: "/blog/repes-suspensao-do-pis-cofins-importacao-e-do-ipi-para-exportadoras-de-software-e-ti-arts-264-270-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
