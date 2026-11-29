@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Urnas eletrônicas: isenção na importação de insumos e componentes", href: "/blog/bens-para-coletores-eletronicos-de-votos-urnas-isencao-de-ii-e-ipi-art-182-regulamento-aduaneiro-lei-9643/", tipo: "Artigo" }
   - { titulo: "IPI na importação", href: "/blog/ipi-na-importacao-fato-gerador-desembaraco-base-de-calculo-contribuinte/", tipo: "Artigo" }
   - { titulo: "Zona Franca de Manaus: isenção e internação", href: "/blog/zona-franca-de-manaus-isencao-importacao-internacao/", tipo: "Artigo" }
   - { titulo: "Lançamento aduaneiro, multa isolada e temas pacificados", href: "/blog/lancamento-do-credito-aduaneiro-auto-de-infracao-multa-isolada-e-temas-com-jurisprudencia-pacifica-arts-744-745-regulamento-aduaneiro-lei-10522/", tipo: "Artigo" }
