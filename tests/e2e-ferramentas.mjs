@@ -2,6 +2,7 @@
 //   npm run build && npx astro preview --port 4321 &  node tests/e2e-ferramentas.mjs
 // CHROME_PATH aponta o executável do Chrome se o Playwright não tiver o próprio navegador.
 import { chromium, devices } from 'playwright';
+import { readFile } from 'node:fs/promises';
 
 const B = process.env.BASE_URL || 'http://localhost:4321';
 const out = [];
@@ -418,7 +419,78 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
   ok(`${nome} fluxos: 3 fluxogramas em listas ordenadas, toda etapa com título e base legal`, fx.map((x) => x.id).join() === 'homologacao,rogatoria,auxilio' && fx.every((x) => x.h2 && x.passos >= 3 && x.semBase === 0), JSON.stringify(fx));
   ok(`${nome} fluxos: sem imagens no conteúdo e bases citadas`, (await p.$$('main .fx img, main .fx svg')).length === 0 && (await p.textContent('#homologacao')).includes('CPC, art. 963') && (await p.textContent('#auxilio')).includes('CPC, art. 28') && (await p.textContent('#rogatoria')).includes('CPC, art. 36'));
 
-  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', 'consulta-de-piso-minimo-de-frete', 'inventario-em-cartorio', 'checklist-documentos-inventario', 'comparador-de-regimes-aduaneiros-especiais', 'conversor-de-unidades-logisticas', 'organizador-de-bens-do-inventario', 'checklist-herdeiro-no-exterior', 'fluxogramas-de-procedimentos-internacionais', '']) {
+  // FER-029: comparador de procedimentos de cobrança.
+  await p.goto(B + '/ferramentas/comparador-de-procedimentos-de-cobranca/');
+  ok(`${nome} cobrança: tabela com 4 procedimentos`, (await p.$$('#tabela thead th[data-col]')).length === 4 && (await p.$$('#tabela tbody tr')).length >= 6);
+  ok(`${nome} cobrança: só a 1ª pergunta aparece no início`, !(await p.isVisible('[name=titulo]')) && !(await p.isVisible('#res')));
+  await p.selectOption('[name=sentenca]', 'sim');
+  ok(`${nome} cobrança: sentença indica cumprimento`, (await p.textContent('#proc')) === 'Cumprimento de sentença' && (await p.$$('#tabela td.destaque[data-col=cumprimento]')).length > 0);
+  await p.selectOption('[name=sentenca]', 'nao');
+  ok(`${nome} cobrança: sem sentença pergunta do título`, (await p.isVisible('[name=titulo]')) && !(await p.isVisible('#res')));
+  await p.selectOption('[name=titulo]', 'sim');
+  ok(`${nome} cobrança: título indica execução (art. 784)`, (await p.textContent('#proc')) === 'Execução de título extrajudicial' && (await p.textContent('#motivo')).includes('art. 784'));
+  await p.selectOption('[name=titulo]', 'nao'); await p.selectOption('[name=provaEscrita]', 'sim');
+  ok(`${nome} cobrança: prova escrita indica monitória`, (await p.textContent('#proc')) === 'Ação monitória' && (await p.$$('#tabela td.destaque[data-col=monitoria]')).length > 0);
+  await p.selectOption('[name=provaEscrita]', 'nao');
+  ok(`${nome} cobrança: sem prova indica procedimento comum`, (await p.textContent('#proc')).includes('procedimento comum') && (await p.$$('#tabela td.destaque')).length === 0);
+  ok(`${nome} cobrança: cita Lei 9.492/1997 e linka monitória`, (await p.textContent('.calc-info')).includes('9.492/1997') && (await p.$$('a[href="/blog/acao-monitoria-como-funciona-prazos-embargos/"]')).length > 0);
+
+  // FER-030: checklists empresariais.
+  await p.goto(B + '/ferramentas/checklists-empresariais/');
+  ok(`${nome} checklists empresariais: 2 listas, compliance com 17 itens`, (await p.$$('[data-lista]')).length === 2 && (await p.$$('#compliance input[data-item]')).length === 17);
+  ok(`${nome} checklists empresariais: cita art. 412, MP 2.200-2 e art. 57, XV`, (await p.textContent('#contrato')).includes('arts. 412 e 413') && (await p.textContent('#contrato')).includes('MP 2.200-2/2001') && (await p.textContent('#compliance')).includes('art. 57, XV'));
+  await p.$eval('#contrato input[data-item=foro]', (i) => i.click());
+  await p.reload();
+  ok(`${nome} checklists empresariais: marcação salva em chave própria`, (await p.$eval('#contrato input[data-item=foro]', (i) => i.checked)) && (await p.evaluate(() => localStorage.getItem('clc-checklists-empresariais-v1') || '')).includes('foro') && (await p.textContent('#contrato [data-conta]')) === '1');
+  await p.evaluate(() => { window.print = () => { window.__impresso = [...document.querySelectorAll('[data-lista]')].filter((s) => !s.classList.contains('ck-fora')).map((s) => s.id); }; });
+  await p.$eval('[data-imprimir=compliance]', (b) => b.click());
+  ok(`${nome} checklists empresariais: imprime só a lista escolhida`, (await p.evaluate(() => (window.__impresso || []).join())) === 'compliance');
+
+  // FER-031: organizador de obrigações contratuais.
+  await p.goto(B + '/ferramentas/organizador-de-obrigacoes-contratuais/');
+  await p.$eval('#limpar', (b) => b.click());
+  await p.fill('[data-ob] [name=descricao]', 'Entrega final <b>x</b>'); await p.fill('[data-ob] [name=vencimento]', '2027-03-01');
+  await p.$eval('#add', (b) => b.click());
+  const ob2 = (await p.$$('[data-ob]'))[1];
+  await (await ob2.$('[name=descricao]')).fill('Parcela'); await (await ob2.$('[name=vencimento]')).fill('2026-10-31');
+  await (await ob2.$('[name=repetir]')).selectOption('mensal'); await (await ob2.$('[name=vezes]')).fill('3');
+  await p.fill('[name=hoje]', '2026-11-29');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  const datasOb = await p.$$eval('#linhas tr td:first-child', (t) => t.map((x) => x.textContent).join());
+  ok(`${nome} obrigações: 4 vencimentos em ordem, fim de mês ajustado`, datasOb === '31/10/2026,30/11/2026,31/12/2026,01/03/2027', datasOb);
+  ok(`${nome} obrigações: situação vencida e próxima`, (await p.$$eval('#linhas tr', (t) => t.map((x) => x.dataset.sit).join())) === 'vencida,proxima,futura,futura' && (await p.textContent('#resumo')).startsWith('1 vencida'));
+  ok(`${nome} obrigações: não injeta HTML`, (await p.$$('#linhas b')).length === 0 && (await p.textContent('#linhas')).includes('<b>x</b>'));
+  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.$eval('#ics', (b) => b.click())]);
+  const icsTxt = await readFile(await dl.path(), 'utf8');
+  ok(`${nome} obrigações: baixa .ics com 4 eventos`, dl.suggestedFilename() === 'obrigacoes-contratuais.ics' && (icsTxt.match(/BEGIN:VEVENT/g) || []).length === 4 && icsTxt.includes('DTSTART;VALUE=DATE:20261130'));
+  const [dl2] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.$eval('#csv', (b) => b.click())]);
+  const csvTxt = await readFile(await dl2.path(), 'utf8');
+  ok(`${nome} obrigações: baixa CSV com cabeçalho`, csvTxt.includes('Vencimento;Obrigação;Parcela') && csvTxt.includes('30/11/2026;Parcela;2/3'));
+  await p.reload();
+  ok(`${nome} obrigações: lista salva no navegador`, (await p.$$('[data-ob]')).length === 2 && (await p.inputValue('[data-ob] [name=descricao]')) === 'Entrega final <b>x</b>');
+  await p.$eval('#limpar', (b) => b.click());
+  ok(`${nome} obrigações: apaga a lista`, (await p.$$('[data-ob]')).length === 1 && (await p.evaluate(() => localStorage.getItem('clc-obrigacoes-v1'))) === null);
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} obrigações: lista vazia gera erro`, await p.isVisible('#erros'));
+
+  // FER-038: controle de inadimplência condominial.
+  await p.goto(B + '/ferramentas/controle-de-inadimplencia-condominial/');
+  await p.fill('[data-un] [name=unidade]', 'Apto 101'); await p.fill('[data-un] [name=valor]', '800'); await p.fill('[data-un] [name=primeira]', '2026-03-10'); await p.fill('[data-un] [name=quantidade]', '1');
+  await p.$eval('#add', (b) => b.click());
+  const un2 = (await p.$$('[data-un]'))[1];
+  await (await un2.$('[name=unidade]')).fill('Apto 12'); await (await un2.$('[name=valor]')).fill('500'); await (await un2.$('[name=primeira]')).fill('2026-01-10'); await (await un2.$('[name=quantidade]')).fill('3');
+  await p.fill('[name=fim]', '2026-04-10'); await p.selectOption('[name=indice]', ''); await p.selectOption('[name=jtipo]', 'simples'); await p.fill('[name=juros]', '1');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  const unOrd = await p.$$eval('#linhas tr td:first-child', (t) => t.map((x) => x.textContent).join());
+  ok(`${nome} inadimplência: ordena pelo maior débito e soma 4 cotas`, unOrd === 'Apto 12,Apto 101' && (await p.textContent('#tq')) === '4' && (await p.textContent('#to')) === '2.300,00', unOrd);
+  ok(`${nome} inadimplência: Apto 101 = 824,27`, (await p.$$eval('#linhas tr', (t) => t[1].lastElementChild.textContent)) === '824,27');
+  await p.fill('[name=multa]', '5'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} inadimplência: recusa multa acima de 2%`, (await p.isVisible('#erros')) && (await p.textContent('#erros')).includes('2%'));
+  await p.fill('[name=multa]', '2'); await (await un2.$('[name=primeira]')).fill('2021-03-10'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} inadimplência: alerta cota com mais de 5 anos`, (await p.textContent('#avisos')).includes('mais de 5 anos') && (await p.textContent('#linhas')).includes('1 cota(s) com mais de 5 anos'));
+  ok(`${nome} inadimplência: checklist cita art. 784, X`, (await p.textContent('#execucao')).includes('art. 784, X') && (await p.$$('#execucao input[data-item]')).length >= 10);
+
+  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', 'consulta-de-piso-minimo-de-frete', 'inventario-em-cartorio', 'checklist-documentos-inventario', 'comparador-de-regimes-aduaneiros-especiais', 'conversor-de-unidades-logisticas', 'organizador-de-bens-do-inventario', 'checklist-herdeiro-no-exterior', 'fluxogramas-de-procedimentos-internacionais', 'comparador-de-procedimentos-de-cobranca', 'checklists-empresariais', 'organizador-de-obrigacoes-contratuais', 'controle-de-inadimplencia-condominial', '']) {
     await p.goto(B + '/ferramentas/' + (u ? u + '/' : ''));
     const w = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(`${nome} sem rolagem horizontal ${u || 'índice'}`, w <= 1, String(w));
