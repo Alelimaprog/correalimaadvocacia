@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Padis: semicondutores, displays e o que mudou na lei desde o RA", href: "/blog/padis-semicondutores-displays-e-fotovoltaicos-reducao-a-zero-de-pis-cofins-ipi-ii-e-afrmm-arts-282-283-regulamento-aduaneiro-lei-11484/", tipo: "Artigo" }
   - { titulo: "Capatazia e valor aduaneiro (Tema 1.014)", href: "/blog/capatazia-valor-aduaneiro-tema-1014-decreto-11090/", tipo: "Artigo" }
   - { titulo: "Conhecimento de embarque (BL): funções, endosso e extravio", href: "/blog/conhecimento-de-embarque-bl-funcoes-endosso-extravio/", tipo: "Artigo" }
   - { titulo: "Simulador de tributos na importação", href: "/ferramentas/simulador-de-tributos-na-importacao/", tipo: "Ferramenta" }

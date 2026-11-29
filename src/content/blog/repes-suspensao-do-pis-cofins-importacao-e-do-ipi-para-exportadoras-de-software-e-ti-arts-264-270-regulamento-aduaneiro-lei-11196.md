@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Padis: semicondutores, displays e o que mudou na lei desde o RA", href: "/blog/padis-semicondutores-displays-e-fotovoltaicos-reducao-a-zero-de-pis-cofins-ipi-ii-e-afrmm-arts-282-283-regulamento-aduaneiro-lei-11484/", tipo: "Artigo" }
   - { titulo: "Recap: bens de capital com suspensão do PIS/Cofins para exportadoras", href: "/blog/recap-suspensao-do-pis-cofins-importacao-de-bens-de-capital-para-empresa-preponderantemente-exportadora-arts-271-275-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "Reidi: suspensão do PIS/Cofins-Importação em obras de infraestrutura", href: "/blog/reidi-suspensao-do-pis-cofins-importacao-em-obras-de-infraestrutura-portos-energia-mineracao-arts-286-290-regulamento-aduaneiro-lei-11488/", tipo: "Artigo" }
   - { titulo: "Suspensão do IPI na importação: autopeças e insumos (arts. 246 a 248)", href: "/blog/suspensao-do-ipi-na-importacao-autopecas-insumos-de-empresa-preponderantemente-exportadora-arts-246-248-regulamento-aduaneiro/", tipo: "Artigo" }
