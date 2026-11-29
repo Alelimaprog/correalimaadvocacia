@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Mediação em disputas comerciais (Lei 13.140)", href: "/blog/mediacao-extrajudicial-disputa-comercial-clausula-de-mediacao-lei-13140/", tipo: "Artigo" }
   - { titulo: "Cláusulas importantes em contratos de importação", href: "/blog/clausulas-importantes-contratos-de-importacao/", tipo: "Artigo" }
   - { titulo: "Reconhecimento de decisão arbitral estrangeira", href: "/blog/reconhecimento-decisao-arbitral-estrangeira-brasil/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas: responsabilidade e prazo", href: "/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/", tipo: "Artigo" }
