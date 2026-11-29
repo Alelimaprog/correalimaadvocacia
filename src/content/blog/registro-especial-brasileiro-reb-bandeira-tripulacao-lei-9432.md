@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Recap: bens de capital com suspensão do PIS/Cofins para exportadoras", href: "/blog/recap-suspensao-do-pis-cofins-importacao-de-bens-de-capital-para-empresa-preponderantemente-exportadora-arts-271-275-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "Bandeira brasileira na importação com isenção", href: "/blog/bandeira-brasileira-na-importacao-com-isencao-arts-118-210-211-regulamento-aduaneiro-e-revogacao-do-art-2-do-decreto-lei-666/", tipo: "Artigo" }
   - { titulo: "Peças para embarcações do REB: isenção com estaleiro brasileiro", href: "/blog/pecas-para-conservacao-modernizacao-e-conversao-de-embarcacoes-do-reb-isencao-em-estaleiro-brasileiro-art-181-regulamento-aduaneiro-lei-9493/", tipo: "Artigo" }
   - { titulo: "Afretamento de embarcação e cabotagem", href: "/blog/afretamento-de-embarcacao-casco-nu-tempo-viagem-cabotagem/", tipo: "Artigo" }

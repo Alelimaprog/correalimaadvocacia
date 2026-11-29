@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 3
 relacionados:
+  - { titulo: "Recap: bens de capital com suspensão do PIS/Cofins para exportadoras", href: "/blog/recap-suspensao-do-pis-cofins-importacao-de-bens-de-capital-para-empresa-preponderantemente-exportadora-arts-271-275-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "Registro Especial Brasileiro (REB): bandeira e tripulação", href: "/blog/registro-especial-brasileiro-reb-bandeira-tripulacao-lei-9432/", tipo: "Artigo" }
   - { titulo: "Peças para aeronaves e embarcações: isenção do imposto de importação", href: "/blog/isencao-do-imposto-de-importacao-para-pecas-de-reparo-revisao-e-manutencao-de-aeronaves-e-embarcacoes-art-174-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Depósito afiançado: materiais de reparo de navios e aeronaves", href: "/blog/deposito-afiancado-materiais-de-reparo-navios-aeronaves-regulamento-aduaneiro/", tipo: "Artigo" }

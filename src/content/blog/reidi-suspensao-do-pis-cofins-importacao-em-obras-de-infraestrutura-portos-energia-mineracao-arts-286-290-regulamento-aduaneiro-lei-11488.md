@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Recap: bens de capital com suspensão do PIS/Cofins para exportadoras", href: "/blog/recap-suspensao-do-pis-cofins-importacao-de-bens-de-capital-para-empresa-preponderantemente-exportadora-arts-271-275-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "Arrendamento Portuário e Terminal de Uso Privado: Diferenças", href: "/blog/arrendamento-portuario-terminal-de-uso-privado-autorizacao-lei-12815/", tipo: "Artigo" }
   - { titulo: "Reporto: incentivo à estrutura portuária até 2028", href: "/blog/reporto-regime-tributario-estrutura-portuaria-lei-11033/", tipo: "Artigo" }
   - { titulo: "PIS e Cofins-Importação: fato gerador, base e alíquotas", href: "/blog/pis-cofins-importacao-fato-gerador-base-de-calculo-aliquotas-lei-10865/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Recap: bens de capital com suspensão do PIS/Cofins para exportadoras", href: "/blog/recap-suspensao-do-pis-cofins-importacao-de-bens-de-capital-para-empresa-preponderantemente-exportadora-arts-271-275-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "IPI na importação: fato gerador, base e contribuinte", href: "/blog/ipi-na-importacao-fato-gerador-desembaraco-base-de-calculo-contribuinte/", tipo: "Artigo" }
   - { titulo: "Isenções do IPI na importação: produto, destinação e paralelo com o II", href: "/blog/isencoes-do-ipi-na-importacao-isencao-vinculada-ao-produto-e-desvio-de-destinacao-arts-243-245-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Recom: industrialização por encomenda de veículos", href: "/blog/recom-industrializacao-por-encomenda-veiculos-chassis-regulamento-aduaneiro/", tipo: "Artigo" }
