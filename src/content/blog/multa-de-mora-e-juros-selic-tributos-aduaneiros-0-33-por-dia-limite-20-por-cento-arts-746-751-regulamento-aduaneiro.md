@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Decadência e prescrição dos tributos aduaneiros", href: "/blog/decadencia-e-prescricao-tributos-aduaneiros-5-anos-drawback-restituicao-arts-752-757-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Redução da multa de ofício no Regulamento Aduaneiro", href: "/blog/reducao-da-multa-de-lancamento-de-oficio-pagamento-parcelamento-arts-732-734-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Retificação de DI e Duimp: efeitos na multa", href: "/blog/retificacao-di-duimp-multa-denuncia-espontanea/", tipo: "Artigo" }
   - { titulo: "Consulta à Receita sobre NCM: como funciona e efeitos", href: "/blog/solucao-de-consulta-classificacao-fiscal-ncm-efeitos/", tipo: "Artigo" }

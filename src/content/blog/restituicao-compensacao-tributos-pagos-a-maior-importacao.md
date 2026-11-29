@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Decadência e prescrição dos tributos aduaneiros", href: "/blog/decadencia-e-prescricao-tributos-aduaneiros-5-anos-drawback-restituicao-arts-752-757-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Retificação de DI e Duimp", href: "/blog/retificacao-di-duimp-multa-denuncia-espontanea/", tipo: "Artigo" }
   - { titulo: "Ex-tarifário: redução do Imposto de Importação", href: "/blog/ex-tarifario-reducao-imposto-de-importacao/", tipo: "Artigo" }
   - { titulo: "Calculadora de prazos de prescrição", href: "/ferramentas/calculadora-de-prazos-de-prescricao/", tipo: "Ferramenta" }
