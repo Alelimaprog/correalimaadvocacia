@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "OGMO e trabalho portuário avulso", href: "/blog/ogmo-trabalho-portuario-avulso-capatazia-estiva-registro-lei-12815/", tipo: "Artigo" }
   - { titulo: "Arrendamento portuário e TUP", href: "/blog/arrendamento-portuario-terminal-de-uso-privado-autorizacao-lei-12815/", tipo: "Artigo" }
   - { titulo: "Avaria ou falta de carga no porto: ressalva, vistoria e prazos", href: "/blog/avaria-ou-falta-de-carga-no-porto-ressalva-vistoria-prazos/", tipo: "Artigo" }
   - { titulo: "Extravio de carga importada: quem paga os tributos", href: "/blog/extravio-de-carga-importada-tributos-transportador-depositario/", tipo: "Artigo" }
