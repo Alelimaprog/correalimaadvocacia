@@ -460,12 +460,12 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
   ok(`${nome} obrigações: 4 vencimentos em ordem, fim de mês ajustado`, datasOb === '31/10/2026,30/11/2026,31/12/2026,01/03/2027', datasOb);
   ok(`${nome} obrigações: situação vencida e próxima`, (await p.$$eval('#linhas tr', (t) => t.map((x) => x.dataset.sit).join())) === 'vencida,proxima,futura,futura' && (await p.textContent('#resumo')).startsWith('1 vencida'));
   ok(`${nome} obrigações: não injeta HTML`, (await p.$$('#linhas b')).length === 0 && (await p.textContent('#linhas')).includes('<b>x</b>'));
-  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.$eval('#ics', (b) => b.click())]);
-  const icsTxt = await readFile(await dl.path(), 'utf8');
-  ok(`${nome} obrigações: baixa .ics com 4 eventos`, dl.suggestedFilename() === 'obrigacoes-contratuais.ics' && (icsTxt.match(/BEGIN:VEVENT/g) || []).length === 4 && icsTxt.includes('DTSTART;VALUE=DATE:20261130'));
+  const [dlIcs] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.$eval('#ics', (b) => b.click())]);
+  const icsTxt = await readFile(await dlIcs.path(), 'utf8');
+  ok(`${nome} obrigações: baixa .ics com 4 eventos`, dlIcs.suggestedFilename() === 'obrigacoes-contratuais.ics' && (icsTxt.match(/BEGIN:VEVENT/g) || []).length === 4 && icsTxt.includes('DTSTART;VALUE=DATE:20261130'));
   const [dl2] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.$eval('#csv', (b) => b.click())]);
-  const csvTxt = await readFile(await dl2.path(), 'utf8');
-  ok(`${nome} obrigações: baixa CSV com cabeçalho`, csvTxt.includes('Vencimento;Obrigação;Parcela') && csvTxt.includes('30/11/2026;Parcela;2/3'));
+  const csvOb = await readFile(await dl2.path(), 'utf8');
+  ok(`${nome} obrigações: baixa CSV com cabeçalho`, csvOb.includes('Vencimento;Obrigação;Parcela') && csvOb.includes('30/11/2026;Parcela;2/3'));
   await p.reload();
   ok(`${nome} obrigações: lista salva no navegador`, (await p.$$('[data-ob]')).length === 2 && (await p.inputValue('[data-ob] [name=descricao]')) === 'Entrega final <b>x</b>');
   await p.$eval('#limpar', (b) => b.click());
