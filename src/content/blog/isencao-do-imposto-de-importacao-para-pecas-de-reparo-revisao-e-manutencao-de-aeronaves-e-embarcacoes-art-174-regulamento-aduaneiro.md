@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Peças para embarcações do REB: isenção com estaleiro brasileiro", href: "/blog/pecas-para-conservacao-modernizacao-e-conversao-de-embarcacoes-do-reb-isencao-em-estaleiro-brasileiro-art-181-regulamento-aduaneiro-lei-9493/", tipo: "Artigo" }
   - { titulo: "Depósito afiançado: materiais de reparo de navios e aeronaves", href: "/blog/deposito-afiancado-materiais-de-reparo-navios-aeronaves-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Depósito especial: estoque de peças com suspensão", href: "/blog/deposito-especial-pecas-de-reposicao-suspensao-tributos-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Admissão temporária para conserto e reparo", href: "/blog/admissao-temporaria-aperfeicoamento-ativo-conserto-reparo-regulamento-aduaneiro/", tipo: "Artigo" }

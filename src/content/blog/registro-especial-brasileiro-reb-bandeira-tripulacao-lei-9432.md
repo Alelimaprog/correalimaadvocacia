@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Peças para embarcações do REB: isenção com estaleiro brasileiro", href: "/blog/pecas-para-conservacao-modernizacao-e-conversao-de-embarcacoes-do-reb-isencao-em-estaleiro-brasileiro-art-181-regulamento-aduaneiro-lei-9493/", tipo: "Artigo" }
   - { titulo: "Afretamento de embarcação e cabotagem", href: "/blog/afretamento-de-embarcacao-casco-nu-tempo-viagem-cabotagem/", tipo: "Artigo" }
   - { titulo: "Registro de embarcação e hipoteca naval", href: "/blog/registro-de-embarcacao-hipoteca-naval-tribunal-maritimo-lei-7652/", tipo: "Artigo" }
   - { titulo: "Comandante do navio: poderes e deveres", href: "/blog/comandante-de-navio-poderes-deveres-tripulacao-lei-9537/", tipo: "Artigo" }
