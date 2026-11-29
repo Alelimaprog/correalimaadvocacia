@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Alimentos, fertilizantes e defensivos: isenção sem produção nacional", href: "/blog/importacao-de-alimentos-fertilizantes-e-defensivos-sem-producao-nacional-isencao-ou-reducao-e-quotas-arts-172-173-regulamento-aduaneiro-lei-3244/", tipo: "Artigo" }
   - { titulo: "Importação para pesquisa científica: isenção e CNPq", href: "/blog/importacao-para-pesquisa-cientifica-isencao-cnpq-ict-limite-global-arts-147-148-regulamento-aduaneiro-lei-8010/", tipo: "Artigo" }
   - { titulo: "Lei de Informática: IPI no art. 816 do RA e crédito financeiro", href: "/blog/lei-de-informatica-beneficio-de-ipi-do-art-816-do-regulamento-aduaneiro-e-credito-financeiro-da-lei-8248-apos-lei-13969/", tipo: "Artigo" }
   - { titulo: "Similar nacional e país de origem na importação", href: "/blog/similar-nacional-e-pais-de-origem-isencao-imposto-de-importacao-decreto-lei-37/", tipo: "Artigo" }
