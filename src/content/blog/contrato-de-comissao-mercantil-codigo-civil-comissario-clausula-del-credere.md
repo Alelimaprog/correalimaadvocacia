@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 5
 relacionados:
+  - { titulo: "CISG (Convenção de Viena) na importação", href: "/blog/cisg-convencao-de-viena-compra-e-venda-internacional-importacao-decreto-8327/", tipo: "Artigo" }
   - { titulo: "Contrato de agência e distribuição", href: "/blog/contrato-de-agencia-e-distribuicao-codigo-civil-zona-exclusividade-aviso-previo/", tipo: "Artigo" }
   - { titulo: "Representante comercial autônomo (Lei 4.886)", href: "/blog/representante-comercial-autonomo-comissoes-aviso-previo-indenizacao-lei-4886/", tipo: "Artigo" }
   - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }
