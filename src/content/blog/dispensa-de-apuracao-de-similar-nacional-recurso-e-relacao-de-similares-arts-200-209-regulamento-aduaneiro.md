@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Bandeira brasileira na importação com isenção", href: "/blog/bandeira-brasileira-na-importacao-com-isencao-arts-118-210-211-regulamento-aduaneiro-e-revogacao-do-art-2-do-decreto-lei-666/", tipo: "Artigo" }
   - { titulo: "Similar nacional no RA: apuração pela Secex", href: "/blog/apuracao-de-similar-nacional-pela-secex-comparacao-de-precos-prova-e-anotacao-no-despacho-arts-190-199-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Similar nacional e país de origem na isenção do II", href: "/blog/similar-nacional-e-pais-de-origem-isencao-imposto-de-importacao-decreto-lei-37/", tipo: "Artigo" }
 ---
@@ -64,7 +65,7 @@ Depois do inciso XI, o Planalto traz a indicação "(Revogado pelo Decreto nº 8
 
 - **Lei nº 9.784/1999:** não foi conferida neste artigo; outras regras de recurso não foram analisadas. Os arts. 17, 18, 20 e 21 do Decreto-Lei nº 37/1966 estão no artigo sobre [similar nacional e país de origem](/blog/similar-nacional-e-pais-de-origem-isencao-imposto-de-importacao-decreto-lei-37/).
 - **Decreto nº 8.463/2015:** citado em nota junto ao art. 118 e ao art. 199, não foi conferido.
-- **Bandeira brasileira:** a exigência de transporte em navio de bandeira brasileira (arts. 210 e 211) não foi tratada aqui.
+- **Bandeira brasileira:** a exigência de transporte em navio de bandeira brasileira (arts. 210 e 211) e a revogação do art. 2º do Decreto-Lei nº 666/1969 estão no artigo sobre [bandeira brasileira na importação com isenção](/blog/bandeira-brasileira-na-importacao-com-isencao-arts-118-210-211-regulamento-aduaneiro-e-revogacao-do-art-2-do-decreto-lei-666/).
 - **Normas e relação atuais da Secex:** não foram conferidas.
 - **Sem jurisprudência:** a jurisprudência não foi analisada.
 

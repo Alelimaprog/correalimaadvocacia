@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Bandeira brasileira na importação com isenção", href: "/blog/bandeira-brasileira-na-importacao-com-isencao-arts-118-210-211-regulamento-aduaneiro-e-revogacao-do-art-2-do-decreto-lei-666/", tipo: "Artigo" }
   - { titulo: "Cabotagem e remessas postais no Regulamento Aduaneiro", href: "/blog/cabotagem-e-remessas-postais-controle-aduaneiro-deposito-em-recinto-alfandegado-busca-arts-668-672-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Afretamento de embarcação: casco nu, por tempo e por viagem", href: "/blog/afretamento-de-embarcacao-casco-nu-tempo-viagem-cabotagem/", tipo: "Artigo" }
   - { titulo: "Registro Especial Brasileiro (REB)", href: "/blog/registro-especial-brasileiro-reb-bandeira-tripulacao-lei-9432/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Bandeira brasileira na importação com isenção", href: "/blog/bandeira-brasileira-na-importacao-com-isencao-arts-118-210-211-regulamento-aduaneiro-e-revogacao-do-art-2-do-decreto-lei-666/", tipo: "Artigo" }
   - { titulo: "Peças para embarcações do REB: isenção com estaleiro brasileiro", href: "/blog/pecas-para-conservacao-modernizacao-e-conversao-de-embarcacoes-do-reb-isencao-em-estaleiro-brasileiro-art-181-regulamento-aduaneiro-lei-9493/", tipo: "Artigo" }
   - { titulo: "Afretamento de embarcação e cabotagem", href: "/blog/afretamento-de-embarcacao-casco-nu-tempo-viagem-cabotagem/", tipo: "Artigo" }
   - { titulo: "Registro de embarcação e hipoteca naval", href: "/blog/registro-de-embarcacao-hipoteca-naval-tribunal-maritimo-lei-7652/", tipo: "Artigo" }
