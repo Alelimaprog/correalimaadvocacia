@@ -4,10 +4,11 @@ description: "Quando o armador responde pela carga, o limite do valor do conheci
 h1: "Responsabilidade do transportador marítimo pela carga: quando responde, limites e excludentes"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Transporte multimodal: responsabilidade do OTM e prazo", href: "/blog/transporte-multimodal-otm-responsabilidade-prescricao-lei-9611/", tipo: "Artigo" }
   - { titulo: "Avaria ou falta de carga: ressalva, vistoria e prazos", href: "/blog/avaria-ou-falta-de-carga-no-porto-ressalva-vistoria-prazos/", tipo: "Artigo" }
   - { titulo: "Conhecimento de embarque (BL): funções, endosso e extravio", href: "/blog/conhecimento-de-embarque-bl-funcoes-endosso-extravio/", tipo: "Artigo" }
   - { titulo: "Incoterms e responsabilidade nos contratos de importação", href: "/blog/incoterms-responsabilidade-contratual-importadores/", tipo: "Artigo" }

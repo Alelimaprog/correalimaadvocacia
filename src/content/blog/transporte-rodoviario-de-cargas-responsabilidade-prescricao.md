@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Transporte multimodal: responsabilidade do OTM e prazo", href: "/blog/transporte-multimodal-otm-responsabilidade-prescricao-lei-9611/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas", href: "/areas-de-atuacao/direito-maritimo-portuario/transporte-rodoviario-de-cargas/", tipo: "Área" }
   - { titulo: "Seguro de transporte e ação regressiva da seguradora", href: "/blog/seguro-de-transporte-sub-rogacao-acao-regressiva-seguradora/", tipo: "Artigo" }
   - { titulo: "Avaria ou falta de carga: ressalva, vistoria e prazos", href: "/blog/avaria-ou-falta-de-carga-no-porto-ressalva-vistoria-prazos/", tipo: "Artigo" }
