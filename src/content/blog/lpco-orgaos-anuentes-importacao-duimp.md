@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Diamantes brutos e Processo de Kimberley (RA, arts. 633 a 636)", href: "/blog/diamantes-brutos-importacao-exportacao-certificado-processo-de-kimberley-arts-633-636-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Carga retida por Anvisa, MAPA ou outro órgão anuente", href: "/blog/carga-retida-anvisa-mapa-licenca-de-importacao/", tipo: "Artigo" }
   - { titulo: "DUIMP e o fim da DI: o que muda para o importador", href: "/blog/duimp-fim-da-di-o-que-muda-para-o-importador/", tipo: "Artigo" }
   - { titulo: "Simulador de multas aduaneiras", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }
