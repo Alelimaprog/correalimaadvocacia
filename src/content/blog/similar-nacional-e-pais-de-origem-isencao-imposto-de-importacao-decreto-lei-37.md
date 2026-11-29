@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Materiais esportivos para atletas: isenção encerrada", href: "/blog/materiais-esportivos-para-atletas-isencao-do-imposto-de-importacao-encerrada-em-2015-arts-186-a-186-d-regulamento-aduaneiro-lei-10451/", tipo: "Artigo" }
   - { titulo: "Medicamentos e instrumental para aids: isenção", href: "/blog/medicamentos-e-instrumental-cientifico-para-tratamento-e-pesquisa-da-aids-isencao-do-imposto-de-importacao-art-175-regulamento-aduaneiro-lei-8032/", tipo: "Artigo" }
   - { titulo: "Alimentos, fertilizantes e defensivos: isenção sem produção nacional", href: "/blog/importacao-de-alimentos-fertilizantes-e-defensivos-sem-producao-nacional-isencao-ou-reducao-e-quotas-arts-172-173-regulamento-aduaneiro-lei-3244/", tipo: "Artigo" }
   - { titulo: "Importação por partidos e entidades de educação e assistência social", href: "/blog/importacao-por-partidos-politicos-instituicoes-de-educacao-e-assistencia-social-requisitos-da-isencao-art-141-regulamento-aduaneiro-lei-9532/", tipo: "Artigo" }

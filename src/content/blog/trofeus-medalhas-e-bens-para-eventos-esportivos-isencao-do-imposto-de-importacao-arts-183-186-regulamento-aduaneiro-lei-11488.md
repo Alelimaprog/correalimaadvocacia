@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Materiais esportivos para atletas: isenção encerrada", href: "/blog/materiais-esportivos-para-atletas-isencao-do-imposto-de-importacao-encerrada-em-2015-arts-186-a-186-d-regulamento-aduaneiro-lei-10451/", tipo: "Artigo" }
   - { titulo: "Mercadorias para feiras, congressos e exposições: isenção", href: "/blog/mercadorias-para-consumo-em-feiras-congressos-e-exposicoes-internacionais-isencao-art-179-regulamento-aduaneiro-lei-8383/", tipo: "Artigo" }
   - { titulo: "Objetos de arte doados a museus: isenção do II", href: "/blog/objetos-de-arte-doados-a-museus-isencao-do-imposto-de-importacao-art-180-regulamento-aduaneiro-lei-8961/", tipo: "Artigo" }
 ---
@@ -67,7 +68,7 @@ O caput concede isenção do imposto de importação, do IPI, do PIS/Pasep-Impor
 
 ## Não confundir com a Subseção XXII-A
 
-Logo depois, o RA tem a Subseção XXII-A ("Dos Materiais Esportivos", incluída pelo Decreto nº 7.213/2010), com base no art. 8º da Lei nº 10.451/2002. Ela trata de equipamentos e materiais para treinamento e preparação de atletas e equipes brasileiras e, no texto do RA, se refere a fatos geradores ocorridos até 31 de dezembro de 2013. A Lei nº 10.451/2002 e eventuais prorrogações não foram conferidas aqui.
+Logo depois, o RA tem a Subseção XXII-A ("Dos Materiais Esportivos", incluída pelo Decreto nº 7.213/2010), com base no art. 8º da Lei nº 10.451/2002. Ela trata de equipamentos e materiais para treinamento e preparação de atletas e equipes brasileiras e, no texto do RA, se refere a fatos geradores ocorridos até 31 de dezembro de 2013. O prazo dessa outra isenção é tratado no artigo sobre [materiais esportivos para atletas](/blog/materiais-esportivos-para-atletas-isencao-do-imposto-de-importacao-encerrada-em-2015-arts-186-a-186-d-regulamento-aduaneiro-lei-10451/).
 
 ## O que não foi conferido
 
