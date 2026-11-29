@@ -49,8 +49,19 @@ const { ga4Id, clarityId } = site.analytics;
           var s = document.createElement('script');
           s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
           document.head.appendChild(s);
+          // ANA-003 (29/11/2026): tráfego interno sem depender do IP do escritório.
+          // Abrir qualquer página com ?interno=1 marca o navegador (localStorage);
+          // ?interno=0 desmarca. Navegador marcado envia traffic_type=internal,
+          // que o filtro de dados "Internal Traffic" do GA4 exclui.
+          var cfg = { anonymize_ip: true };
+          try {
+            var qi = new URLSearchParams(location.search).get('interno');
+            if (qi === '1') localStorage.setItem('cl_interno', '1');
+            if (qi === '0') localStorage.removeItem('cl_interno');
+            if (localStorage.getItem('cl_interno') === '1') cfg.traffic_type = 'internal';
+          } catch (e) {}
           // config uma única vez -> um único page_view por carregamento (sem duplicidade).
-          gtag('config', ga4Id, { anonymize_ip: true });
+          gtag('config', ga4Id, cfg);
         }
         function loadClarity(){
           if (window.__clLoaded) return; window.__clLoaded = true;
