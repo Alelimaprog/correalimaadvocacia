@@ -1,0 +1,59 @@
+# Cópia no ramo padrão: o GitHub só mostra "Run workflow" para arquivos do main.
+# Envio de uma edição da newsletter (NEW-002). Só roda à mão:
+# Actions > Enviar newsletter > Run workflow.
+#   1. modo = teste  -> uma cópia para contato@correalimaadvocacia.com.br;
+#   2. modo = todos e confirmar = ENVIAR -> assinantes ativos, em lotes.
+# A edição fica em src/data/newsletter/<edicao>.json e precisa de "aprovada": true
+# para o envio a todos (o Alexandre lê antes). Uma pessoa nunca recebe a mesma
+# edição duas vezes: o servidor registra quem já recebeu.
+name: Enviar newsletter
+
+on:
+  workflow_dispatch:
+    inputs:
+      edicao:
+        description: 'Edição (nome do arquivo em src/data/newsletter, sem .json), ex.: 2026-12'
+        required: true
+      modo:
+        description: 'teste (só para o e-mail do escritório) ou todos'
+        type: choice
+        options: [teste, todos]
+        default: teste
+      confirmar:
+        description: 'Para modo "todos", digite ENVIAR'
+        required: false
+
+concurrency:
+  group: enviar-newsletter
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      # O código e as edições vêm sempre do ramo-fonte (o main está desatualizado).
+      - uses: actions/checkout@v4
+        with:
+          ref: fonte-2026-11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Conferir confirmação
+        if: ${{ inputs.modo == 'todos' && inputs.confirmar != 'ENVIAR' }}
+        run: |
+          echo "::error::Para enviar a todos, digite ENVIAR no campo confirmar."
+          exit 1
+      - name: Prévia
+        env:
+          EDICAO: ${{ inputs.edicao }}
+        run: node scripts/newsletter.mjs --edicao "$EDICAO" --previa
+      - name: Enviar
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          EDICAO: ${{ inputs.edicao }}
+          MODO: ${{ inputs.modo }}
+        run: |
+          export NEWSLETTER_KEY=$(printf 'newsletter:%s' "$FTP_PASSWORD" | sha256sum | cut -d' ' -f1)
+          node scripts/newsletter.mjs --edicao "$EDICAO" --modo "$MODO" | tee resultado.txt
+          echo "::notice title=newsletter::$(tail -1 resultado.txt)"
