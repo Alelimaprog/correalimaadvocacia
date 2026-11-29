@@ -1,13 +1,14 @@
 ---
-title: "Importação de OGM e de biodiesel (RA, arts. 616 e 617)"
-description: "Regulamento Aduaneiro, arts. 616 e 617: autorização ou normas da CTNBio para importar OGM e Registro Especial e autorização da ANP para biodiesel."
-h1: "Importação e exportação de organismos geneticamente modificados e importação de biodiesel: CTNBio, autorização da ANP e Registro Especial (arts. 616 e 617 do Regulamento Aduaneiro)"
+title: "Importação de OGM e de biodiesel (RA, arts. 616 a 618)"
+description: "Regulamento Aduaneiro, arts. 616 a 618: normas da CTNBio para OGM, Registro Especial e autorização da ANP para biodiesel e cancelamento do registro."
+h1: "Importação e exportação de organismos geneticamente modificados e importação de biodiesel: CTNBio, autorização da ANP e Registro Especial (arts. 616 a 618 do Regulamento Aduaneiro)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29
 updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Importação de gás natural e de agrotóxicos (RA, arts. 618-A a 619-A)", href: "/blog/importacao-de-gas-natural-e-de-agrotoxicos-autorizacao-anp-registro-ddt-arts-618-a-619-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação de medicamentos e cosméticos (RA, art. 615)", href: "/blog/importacao-de-medicamentos-cosmeticos-saneantes-empresa-autorizada-ministerio-da-saude-art-615-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação de cigarros: registro especial e selo (RA, arts. 599 a 604)", href: "/blog/importacao-e-exportacao-de-cigarros-registro-especial-selo-de-controle-marca-arts-599-604-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "LPCO e órgãos anuentes na importação", href: "/blog/lpco-orgaos-anuentes-importacao-duimp/", tipo: "Artigo" }
@@ -17,7 +18,7 @@ relacionados:
 
 Direito Aduaneiro-Tributário
 
-# Importação e exportação de organismos geneticamente modificados e importação de biodiesel: CTNBio, autorização da ANP e Registro Especial (arts. 616 e 617 do Regulamento Aduaneiro)
+# Importação e exportação de organismos geneticamente modificados e importação de biodiesel: CTNBio, autorização da ANP e Registro Especial (arts. 616 a 618 do Regulamento Aduaneiro)
 
 29/11/2026•4 min de leitura•Por Equipe Corrêa Lima Advocacia
 
@@ -33,6 +34,7 @@ Direito Aduaneiro-Tributário
 | Quem importa biodiesel | Pessoa jurídica constituída como sociedade sob as leis brasileiras, com sede e administração no País, autorizada pela ANP e com Registro Especial na Receita | Art. 617, caput |
 | Produtor de pequeno porte | Excepcionalmente, registro provisório por período não superior a seis meses | Art. 617, § 1º |
 | Sem registro | Vedada a importação de biodiesel sem a concessão do Registro Especial | Art. 617, § 2º |
+| Cancelamento do registro | Pela Receita, a qualquer tempo, nas hipóteses do art. 618; recurso ao Ministro da Fazenda em dez dias | Art. 618 |
 | Normas da Receita | Normas complementares sobre o Registro Especial; podem prever medidor de vazão, capital mínimo integralizado e condições de idoneidade fiscal e financeira | Art. 617, § 3º |
 
 ## Organismos geneticamente modificados
@@ -54,11 +56,23 @@ O art. 617 reserva a importação de biodiesel às pessoas jurídicas que reúna
 
 Excepcionalmente, no caso de produtor de pequeno porte, pode ser concedido registro provisório por período não superior a seis meses (§ 1º). É vedada a importação de biodiesel sem a concessão do Registro Especial (§ 2º). Cabe à Receita Federal expedir normas complementares sobre o Registro Especial e as exigências às pessoas jurídicas, podendo estabelecer a obrigatoriedade de medidor de vazão do volume de biodiesel produzido, valor mínimo de capital integralizado e condições de idoneidade fiscal e financeira das empresas e de seus sócios ou diretores (§ 3º). O regulamento indica como base a Lei nº 11.116/2005.
 
+## Cancelamento do Registro Especial do biodiesel
+
+O art. 618 permite à Receita Federal cancelar o Registro Especial, a qualquer tempo, se ocorrer, após a concessão, qualquer destes fatos:
+
+- desatendimento dos requisitos que condicionaram a concessão;
+- cancelamento da autorização expedida pela ANP;
+- não cumprimento de obrigação tributária principal ou acessória relativa a tributo ou contribuição administrados pela Receita Federal;
+- utilização indevida do coeficiente de redução diferenciado de que trata o § 1º do art. 5º da Lei nº 11.116/2005;
+- prática de conluio ou fraude, como definidos na Lei nº 4.502/1964, ou de crime contra a ordem tributária previsto na Lei nº 8.137/1990, ou de qualquer outra infração cuja tipificação decorra do descumprimento de norma reguladora da produção, importação ou comercialização de biodiesel, após decisão transitada em julgado.
+
+Para o caso de não cumprimento de obrigação tributária, a Receita pode estabelecer a periodicidade e a forma de comprovação do pagamento, inclusive por obrigação acessória destinada ao controle da importação e da apuração da base de cálculo (§ 1º). Do ato que cancelar o Registro Especial cabe recurso ao Ministro de Estado da Fazenda, no prazo de dez dias contados da ciência do interessado (§ 2º).
+
 ## Limites desta leitura
 
 - **Leis de origem:** o texto das Leis nº 11.105/2005 e nº 11.116/2005 e de suas alterações não foi conferido para este artigo.
 - **Normas da CTNBio e da ANP:** as resoluções e autorizações desses órgãos e as normas da Receita sobre o Registro Especial não foram conferidas.
-- **Outros combustíveis:** o regulamento tem seção própria sobre gás natural, não analisada aqui; regras para outros combustíveis também não foram analisadas.
+- **Outros combustíveis:** o regulamento tem seção própria sobre gás natural, tratada em [Importação de gás natural e de agrotóxicos (RA, arts. 618-A a 619-A)](/blog/importacao-de-gas-natural-e-de-agrotoxicos-autorizacao-anp-registro-ddt-arts-618-a-619-a-regulamento-aduaneiro/); regras para outros combustíveis também não foram analisadas.
 - **Penalidades e tributos:** consequências do descumprimento e tributação não foram conferidas.
 
 ## Perguntas frequentes
@@ -81,6 +95,6 @@ Vale buscar orientação antes de importar ou exportar sementes, grãos, microrg
 
 ## Fontes
 
-- [Decreto nº 6.759/2009 (Regulamento Aduaneiro)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 616 e 617 (Planalto, conferido em 29/11/2026; sem anotação de revogação ou de nova redação nos dispositivos). As Leis nº 11.105/2005 e nº 11.116/2005, as normas da CTNBio, da ANP e da Receita e a jurisprudência não foram conferidas para este artigo.
+- [Decreto nº 6.759/2009 (Regulamento Aduaneiro)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 616 a 618 (Planalto, conferido em 29/11/2026; sem anotação de revogação ou de nova redação nos dispositivos). As Leis nº 11.105/2005 e nº 11.116/2005, as normas da CTNBio, da ANP e da Receita e a jurisprudência não foram conferidas para este artigo.
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-ambiental"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Importação de gás natural e de agrotóxicos (RA, arts. 618-A a 619-A)", href: "/blog/importacao-de-gas-natural-e-de-agrotoxicos-autorizacao-anp-registro-ddt-arts-618-a-619-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Crime ambiental na importação e no transporte", href: "/blog/crime-ambiental-importacao-transporte-substancia-perigosa-lei-9605/", tipo: "Artigo" }
   - { titulo: "LPCO e órgãos anuentes na importação", href: "/blog/lpco-orgaos-anuentes-importacao-duimp/", tipo: "Artigo" }
   - { titulo: "Carga retida por Anvisa, MAPA ou outro anuente", href: "/blog/carga-retida-anvisa-mapa-licenca-de-importacao/", tipo: "Artigo" }

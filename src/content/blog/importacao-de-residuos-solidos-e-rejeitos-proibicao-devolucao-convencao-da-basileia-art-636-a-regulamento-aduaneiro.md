@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Importação de gás natural e de agrotóxicos (RA, arts. 618-A a 619-A)", href: "/blog/importacao-de-gas-natural-e-de-agrotoxicos-autorizacao-anp-registro-ddt-arts-618-a-619-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bens sensíveis e materiais nucleares (RA, arts. 612 a 614)", href: "/blog/bens-sensiveis-uso-duplo-exportacao-autorizacao-materiais-nucleares-cnen-arts-612-614-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Mercadoria de importação proibida: apreensão e perdimento", href: "/blog/mercadoria-de-importacao-proibida-apreensao-liminar-perdimento-decreto-lei-1455/", tipo: "Artigo" }
   - { titulo: "Crime ambiental na importação e no transporte de cargas perigosas", href: "/blog/crime-ambiental-importacao-transporte-substancia-perigosa-lei-9605/", tipo: "Artigo" }
