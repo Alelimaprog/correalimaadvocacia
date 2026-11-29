@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 3
 relacionados:
+  - { titulo: "Troféus, medalhas e bens de evento esportivo: isenção", href: "/blog/trofeus-medalhas-e-bens-para-eventos-esportivos-isencao-do-imposto-de-importacao-arts-183-186-regulamento-aduaneiro-lei-11488/", tipo: "Artigo" }
   - { titulo: "Exportação de obras de arte e antiguidades", href: "/blog/exportacao-de-obras-de-arte-antiguidades-objetos-arqueologicos-livros-antigos-iphan-arts-626-632-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bazar beneficente com doações de embaixadas: isenção na importação", href: "/blog/doacoes-de-representacoes-diplomaticas-venda-em-bazares-beneficentes-com-isencao-art-178-regulamento-aduaneiro-lei-8218/", tipo: "Artigo" }
   - { titulo: "Feiras e exposições internacionais: isenção do que é consumido", href: "/blog/mercadorias-para-consumo-em-feiras-congressos-e-exposicoes-internacionais-isencao-art-179-regulamento-aduaneiro-lei-8383/", tipo: "Artigo" }
