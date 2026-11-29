@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Reporto: incentivo à estrutura portuária até 2028", href: "/blog/reporto-regime-tributario-estrutura-portuaria-lei-11033/", tipo: "Artigo" }
   - { titulo: "Autoridade portuária e administração aduaneira no porto", href: "/blog/autoridade-portuaria-administracao-do-porto-atribuicoes-cap-alfandegamento-lei-12815/", tipo: "Artigo" }
   - { titulo: "OGMO e trabalho portuário avulso", href: "/blog/ogmo-trabalho-portuario-avulso-capatazia-estiva-registro-lei-12815/", tipo: "Artigo" }
   - { titulo: "Arrendamento portuário e TUP", href: "/blog/arrendamento-portuario-terminal-de-uso-privado-autorizacao-lei-12815/", tipo: "Artigo" }
