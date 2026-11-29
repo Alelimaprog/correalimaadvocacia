@@ -18,7 +18,7 @@ export const HIPOTESES = {
     situacao: 'vigente',
   },
   semLicenca: {
-    titulo: 'Importação sem guia/licença de importação ou documento equivalente',
+    titulo: 'Importação sem guia/licença de importação ou documento equivalente (sem falta de pagamento de ônus cambiais)',
     fonte: 'Decreto-Lei 37/1966, art. 169, I, b, e § 2º, I',
     situacao: 'vigente',
   },
@@ -33,7 +33,7 @@ export const HIPOTESES = {
     situacao: 'vigente',
   },
   infoCarga: {
-    titulo: 'Deixar de prestar informação sobre veículo ou carga no prazo',
+    titulo: 'Deixar de prestar informação sobre veículo ou carga no prazo (transportador ou agente de carga)',
     fonte: 'Decreto-Lei 37/1966, art. 107, IV, e',
     situacao: 'vigente',
   },
@@ -104,7 +104,7 @@ export function simularMultas(p) {
           valor = r2(Math.min(bruto, teto));
           memoria = `${n} × 100 UPF (R$ ${fmt(upf)}), limitado a 1% da operação`;
         }
-        nota = [nota, 'A multa está no capítulo das obrigações acessórias do IBS e da CBS; se ela alcança a declaração de importação ainda é discutido. Um mesmo bem só leva uma multa (§ 7º, II).'].filter(Boolean).join(' ');
+        nota = [nota, 'A multa está no capítulo das obrigações acessórias do IBS e da CBS; se ela alcança a declaração de importação ainda é discutido. Um mesmo bem só leva uma multa (§ 7º, II). Para fatos de 2026, a LC 214/2025, art. 348, §§ 3º e 4º, prevê intimação para suprir a omissão em 60 dias, e o atendimento extingue a penalidade.'].filter(Boolean).join(' ');
       } else {
         valor = Math.min(Math.max(pct(va, 1), 500), Math.max(pct(op, 10), 500));
         base.fonte = 'MP 2.158-35/2001, art. 84, e Lei 10.833/2003, art. 69 (revogados pela LC 227/2026, art. 181, II e III)';

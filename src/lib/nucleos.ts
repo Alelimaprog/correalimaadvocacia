@@ -162,11 +162,11 @@ export const nucleos: Nucleo[] = [
       },
       {
         q: 'A seguradora que indenizou a carga pode cobrar o transportador?',
-        a: 'Sim. Ao pagar a indenização, a seguradora assume os direitos do segurado e pode cobrar do causador do dano o que efetivamente pagou (Súmula 188 do STF).',
+        a: 'Sim. Ao pagar a indenização, a seguradora assume os direitos do segurado e pode cobrar do causador do dano o que efetivamente pagou (Lei 15.040/2024, art. 94; Súmula 188 do STF).',
       },
       {
         q: 'O que a ANTAQ tem a ver com as cobranças no porto?',
-        a: 'A ANTAQ regula o transporte aquaviário e a exploração dos portos e recebe reclamações de usuários. A Resolução ANTAQ nº 62/2021 trata dos direitos e deveres de usuários, agentes intermediários e transportadores marítimos, inclusive sobre cobranças.',
+        a: 'A ANTAQ regula o transporte aquaviário e a exploração dos portos e recebe reclamações de usuários. A Resolução ANTAQ nº 62/2021 trata dos direitos e deveres de usuários, agentes intermediários e empresas de navegação, inclusive sobre cobranças como a sobre-estadia de contêiner. Ela não se aplica a portos organizados e terminais, cujas cobranças seguem outras normas da agência.',
       },
     ],
     related: [

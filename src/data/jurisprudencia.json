@@ -85,7 +85,7 @@
       "dataPublicacao": "2026-06-16",
       "url": "https://esaj.tjsp.jus.br/cjsg/getArquivo.do?cdAcordao=20630862&cdForo=0",
       "resultado": "Recurso não provido",
-      "resumo": "A ementa distingue dois prazos: cinco anos (art. 206, § 5º, I, do CC) quando há previsão contratual que permite calcular os valores, e dez anos (art. 205 do CC) quando não há previsão sobre a devolução tardia. Trata também da prescrição intercorrente na execução.",
+      "resumo": "A ementa distingue dois prazos: cinco anos (art. 206, § 5º, I, do CC) quando há previsão contratual que permite calcular os valores, e dez anos (art. 205 do CC) quando não há previsão sobre a devolução tardia. Na execução, afasta também a prescrição intercorrente e mantém a desconsideração da personalidade jurídica da executada.",
       "verificadoEm": "2026-11-29",
       "revisadoPeloAdvogado": false
     },
@@ -236,6 +236,7 @@
       "dataJulgamento": "2026-05-14",
       "dataPublicacao": "2026-05-14",
       "url": "https://esaj.tjsp.jus.br/cjsg/getArquivo.do?cdAcordao=20510998&cdForo=0",
+      "resultado": "Recurso não provido",
       "resumo": "Em cobrança de SSE/THC2, a ementa afasta a suspensão por prejudicialidade externa em relação a uma ação civil pública, citando decisão monocrática do STF no MS 40.087/DF que restabeleceu a eficácia da Resolução ANTAQ nº 72/2022.",
       "verificadoEm": "2026-11-29",
       "revisadoPeloAdvogado": false

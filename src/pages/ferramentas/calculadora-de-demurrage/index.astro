@@ -10,7 +10,8 @@ import ToolLayout from '@/components/ToolLayout.astro';
   lead="Confira a cobrança de sobre-estadia do contêiner. Informe as datas ou o número de dias, o free time e a tabela de diárias do armador ou do agente de cargas, com uma faixa por patamar de valor."
   crumb="Calculadora de demurrage"
   categoria="Calculadora · comércio exterior"
-  atualizado="2026-11-28"
+  atualizado="2026-11-29"
+  privacidade="o cálculo é feito no seu navegador; só a busca opcional da PTAX vai direto ao Banco Central, com a data."
   premissas={[
     'O free time é descontado do total de dias. O 1º dia após o free time é o dia 1 da primeira faixa de cobrança.',
     'Cada faixa vale até o dia indicado (contado a partir do fim do free time). A última faixa pode ficar sem limite; se ela tiver limite e os dias passarem dele, a calculadora aplica o valor da última faixa ao excedente e avisa.',
@@ -114,9 +115,9 @@ import ToolLayout from '@/components/ToolLayout.astro';
     <h3>O que costuma gerar cobrança indevida</h3>
     <p>Início da contagem diferente do previsto, free time menor que o negociado, tabela de outra data, câmbio de data diferente da contratada, dias em que o depot não recebia contêineres e atraso causado pelo próprio terminal ou pelo transportador. Também vale guardar os comprovantes de agendamento e de tentativa de devolução.</p>
     <h3>E quando a carga fica retida pela Receita Federal?</h3>
-    <p>Quando a mercadoria é retida na conferência aduaneira, o contêiner continua parado e a diária continua correndo. Por isso, em casos de <a href="/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/">retenção de mercadorias</a>, vale pedir logo a desunitização (a retirada da carga do contêiner) para interromper a cobrança, além de agir sobre a retenção em si. Veja também <a href="/blog/mercadoria-retida-porto-de-santos-como-liberar/">mercadoria retida no Porto de Santos</a> e <a href="/blog/canal-vermelho-canal-cinza-importacao-prazo/">prazos do canal vermelho e do canal cinza</a>.</p>
+    <p>Quando a mercadoria é retida na conferência aduaneira, o contêiner continua parado e a diária continua correndo. Por isso, em casos de <a href="/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/">retenção de mercadorias</a>, vale pedir logo a desunitização (a retirada da carga do contêiner) para tentar interromper a cobrança, além de agir sobre a retenção em si. Veja também <a href="/blog/mercadoria-retida-porto-de-santos-como-liberar/">mercadoria retida no Porto de Santos</a> e <a href="/blog/canal-vermelho-canal-cinza-importacao-prazo/">prazos do canal vermelho e do canal cinza</a>.</p>
     <h3>A cobrança prescreve?</h3>
-    <p>Sim. O prazo depende da natureza do contrato e do tipo de transporte, e o Superior Tribunal de Justiça já decidiu a matéria. Se a fatura é antiga, confirme o prazo antes de negociar.</p>
+    <p>Sim. O prazo depende da natureza do contrato e do tipo de transporte. Se a fatura é antiga, confirme o prazo antes de negociar.</p>
     <p>Outras ferramentas: <a href="/ferramentas/simulador-de-tributos-na-importacao/">simulador de tributos na importação</a>, <a href="/ferramentas/validador-de-conteiner/">validador de número de contêiner</a> e <a href="/ferramentas/calculadora-de-cubagem/">calculadora de cubagem</a>.</p>
   </section>
 </ToolLayout>

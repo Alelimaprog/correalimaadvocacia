@@ -142,7 +142,7 @@ export const CHECKLISTS = [
       ['nao-assinar', 'Não dar recebimento “sem ressalvas”: anotar a avaria ou a falta no comprovante de entrega ou no termo do terminal'],
       ['lacre', 'Conferir número do contêiner e do lacre com o BL antes de abrir; fotografar o lacre intacto ou violado'],
       ['fotos', 'Fotos e vídeos datados do contêiner por fora e por dentro, da arrumação e de cada volume danificado'],
-      ['vistoria', 'Pedir vistoria imediata, com aviso ao transportador ou ao seu agente para que acompanhe', 'Decreto-Lei 116/1967, art. 5º'],
+      ['vistoria', 'Pedir vistoria imediata (para carga alfandegada, no mesmo dia da descarga), com aviso ao transportador ou ao seu agente para que acompanhe', 'Decreto-Lei 116/1967, art. 5º'],
       ['termo', 'Lavratura do termo de avaria ou de falta pelo terminal ou depositário, com cópia assinada'],
       ['seguradora', 'Comunicar a seguradora de transporte logo que souber do dano, seguindo o que a apólice pede'],
       ['preservar', 'Preservar a carga danificada e a embalagem até a vistoria; não descartar nem reparar antes do registro'],
