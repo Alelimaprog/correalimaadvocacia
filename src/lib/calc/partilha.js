@@ -73,7 +73,8 @@ export function simularPartilha(p) {
       add('Cada filho', filhos, paraDesc / cabecas, 'desc');
       netos.forEach((n, i) => add(`Cada neto do ${i + 1}º filho falecido (por estirpe, art. 1.835)`, n, paraDesc / cabecas / n, 'desc'));
     }
-    if (netos.length) avisos.push('Netos de filho já falecido herdam por representação, dividindo entre si a parte que caberia ao pai ou à mãe (art. 1.835). Renúncia, indignidade e deserdação não entram no cálculo.');
+    if (soNetos) avisos.push('Como não há filho vivo, os netos herdam por cabeça, em partes iguais (art. 1.835). Renúncia, indignidade e deserdação não entram no cálculo.');
+    else if (netos.length) avisos.push('Netos de filho já falecido herdam por representação, dividindo entre si a parte que caberia ao pai ou à mãe (art. 1.835). Renúncia, indignidade e deserdação não entram no cálculo.');
     if (temConj && !concorre) {
       if (p.regime === 'universal') avisos.push(`Comunhão universal: o(a) ${conjNome.toLowerCase()} recebe a meação e não concorre com os descendentes na herança (art. 1.829, I).`);
       if (p.regime === 'obrigatoria') avisos.push(`Separação obrigatória: pelo art. 1.829, I, o(a) ${conjNome.toLowerCase()} não concorre com os descendentes.`);

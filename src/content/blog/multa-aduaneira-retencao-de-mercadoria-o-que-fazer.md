@@ -7,6 +7,7 @@ pubDate: 2026-07-03
 updatedDate: 2026-11-26
 cluster: "direito-aduaneiro-tributario"
 relacionados:
+  - { titulo: "Prescrição de multa aduaneira e o Tema 1293 do STJ", href: "/blog/prescricao-multa-aduaneira-processo-parado-tema-1293/", tipo: "Artigo" }
   - { titulo: "Simulador de multas na importação", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }
 ---
 
