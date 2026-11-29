@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Depósito afiançado: materiais de reparo de navios e aeronaves", href: "/blog/deposito-afiancado-materiais-de-reparo-navios-aeronaves-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Entreposto aduaneiro: o que é e quando compensa", href: "/blog/entreposto-aduaneiro-importacao-quando-compensa/", tipo: "Artigo" }
   - { titulo: "Depósito alfandegado certificado (DAC): como funciona", href: "/blog/deposito-alfandegado-certificado-dac-exportacao-ficta-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Admissão temporária: prazos e pagamento proporcional", href: "/blog/admissao-temporaria-prazos-pagamento-proporcional/", tipo: "Artigo" }
