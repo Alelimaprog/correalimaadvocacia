@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Desembaraço aduaneiro: condições, ICMS e cancelamento da DI", href: "/blog/desembaraco-aduaneiro-condicoes-mercadoria-nociva-icms-cancelamento-di-entrega-antecipada-arts-571-579-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Guarda de documentos da importação: o que diz o art. 70", href: "/blog/guarda-de-documentos-da-importacao-art-70-lei-10833-multa-5-por-cento-arbitramento-sinistro-48-horas/", tipo: "Artigo" }
   - { titulo: "Mercadoria de naufrágio: entrega à aduana e prazo de 60 dias", href: "/blog/mercadoria-de-naufragio-ou-sinistro-reparticao-aduaneira-prazo-60-dias-gratificacao-arts-55-57-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Canal vermelho e canal cinza na importação", href: "/blog/canal-vermelho-canal-cinza-importacao-prazo/", tipo: "Artigo" }

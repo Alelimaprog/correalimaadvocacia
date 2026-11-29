@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Desembaraço aduaneiro: condições, ICMS e cancelamento da DI", href: "/blog/desembaraco-aduaneiro-condicoes-mercadoria-nociva-icms-cancelamento-di-entrega-antecipada-arts-571-579-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "LPCO e órgãos anuentes na importação", href: "/blog/lpco-orgaos-anuentes-importacao-duimp/", tipo: "Artigo" }
   - { titulo: "Carga retida por Anvisa, MAPA ou outro órgão anuente", href: "/blog/carga-retida-anvisa-mapa-licenca-de-importacao/", tipo: "Artigo" }
   - { titulo: "Calculadora de demurrage", href: "/ferramentas/calculadora-de-demurrage/", tipo: "Ferramenta" }
