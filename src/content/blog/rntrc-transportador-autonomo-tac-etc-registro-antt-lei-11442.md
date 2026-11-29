@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Seguros obrigatórios do transportador: RCTR-C, RC-DC e RC-V", href: "/blog/seguros-obrigatorios-transportador-rodoviario-rctr-c-rc-dc-rc-v-lei-11442/", tipo: "Artigo" }
   - { titulo: "Duplicata de serviço para cobrar frete", href: "/blog/duplicata-de-servico-cobranca-de-frete-transportadora-tac-lei-5474/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas: responsabilidade e prazo", href: "/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/", tipo: "Artigo" }
   - { titulo: "Vale-pedágio e tempo de espera", href: "/blog/vale-pedagio-tempo-de-espera-carga-descarga-embarcador/", tipo: "Artigo" }

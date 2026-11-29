@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Seguros obrigatórios do transportador: RCTR-C, RC-DC e RC-V", href: "/blog/seguros-obrigatorios-transportador-rodoviario-rctr-c-rc-dc-rc-v-lei-11442/", tipo: "Artigo" }
   - { titulo: "Transporte ferroviário de cargas: responsabilidade por avaria", href: "/blog/transporte-ferroviario-de-cargas-responsabilidade-avaria-regulamento-decreto-1832/", tipo: "Artigo" }
   - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }
   - { titulo: "RNTRC: registro de TAC, ETC e CTC na ANTT", href: "/blog/rntrc-transportador-autonomo-tac-etc-registro-antt-lei-11442/", tipo: "Artigo" }

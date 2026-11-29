@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Seguros obrigatórios do transportador: RCTR-C, RC-DC e RC-V", href: "/blog/seguros-obrigatorios-transportador-rodoviario-rctr-c-rc-dc-rc-v-lei-11442/", tipo: "Artigo" }
   - { titulo: "Abandono ao segurador no seguro marítimo: quando cabe", href: "/blog/abandono-ao-segurador-seguro-maritimo-perda-total-codigo-comercial-arts-753-760/", tipo: "Artigo" }
   - { titulo: "Armazenagem de produtos agropecuários (Lei 9.973)", href: "/blog/armazenagem-de-produtos-agropecuarios-contrato-de-deposito-responsabilidade-lei-9973/", tipo: "Artigo" }
   - { titulo: "Mediação em disputas comerciais (Lei 13.140)", href: "/blog/mediacao-extrajudicial-disputa-comercial-clausula-de-mediacao-lei-13140/", tipo: "Artigo" }
