@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Dano ao Erário na importação: as hipóteses do art. 23 do DL 1.455", href: "/blog/dano-ao-erario-hipoteses-art-23-decreto-lei-1455-perdimento-multa-substitutiva-interposicao/", tipo: "Artigo" }
   - { titulo: "Mercadoria de importação proibida: apreensão e perdimento", href: "/blog/mercadoria-de-importacao-proibida-apreensao-liminar-perdimento-decreto-lei-1455/", tipo: "Artigo" }
   - { titulo: "Perdimento de mercadoria: as 19 hipóteses do art. 105", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Perdimento abaixo de US$ 500: procedimento simplificado", href: "/blog/perdimento-mercadoria-ate-500-dolares-procedimento-simplificado-edital-decreto-lei-1455/", tipo: "Artigo" }

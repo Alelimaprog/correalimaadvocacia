@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Dano ao Erário na importação: as hipóteses do art. 23 do DL 1.455", href: "/blog/dano-ao-erario-hipoteses-art-23-decreto-lei-1455-perdimento-multa-substitutiva-interposicao/", tipo: "Artigo" }
   - { titulo: "Perdimento de mercadoria: as 19 hipóteses do art. 105", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Contrabando e descaminho na importação", href: "/blog/contrabando-e-descaminho-codigo-penal-art-334-334-a-importacao/", tipo: "Artigo" }
   - { titulo: "Simulador de multas aduaneiras", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }

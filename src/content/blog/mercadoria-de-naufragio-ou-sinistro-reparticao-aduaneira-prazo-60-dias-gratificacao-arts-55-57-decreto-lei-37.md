@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Dano ao Erário na importação: as hipóteses do art. 23 do DL 1.455", href: "/blog/dano-ao-erario-hipoteses-art-23-decreto-lei-1455-perdimento-multa-substitutiva-interposicao/", tipo: "Artigo" }
   - { titulo: "Naufrágio e embarcação afundada: remoção e prazos", href: "/blog/naufragio-remocao-de-embarcacao-afundada-bens-perdidos-lei-7542/", tipo: "Artigo" }
   - { titulo: "Abandono de mercadoria importada e perdimento", href: "/blog/abandono-de-mercadoria-importada-perdimento/", tipo: "Artigo" }
   - { titulo: "Salvamento marítimo: remuneração e prazo", href: "/blog/salvamento-maritimo-remuneracao-prescricao-lei-7203/", tipo: "Artigo" }
