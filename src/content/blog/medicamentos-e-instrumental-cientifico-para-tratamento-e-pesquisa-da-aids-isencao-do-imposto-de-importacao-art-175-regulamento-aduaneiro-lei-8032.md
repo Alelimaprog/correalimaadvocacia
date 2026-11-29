@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 3
 relacionados:
+  - { titulo: "Empresas em projetos de PD&I: isenção e CNPq", href: "/blog/importacao-por-empresas-em-projetos-de-pesquisa-desenvolvimento-e-inovacao-isencao-habilitacao-cnpq-arts-186-e-186-f-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Similar nacional e país de origem na isenção do II", href: "/blog/similar-nacional-e-pais-de-origem-isencao-imposto-de-importacao-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Peças para reparo de aeronaves e embarcações: isenção", href: "/blog/isencao-do-imposto-de-importacao-para-pecas-de-reparo-revisao-e-manutencao-de-aeronaves-e-embarcacoes-art-174-regulamento-aduaneiro/", tipo: "Artigo" }
 ---

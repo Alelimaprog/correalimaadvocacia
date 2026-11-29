@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Empresas em projetos de PD&I: isenção e CNPq", href: "/blog/importacao-por-empresas-em-projetos-de-pesquisa-desenvolvimento-e-inovacao-isencao-habilitacao-cnpq-arts-186-e-186-f-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Medicamentos e instrumental para aids: isenção", href: "/blog/medicamentos-e-instrumental-cientifico-para-tratamento-e-pesquisa-da-aids-isencao-do-imposto-de-importacao-art-175-regulamento-aduaneiro-lei-8032/", tipo: "Artigo" }
   - { titulo: "Urnas eletrônicas: isenção na importação de insumos e componentes", href: "/blog/bens-para-coletores-eletronicos-de-votos-urnas-isencao-de-ii-e-ipi-art-182-regulamento-aduaneiro-lei-9643/", tipo: "Artigo" }
   - { titulo: "Alimentos, fertilizantes e defensivos: isenção sem produção nacional", href: "/blog/importacao-de-alimentos-fertilizantes-e-defensivos-sem-producao-nacional-isencao-ou-reducao-e-quotas-arts-172-173-regulamento-aduaneiro-lei-3244/", tipo: "Artigo" }
@@ -59,14 +60,15 @@ Pelo texto do RA e da lei, a isenção depende do credenciamento no CNPq e, em r
 - **Quota vigente:** o ato que fixa o limite global anual atual e seu valor não foram conferidos.
 - **Credenciamento:** as normas do CNPq sobre credenciamento e o procedimento de importação não foram conferidos.
 - **Instruções da Receita:** instruções normativas sobre o despacho dessas importações não foram conferidas.
-- **Outros tributos:** PIS/Cofins-Importação e ICMS não foram analisados. O regulamento da alínea "g" do art. 2º, I, da Lei nº 8.032/1990 (importação por empresas em projetos de pesquisa, desenvolvimento e inovação) não foi conferido.
+- **Outros tributos:** PIS/Cofins-Importação e ICMS não foram analisados.
+- **Empresas em projetos de PD&I:** a importação por empresas em projetos de pesquisa, desenvolvimento e inovação (Lei nº 8.032/1990, art. 2º, I, "g") é tratada em [artigo próprio](/blog/importacao-por-empresas-em-projetos-de-pesquisa-desenvolvimento-e-inovacao-isencao-habilitacao-cnpq-arts-186-e-186-f-regulamento-aduaneiro/).
 - **Sem jurisprudência:** a jurisprudência não foi analisada.
 
 ## Perguntas frequentes
 
 **Uma empresa privada pode usar essa isenção?**
 
-Pelo texto do RA e da Lei nº 8.010/1990, os beneficiários são o CNPq, cientistas, pesquisadores, ICT e entidades sem fins lucrativos, todos credenciados pelo CNPq. Empresas com fins lucrativos não aparecem na lista desses dispositivos. A Lei nº 8.032/1990, art. 2º, I, "g" (incluída pela Lei nº 13.243/2016), menciona importações feitas por empresas na execução de projetos de pesquisa, desenvolvimento e inovação, com critérios e habilitação definidos em regulamento, que não foi conferido.
+Pelo texto do RA e da Lei nº 8.010/1990, os beneficiários são o CNPq, cientistas, pesquisadores, ICT e entidades sem fins lucrativos, todos credenciados pelo CNPq. Empresas com fins lucrativos não aparecem na lista desses dispositivos. A Lei nº 8.032/1990, art. 2º, I, "g" (incluída pela Lei nº 13.243/2016), menciona importações feitas por empresas na execução de projetos de pesquisa, desenvolvimento e inovação, com critérios e habilitação definidos em regulamento. No Regulamento Aduaneiro, essa alínea é regulamentada pelos arts. 186-E e 186-F (incluídos pelo Decreto nº 9.283/2018), tratados no artigo sobre [importação por empresas em projetos de PD&I](/blog/importacao-por-empresas-em-projetos-de-pesquisa-desenvolvimento-e-inovacao-isencao-habilitacao-cnpq-arts-186-e-186-f-regulamento-aduaneiro/).
 
 **A isenção dispensa o exame de similar nacional?**
 
