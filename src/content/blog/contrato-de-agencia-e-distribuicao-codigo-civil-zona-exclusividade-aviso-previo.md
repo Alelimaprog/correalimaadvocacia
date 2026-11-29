@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Representante comercial autônomo (Lei 4.886)", href: "/blog/representante-comercial-autonomo-comissoes-aviso-previo-indenizacao-lei-4886/", tipo: "Artigo" }
   - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }
   - { titulo: "Mediação em disputas comerciais (Lei 13.140)", href: "/blog/mediacao-extrajudicial-disputa-comercial-clausula-de-mediacao-lei-13140/", tipo: "Artigo" }
   - { titulo: "Contrato de depósito no Código Civil", href: "/blog/contrato-de-deposito-codigo-civil-guarda-restituicao-retencao-depositario/", tipo: "Artigo" }

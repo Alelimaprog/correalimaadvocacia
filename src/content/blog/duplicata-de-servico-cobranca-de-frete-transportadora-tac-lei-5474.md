@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "recuperacao-de-credito"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Representante comercial autônomo (Lei 4.886)", href: "/blog/representante-comercial-autonomo-comissoes-aviso-previo-indenizacao-lei-4886/", tipo: "Artigo" }
   - { titulo: "Duplicata escritural (eletrônica): emissão, aceite e cobrança", href: "/blog/duplicata-escritural-eletronica-emissao-aceite-protesto-execucao-lei-13775/", tipo: "Artigo" }
   - { titulo: "Protesto de título: prazos, sustação e cancelamento", href: "/blog/protesto-de-titulo-prazos-intimacao-sustacao-cancelamento-lei-9492/", tipo: "Artigo" }
   - { titulo: "Cheque, nota promissória ou duplicata", href: "/blog/cheque-nota-promissoria-duplicata-titulo-executivo/", tipo: "Artigo" }
