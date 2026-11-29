@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Suspensão do IPI na importação: autopeças e insumos (arts. 246 a 248)", href: "/blog/suspensao-do-ipi-na-importacao-autopecas-insumos-de-empresa-preponderantemente-exportadora-arts-246-248-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "IPI na importação: fato gerador, base e contribuinte", href: "/blog/ipi-na-importacao-fato-gerador-desembaraco-base-de-calculo-contribuinte/", tipo: "Artigo" }
   - { titulo: "Bem importado com isenção do importador: regra dos 5 anos", href: "/blog/transferencia-de-bens-importados-com-isencao-cinco-anos-pagamento-tributos-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Regime de tributação simplificada das remessas internacionais", href: "/blog/regime-de-tributacao-simplificada-remessas-internacionais-decreto-lei-1804/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Suspensão do IPI na importação: autopeças e insumos (arts. 246 a 248)", href: "/blog/suspensao-do-ipi-na-importacao-autopecas-insumos-de-empresa-preponderantemente-exportadora-arts-246-248-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Repex: importação de petróleo e derivados para exportação", href: "/blog/repex-importacao-petroleo-bruto-derivados-exportacao-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação por conta e ordem ou por encomenda: diferenças", href: "/blog/importacao-conta-e-ordem-encomenda-diferencas/", tipo: "Artigo" }
   - { titulo: "Recof: entreposto industrial sob controle informatizado", href: "/blog/recof-entreposto-industrial-controle-informatizado-regulamento-aduaneiro/", tipo: "Artigo" }

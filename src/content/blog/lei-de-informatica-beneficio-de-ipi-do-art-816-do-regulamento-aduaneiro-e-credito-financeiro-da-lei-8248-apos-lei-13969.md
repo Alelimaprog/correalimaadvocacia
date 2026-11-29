@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Suspensão do IPI na importação: autopeças e insumos (arts. 246 a 248)", href: "/blog/suspensao-do-ipi-na-importacao-autopecas-insumos-de-empresa-preponderantemente-exportadora-arts-246-248-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Urnas eletrônicas: isenção na importação de insumos e componentes", href: "/blog/bens-para-coletores-eletronicos-de-votos-urnas-isencao-de-ii-e-ipi-art-182-regulamento-aduaneiro-lei-9643/", tipo: "Artigo" }
   - { titulo: "IPI na importação", href: "/blog/ipi-na-importacao-fato-gerador-desembaraco-base-de-calculo-contribuinte/", tipo: "Artigo" }
   - { titulo: "Zona Franca de Manaus: isenção e internação", href: "/blog/zona-franca-de-manaus-isencao-importacao-internacao/", tipo: "Artigo" }
