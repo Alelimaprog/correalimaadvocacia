@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Registro Especial Brasileiro (REB)", href: "/blog/registro-especial-brasileiro-reb-bandeira-tripulacao-lei-9432/", tipo: "Artigo" }
   - { titulo: "Tribunal Marítimo: o que julga", href: "/blog/tribunal-maritimo-o-que-julga-efeitos-das-decisoes/", tipo: "Artigo" }
   - { titulo: "Afretamento de embarcação e cabotagem", href: "/blog/afretamento-de-embarcacao-casco-nu-tempo-viagem-cabotagem/", tipo: "Artigo" }
   - { titulo: "Auto de infração da autoridade marítima", href: "/blog/auto-de-infracao-autoridade-maritima-defesa-recurso-apreensao-embarcacao/", tipo: "Artigo" }
