@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Diplomatas e organismos internacionais: isenção na importação", href: "/blog/importacao-por-missoes-diplomaticas-consulados-e-organismos-internacionais-isencao-e-venda-de-automovel-arts-142-146-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Termo de responsabilidade nos regimes aduaneiros especiais", href: "/blog/termo-de-responsabilidade-regimes-aduaneiros-especiais-garantia-exigencia-do-credito-arts-758-767-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação e exportação de animais (RA, arts. 620 a 625)", href: "/blog/importacao-e-exportacao-de-animais-fauna-silvestre-especies-aquaticas-equideos-arts-620-625-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Multas dos arts. 106 e 108 do DL 37: desvio e extravio", href: "/blog/multas-proporcionais-ao-imposto-desvio-isencao-admissao-temporaria-extravio-art-106-108-decreto-lei-37/", tipo: "Artigo" }
