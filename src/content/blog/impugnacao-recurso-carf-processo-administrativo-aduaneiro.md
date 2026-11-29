@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
+  - { titulo: "Mercadoria apreendida: leilão, doação e indenização", href: "/blog/destinacao-mercadoria-apreendida-perdimento-leilao-doacao-indenizacao-decreto-lei-1455/", tipo: "Artigo" }
   - { titulo: "Prescrição de multa aduaneira e o Tema 1293 do STJ", href: "/blog/prescricao-multa-aduaneira-processo-parado-tema-1293/", tipo: "Artigo" }
   - { titulo: "Defesa administrativa aduaneira", href: "/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/", tipo: "Área" }
   - { titulo: "Simulador de multas aduaneiras", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }

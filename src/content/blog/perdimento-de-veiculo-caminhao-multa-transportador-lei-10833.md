@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Mercadoria apreendida: leilão, doação e indenização", href: "/blog/destinacao-mercadoria-apreendida-perdimento-leilao-doacao-indenizacao-decreto-lei-1455/", tipo: "Artigo" }
   - { titulo: "Pena de perdimento", href: "/areas-de-atuacao/direito-aduaneiro-tributario/pena-de-perdimento/", tipo: "Área" }
   - { titulo: "Trânsito aduaneiro: prazos e responsabilidade", href: "/blog/transito-aduaneiro-dta-prazos-responsabilidade-transportador/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas", href: "/areas-de-atuacao/direito-maritimo-portuario/transporte-rodoviario-de-cargas/", tipo: "Área" }
