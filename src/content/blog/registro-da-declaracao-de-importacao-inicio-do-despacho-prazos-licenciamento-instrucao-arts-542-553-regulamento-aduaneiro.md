@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Fatura comercial na importação: requisitos do art. 557", href: "/blog/fatura-comercial-importacao-requisitos-art-557-conhecimento-de-carga-visto-consular-arts-554-563-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Conferência aduaneira: verificação e interrupção do despacho", href: "/blog/conferencia-aduaneira-importacao-canais-verificacao-pericia-interrupcao-do-despacho-exigencia-arts-564-570-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Desembaraço aduaneiro: condições, ICMS e cancelamento da DI", href: "/blog/desembaraco-aduaneiro-condicoes-mercadoria-nociva-icms-cancelamento-di-entrega-antecipada-arts-571-579-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Despacho de importação: declaração, conferência e desembaraço", href: "/blog/despacho-aduaneiro-de-importacao-declaracao-fatura-conferencia-desembaraco-arts-44-54-decreto-lei-37/", tipo: "Artigo" }
@@ -73,7 +74,7 @@ A declaração é obrigatoriamente instruída com (art. 553):
 - a via original da fatura comercial, assinada pelo exportador;
 - o comprovante de pagamento dos tributos, se exigível.
 
-Outros documentos podem ser exigidos em razão de acordos internacionais, lei, regulamento ou outro ato normativo (parágrafo único). O conhecimento de carga original, ou documento equivalente, constitui prova de posse ou de propriedade da mercadoria (art. 554, caput; o parágrafo único, sobre a não exigência do conhecimento em hipóteses definidas pela Receita, não foi conferido para este artigo).
+Outros documentos podem ser exigidos em razão de acordos internacionais, lei, regulamento ou outro ato normativo (parágrafo único). O conhecimento de carga original, ou documento equivalente, constitui prova de posse ou de propriedade da mercadoria (art. 554); a Receita pode dispor sobre hipóteses em que o conhecimento não é exigido para instruir a declaração (parágrafo único).
 
 ## Limites desta leitura
 
@@ -101,6 +102,6 @@ Vale buscar orientação quando o prazo para iniciar o despacho (art. 546) estiv
 
 ## Fontes
 
-- [Decreto nº 6.759/2009 (Regulamento Aduaneiro)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 542 a 553 e caput do art. 554 (Planalto, conferido em 29/11/2026, leitura sem o texto tachado). Os atos da Receita Federal, as normas da Duimp, o art. 70 do Regulamento e a jurisprudência não foram conferidos para este artigo.
+- [Decreto nº 6.759/2009 (Regulamento Aduaneiro)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 542 a 554 (Planalto, conferido em 29/11/2026, leitura sem o texto tachado). Os atos da Receita Federal, as normas da Duimp, o art. 70 do Regulamento e a jurisprudência não foram conferidos para este artigo.
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

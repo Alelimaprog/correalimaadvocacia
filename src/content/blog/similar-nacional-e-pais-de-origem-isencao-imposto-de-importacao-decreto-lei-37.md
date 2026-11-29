@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Fatura comercial na importação: requisitos do art. 557", href: "/blog/fatura-comercial-importacao-requisitos-art-557-conhecimento-de-carga-visto-consular-arts-554-563-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Ex-tarifário: redução do Imposto de Importação", href: "/blog/ex-tarifario-reducao-imposto-de-importacao/", tipo: "Artigo" }
   - { titulo: "Bem importado com isenção do importador: regra dos 5 anos", href: "/blog/transferencia-de-bens-importados-com-isencao-cinco-anos-pagamento-tributos-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Simulador de tributos na importação", href: "/ferramentas/simulador-de-tributos-na-importacao/", tipo: "Ferramenta" }
