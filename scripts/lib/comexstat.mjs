@@ -96,7 +96,7 @@ export async function acumularArquivo(linhas, { porCapitulo = false, urfs = null
  */
 export const ALFANDEGAS = [
   { chave: 'santos', nome: 'Alfândega do Porto de Santos', padrao: /PORTO DE SANTOS/i },
-  { chave: 'paranagua', nome: 'Alfândega do Porto de Paranaguá', padrao: /PORTO DE PARANAGU/i },
+  { chave: 'paranagua', nome: 'Alfândega do Porto de Paranaguá', padrao: /PARANAGU/i },
 ];
 export async function urfsAlfandegas(linhas) {
   let idx = null;
@@ -108,9 +108,13 @@ export async function urfsAlfandegas(linhas) {
     const nome = f[idx.NO_URF] || '';
     for (const a of ALFANDEGAS) if (a.padrao.test(nome)) achadas[a.chave].push({ codigo: String(f[idx.CO_URF]).padStart(7, '0'), nomeOficial: nome });
   }
-  // Se o nome casar com mais de uma unidade (ex.: inspetoria), fica a alfândega.
-  for (const a of ALFANDEGAS) if (achadas[a.chave].length > 1) achadas[a.chave] = achadas[a.chave].filter((x) => /\bALF/i.test(x.nomeOficial));
-  for (const a of ALFANDEGAS) if (achadas[a.chave].length !== 1) throw new Error(`URF de ${a.nome}: ${achadas[a.chave].length} correspondências na tabela URF.csv`);
+  // Se o nome casar com mais de uma unidade (ex.: inspetoria ou aeroporto), fica a alfândega do porto.
+  for (const a of ALFANDEGAS) if (achadas[a.chave].length > 1) {
+    const alf = achadas[a.chave].filter((x) => /\bALF/i.test(x.nomeOficial));
+    const doPorto = alf.filter((x) => /PORTO/i.test(x.nomeOficial));
+    achadas[a.chave] = doPorto.length ? doPorto : alf;
+  }
+  for (const a of ALFANDEGAS) if (achadas[a.chave].length !== 1) throw new Error(`URF de ${a.nome}: ${achadas[a.chave].length} correspondências na tabela URF.csv${achadas[a.chave].length ? ` (${achadas[a.chave].map((x) => `${x.codigo} ${x.nomeOficial}`).join('; ')})` : ''}`);
   return ALFANDEGAS.map((a) => ({ chave: a.chave, nome: a.nome, ...achadas[a.chave][0] }));
 }
 

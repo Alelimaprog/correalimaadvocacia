@@ -115,9 +115,11 @@ test('scripts gravam o JSON a partir de arquivos locais (modo fixture)', () => {
 });
 
 test('alfândegas de Santos e Paranaguá: URF pelo nome, só via marítima, 24 meses', async () => {
-  const urfs = await urfsAlfandegas(['"CO_URF";"NO_URF"', '"0817800";"ALF - PORTO DE SANTOS"', '"0817801";"IRF PORTO DE SANTOS"', '"0917800";"ALF - PORTO DE PARANAGUA"', '"0817600";"AEROPORTO"']);
+  const urfs = await urfsAlfandegas(['"CO_URF";"NO_URF"', '"0817800";"ALF - PORTO DE SANTOS"', '"0817801";"IRF PORTO DE SANTOS"', '"0917800";"ALF - PORTO DE PARANAGUA"', '"0917801";"IRF - PARANAGUA"', '"0817600";"AEROPORTO"']);
   assert.deepEqual(urfs.map((u) => u.codigo), ['0817800', '0917800']);
   await assert.rejects(urfsAlfandegas(['"CO_URF";"NO_URF"', '"1";"ALF - PORTO DE SANTOS"']), /Paranaguá: 0/);
+  // Nome da tabela sem "PORTO DE" antes de Paranaguá (execução 46266426489 não achou com o padrão antigo).
+  assert.equal((await urfsAlfandegas(['"CO_URF";"NO_URF"', '"0817800";"ALF - PORTO DE SANTOS"', '"0917800";"ALF/PARANAGUÁ PORTO"']))[1].codigo, '0917800');
   const set = new Set(urfs.map((u) => u.codigo));
   const linhas = (fluxo) => {
     const L = ['CO_ANO;CO_MES;CO_NCM;CO_UNID;CO_PAIS;SG_UF_NCM;CO_VIA;CO_URF;QT_ESTAT;KG_LIQUIDO;VL_FOB'];
