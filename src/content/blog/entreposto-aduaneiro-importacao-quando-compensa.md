@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Loja franca (free shop): regras do regime aduaneiro", href: "/blog/loja-franca-free-shop-duty-free-regime-aduaneiro-cidades-gemeas/", tipo: "Artigo" }
   - { titulo: "Zona Franca de Manaus: isenções e internação", href: "/blog/zona-franca-de-manaus-isencao-importacao-internacao/", tipo: "Artigo" }
   - { titulo: "Abandono de mercadoria importada e perdimento", href: "/blog/abandono-de-mercadoria-importada-perdimento/", tipo: "Artigo" }
   - { titulo: "Admissão temporária: prazos e pagamento proporcional", href: "/blog/admissao-temporaria-prazos-pagamento-proporcional/", tipo: "Artigo" }

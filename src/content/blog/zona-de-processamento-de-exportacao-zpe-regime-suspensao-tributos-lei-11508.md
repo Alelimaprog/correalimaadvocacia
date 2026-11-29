@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Loja franca (free shop): regras do regime aduaneiro", href: "/blog/loja-franca-free-shop-duty-free-regime-aduaneiro-cidades-gemeas/", tipo: "Artigo" }
   - { titulo: "Drawback suspensão e isenção: como funciona e riscos", href: "/blog/drawback-suspensao-isencao-como-funciona/", tipo: "Artigo" }
   - { titulo: "Entreposto aduaneiro: o que é e quando compensa", href: "/blog/entreposto-aduaneiro-importacao-quando-compensa/", tipo: "Artigo" }
   - { titulo: "Zona Franca de Manaus: isenções na importação e na internação", href: "/blog/zona-franca-de-manaus-isencao-importacao-internacao/", tipo: "Artigo" }
