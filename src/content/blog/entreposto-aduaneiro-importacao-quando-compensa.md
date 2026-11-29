@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Multas dos arts. 106 e 108 do DL 37: desvio e extravio", href: "/blog/multas-proporcionais-ao-imposto-desvio-isencao-admissao-temporaria-extravio-art-106-108-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Entreposto internacional da ZFM e Amazônia Ocidental", href: "/blog/entreposto-internacional-zona-franca-de-manaus-amazonia-ocidental-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Recof: entreposto industrial sob controle informatizado", href: "/blog/recof-entreposto-industrial-controle-informatizado-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Depósito especial: estoque de peças com suspensão", href: "/blog/deposito-especial-pecas-de-reposicao-suspensao-tributos-regulamento-aduaneiro/", tipo: "Artigo" }
