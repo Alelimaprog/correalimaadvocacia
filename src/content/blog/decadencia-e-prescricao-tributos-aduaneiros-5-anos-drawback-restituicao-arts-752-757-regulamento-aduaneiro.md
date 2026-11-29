@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Medida cautelar fiscal e arrolamento de bens", href: "/blog/medida-cautelar-fiscal-e-arrolamento-de-bens-credito-aduaneiro-arts-796-800-regulamento-aduaneiro-lei-8397/", tipo: "Artigo" }
   - { titulo: "Prescrição de multa aduaneira e processo parado (Tema 1293)", href: "/blog/prescricao-multa-aduaneira-processo-parado-tema-1293/", tipo: "Artigo" }
   - { titulo: "Revisão aduaneira após o desembaraço", href: "/blog/revisao-aduaneira-apos-desembaraco-prazo/", tipo: "Artigo" }
   - { titulo: "Tributos pagos a maior na importação: como recuperar", href: "/blog/restituicao-compensacao-tributos-pagos-a-maior-importacao/", tipo: "Artigo" }

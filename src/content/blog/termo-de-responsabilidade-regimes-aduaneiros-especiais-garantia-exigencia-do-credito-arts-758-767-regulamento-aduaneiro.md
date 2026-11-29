@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Medida cautelar fiscal e arrolamento de bens", href: "/blog/medida-cautelar-fiscal-e-arrolamento-de-bens-credito-aduaneiro-arts-796-800-regulamento-aduaneiro-lei-8397/", tipo: "Artigo" }
   - { titulo: "Multa e juros de mora sobre tributos aduaneiros", href: "/blog/multa-de-mora-e-juros-selic-tributos-aduaneiros-0-33-por-dia-limite-20-por-cento-arts-746-751-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Admissão temporária: prazos e pagamento proporcional", href: "/blog/admissao-temporaria-prazos-pagamento-proporcional/", tipo: "Artigo" }
   - { titulo: "Admissão temporária para aperfeiçoamento ativo", href: "/blog/admissao-temporaria-aperfeicoamento-ativo-conserto-reparo-regulamento-aduaneiro/", tipo: "Artigo" }
