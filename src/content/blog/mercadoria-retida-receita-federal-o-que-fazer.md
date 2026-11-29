@@ -117,7 +117,7 @@ O despachante conduz o despacho e responde a exigências operacionais. Quando h�
 
 **A Receita pode reter produto com marca falsificada?**
 
-Sim. Durante a conferência aduaneira, a autoridade pode reter, de ofício ou a pedido do interessado, produtos com marcas falsificadas, alteradas ou imitadas ou com falsa indicação de procedência (Lei 9.279/1996, art. 198; Regulamento Aduaneiro, art. 605). O titular da marca é notificado para, em dez dias úteis, prorrogáveis uma vez por igual período, apresentar a queixa e pedir a apreensão judicial (art. 606). Se a aduana não for informada dessas medidas no prazo, o despacho pode prosseguir, cumpridas as demais condições (art. 607).
+Sim. Durante a conferência aduaneira, a autoridade pode reter, de ofício ou a pedido do interessado, produtos com marcas falsificadas, alteradas ou imitadas ou com falsa indicação de procedência (Lei 9.279/1996, art. 198; Regulamento Aduaneiro, art. 605). O titular da marca é notificado para, em dez dias úteis, prorrogáveis uma vez por igual período, apresentar a queixa e pedir a apreensão judicial (art. 606). Se a aduana não for informada dessas medidas no prazo, o despacho pode prosseguir, cumpridas as demais condições (art. 607). Veja [marca falsificada na importação](/blog/marca-falsificada-importacao-retencao-alfandega-titular/).
 
 ## Quando procurar um advogado
 
