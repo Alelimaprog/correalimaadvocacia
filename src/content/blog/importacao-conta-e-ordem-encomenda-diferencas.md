@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Recom: industrialização por encomenda de veículos", href: "/blog/recom-industrializacao-por-encomenda-veiculos-chassis-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Despachante aduaneiro e representação no despacho", href: "/blog/despachante-aduaneiro-representacao-no-despacho-registro-requisitos-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Interposição fraudulenta na importação: o que é e como se defender", href: "/blog/interposicao-fraudulenta-importacao-defesa/", tipo: "Artigo" }
   - { titulo: "Contratos de importação e comércio exterior", href: "/areas-de-atuacao/contratos-de-importacao-comercio-exterior/", tipo: "Área" }

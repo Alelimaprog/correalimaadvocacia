@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Recom: industrialização por encomenda de veículos", href: "/blog/recom-industrializacao-por-encomenda-veiculos-chassis-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Aperfeiçoamento ativo: conserto e reparo no regime aduaneiro", href: "/blog/admissao-temporaria-aperfeicoamento-ativo-conserto-reparo-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Drawback suspensão e isenção: como funciona e riscos", href: "/blog/drawback-suspensao-isencao-como-funciona/", tipo: "Artigo" }
   - { titulo: "Entreposto aduaneiro: o que é e quando compensa", href: "/blog/entreposto-aduaneiro-importacao-quando-compensa/", tipo: "Artigo" }
