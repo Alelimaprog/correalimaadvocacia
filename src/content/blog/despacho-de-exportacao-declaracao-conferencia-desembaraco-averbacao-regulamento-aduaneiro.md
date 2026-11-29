@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Bens sensíveis e materiais nucleares (RA, arts. 612 a 614)", href: "/blog/bens-sensiveis-uso-duplo-exportacao-autorizacao-materiais-nucleares-cnen-arts-612-614-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação de cigarros: registro especial e selo (RA, arts. 599 a 604)", href: "/blog/importacao-e-exportacao-de-cigarros-registro-especial-selo-de-controle-marca-arts-599-604-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Exportação por conta e ordem: prazo de 30 dias e solidariedade", href: "/blog/exportacao-por-conta-e-ordem-prazo-30-dias-responsabilidade-solidaria-art-81-a-mp-2158-35/", tipo: "Artigo" }
   - { titulo: "Despacho de importação: declaração, conferência e desembaraço", href: "/blog/despacho-aduaneiro-de-importacao-declaracao-fatura-conferencia-desembaraco-arts-44-54-decreto-lei-37/", tipo: "Artigo" }
