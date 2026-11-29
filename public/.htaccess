@@ -43,6 +43,11 @@ RewriteRule ^blog/inventario-com-herdeiro-no-exterior-o-que-muda/?$ /areas-de-at
 RewriteRule ^blog/divorcio-exterior-precisa-ser-homologado-no-brasil/?$ /areas-de-atuacao/homologacao-de-divorcio-estrangeiro/ [R=301,L]
 RewriteRule ^sitemapsindex\.xml$ - [G,L]
 RewriteRule ^qcgii\.php$ - [G,L]
+# LNK-004: endereços do site antigo (Internet Archive, capturas de 2018-2022) que davam 404
+RewriteRule ^areas\.html$ /areas-de-atuacao/ [R=301,L,NC]
+RewriteRule ^contato\.html$ /contato/ [R=301,L,NC]
+RewriteRule ^(escritorio|profissionais|parcerias)\.html$ /o-escritorio/ [R=301,L,NC]
+RewriteRule ^swf/ - [G,L]
 
 # 2c) Auditoria 11/2026 — conteúdos retirados do site: 410 (removido de propósito).
 #     Não redirecionar para páginas de outro público (o Google trata como soft 404).
