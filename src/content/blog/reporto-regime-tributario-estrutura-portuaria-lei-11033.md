@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Reidi: suspensão do PIS/Cofins-Importação em obras de infraestrutura", href: "/blog/reidi-suspensao-do-pis-cofins-importacao-em-obras-de-infraestrutura-portos-energia-mineracao-arts-286-290-regulamento-aduaneiro-lei-11488/", tipo: "Artigo" }
   - { titulo: "Operador portuário: responsabilidade por avaria e perda de carga", href: "/blog/operador-portuario-responsabilidade-avaria-carga-lei-12815/", tipo: "Artigo" }
   - { titulo: "Arrendamento portuário e terminal de uso privado: diferenças", href: "/blog/arrendamento-portuario-terminal-de-uso-privado-autorizacao-lei-12815/", tipo: "Artigo" }
   - { titulo: "Repex: importação de petróleo e derivados para exportação", href: "/blog/repex-importacao-petroleo-bruto-derivados-exportacao-regulamento-aduaneiro/", tipo: "Artigo" }

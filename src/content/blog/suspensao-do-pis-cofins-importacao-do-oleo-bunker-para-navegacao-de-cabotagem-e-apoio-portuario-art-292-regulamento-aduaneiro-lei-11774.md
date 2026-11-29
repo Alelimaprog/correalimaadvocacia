@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Reidi: suspensão do PIS/Cofins-Importação em obras de infraestrutura", href: "/blog/reidi-suspensao-do-pis-cofins-importacao-em-obras-de-infraestrutura-portos-energia-mineracao-arts-286-290-regulamento-aduaneiro-lei-11488/", tipo: "Artigo" }
   - { titulo: "BR do Mar: cabotagem, habilitação e afretamento", href: "/blog/br-do-mar-cabotagem-habilitacao-afretamento-lei-14301/", tipo: "Artigo" }
   - { titulo: "PIS e Cofins-Importação: fato gerador, base e alíquotas", href: "/blog/pis-cofins-importacao-fato-gerador-base-de-calculo-aliquotas-lei-10865/", tipo: "Artigo" }
   - { titulo: "Isenções do PIS/Cofins-Importação: hipóteses e transferência dos bens", href: "/blog/isencoes-do-pis-pasep-importacao-e-cofins-importacao-hipoteses-transferencia-e-destinacao-arts-256-258-a-regulamento-aduaneiro-lei-10865/", tipo: "Artigo" }

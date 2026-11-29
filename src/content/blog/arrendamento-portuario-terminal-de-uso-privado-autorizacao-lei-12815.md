@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Reidi: suspensão do PIS/Cofins-Importação em obras de infraestrutura", href: "/blog/reidi-suspensao-do-pis-cofins-importacao-em-obras-de-infraestrutura-portos-energia-mineracao-arts-286-290-regulamento-aduaneiro-lei-11488/", tipo: "Artigo" }
   - { titulo: "Reporto: incentivo à estrutura portuária até 2028", href: "/blog/reporto-regime-tributario-estrutura-portuaria-lei-11033/", tipo: "Artigo" }
   - { titulo: "OGMO e trabalho portuário avulso", href: "/blog/ogmo-trabalho-portuario-avulso-capatazia-estiva-registro-lei-12815/", tipo: "Artigo" }
   - { titulo: "Multas e sanções da ANTAQ e da ANTT", href: "/blog/multa-antaq-antt-sancoes-processo-administrativo-lei-10233/", tipo: "Artigo" }
