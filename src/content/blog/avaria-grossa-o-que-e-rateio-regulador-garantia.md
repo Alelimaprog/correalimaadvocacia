@@ -99,7 +99,7 @@ O regulador fixa uma contribuição provisória, que deve ser caucionada por dep
 
 ## Quando buscar orientação jurídica
 
-A declaração de avaria grossa envolve prazos processuais, garantias exigidas antes da liberação e a possibilidade de venda judicial da carga, além da discussão sobre a causa do evento. A Corrêa Lima Advocacia atua em [direito marítimo, portuário e de transportes](/areas-de-atuacao/direito-maritimo-portuario/avaria-e-extravio-de-carga/).
+A declaração de avaria grossa envolve prazos processuais, garantias exigidas antes da liberação e a possibilidade de venda judicial da carga, além da discussão sobre a causa do evento. A Corrêa Lima Advocacia atua em [direito marítimo, portuário e de transportes](/areas-de-atuacao/direito-maritimo-portuario/).
 
 ## Fontes
 

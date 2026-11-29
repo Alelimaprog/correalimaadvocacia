@@ -4,10 +4,11 @@ description: "O que é o AFRMM, como se calcula sobre o frete, alíquotas da Lei
 h1: "AFRMM: o que é, base de cálculo, alíquotas, isenções e como contestar a cobrança"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Afretamento de embarcação: casco nu, tempo e viagem", href: "/blog/afretamento-de-embarcacao-casco-nu-tempo-viagem-cabotagem/", tipo: "Artigo" }
   - { titulo: "Simulador de tributos na importação", href: "/ferramentas/simulador-de-tributos-na-importacao/", tipo: "Ferramenta" }
   - { titulo: "Revisão da tributação na importação", href: "/areas-de-atuacao/direito-aduaneiro-tributario/revisao-da-tributacao-na-importacao/", tipo: "Área" }
   - { titulo: "Drawback suspensão e isenção: como funciona", href: "/blog/drawback-suspensao-isencao-como-funciona/", tipo: "Artigo" }
