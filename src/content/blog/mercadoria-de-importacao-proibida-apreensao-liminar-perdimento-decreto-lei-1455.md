@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Livros, mídias, direito autoral e réplicas de armas", href: "/blog/livros-fonogramas-obras-audiovisuais-direito-autoral-e-simulacros-de-armas-importacao-arts-609-611-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação de resíduos sólidos e rejeitos (RA, art. 636-A)", href: "/blog/importacao-de-residuos-solidos-e-rejeitos-proibicao-devolucao-convencao-da-basileia-art-636-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Diamantes brutos e Processo de Kimberley (RA, arts. 633 a 636)", href: "/blog/diamantes-brutos-importacao-exportacao-certificado-processo-de-kimberley-arts-633-636-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação de cigarros: registro especial e selo (RA, arts. 599 a 604)", href: "/blog/importacao-e-exportacao-de-cigarros-registro-especial-selo-de-controle-marca-arts-599-604-regulamento-aduaneiro/", tipo: "Artigo" }

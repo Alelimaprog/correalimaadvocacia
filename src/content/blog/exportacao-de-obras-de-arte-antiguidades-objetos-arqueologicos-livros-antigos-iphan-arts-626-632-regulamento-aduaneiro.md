@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Livros, mídias, direito autoral e réplicas de armas", href: "/blog/livros-fonogramas-obras-audiovisuais-direito-autoral-e-simulacros-de-armas-importacao-arts-609-611-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Exportação temporária: prazos e reparo", href: "/blog/exportacao-temporaria-aperfeicoamento-passivo-prazos-reparo/", tipo: "Artigo" }
   - { titulo: "Despacho de exportação: declaração, conferência e averbação", href: "/blog/despacho-de-exportacao-declaracao-conferencia-desembaraco-averbacao-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação e exportação de animais (RA, arts. 620 a 625)", href: "/blog/importacao-e-exportacao-de-animais-fauna-silvestre-especies-aquaticas-equideos-arts-620-625-regulamento-aduaneiro/", tipo: "Artigo" }

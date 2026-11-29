@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Livros, mídias, direito autoral e réplicas de armas", href: "/blog/livros-fonogramas-obras-audiovisuais-direito-autoral-e-simulacros-de-armas-importacao-arts-609-611-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Contrabando e descaminho no Código Penal", href: "/blog/contrabando-e-descaminho-codigo-penal-art-334-334-a-importacao/", tipo: "Artigo" }
   - { titulo: "CISG: direitos de terceiros e propriedade intelectual", href: "/blog/cisg-direitos-de-terceiros-propriedade-intelectual-mercadoria-importada/", tipo: "Artigo" }
   - { titulo: "Mercadoria retida pela Receita Federal: o que fazer", href: "/blog/mercadoria-retida-receita-federal-o-que-fazer/", tipo: "Artigo" }
