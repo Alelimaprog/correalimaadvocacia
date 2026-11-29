@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Regimes aduaneiros especiais: regras gerais (RA, arts. 307 a 314)", href: "/blog/regimes-aduaneiros-especiais-regras-gerais-prazo-de-suspensao-termo-de-responsabilidade-residuos-e-descumprimento-arts-307-314-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Feiras e exposições internacionais: isenção do que é consumido", href: "/blog/mercadorias-para-consumo-em-feiras-congressos-e-exposicoes-internacionais-isencao-art-179-regulamento-aduaneiro-lei-8383/", tipo: "Artigo" }
   - { titulo: "Diplomatas e organismos internacionais: isenção na importação", href: "/blog/importacao-por-missoes-diplomaticas-consulados-e-organismos-internacionais-isencao-e-venda-de-automovel-arts-142-146-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Termo de responsabilidade nos regimes aduaneiros especiais", href: "/blog/termo-de-responsabilidade-regimes-aduaneiros-especiais-garantia-exigencia-do-credito-arts-758-767-regulamento-aduaneiro/", tipo: "Artigo" }

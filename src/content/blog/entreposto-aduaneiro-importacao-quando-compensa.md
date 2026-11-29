@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Regimes aduaneiros especiais: regras gerais (RA, arts. 307 a 314)", href: "/blog/regimes-aduaneiros-especiais-regras-gerais-prazo-de-suspensao-termo-de-responsabilidade-residuos-e-descumprimento-arts-307-314-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Termo de responsabilidade nos regimes aduaneiros especiais", href: "/blog/termo-de-responsabilidade-regimes-aduaneiros-especiais-garantia-exigencia-do-credito-arts-758-767-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Multas dos arts. 106 e 108 do DL 37: desvio e extravio", href: "/blog/multas-proporcionais-ao-imposto-desvio-isencao-admissao-temporaria-extravio-art-106-108-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Entreposto internacional da ZFM e Amazônia Ocidental", href: "/blog/entreposto-internacional-zona-franca-de-manaus-amazonia-ocidental-regulamento-aduaneiro/", tipo: "Artigo" }

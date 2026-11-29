@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Regimes aduaneiros especiais: regras gerais (RA, arts. 307 a 314)", href: "/blog/regimes-aduaneiros-especiais-regras-gerais-prazo-de-suspensao-termo-de-responsabilidade-residuos-e-descumprimento-arts-307-314-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Peças para embarcações do REB: isenção com estaleiro brasileiro", href: "/blog/pecas-para-conservacao-modernizacao-e-conversao-de-embarcacoes-do-reb-isencao-em-estaleiro-brasileiro-art-181-regulamento-aduaneiro-lei-9493/", tipo: "Artigo" }
   - { titulo: "Peças para aeronaves e embarcações: isenção do imposto de importação", href: "/blog/isencao-do-imposto-de-importacao-para-pecas-de-reparo-revisao-e-manutencao-de-aeronaves-e-embarcacoes-art-174-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Depósito especial: estoque de peças com suspensão", href: "/blog/deposito-especial-pecas-de-reposicao-suspensao-tributos-regulamento-aduaneiro/", tipo: "Artigo" }
