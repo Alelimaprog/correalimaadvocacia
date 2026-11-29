@@ -4,10 +4,11 @@ description: "Como funciona o entreposto aduaneiro na importação: armazenagem 
 h1: "Entreposto aduaneiro na importação: o que é e quando compensa"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Zona Franca de Manaus: isenções e internação", href: "/blog/zona-franca-de-manaus-isencao-importacao-internacao/", tipo: "Artigo" }
   - { titulo: "Abandono de mercadoria importada e perdimento", href: "/blog/abandono-de-mercadoria-importada-perdimento/", tipo: "Artigo" }
   - { titulo: "Admissão temporária: prazos e pagamento proporcional", href: "/blog/admissao-temporaria-prazos-pagamento-proporcional/", tipo: "Artigo" }
   - { titulo: "Simulador de tributos na importação", href: "/ferramentas/simulador-de-tributos-na-importacao/", tipo: "Ferramenta" }

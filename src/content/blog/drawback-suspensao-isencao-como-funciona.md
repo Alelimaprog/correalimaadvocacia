@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Zona Franca de Manaus: isenções e internação", href: "/blog/zona-franca-de-manaus-isencao-importacao-internacao/", tipo: "Artigo" }
   - { titulo: "Revisão da tributação na importação", href: "/areas-de-atuacao/direito-aduaneiro-tributario/revisao-da-tributacao-na-importacao/", tipo: "Área" }
   - { titulo: "Simulador de tributos na importação", href: "/ferramentas/simulador-de-tributos-na-importacao/", tipo: "Ferramenta" }
   - { titulo: "IBS e CBS na importação: o que muda e quando", href: "/blog/ibs-cbs-na-importacao-o-que-muda/", tipo: "Artigo" }
