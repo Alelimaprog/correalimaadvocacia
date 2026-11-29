@@ -56,14 +56,14 @@ Pelo texto do RA e da lei, a isenção depende do credenciamento no CNPq e, em r
 - **Quota vigente:** o ato que fixa o limite global anual atual e seu valor não foram conferidos.
 - **Credenciamento:** as normas do CNPq sobre credenciamento e o procedimento de importação não foram conferidos.
 - **Instruções da Receita:** instruções normativas sobre o despacho dessas importações não foram conferidas.
-- **Outros tributos:** PIS/Cofins-Importação e ICMS não foram analisados. A Lei nº 8.032/1990, citada em outros pontos do RA para isenções, não foi conferida para este tema.
+- **Outros tributos:** PIS/Cofins-Importação e ICMS não foram analisados. O regulamento da alínea "g" do art. 2º, I, da Lei nº 8.032/1990 (importação por empresas em projetos de pesquisa, desenvolvimento e inovação) não foi conferido.
 - **Sem jurisprudência:** a jurisprudência não foi analisada.
 
 ## Perguntas frequentes
 
 **Uma empresa privada pode usar essa isenção?**
 
-Pelo texto do RA e da Lei nº 8.010/1990, os beneficiários são o CNPq, cientistas, pesquisadores, ICT e entidades sem fins lucrativos, todos credenciados pelo CNPq. Empresas com fins lucrativos não aparecem na lista desses dispositivos.
+Pelo texto do RA e da Lei nº 8.010/1990, os beneficiários são o CNPq, cientistas, pesquisadores, ICT e entidades sem fins lucrativos, todos credenciados pelo CNPq. Empresas com fins lucrativos não aparecem na lista desses dispositivos. A Lei nº 8.032/1990, art. 2º, I, "g" (incluída pela Lei nº 13.243/2016), menciona importações feitas por empresas na execução de projetos de pesquisa, desenvolvimento e inovação, com critérios e habilitação definidos em regulamento, que não foi conferido.
 
 **A isenção dispensa o exame de similar nacional?**
 
@@ -81,5 +81,6 @@ Vale buscar orientação ao estruturar a importação de equipamentos para um pr
 
 - [Decreto nº 6.759/2009 (Regulamento Aduaneiro)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 147 e 148 (Planalto, conferido em 29/11/2026; redações e inclusões do Decreto nº 9.283/2018).
 - [Lei nº 8.010/1990](https://www.planalto.gov.br/ccivil_03/leis/1989_1994/l8010.htm), arts. 1º a 3º (Planalto, conferido em 29/11/2026; art. 1º, § 2º, com redação da Lei nº 13.322/2016; art. 2º, § 2º, com redação da Lei nº 10.964/2004).
+- [Lei nº 8.032/1990](https://www.planalto.gov.br/ccivil_03/leis/l8032.htm), art. 2º, I, "e" a "g" (Planalto, conferido em 29/11/2026; alínea "g" incluída pela Lei nº 13.243/2016).
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

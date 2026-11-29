@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Cidades de fronteira: isenção para bens de subsistência", href: "/blog/bens-de-subsistencia-em-cidades-de-fronteira-isencao-do-imposto-de-importacao-art-170-regulamento-aduaneiro-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "Bagagem retida no aeroporto pela Receita Federal", href: "/blog/bagagem-retida-aeroporto-receita-federal/", tipo: "Artigo" }
   - { titulo: "Bagagem de viajante: isenção e tributação especial", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "Zona Franca de Manaus: isenção e internação", href: "/blog/zona-franca-de-manaus-isencao-importacao-internacao/", tipo: "Artigo" }
