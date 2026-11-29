@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Praticagem: obrigatoriedade e preço", href: "/blog/praticagem-obrigatoria-preco-isencao-lei-9537/", tipo: "Artigo" }
   - { titulo: "Responsabilidade do transportador marítimo: limites e excludentes", href: "/blog/responsabilidade-do-transportador-maritimo-limites-excludentes/", tipo: "Artigo" }
   - { titulo: "AFRMM: base de cálculo, alíquotas e isenções", href: "/blog/afrmm-base-de-calculo-aliquotas-isencoes/", tipo: "Artigo" }
   - { titulo: "Avaria grossa: rateio e regulação", href: "/blog/avaria-grossa-o-que-e-rateio-regulador-garantia/", tipo: "Artigo" }

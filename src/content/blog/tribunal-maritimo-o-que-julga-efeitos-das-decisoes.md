@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Praticagem: obrigatoriedade e preço", href: "/blog/praticagem-obrigatoria-preco-isencao-lei-9537/", tipo: "Artigo" }
   - { titulo: "Responsabilidade do transportador marítimo", href: "/blog/responsabilidade-do-transportador-maritimo-limites-excludentes/", tipo: "Artigo" }
   - { titulo: "Avaria ou falta de carga: ressalva, vistoria e prazos", href: "/blog/avaria-ou-falta-de-carga-no-porto-ressalva-vistoria-prazos/", tipo: "Artigo" }
   - { titulo: "Seguro de transporte e ação regressiva da seguradora", href: "/blog/seguro-de-transporte-sub-rogacao-acao-regressiva-seguradora/", tipo: "Artigo" }
