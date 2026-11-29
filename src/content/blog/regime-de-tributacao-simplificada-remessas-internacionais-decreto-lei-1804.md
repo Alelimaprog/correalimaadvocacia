@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Perdimento de mercadoria: as 19 hipóteses do art. 105", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "AFRMM: adicional ao frete, alíquotas e quem paga", href: "/blog/afrmm-adicional-ao-frete-marinha-mercante-aliquota-fato-gerador-lei-10893/", tipo: "Artigo" }
   - { titulo: "Subfaturamento: multa ou perdimento?", href: "/blog/subfaturamento-importacao-multa-perdimento-defesa/", tipo: "Artigo" }
   - { titulo: "Bagagem retida no aeroporto pela Receita Federal", href: "/blog/bagagem-retida-aeroporto-receita-federal/", tipo: "Artigo" }
