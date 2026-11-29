@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 6
 relacionados:
+  - { titulo: "CISG: efeitos da rescisão e restituição", href: "/blog/cisg-efeitos-da-rescisao-restituicao-juros-clausula-arbitral-importacao/", tipo: "Artigo" }
   - { titulo: "CISG: transferência do risco", href: "/blog/cisg-transferencia-do-risco-perda-avaria-mercadoria-em-transito-importacao/", tipo: "Artigo" }
   - { titulo: "CISG: obrigações do comprador e direitos do vendedor", href: "/blog/cisg-obrigacoes-do-comprador-pagamento-recebimento-direitos-do-vendedor-exportacao/", tipo: "Artigo" }
   - { titulo: "Lei aplicável ao contrato internacional (LINDB art. 9º)", href: "/blog/lei-aplicavel-contrato-internacional-lindb-art-9-foro-arbitragem-importacao/", tipo: "Artigo" }

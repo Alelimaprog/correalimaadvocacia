@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 5
 relacionados:
+  - { titulo: "CISG: efeitos da rescisão e restituição", href: "/blog/cisg-efeitos-da-rescisao-restituicao-juros-clausula-arbitral-importacao/", tipo: "Artigo" }
   - { titulo: "CISG (Convenção de Viena) na importação", href: "/blog/cisg-convencao-de-viena-compra-e-venda-internacional-importacao-decreto-8327/", tipo: "Artigo" }
   - { titulo: "CISG: obrigações do comprador e direitos do vendedor", href: "/blog/cisg-obrigacoes-do-comprador-pagamento-recebimento-direitos-do-vendedor-exportacao/", tipo: "Artigo" }
   - { titulo: "CISG: transferência do risco", href: "/blog/cisg-transferencia-do-risco-perda-avaria-mercadoria-em-transito-importacao/", tipo: "Artigo" }
