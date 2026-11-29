@@ -17,6 +17,11 @@ import RelatedHub from '@/components/content/RelatedHub.astro';
 import type { PageHead } from '@/lib/institucional';
 import { getCollection } from 'astro:content';
 import { clustersComConteudo, feedPath } from '@/lib/rss-feed.js';
+// Âncoras de /legislacao/ por área (ver AREAS em src/lib/biblioteca-legislacao.js).
+const ancoraLegislacao: Record<string, string> = {
+  'direito-aduaneiro-tributario': 'aduaneiro', 'direito-maritimo-portuario': 'maritimo', 'inventario-e-patrimonio': 'sucessoes',
+  'direito-internacional': 'internacional', 'recuperacao-de-credito': 'civel', 'cobranca-condominial': 'civel', 'direito-empresarial': 'civel', 'direito-ambiental': 'civel',
+};
 
 interface Props { slug: string }
 const { slug } = Astro.props;
@@ -291,6 +296,9 @@ const feed = temFeed ? { title: `${n.label} — ${site.name}`, href: feedPath(sl
             )}
             {slug === 'direito-maritimo-portuario' && (
               <p class="p-lead p-guide-extra">Siglas como BL, free time e demurrage explicadas no <a href="/guias/glossario-aduaneiro/">glossário aduaneiro</a>.</p>
+            )}
+            {ancoraLegislacao[slug] && (
+              <p class="p-lead p-guide-extra">Normas citadas nos conteúdos desta área, com link ao texto oficial: <a href={`/legislacao/#${ancoraLegislacao[slug]}`}>biblioteca de legislação</a>.{slug === 'direito-aduaneiro-tributario' && <> Datas da transição do IBS e da CBS e da Duimp: <a href="/calendario-regulatorio/">calendário regulatório</a>.</>}</p>
             )}
           </div>
           <a class="btn btn--primary" href={`/guias/${guide.slug}/`}>Ler o guia completo</a>
