@@ -22,6 +22,8 @@ Etapas, cada uma com `continue-on-error`, para que uma falha não impeça as out
 5. `node scripts/radar.mjs` (RAD-001);
 6. `node tests/e2e-producao.mjs` (AUDX-008): teste de navegador, só leitura, contra o site real com o `.htaccess` de verdade. Confere a home, cinco ferramentas (demurrage, tributos na importação, contêiner, cubagem, atualização de dívida) com resultado exato, a busca, `/en/` e `/es/`, os cabeçalhos CSP, HSTS e nosniff, o 403 de `/install/`, o 301 de `www` e se o `sitemap.xml` tem mais de 200 URLs. Não envia o formulário de contato: o teste aborta qualquer requisição que não seja GET/HEAD e qualquer chamada ao Formspree, e reprova se alguma for tentada. Usa o Chromium do Playwright (`npx playwright install --with-deps chromium` no workflow). Para rodar contra o preview: `BASE_URL=http://localhost:4321 E2E_SEM_SERVIDOR=1 node tests/e2e-producao.mjs` (pula o que depende do Apache).
 
+7. `node scripts/monitor-concorrentes.mjs` (OBR-008), `node scripts/pagespeed-campo.mjs` (OBR-011) e `node scripts/uso-actions.mjs` (OBR-009), descritos abaixo.
+
 O resultado vai numa issue chamada `Relatório semanal do site — AAAA-MM-DD`. A issue aberta da semana anterior é fechada, com um comentário que aponta para a nova. Se o workflow rodar de novo no mesmo dia, o relatório entra como comentário na issue do dia. Quando o monitor encontra falha, o workflow também abre a issue `Monitor do site: falhas encontradas`, ou comenta nela se já estiver aberta, como fazia o `monitor.yml`. As permissões são só `contents: read` e `issues: write`.
 
 ## RAD-002 Detector de conteúdo desatualizado (`scripts/conteudo-desatualizado.mjs`)
@@ -54,6 +56,20 @@ Fontes, conferidas no navegador em 28/11/2026:
 | ANTAQ, notícias | `https://www.gov.br/antaq/++api++/pt-br/central-de-conteudos/noticias/@search?portal_type=News%20Item&sort_on=effective&sort_order=reverse&b_size=40&metadata_fields=effective&metadata_fields=Subject` | JSON da API REST do Plone 6. A página pública é montada por JavaScript e vem sem notícias no HTML. |
 
 Se uma fonte falhar (rede, HTTP, formato mudado), o relatório mostra o aviso e as outras fontes seguem normalmente. Os testes usam os exemplos de `tests/fixtures/radar` (com `RADAR_FIXTURES`) e não acessam a internet.
+
+## OBR-008 Monitor de concorrentes (`scripts/monitor-concorrentes.mjs`)
+
+Lê os domínios de `scripts/concorrentes.txt` (sites públicos de escritórios concorrentes), procura os sitemaps declarados no `robots.txt` (ou `/sitemap.xml`, `/sitemap_index.xml`, `/wp-sitemap.xml`), segue índices de sitemap e lista as URLs que não estavam na leitura anterior. Não abre as páginas: lê só `robots.txt` e sitemaps, 4 domínios por vez, com 1 s de pausa entre pedidos ao mesmo domínio e no máximo 40 sitemaps por domínio. Na primeira leitura de cada domínio só registra a linha de base.
+
+O estado (`concorrentes-estado.json`, com a data em que cada URL foi vista pela primeira vez) fica guardado como artefato `concorrentes-estado` do próprio workflow, com retenção de 90 dias. A execução seguinte baixa o artefato mais recente pela API (`actions: read`). Não se usou `actions/cache` porque o GitHub apaga caches sem acesso há 7 dias, que é justamente o intervalo do relatório. Se o artefato sumir, a próxima execução refaz a linha de base. Testes: `tests/monitoramento-semanal.test.mjs`.
+
+## OBR-011 Dados de campo do PageSpeed (`scripts/pagespeed-campo.mjs`)
+
+Chama `https://www.googleapis.com/pagespeedonline/v5/runPagespeed` (mobile, sem chave) para a home, `/blog/herdeiro-no-exterior-como-receber-heranca/` e `/ferramentas/calculadora-de-demurrage/`, e registra o p75 de LCP, INP e CLS do CrUX. Quando a URL não tem amostra, o relatório diz "sem amostra" (e não mostra o dado da origem como se fosse da URL). Sem chave a cota é compartilhada; em 29/11/2026 ela respondia `429 RESOURCE_EXHAUSTED` (limite 0 por dia) a partir do ambiente de desenvolvimento. Nesse caso o relatório registra a falha e o passo segue.
+
+## OBR-009 Uso do GitHub Actions (`scripts/uso-actions.mjs`)
+
+Soma a duração de relógio das execuções dos últimos 30 dias (`GET /repos/{owner}/{repo}/actions/runs`, com o `GITHUB_TOKEN`), por workflow. O repositório é público, então os minutos não são cobrados; o número serve para notar workflow em laço. Na primeira semana de cada mês, a issue traz também o checklist mensal de custos (Formspree, Cloudflare, hospedagem, faturamento do GitHub e do Google), que não têm API gratuita.
 
 ## AUT-002 IndexNow depois do deploy (`publicar.yml`)
 
