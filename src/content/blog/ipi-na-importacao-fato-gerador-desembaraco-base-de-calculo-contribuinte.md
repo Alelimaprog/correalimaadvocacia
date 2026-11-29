@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Importação para pesquisa científica: isenção e CNPq", href: "/blog/importacao-para-pesquisa-cientifica-isencao-cnpq-ict-limite-global-arts-147-148-regulamento-aduaneiro-lei-8010/", tipo: "Artigo" }
   - { titulo: "Lei de Informática: IPI no art. 816 do RA e crédito financeiro", href: "/blog/lei-de-informatica-beneficio-de-ipi-do-art-816-do-regulamento-aduaneiro-e-credito-financeiro-da-lei-8248-apos-lei-13969/", tipo: "Artigo" }
   - { titulo: "Multa igual ao valor comercial (RA, art. 704)", href: "/blog/multa-igual-ao-valor-comercial-entrega-a-consumo-de-mercadoria-estrangeira-irregular-art-704-regulamento-aduaneiro-lei-4502/", tipo: "Artigo" }
   - { titulo: "Imposto de Importação: fato gerador, base e quem paga", href: "/blog/imposto-de-importacao-fato-gerador-base-de-calculo-contribuinte-decreto-lei-37/", tipo: "Artigo" }
