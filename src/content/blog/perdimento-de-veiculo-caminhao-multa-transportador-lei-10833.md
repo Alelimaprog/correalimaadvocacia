@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Infração aduaneira: quem responde", href: "/blog/infracao-aduaneira-e-quem-responde-conta-e-ordem-encomenda-transportador-arts-673-674-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Relevação de penalidades aduaneiras e da pena de perdimento", href: "/blog/relevacao-de-penalidades-e-da-pena-de-perdimento-multa-de-1-por-cento-arts-736-739-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Perdimento de dinheiro em espécie na entrada ou saída do País", href: "/blog/perdimento-de-moeda-em-especie-entrada-saida-do-pais-art-700-regulamento-aduaneiro-lei-14286/", tipo: "Artigo" }
   - { titulo: "Mercadoria apreendida: leilão, doação e indenização", href: "/blog/destinacao-mercadoria-apreendida-perdimento-leilao-doacao-indenizacao-decreto-lei-1455/", tipo: "Artigo" }
