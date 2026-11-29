@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Contrato de depósito no Código Civil", href: "/blog/contrato-de-deposito-codigo-civil-guarda-restituicao-retencao-depositario/", tipo: "Artigo" }
   - { titulo: "Armazéns gerais: conhecimento de depósito e warrant", href: "/blog/armazens-gerais-conhecimento-de-deposito-warrant-decreto-1102/", tipo: "Artigo" }
   - { titulo: "Carga aérea doméstica: protesto e prazos (CBA)", href: "/blog/transporte-aereo-domestico-de-carga-codigo-brasileiro-de-aeronautica-protesto/", tipo: "Artigo" }
   - { titulo: "Avaria ou falta de carga no porto: ressalva e prazos", href: "/blog/avaria-ou-falta-de-carga-no-porto-ressalva-vistoria-prazos/", tipo: "Artigo" }
