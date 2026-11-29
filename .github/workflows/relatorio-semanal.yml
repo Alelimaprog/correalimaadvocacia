@@ -238,7 +238,7 @@ jobs:
           [ -f corpo.md ] || echo "# Relatório semanal: falhou antes de montar o relatório. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > corpo.md
           prefixo="Relatório semanal do site — "
           titulo="${prefixo}$(TZ=America/Sao_Paulo date +%F)"
-          abertas=$(gh issue list --state open --limit 50 --search "in:title \"Relatório semanal do site\"" --json number,title)
+          abertas=$(gh api "repos/$GH_REPO/issues?state=open&per_page=100" --jq '[.[] | select(.pull_request == null) | {number, title}]')
           hoje=$(echo "$abertas" | jq -r --arg t "$titulo" '.[] | select(.title == $t) | .number' | head -n1)
           if [ -n "$hoje" ]; then
             gh issue comment "$hoje" --body-file corpo.md
@@ -261,7 +261,7 @@ jobs:
           printf '\n\nExecução: %s/%s/actions/runs/%s\n' "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}" >> monitor-relatorio.md
           head -c 60000 monitor-relatorio.md | iconv -f utf-8 -t utf-8 -c > corpo-monitor.md
           titulo="Monitor do site: falhas encontradas"
-          existente=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number // empty')
+          existente=$(gh api "repos/$GH_REPO/issues?state=open&per_page=100" | jq -r --arg t "$titulo" '[.[] | select(.pull_request == null and .title == $t)][0].number // empty')
           if [ -n "$existente" ]; then
             gh issue comment "$existente" --body-file corpo-monitor.md
           else
