@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Arribada forçada do navio: causas e responsabilidade", href: "/blog/arribada-forcada-navio-causas-justas-protesto-responsabilidade-codigo-comercial/", tipo: "Artigo" }
   - { titulo: "Auto de infração da autoridade marítima", href: "/blog/auto-de-infracao-autoridade-maritima-defesa-recurso-apreensao-embarcacao/", tipo: "Artigo" }
   - { titulo: "Praticagem obrigatória", href: "/blog/praticagem-obrigatoria-preco-isencao-lei-9537/", tipo: "Artigo" }
   - { titulo: "Avaria grossa: rateio e regulação", href: "/blog/avaria-grossa-o-que-e-rateio-regulador-garantia/", tipo: "Artigo" }

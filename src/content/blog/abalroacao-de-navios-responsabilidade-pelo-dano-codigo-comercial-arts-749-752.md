@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Arribada forçada do navio: causas e responsabilidade", href: "/blog/arribada-forcada-navio-causas-justas-protesto-responsabilidade-codigo-comercial/", tipo: "Artigo" }
   - { titulo: "Tribunal Marítimo: o que julga e efeitos da decisão", href: "/blog/tribunal-maritimo-o-que-julga-efeitos-das-decisoes/", tipo: "Artigo" }
   - { titulo: "Avaria grossa: o que é, quem paga e como funciona a regulação", href: "/blog/avaria-grossa-o-que-e-rateio-regulador-garantia/", tipo: "Artigo" }
   - { titulo: "Seguro de transporte de carga e sub-rogação da seguradora", href: "/blog/seguro-de-transporte-sub-rogacao-acao-regressiva-seguradora/", tipo: "Artigo" }
