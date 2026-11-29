@@ -1,0 +1,148 @@
+---
+/**
+ * /legislacao/ — Biblioteca de legislação (OBR-001).
+ *
+ * Gerada no build a partir do próprio conteúdo do site (blog, guias e ferramentas),
+ * com a mesma extração do registro de fontes (src/lib/registro-fontes.js). Para cada
+ * norma: link ao texto oficial (só domínios oficiais), páginas do site que a citam e,
+ * de src/data/normas-alteradas.json, os artigos citados que foram alterados ou revogados.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/Container.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { montarBiblioteca } from '@/lib/biblioteca-legislacao.js';
+import normasAlteradas from '@/data/normas-alteradas.json';
+import { dataBr } from '@/lib/dados';
+import { site } from '@/lib/site.config';
+
+const bib = await montarBiblioteca({ raiz: process.cwd(), normasAlteradas: normasAlteradas.normas });
+const base = site.url.replace(/\/$/, '');
+const canonical = `${base}/legislacao/`;
+const titulo = 'Biblioteca de legislação';
+const descricao = `Índice por área das ${bib.totalNormas} normas citadas nos artigos, guias e ferramentas do site, com link para o texto oficial, as páginas que citam cada norma e os artigos alterados ou revogados.`;
+const verbo = (a: string) => (a === 'revogado' ? 'revogado' : 'alterado');
+const arts = (l: string[]) => (l.length > 1 ? `arts. ${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : `art. ${l[0]}`);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: titulo,
+    description: descricao,
+    url: canonical,
+    inLanguage: 'pt-BR',
+    publisher: { '@type': 'LegalService', name: site.name, url: `${base}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: bib.areas.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: `${a.titulo} (${a.normas.length} normas)`, url: `${canonical}#${a.id}` })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${base}/` },
+      { '@type': 'ListItem', position: 2, name: titulo, item: canonical },
+    ],
+  },
+];
+---
+<BaseLayout title={`${titulo}: normas citadas no site, por área | ${site.name}`} description={descricao} canonical={canonical}>
+  <JsonLd schema={schema} />
+  <main id="conteudo-principal" data-pagefind-body class="cx">
+    <section class="cx-hero">
+      <Container>
+        <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: titulo }]} />
+        <p class="eyebrow"><span class="dot"></span>Referência</p>
+        <h1>{titulo}</h1>
+        <p class="cx-hero-desc">
+          As leis, decretos, instruções normativas e resoluções citados nos artigos, guias e ferramentas
+          do site, organizados por área. Cada norma tem o link para o texto oficial, quando há um, e a lista
+          das páginas que a mencionam.
+        </p>
+      </Container>
+    </section>
+
+    <section class="cx-section">
+      <Container>
+        <div class="bib">
+          <nav class="bib-areas" aria-label="Áreas">
+            <ul>
+              {bib.areas.map((a) => <li><a href={`#${a.id}`}>{a.titulo}</a> <span>({a.normas.length})</span></li>)}
+            </ul>
+          </nav>
+
+          <div class="bib-nota">
+            <p>
+              Como esta lista é feita: o índice é montado automaticamente a cada publicação do site, a partir das
+              normas citadas no texto das páginas. Os links levam só a sites oficiais (Planalto, Receita Federal, CNJ,
+              Senado, Câmara, Sefaz-SP e outros órgãos públicos). Quando nenhuma página liga a norma ao texto oficial,
+              ela aparece sem link. O texto em vigor é sempre o da fonte oficial.
+            </p>
+            <p>
+              O aviso <span class="bib-selo">alterado</span> ou <span class="bib-selo">revogado</span> aparece quando um
+              artigo citado no site foi mudado por norma posterior, conferida na fonte oficial. Ele não substitui a
+              leitura do texto atualizado. Datas de vigência de mudanças futuras estão no
+              <a href="/calendario-regulatorio/">calendário regulatório</a>.
+            </p>
+          </div>
+
+          {bib.areas.map((a) => (
+            <section class="bib-area" id={a.id} aria-labelledby={`t-${a.id}`}>
+              <h2 id={`t-${a.id}`}>{a.titulo}</h2>
+              <ul class="bib-lista">
+                {a.normas.map((n) => (
+                  <li class="bib-norma">
+                    <p class="bib-nome">
+                      {n.url ? <a href={n.url} target="_blank" rel="noopener noreferrer">{n.rotulo}</a> : <span>{n.rotulo}</span>}
+                      {!n.url && <span class="bib-semlink"> (sem link oficial no site)</span>}
+                    </p>
+                    {n.alteracoes.map((x) => (
+                      <p class="bib-alt">
+                        <span class="bib-selo">{verbo(x.alteracao)}</span>
+                        {' '}{arts(x.artigos)}, por{' '}
+                        <a href={x.fonte} target="_blank" rel="noopener noreferrer">{x.por}</a>, com efeitos desde {dataBr(x.data)}
+                        {' '}(conferido em {dataBr(x.conferido)}).
+                      </p>
+                    ))}
+                    <details class="bib-paginas">
+                      <summary>Citada em {n.paginas.length} {n.paginas.length === 1 ? 'página' : 'páginas'}</summary>
+                      <ul>
+                        {n.paginas.map((p) => <li><a href={p.href}>{p.titulo}</a></li>)}
+                      </ul>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+
+          <p class="bib-rodape">
+            Conteúdo informativo. A lista mostra onde cada norma é citada no site, não uma análise da sua aplicação a
+            casos concretos. Veja também os <a href="/guias/">guias</a>, as <a href="/ferramentas/">ferramentas</a> e os
+            <a href="/dados/">painéis de dados públicos</a>.
+          </p>
+        </div>
+      </Container>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .bib { max-width: 52rem; }
+  .bib-areas ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .bib-areas span { color: var(--text-muted, #555); font-size: 0.9em; }
+  .bib-nota { font-size: 0.95rem; border-left: 3px solid var(--border, #ccc); padding-left: 1rem; margin-bottom: 1.5rem; }
+  .bib-area { margin-top: 2.25rem; scroll-margin-top: 6rem; }
+  .bib-lista { list-style: none; padding: 0; margin: 0; }
+  .bib-norma { padding: 0.75rem 0; border-bottom: 1px solid var(--border, #e3e3e3); }
+  .bib-nome { margin: 0; font-weight: 600; }
+  .bib-semlink { font-weight: 400; color: var(--text-muted, #555); font-size: 0.9em; }
+  .bib-alt { margin: 0.35rem 0 0; font-size: 0.92rem; }
+  .bib-selo { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.05rem 0.45rem; border-radius: 999px; background: #fdf0d5; color: #6b4300; border: 1px solid #e8c77a; }
+  .bib-paginas { margin-top: 0.35rem; font-size: 0.92rem; }
+  .bib-paginas summary { cursor: pointer; color: var(--text-muted, #555); }
+  .bib-paginas ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+  .bib-rodape { margin-top: 2rem; font-size: 0.92rem; }
+</style>

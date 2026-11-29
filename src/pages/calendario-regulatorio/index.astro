@@ -1,0 +1,108 @@
+---
+/**
+ * /calendario-regulatorio/ — marcos regulatórios com data para importadores (OBR-004).
+ * Itens em src/data/calendario-regulatorio.json: só datas lidas na fonte oficial, com a
+ * data da conferência (teste em tests/biblioteca-calendario.test.mjs).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/Container.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import cal from '@/data/calendario-regulatorio.json';
+import { dataBr } from '@/lib/dados';
+import { site } from '@/lib/site.config';
+
+const itens = [...cal.itens].sort((a, b) => a.data.localeCompare(b.data));
+const base = site.url.replace(/\/$/, '');
+const canonical = `${base}/calendario-regulatorio/`;
+const titulo = 'Calendário regulatório para importadores';
+const descricao = 'Datas da transição do IBS e da CBS (2026 a 2033), do desligamento da DI com a Duimp e de prazos de transação aduaneira, cada uma com a fonte oficial e a data em que foi conferida.';
+const conferencia = itens.map((i) => i.conferido).sort().at(-1)!;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: titulo,
+    description: descricao,
+    url: canonical,
+    inLanguage: 'pt-BR',
+    dateModified: conferencia,
+    publisher: { '@type': 'LegalService', name: site.name, url: `${base}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: itens.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: `${i.periodo}: ${i.titulo}`, url: `${canonical}#${i.id}` })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${base}/` },
+      { '@type': 'ListItem', position: 2, name: 'Calendário regulatório', item: canonical },
+    ],
+  },
+];
+---
+<BaseLayout title={`${titulo}: IBS/CBS, Duimp e prazos | ${site.name}`} description={descricao} canonical={canonical}>
+  <JsonLd schema={schema} />
+  <main id="conteudo-principal" data-pagefind-body class="cx">
+    <section class="cx-hero">
+      <Container>
+        <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'Calendário regulatório' }]} />
+        <p class="eyebrow"><span class="dot"></span>Referência</p>
+        <h1>{titulo}</h1>
+        <p class="cx-hero-desc">
+          Datas que mudam a rotina de quem importa, em ordem cronológica. Cada item traz o que muda, a fonte
+          oficial e o dia em que a data foi conferida nela.
+        </p>
+      </Container>
+    </section>
+
+    <section class="cx-section">
+      <Container>
+        <div class="cal">
+          <p class="cal-nota">
+            Só entram aqui datas lidas no texto da norma ou na página oficial do órgão responsável. Cronogramas
+            operacionais, como o da Duimp, podem ser alterados pelo próprio órgão. Antes de planejar uma operação,
+            confira a versão em vigor no link da fonte. Última conferência: {dataBr(conferencia)}.
+          </p>
+          <ol class="cal-lista">
+            {itens.map((i) => (
+              <li class="cal-item" id={i.id}>
+                <p class="cal-data"><time datetime={i.data}>{i.periodo}</time></p>
+                <h2 class="cal-titulo">{i.titulo}</h2>
+                <p>{i.oque}</p>
+                <p class="cal-fonte">
+                  Fonte{i.fontes.length > 1 ? 's' : ''}:{' '}
+                  {i.fontes.map((f, k) => (
+                    <>{k > 0 && '; '}<a href={f.url} target="_blank" rel="noopener noreferrer">{f.rotulo}</a></>
+                  ))}
+                  . Conferido em {dataBr(i.conferido)}.
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p class="cal-rodape">
+            Conteúdo informativo, sem análise de casos concretos. Para o que muda na prática, veja{' '}
+            <a href="/blog/ibs-cbs-na-importacao-o-que-muda/">IBS e CBS na importação</a>,{' '}
+            <a href="/blog/duimp-fim-da-di-o-que-muda-para-o-importador/">Duimp e o fim da DI</a> e{' '}
+            <a href="/blog/transacao-tributaria-multas-aduaneiras-perdimento/">transação tributária de multas aduaneiras</a>.
+            As normas citadas no site estão na <a href="/legislacao/">biblioteca de legislação</a>.
+          </p>
+        </div>
+      </Container>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .cal { max-width: 52rem; }
+  .cal-nota { font-size: 0.95rem; border-left: 3px solid var(--border, #ccc); padding-left: 1rem; }
+  .cal-lista { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+  .cal-item { padding: 1.1rem 0; border-bottom: 1px solid var(--border, #e3e3e3); scroll-margin-top: 6rem; }
+  .cal-data { margin: 0; font-weight: 700; font-size: 0.95rem; }
+  .cal-titulo { margin: 0.2rem 0 0.4rem; font-size: 1.2rem; }
+  .cal-fonte { font-size: 0.9rem; }
+  .cal-rodape { margin-top: 2rem; font-size: 0.92rem; }
+</style>

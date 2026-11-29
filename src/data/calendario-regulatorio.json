@@ -1,0 +1,86 @@
+{
+  "_leia": "Itens de /calendario-regulatorio/ (OBR-004). Só entra marco com data lida na fonte oficial ('fontes', com URL de domínio oficial) e com a data da conferência em 'conferido' (AAAA-MM-DD). 'data' é o início do marco; 'fim', quando houver, o último dia do período. Não incluir data estimada, noticiada por terceiros ou deduzida. Ao mudar um cronograma oficial, corrija o item e a data de conferência.",
+  "itens": [
+    {
+      "id": "ibs-cbs-ano-de-teste-2026",
+      "data": "2026-01-01",
+      "fim": "2026-12-31",
+      "periodo": "1º/01 a 31/12/2026",
+      "titulo": "Ano de teste do IBS e da CBS",
+      "oque": "Nos fatos geradores de 2026, a CBS é calculada à alíquota de 0,9% e o IBS à alíquota estadual de 0,1%. O valor recolhido é compensado com o PIS e a Cofins devidos no mesmo período, e fica dispensado o recolhimento para o sujeito passivo que cumprir as obrigações acessórias previstas na legislação.",
+      "fontes": [
+        { "rotulo": "LC 214/2025, arts. 343, 346 e 348 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ],
+      "conferido": "2026-11-29"
+    },
+    {
+      "id": "duimp-desligamento-final-di-dsi",
+      "data": "2026-12-10",
+      "periodo": "10/12/2026",
+      "titulo": "Desligamento final da DI e da DSI-Eletrônica para novas operações",
+      "oque": "Data do desligamento final de novas operações nos sistemas Siscomex DI e DSI-Eletrônica no cronograma da Secex e da Receita Federal (versão de 16/11/2026). A licença de importação (LI) que não estiver vinculada a uma DI até essa data não poderá mais ser utilizada, e o registro passa a exigir a Duimp. Segundo a própria página, a efetivação das datas depende das validações do setor privado previstas no Plano de Ação do Confac.",
+      "fontes": [
+        { "rotulo": "Portal Único Siscomex: cronograma de desligamento de novas operações nos sistemas DI e DSI", "url": "https://www.gov.br/siscomex/pt-br/programa-portal-unico/cronograma-de-desligamento-di" }
+      ],
+      "conferido": "2026-11-29"
+    },
+    {
+      "id": "transacao-editais-pgfn-rfb-4-5-2026",
+      "data": "2026-12-29",
+      "periodo": "29/12/2026, até 19h (Brasília)",
+      "titulo": "Fim do prazo de adesão aos Editais de Transação PGFN/RFB nº 4 e nº 5 de 2026",
+      "oque": "Último dia para aderir aos editais de transação de grandes teses. O Edital nº 5/2026 alcança débitos em discussão administrativa ou judicial sobre a aplicabilidade e os limites das multas substitutivas da pena de perdimento (Decreto-Lei 1.455/1976, art. 23, e Lei 11.488/2007, art. 33) aplicadas por impossibilidade de apreensão das mercadorias importadas.",
+      "fontes": [
+        { "rotulo": "Receita Federal: Transação de Grandes Teses, Editais nº 4 e 5 de 2026", "url": "https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/transacao-tributaria/grandes-teses" }
+      ],
+      "conferido": "2026-11-29"
+    },
+    {
+      "id": "cbs-cobrada-pis-cofins-extintos-2027",
+      "data": "2027-01-01",
+      "periodo": "A partir de 1º/01/2027",
+      "titulo": "CBS cobrada; PIS e Cofins extintos",
+      "oque": "A partir de 2027 a CBS passa a ser cobrada e as contribuições PIS e Cofins são extintas (ADCT, art. 126, I, a, e II, incluído pela EC 132/2023). Em 2027 e 2028, a CBS tem a alíquota de referência reduzida em 0,1 ponto percentual, e o IBS é cobrado às alíquotas de 0,05% (estadual) e 0,05% (municipal) (LC 214/2025, arts. 344 e 347). A LC 214/2025 revoga, a partir de 2027, entre outros dispositivos, os arts. 1º a 20 da Lei 10.865/2004, que regem o PIS/Pasep-Importação e a Cofins-Importação (art. 542, XXIII).",
+      "fontes": [
+        { "rotulo": "EC 132/2023, art. 2º (ADCT, art. 126) (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
+        { "rotulo": "LC 214/2025, arts. 344, 347 e 542 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ],
+      "conferido": "2026-11-29"
+    },
+    {
+      "id": "ipi-zero-imposto-seletivo-2027",
+      "data": "2027-01-01",
+      "periodo": "A partir de 1º/01/2027",
+      "titulo": "IPI com alíquota zero (salvo Zona Franca de Manaus) e início do Imposto Seletivo",
+      "oque": "A partir de 2027, o IPI tem as alíquotas reduzidas a zero, exceto para os produtos com industrialização incentivada na Zona Franca de Manaus, e passa a ser cobrado o imposto do art. 153, VIII, da Constituição (Imposto Seletivo) (ADCT, art. 126, I, b, e III, a, incluído pela EC 132/2023).",
+      "fontes": [
+        { "rotulo": "EC 132/2023, art. 2º (ADCT, art. 126) (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" }
+      ],
+      "conferido": "2026-11-29"
+    },
+    {
+      "id": "icms-reducao-gradual-2029-2032",
+      "data": "2029-01-01",
+      "fim": "2032-12-31",
+      "periodo": "2029 a 2032",
+      "titulo": "Redução gradual do ICMS e transição para o IBS",
+      "oque": "Nos fatos geradores de 2029 a 2032, as alíquotas do ICMS são reduzidas em 10% (2029), 20% (2030), 30% (2031) e 40% (2032) em relação às alíquotas previstas na legislação (LC 87/1996, art. 31-A, incluído pelo art. 501 da LC 214/2025). No mesmo período há redução das alíquotas do ISS (art. 508), e as alíquotas de referência do IBS de 2029 a 2033 são fixadas na forma dos arts. 361 a 365 da LC 214/2025 (art. 342).",
+      "fontes": [
+        { "rotulo": "LC 214/2025, arts. 342 e 501 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ],
+      "conferido": "2026-11-29"
+    },
+    {
+      "id": "icms-iss-extintos-2033",
+      "data": "2033-01-01",
+      "periodo": "A partir de 1º/01/2033",
+      "titulo": "Extinção do ICMS e do ISS",
+      "oque": "Ficam extintos, a partir de 2033, o ICMS e o ISS (ADCT, art. 129, incluído pela EC 132/2023). A LC 214/2025 revoga a partir de 1º/01/2033, entre outras normas, a LC 87/1996 (Lei Kandir) e a LC 116/2003 (art. 543, III e IV).",
+      "fontes": [
+        { "rotulo": "EC 132/2023, art. 2º (ADCT, art. 129) (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
+        { "rotulo": "LC 214/2025, art. 543 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ],
+      "conferido": "2026-11-29"
+    }
+  ]
+}
