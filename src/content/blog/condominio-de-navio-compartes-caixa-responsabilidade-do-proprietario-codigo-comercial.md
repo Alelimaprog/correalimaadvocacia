@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Capitão como depositário da carga: deveres e responsabilidade", href: "/blog/capitao-do-navio-depositario-da-carga-responsabilidade-codigo-comercial-arts-519-529/", tipo: "Artigo" }
   - { titulo: "Comandante do navio: poderes, deveres e tripulação", href: "/blog/comandante-de-navio-poderes-deveres-tripulacao-lei-9537/", tipo: "Artigo" }
   - { titulo: "Registro de embarcação e hipoteca naval", href: "/blog/registro-de-embarcacao-hipoteca-naval-tribunal-maritimo-lei-7652/", tipo: "Artigo" }
   - { titulo: "Arribada forçada do navio: causas e responsabilidade", href: "/blog/arribada-forcada-navio-causas-justas-protesto-responsabilidade-codigo-comercial/", tipo: "Artigo" }
