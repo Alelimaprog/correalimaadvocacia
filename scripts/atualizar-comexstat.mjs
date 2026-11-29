@@ -27,7 +27,7 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 import { createReadStream, existsSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import readline from 'node:readline';
-import { acumularArquivo, nomesCapitulos, montarPainel, janelaMeses, periodoAno, mesAntes, urfsAlfandegas, montarAlfandegas } from './lib/comexstat.mjs';
+import { acumularArquivo, nomesCapitulos, montarPainel, janelaMeses, periodoAno, mesAntes, urfsAlfandegas, escolherPorVolume, montarAlfandegas } from './lib/comexstat.mjs';
 
 const SAIDA = process.env.COMEXSTAT_SAIDA ? new URL(process.env.COMEXSTAT_SAIDA, `file://${process.cwd()}/`) : new URL('../src/data/comexstat.json', import.meta.url);
 // DAD-003, rota alternativa (download da ANTAQ bloqueado ao CI): comércio exterior por via
@@ -77,7 +77,7 @@ async function viaCsv() {
   const expUrf = {}; const impUrf = {};
   let urfs = null;
   try { urfs = await urfsAlfandegas(await abrirLinhas('tabelas/URF.csv')); } catch (e) { console.warn('Comex Stat: tabela URF indisponível ou ambígua; painel das alfândegas não será atualizado;', e.message); }
-  const setUrfs = urfs ? new Set(urfs.map((u) => u.codigo)) : null;
+  const setUrfs = urfs ? new Set(urfs.flatMap((u) => u.candidatos.map((c) => c.codigo))) : null;
   const juntar = (alvo, porUrf) => { for (const [u, ms] of Object.entries(porUrf || {})) Object.assign((alvo[u] ||= {}), ms); };
   const lidos = new Set();
   async function ler(a) {
@@ -106,7 +106,11 @@ async function viaCsv() {
   let nomes = {};
   try { nomes = await nomesCapitulos(await abrirLinhas('tabelas/NCM_SH.csv')); } catch (e) { console.warn('Comex Stat: nomes dos capítulos indisponíveis;', e.message); }
   if (urfs) {
-    try { alfandegas = montarAlfandegas({ urfs, expUrf, impUrf, fim, hoje: HOJE }); } catch (e) { console.warn('Comex Stat: painel das alfândegas não montado;', e.message); }
+    try {
+      const escolhidas = escolherPorVolume(urfs, { expUrf, impUrf, meses: janelaMeses(fim, 24) });
+      for (const u of escolhidas) console.log(`Comex Stat: ${u.nome} = URF ${u.codigo} ${u.nomeOficial} (candidatos, FOB US$ em 24 meses: ${u.candidatos.map((c) => `${c.codigo} ${c.nomeOficial} ${Math.round(c.fob)}`).join('; ')})`);
+      alfandegas = montarAlfandegas({ urfs: escolhidas, expUrf, impUrf, fim, hoje: HOJE });
+    } catch (e) { console.warn('Comex Stat: painel das alfândegas não montado;', e.message); }
   }
   return montarPainel({ exp, imp, capImp, nomes, fim, metodo: 'csv', hoje: HOJE });
 }
