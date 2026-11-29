@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Lei aplicável ao contrato internacional (LINDB art. 9º)", href: "/blog/lei-aplicavel-contrato-internacional-lindb-art-9-foro-arbitragem-importacao/", tipo: "Artigo" }
   - { titulo: "CISG: proposta, aceitação e contraproposta", href: "/blog/cisg-formacao-do-contrato-proposta-aceitacao-contraproposta-importacao/", tipo: "Artigo" }
   - { titulo: "CISG (Convenção de Viena) na importação", href: "/blog/cisg-convencao-de-viena-compra-e-venda-internacional-importacao-decreto-8327/", tipo: "Artigo" }
   - { titulo: "Contrato de agência e distribuição", href: "/blog/contrato-de-agencia-e-distribuicao-codigo-civil-zona-exclusividade-aviso-previo/", tipo: "Artigo" }
