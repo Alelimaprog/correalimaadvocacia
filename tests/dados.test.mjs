@@ -7,7 +7,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { campos, acumularArquivo, janelaMeses, montarPainel, urfsAlfandegas, montarAlfandegas } from '../scripts/lib/comexstat.mjs';
+import { campos, acumularArquivo, janelaMeses, montarPainel, urfsAlfandegas, escolherPorVolume, montarAlfandegas } from '../scripts/lib/comexstat.mjs';
 import { urlPeriodo, janelaPtax, mediasMensais, ehFechamento } from '../scripts/lib/ptax.mjs';
 
 const CAB_EXP = '"CO_ANO";"CO_MES";"CO_NCM";"CO_UNID";"CO_PAIS";"SG_UF_NCM";"CO_VIA";"CO_URF";"QT_ESTAT";"KG_LIQUIDO";"VL_FOB"';
@@ -141,4 +141,15 @@ test('alfândegas de Santos e Paranaguá: URF pelo nome, só via marítima, 24 m
   assert.deepEqual(p.alfandegas[1].mensal[23], { mes: '2026-10', expKg: 1000, expFob: 10, impKg: 1000, impFob: 20 });
   assert.equal(e.porMes['2026-10'], 10 + 999 + 10 + 999 + 777); // o total do país continua com todas as vias
   assert.throws(() => montarAlfandegas({ urfs, expUrf: {}, impUrf: i.porUrf, fim: '2026-10', hoje: '2026-11-29' }), /meses sem dados/);
+});
+
+test('alfândegas: códigos repetidos na tabela URF real são resolvidos pelo movimento (execução 46270830125)', async () => {
+  // Nomes como vieram no log do CI: três unidades com "PARANAGUA" e nenhuma com "ALF".
+  const urfs = await urfsAlfandegas(['"CO_URF";"NO_URF"', '"0817800";"0817800 - PORTO DE SANTOS"', '"0910700";"0910700 - PARANAGUA"', '"0917600";"0917600 - PORTO DE PARANAGUA"', '"0917800";"0917800 - PORTO DE PARANAGUA"', '"0917700";"0917700 - AEROPORTO INTERN. AFONSO PENA (PR)"']);
+  assert.deepEqual(urfs[1].candidatos.map((c) => c.codigo), ['0910700', '0917600', '0917800']);
+  const meses = janelaMeses('2026-10', 24);
+  const mov = (cods) => Object.fromEntries(cods.map((c) => [c, Object.fromEntries(meses.map((m) => [m, { kg: 1, fob: 5 }]))]));
+  const esc = escolherPorVolume(urfs, { expUrf: mov(['0817800', '0917800']), impUrf: mov(['0817800', '0917800']), meses });
+  assert.deepEqual(esc.map((u) => u.codigo), ['0817800', '0917800']);
+  assert.throws(() => escolherPorVolume(urfs, { expUrf: mov(['0817800']), impUrf: {}, meses }), /Paranaguá: nenhum candidato/);
 });

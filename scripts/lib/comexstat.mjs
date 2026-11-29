@@ -113,13 +113,32 @@ export async function urfsAlfandegas(linhas) {
     for (const a of ALFANDEGAS) if (a.padrao.test(nome)) achadas[a.chave].push({ codigo: String(f[idx.CO_URF]).padStart(7, '0'), nomeOficial: nome });
   }
   // Se o nome casar com mais de uma unidade (ex.: inspetoria ou aeroporto), fica a alfândega do porto.
+  // A tabela oficial traz códigos antigos com o mesmo nome e sem "ALF" (execução 46270830125:
+  // 0910700 PARANAGUA, 0917600 e 0917800 PORTO DE PARANAGUA). Nesse caso ficam todos os
+  // candidatos e a escolha é feita pelos dados (escolherPorVolume), nunca por código digitado.
   for (const a of ALFANDEGAS) if (achadas[a.chave].length > 1) {
-    const alf = achadas[a.chave].filter((x) => /\bALF/i.test(x.nomeOficial));
+    const semAeroporto = achadas[a.chave].filter((x) => !/AEROP/i.test(x.nomeOficial));
+    const alf = semAeroporto.filter((x) => /\bALF/i.test(x.nomeOficial));
     const doPorto = alf.filter((x) => /PORTO/i.test(x.nomeOficial));
-    achadas[a.chave] = doPorto.length ? doPorto : alf;
+    achadas[a.chave] = doPorto.length ? doPorto : alf.length ? alf : semAeroporto;
   }
-  for (const a of ALFANDEGAS) if (achadas[a.chave].length !== 1) throw new Error(`URF de ${a.nome}: ${achadas[a.chave].length} correspondências em ${total} linhas da tabela URF.csv${achadas[a.chave].length ? '' : ` [unidades 09: ${amostra.join(' | ')}]`}${achadas[a.chave].length ? ` (${achadas[a.chave].map((x) => `${x.codigo} ${x.nomeOficial}`).join('; ')})` : ''}`);
-  return ALFANDEGAS.map((a) => ({ chave: a.chave, nome: a.nome, ...achadas[a.chave][0] }));
+  for (const a of ALFANDEGAS) if (achadas[a.chave].length === 0) throw new Error(`URF de ${a.nome}: 0 correspondências em ${total} linhas da tabela URF.csv [unidades 09: ${amostra.join(' | ')}]`);
+  return ALFANDEGAS.map((a) => ({ chave: a.chave, nome: a.nome, ...achadas[a.chave][0], candidatos: achadas[a.chave] }));
+}
+
+/**
+ * Quando a tabela URF deixou mais de um candidato para o mesmo porto, fica o que teve o maior
+ * valor FOB (exportação + importação, via marítima) na janela de meses; códigos desativados têm
+ * movimento zero. Sem movimento em nenhum candidato, lança erro e nada é gravado.
+ */
+export function escolherPorVolume(urfs, { expUrf, impUrf, meses }) {
+  return urfs.map((u) => {
+    const cands = u.candidatos || [{ codigo: u.codigo, nomeOficial: u.nomeOficial }];
+    const total = (cod) => meses.reduce((s, m) => s + (expUrf[cod]?.[m]?.fob || 0) + (impUrf[cod]?.[m]?.fob || 0), 0);
+    const ordem = cands.map((c) => ({ ...c, fob: total(c.codigo) })).sort((a, b) => b.fob - a.fob);
+    if (!(ordem[0].fob > 0)) throw new Error(`${u.nome}: nenhum candidato com movimento (${cands.map((c) => c.codigo).join(', ')})`);
+    return { chave: u.chave, nome: u.nome, codigo: ordem[0].codigo, nomeOficial: ordem[0].nomeOficial, candidatos: ordem };
+  });
 }
 
 /** Monta src/data/alfandegas-portuarias.json (24 meses terminando em fim). */
