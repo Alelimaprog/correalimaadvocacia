@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Registro de embarcação e hipoteca naval", href: "/blog/registro-de-embarcacao-hipoteca-naval-tribunal-maritimo-lei-7652/", tipo: "Artigo" }
   - { titulo: "Poluição por óleo: Lei 9.966", href: "/blog/poluicao-por-oleo-navio-porto-lei-9966-multa-responsabilidade/", tipo: "Artigo" }
   - { titulo: "Auto de infração da autoridade marítima", href: "/blog/auto-de-infracao-autoridade-maritima-defesa-recurso-apreensao-embarcacao/", tipo: "Artigo" }
   - { titulo: "Praticagem: obrigatoriedade e preço", href: "/blog/praticagem-obrigatoria-preco-isencao-lei-9537/", tipo: "Artigo" }
