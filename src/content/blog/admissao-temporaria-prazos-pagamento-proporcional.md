@@ -43,7 +43,7 @@ Na suspensão total, é exigido **termo de responsabilidade**, no qual se consti
 
 ## Utilização econômica e o pagamento proporcional
 
-Quando o bem é usado economicamente, a regra é pagar os tributos **proporcionalmente ao tempo de permanência** no País. A proporcionalidade está no art. 79 da Lei nº 9.430/1996, e o cálculo, fixado no Regulamento Aduaneiro (art. 373, § 2º) e descrito no manual da Receita, é de **1% sobre o montante dos tributos originalmente devidos, por mês ou fração de mês** do prazo concedido. A diferença até o total que seria devido na importação comum fica suspensa.
+Quando o bem é usado economicamente, a regra é pagar os tributos **proporcionalmente ao tempo de permanência** no País. A proporcionalidade está no art. 79 da Lei nº 9.430/1996, e o cálculo está no Regulamento Aduaneiro (art. 373, § 2º): **1% sobre o montante dos tributos originalmente devidos, relativamente a cada mês compreendido no prazo de concessão do regime**. O manual da Receita descreve a contagem por mês ou fração de mês. A diferença até o total que seria devido na importação comum fica suspensa.
 
 Exemplo de raciocínio (valores ilustrativos): se a importação comum geraria R$ 100.000,00 de tributos federais e o prazo concedido é de 12 meses, o pagamento proporcional corresponde a 12% desse montante, ou seja, R$ 12.000,00. Os R$ 88.000,00 restantes ficam suspensos enquanto o regime estiver regular.
 
@@ -93,7 +93,7 @@ O controle de prazos é, portanto, a principal medida preventiva. Quem perde o p
 
 **Quanto se paga na admissão temporária para utilização econômica?**
 
-Em regra, 1% do total dos tributos federais que seriam devidos na importação comum, por mês ou fração de mês do prazo concedido. O restante fica suspenso.
+Em regra, 1% do total dos tributos federais que seriam devidos na importação comum, por mês compreendido no prazo de concessão (RA, art. 373, § 2º); o manual da Receita descreve a contagem por mês ou fração de mês. O restante fica suspenso.
 
 **Qual o prazo máximo da admissão temporária com suspensão total?**
 
