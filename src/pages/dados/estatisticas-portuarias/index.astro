@@ -87,7 +87,7 @@ const schema = [
       <Container>
         <div class="dados-corpo">
           {!carregado ? (
-            <p class="dados-vazio" role="status"><strong>Dados ainda não carregados.</strong> Os números são baixados do Estatístico Aquaviário da ANTAQ na próxima publicação do site. Enquanto isso, consulte a fonte oficial no link abaixo.</p>
+            <p class="dados-vazio" role="status"><strong>Dados ainda não carregados.</strong> O servidor de arquivos da ANTAQ não tem aceitado o download automático feito pelo site. Consulte a fonte oficial no link abaixo ou veja o painel de <a href="/dados/comercio-exterior-santos-paranagua/">comércio exterior marítimo nas alfândegas de Santos e Paranaguá</a> (Comex Stat), que mede outra coisa.</p>
           ) : (
             <>
               <p>Período: {mesLongo(d.periodo!.inicio)} a {mesLongo(d.periodo!.fim)}, o mês mais recente publicado nos arquivos da ANTAQ. Nos 24 meses, o porto organizado de Santos movimentou {miT(soma(tS))} e o de Paranaguá, {miT(soma(tP))}.</p>

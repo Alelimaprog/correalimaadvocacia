@@ -51,6 +51,15 @@ export const fichaComex: FichaFonte = {
   frequenciaSite: 'a cada publicação do site, os dados são baixados de novo da fonte. Se a fonte estiver fora do ar, o painel mantém a versão anterior.',
 };
 
+/** DAD-003, rota alternativa: mesmos arquivos do Comex Stat, recortados por via marítima e alfândega. */
+export const fichaComexAlfandegas: FichaFonte = {
+  ...fichaComex,
+  termos: [
+    fichaComex.termos[0],
+    { texto: 'Os números aqui são somas dos arquivos oficiais filtradas por via de transporte marítima (CO_VIA) e unidade da Receita Federal de despacho (CO_URF), sem outro ajuste. Cite a fonte original (Comex Stat/MDIC) ao reutilizá-los.' },
+  ],
+};
+
 export const fichaPtax: FichaFonte = {
   fonte: 'Banco Central do Brasil — taxas PTAX (boletim de fechamento), serviço PTAX da API Olinda, recurso “CotacaoMoedaPeriodo”.',
   fonteHref: 'https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios',
@@ -96,9 +105,9 @@ export const paineis = [
     icon: 'coins',
   },
   {
-    titulo: 'Estatísticas portuárias: Santos e Paranaguá',
-    desc: 'Movimentação mensal de carga, em toneladas, e de contêineres, em TEU, nos portos organizados de Santos e Paranaguá nos últimos 24 meses disponíveis, com dados do Estatístico Aquaviário (ANTAQ).',
-    href: '/dados/estatisticas-portuarias/',
+    titulo: 'Comércio exterior nas alfândegas de Santos e Paranaguá',
+    desc: 'Importações e exportações mensais por via marítima despachadas nas alfândegas dos portos de Santos e Paranaguá, em US$ FOB e toneladas, nos últimos 24 meses, com dados do Comex Stat (MDIC).',
+    href: '/dados/comercio-exterior-santos-paranagua/',
     tag: 'Painel',
     icon: 'package',
   },

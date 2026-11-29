@@ -10,7 +10,8 @@
 #   2. scripts/validar-jsonld.mjs dist (dados estruturados do build);
 #   3. scripts/monitor.mjs contra o site real (sitemap, status, title, canonical, links);
 #   4. scripts/conteudo-desatualizado.mjs (RAD-002: revisão > 12 meses e normas alteradas);
-#   5. scripts/radar.mjs (RAD-001: notícias oficiais da semana com palavras-chave).
+#   5. scripts/radar.mjs (RAD-001: notícias oficiais da semana com palavras-chave);
+#   6. scripts/links-legados.mjs (LNK-004: URLs que o domínio já teve, pelo Internet Archive, e que hoje dão 404).
 # Tudo vai numa única issue "Relatório semanal do site — AAAA-MM-DD"; a issue da semana
 # anterior é fechada com um link para a nova. Se o monitor encontrar falha, também abre
 # (ou comenta) a issue "Monitor do site: falhas encontradas", como fazia o monitor.yml.
@@ -88,6 +89,14 @@ jobs:
           RADAR_RELATORIO: radar-relatorio.md
         run: node scripts/radar.mjs > /dev/null
 
+      - name: Links legados apontando para o domínio
+        id: legados
+        continue-on-error: true
+        env:
+          LEGADOS_BASE: https://correalimaadvocacia.com.br
+          LEGADOS_RELATORIO: legados-relatorio.md
+        run: node scripts/links-legados.mjs > /dev/null
+
       - name: Montar o relatório
         if: always()
         env:
@@ -97,6 +106,7 @@ jobs:
           S_MONITOR: ${{ steps.monitor.outcome }}
           S_DESAT: ${{ steps.desatualizado.outcome }}
           S_RADAR: ${{ steps.radar.outcome }}
+          S_LEGADOS: ${{ steps.legados.outcome }}
           EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           sit() { case "$1" in success) echo "ok";; failure) echo "**falhou**";; skipped) echo "não rodou";; *) echo "${1:-não rodou}";; esac; }
@@ -114,6 +124,7 @@ jobs:
             echo "| Monitor do site real | $(sit "$S_MONITOR") |"
             echo "| Conteúdo desatualizado | $(sit "$S_DESAT") |"
             echo "| Radar normativo | $(sit "$S_RADAR") |"
+            echo "| Links legados (URLs antigas com 404) | $(sit "$S_LEGADOS") |"
             echo
             if [ "$S_BUILD" = failure ] && [ -f build.log ]; then
               echo "## Build: fim do log"; echo; echo '```'; tail -n 40 build.log; echo '```'; echo
@@ -131,6 +142,7 @@ jobs:
             fi
             [ -f desatualizado.md ] && { cat desatualizado.md; echo; } || { echo "## Conteúdo desatualizado"; echo; echo "Não gerado; veja o log."; echo; }
             [ -f radar-relatorio.md ] && { cat radar-relatorio.md; echo; } || { echo "## Radar normativo"; echo; echo "Não gerado; veja o log."; echo; }
+            [ -f legados-relatorio.md ] && { cat legados-relatorio.md; echo; } || { echo "## Links legados (LNK-004)"; echo; echo "Não gerado; veja o log."; echo; }
           } > relatorio.md
           cat relatorio.md >> "$GITHUB_STEP_SUMMARY"
           # Corpo de issue tem limite de 65 536 caracteres.

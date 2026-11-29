@@ -27,9 +27,13 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 import { createReadStream, existsSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import readline from 'node:readline';
-import { acumularArquivo, nomesCapitulos, montarPainel, janelaMeses, periodoAno, mesAntes } from './lib/comexstat.mjs';
+import { acumularArquivo, nomesCapitulos, montarPainel, janelaMeses, periodoAno, mesAntes, urfsAlfandegas, montarAlfandegas } from './lib/comexstat.mjs';
 
 const SAIDA = process.env.COMEXSTAT_SAIDA ? new URL(process.env.COMEXSTAT_SAIDA, `file://${process.cwd()}/`) : new URL('../src/data/comexstat.json', import.meta.url);
+// DAD-003, rota alternativa (download da ANTAQ bloqueado ao CI): comércio exterior por via
+// marítima despachado nas alfândegas dos portos de Santos e Paranaguá, dos mesmos arquivos.
+const SAIDA_ALF = process.env.COMEXSTAT_SAIDA_ALF ? new URL(process.env.COMEXSTAT_SAIDA_ALF, `file://${process.cwd()}/`) : new URL('../src/data/alfandegas-portuarias.json', import.meta.url);
+let alfandegas = null;
 // As URLs podem ser trocadas só nos testes (servidor local).
 const BASE = process.env.COMEXSTAT_CSV_URL || 'https://balanca.mdic.gov.br/balanca/bd/comexstat-bd/';
 // As tabelas auxiliares ficam em bd/tabelas/, fora de bd/comexstat-bd/ (página oficial "Base de dados bruta" do MDIC).
@@ -70,15 +74,21 @@ async function abrirLinhas(caminho) {
 async function viaCsv() {
   const ano = Number(HOJE.slice(0, 4));
   const exp = {}; const imp = {}; const capImp = {};
+  const expUrf = {}; const impUrf = {};
+  let urfs = null;
+  try { urfs = await urfsAlfandegas(await abrirLinhas('tabelas/URF.csv')); } catch (e) { console.warn('Comex Stat: tabela URF indisponível ou ambígua; painel das alfândegas não será atualizado;', e.message); }
+  const setUrfs = urfs ? new Set(urfs.map((u) => u.codigo)) : null;
+  const juntar = (alvo, porUrf) => { for (const [u, ms] of Object.entries(porUrf || {})) Object.assign((alvo[u] ||= {}), ms); };
   const lidos = new Set();
   async function ler(a) {
     if (lidos.has(a)) return true;
     let e, i;
     try {
-      e = await acumularArquivo(await abrirLinhas(`ncm/EXP_${a}.csv`));
-      i = await acumularArquivo(await abrirLinhas(`ncm/IMP_${a}.csv`), { porCapitulo: true });
+      e = await acumularArquivo(await abrirLinhas(`ncm/EXP_${a}.csv`), { urfs: setUrfs });
+      i = await acumularArquivo(await abrirLinhas(`ncm/IMP_${a}.csv`), { porCapitulo: true, urfs: setUrfs });
     } catch (err) { if (err instanceof NaoExiste) return false; throw err; }
     Object.assign(exp, e.porMes); Object.assign(imp, i.porMes); Object.assign(capImp, i.porMesCapitulo);
+    juntar(expUrf, e.porUrf); juntar(impUrf, i.porUrf);
     lidos.add(a);
     console.log(`Comex Stat: ${a} lido (${Object.keys(e.porMes).length} meses)`);
     return true;
@@ -95,6 +105,9 @@ async function viaCsv() {
   for (const a of new Set(janelaMeses(fim, 24).map((m) => Number(m.slice(0, 4))))) await ler(a);
   let nomes = {};
   try { nomes = await nomesCapitulos(await abrirLinhas('tabelas/NCM_SH.csv')); } catch (e) { console.warn('Comex Stat: nomes dos capítulos indisponíveis;', e.message); }
+  if (urfs) {
+    try { alfandegas = montarAlfandegas({ urfs, expUrf, impUrf, fim, hoje: HOJE }); } catch (e) { console.warn('Comex Stat: painel das alfândegas não montado;', e.message); }
+  }
   return montarPainel({ exp, imp, capImp, nomes, fim, metodo: 'csv', hoje: HOJE });
 }
 
@@ -187,6 +200,12 @@ if (painel) {
   await writeFile(tmp, JSON.stringify(painel) + '\n');
   await rename(tmp, SAIDA);
   console.log('Comex Stat atualizado:', painel.periodo, 'via', painel.metodo);
+  if (alfandegas) {
+    const tmpA = new URL(SAIDA_ALF.href + '.tmp');
+    await writeFile(tmpA, JSON.stringify(alfandegas) + '\n');
+    await rename(tmpA, SAIDA_ALF);
+    console.log('Alfândegas de Santos e Paranaguá atualizadas:', alfandegas.periodo, alfandegas.alfandegas.map((a) => `${a.codigo} ${a.nomeOficial}`).join('; '));
+  }
 } else {
   console.warn('Não foi possível atualizar o Comex Stat; mantendo o arquivo anterior.', anterior?.atualizadoEm ? `(${anterior.atualizadoEm})` : '(sem dados)');
 }

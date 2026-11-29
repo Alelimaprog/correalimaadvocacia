@@ -54,13 +54,15 @@ export function indicesCabecalho(linha, exigidas) {
  * Acumula um arquivo anual (EXP_AAAA ou IMP_AAAA) a partir de um iterador de linhas.
  * Retorna { porMes: { 'AAAA-MM': fob }, porMesCapitulo: { 'AAAA-MM': { '84': fob } } }.
  */
-export async function acumularArquivo(linhas, { porCapitulo = false } = {}) {
+export async function acumularArquivo(linhas, { porCapitulo = false, urfs = null } = {}) {
   let idx = null;
   const porMes = {};
   const porMesCapitulo = {};
+  // DAD-003 (rota alternativa): só via marítima (CO_VIA 1) nas URFs pedidas.
+  const porUrf = {};
   for await (const linha of linhas) {
     if (!linha.trim()) continue;
-    if (!idx) { idx = indicesCabecalho(linha, ['CO_ANO', 'CO_MES', 'CO_NCM', 'VL_FOB']); continue; }
+    if (!idx) { idx = indicesCabecalho(linha, ['CO_ANO', 'CO_MES', 'CO_NCM', 'VL_FOB', ...(urfs ? ['CO_VIA', 'CO_URF', 'KG_LIQUIDO'] : [])]); continue; }
     const f = campos(linha);
     const ano = f[idx.CO_ANO];
     const mes = String(f[idx.CO_MES]).padStart(2, '0');
@@ -73,9 +75,69 @@ export async function acumularArquivo(linhas, { porCapitulo = false } = {}) {
       const m = (porMesCapitulo[chave] ||= {});
       m[cap] = (m[cap] || 0) + fob;
     }
+    if (urfs && Number(f[idx.CO_VIA]) === 1) {
+      const urf = String(f[idx.CO_URF]).padStart(7, '0');
+      const kg = Number(f[idx.KG_LIQUIDO]);
+      if (urfs.has(urf) && Number.isFinite(kg)) {
+        const u = ((porUrf[urf] ||= {})[chave] ||= { kg: 0, fob: 0 });
+        u.kg += kg; u.fob += fob;
+      }
+    }
   }
   if (!idx) throw new Error('arquivo vazio');
-  return { porMes, porMesCapitulo };
+  return { porMes, porMesCapitulo, porUrf };
+}
+
+/**
+ * DAD-003, rota alternativa: códigos das alfândegas dos portos de Santos e de
+ * Paranaguá, achados pelo nome na tabela oficial URF.csv (colunas CO_URF e
+ * NO_URF), para não depender de código digitado à mão. Exige exatamente uma URF
+ * por porto; senão lança erro e nada é gravado.
+ */
+export const ALFANDEGAS = [
+  { chave: 'santos', nome: 'Alfândega do Porto de Santos', padrao: /PORTO DE SANTOS/i },
+  { chave: 'paranagua', nome: 'Alfândega do Porto de Paranaguá', padrao: /PORTO DE PARANAGU/i },
+];
+export async function urfsAlfandegas(linhas) {
+  let idx = null;
+  const achadas = Object.fromEntries(ALFANDEGAS.map((a) => [a.chave, []]));
+  for await (const linha of linhas) {
+    if (!linha.trim()) continue;
+    if (!idx) { idx = indicesCabecalho(linha, ['CO_URF', 'NO_URF']); continue; }
+    const f = campos(linha);
+    const nome = f[idx.NO_URF] || '';
+    for (const a of ALFANDEGAS) if (a.padrao.test(nome)) achadas[a.chave].push({ codigo: String(f[idx.CO_URF]).padStart(7, '0'), nomeOficial: nome });
+  }
+  // Se o nome casar com mais de uma unidade (ex.: inspetoria), fica a alfândega.
+  for (const a of ALFANDEGAS) if (achadas[a.chave].length > 1) achadas[a.chave] = achadas[a.chave].filter((x) => /\bALF/i.test(x.nomeOficial));
+  for (const a of ALFANDEGAS) if (achadas[a.chave].length !== 1) throw new Error(`URF de ${a.nome}: ${achadas[a.chave].length} correspondências na tabela URF.csv`);
+  return ALFANDEGAS.map((a) => ({ chave: a.chave, nome: a.nome, ...achadas[a.chave][0] }));
+}
+
+/** Monta src/data/alfandegas-portuarias.json (24 meses terminando em fim). */
+export function montarAlfandegas({ urfs, expUrf, impUrf, fim, hoje }) {
+  const meses = janelaMeses(fim, 24);
+  const saida = urfs.map((u) => ({
+    chave: u.chave,
+    codigo: u.codigo,
+    nome: u.nome,
+    nomeOficial: u.nomeOficial,
+    mensal: meses.map((mes) => {
+      const e = expUrf[u.codigo]?.[mes]; const i = impUrf[u.codigo]?.[mes];
+      return { mes, expKg: Math.round(e?.kg ?? NaN), expFob: Math.round(e?.fob ?? NaN), impKg: Math.round(i?.kg ?? NaN), impFob: Math.round(i?.fob ?? NaN) };
+    }),
+  }));
+  for (const u of saida) {
+    const falta = u.mensal.filter((m) => !(m.expFob > 0) || !(m.impFob > 0)).map((m) => m.mes);
+    if (falta.length) throw new Error(`${u.nome}: meses sem dados: ${falta.join(', ')}`);
+  }
+  return {
+    fonte: 'Comex Stat — Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC/Secex)',
+    recorte: 'via de transporte marítima (CO_VIA 1), por unidade da Receita Federal de despacho (CO_URF)',
+    atualizadoEm: hoje,
+    periodo: { inicio: meses[0], fim },
+    alfandegas: saida,
+  };
 }
 
 /** Lista de 'AAAA-MM' com n meses terminando em fim (inclusive). */
