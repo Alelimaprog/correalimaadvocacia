@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Manifesto de carga e veículo: pelo que o transportador responde", href: "/blog/controle-aduaneiro-de-veiculos-informacao-de-carga-manifesto-responsabilidade-transportador-arts-37-43-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Prescrição de multa aduaneira e processo parado (Tema 1293)", href: "/blog/prescricao-multa-aduaneira-processo-parado-tema-1293/", tipo: "Artigo" }
   - { titulo: "Retificação de DI e Duimp e denúncia espontânea", href: "/blog/retificacao-di-duimp-multa-denuncia-espontanea/", tipo: "Artigo" }
   - { titulo: "Simulador de multas aduaneiras", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }

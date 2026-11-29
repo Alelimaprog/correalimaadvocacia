@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Manifesto de carga e veículo: pelo que o transportador responde", href: "/blog/controle-aduaneiro-de-veiculos-informacao-de-carga-manifesto-responsabilidade-transportador-arts-37-43-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Perdimento de mercadoria: as 19 hipóteses do art. 105", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Importação por conta e ordem e por encomenda", href: "/blog/importacao-conta-e-ordem-encomenda-diferencas/", tipo: "Artigo" }
   - { titulo: "Simulador de multas aduaneiras", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }
