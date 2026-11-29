@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Transporte de carga no Código Civil: contraordem e depósito", href: "/blog/transporte-de-coisas-codigo-civil-desistencia-destinatario-deposito-carga/", tipo: "Artigo" }
   - { titulo: "Operador portuário: responsabilidade por avaria e perda de carga", href: "/blog/operador-portuario-responsabilidade-avaria-carga-lei-12815/", tipo: "Artigo" }
   - { titulo: "Extravio de carga importada: quem paga os tributos", href: "/blog/extravio-de-carga-importada-tributos-transportador-depositario/", tipo: "Artigo" }
   - { titulo: "Avaria, falta e extravio de carga", href: "/areas-de-atuacao/direito-maritimo-portuario/avaria-e-extravio-de-carga/", tipo: "Área" }

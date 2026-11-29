@@ -4,10 +4,11 @@ description: "O que o BL prova, como funciona o conhecimento à ordem e o endoss
 h1: "Conhecimento de embarque (BL): funções, endosso, vias originais e o que fazer no extravio"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Transporte de carga no Código Civil: contraordem e depósito", href: "/blog/transporte-de-coisas-codigo-civil-desistencia-destinatario-deposito-carga/", tipo: "Artigo" }
   - { titulo: "Carga retida pelo armador: frete, garantia e liberação", href: "/blog/carga-retida-pelo-armador-frete-garantia-liberacao/", tipo: "Artigo" }
   - { titulo: "Responsabilidade do transportador marítimo", href: "/blog/responsabilidade-do-transportador-maritimo-limites-excludentes/", tipo: "Artigo" }
   - { titulo: "Cláusulas importantes em contratos de importação", href: "/blog/clausulas-importantes-contratos-de-importacao/", tipo: "Artigo" }
