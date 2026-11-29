@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Multas e sanções da ANTAQ e da ANTT", href: "/blog/multa-antaq-antt-sancoes-processo-administrativo-lei-10233/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas: responsabilidade e prescrição", href: "/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/", tipo: "Artigo" }
   - { titulo: "Transporte multimodal e responsabilidade do OTM", href: "/blog/transporte-multimodal-otm-responsabilidade-prescricao-lei-9611/", tipo: "Artigo" }
   - { titulo: "Perdimento de veículo e multa ao transportador", href: "/blog/perdimento-de-veiculo-caminhao-multa-transportador-lei-10833/", tipo: "Artigo" }

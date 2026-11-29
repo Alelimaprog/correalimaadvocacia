@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Multas e sanções da ANTAQ e da ANTT", href: "/blog/multa-antaq-antt-sancoes-processo-administrativo-lei-10233/", tipo: "Artigo" }
   - { titulo: "Operador portuário: responsabilidade pela carga", href: "/blog/operador-portuario-responsabilidade-avaria-carga-lei-12815/", tipo: "Artigo" }
   - { titulo: "Importar pelo Porto de Santos", href: "/blog/importar-pelo-porto-de-santos-entidades-fluxo-custos/", tipo: "Artigo" }
   - { titulo: "Poluição por óleo em portos e navios", href: "/blog/poluicao-por-oleo-navio-porto-lei-9966-multa-responsabilidade/", tipo: "Artigo" }
