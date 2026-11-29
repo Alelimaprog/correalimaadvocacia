@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Arbitramento do preço na importação: arts. 86 a 88 da MP 2.158", href: "/blog/arbitramento-do-preco-na-importacao-fraude-vinculacao-presumida-metodo-substitutivo-arts-86-88-mp-2158-35/", tipo: "Artigo" }
   - { titulo: "AFRMM: adicional ao frete, alíquotas e quem paga", href: "/blog/afrmm-adicional-ao-frete-marinha-mercante-aliquota-fato-gerador-lei-10893/", tipo: "Artigo" }
   - { titulo: "Valoração aduaneira: como a Receita questiona o valor", href: "/blog/valoracao-aduaneira-como-a-receita-questiona-o-valor/", tipo: "Artigo" }
   - { titulo: "Restituição e compensação de tributos pagos a maior", href: "/blog/restituicao-compensacao-tributos-pagos-a-maior-importacao/", tipo: "Artigo" }

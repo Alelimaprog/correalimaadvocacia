@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Arbitramento do preço na importação: arts. 86 a 88 da MP 2.158", href: "/blog/arbitramento-do-preco-na-importacao-fraude-vinculacao-presumida-metodo-substitutivo-arts-86-88-mp-2158-35/", tipo: "Artigo" }
   - { titulo: "Declaração de importação: registro, prazos e documentos", href: "/blog/registro-da-declaracao-de-importacao-inicio-do-despacho-prazos-licenciamento-instrucao-arts-542-553-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Conhecimento de embarque (BL): funções e endosso", href: "/blog/conhecimento-de-embarque-bl-funcoes-endosso-extravio/", tipo: "Artigo" }
   - { titulo: "Subfaturamento na importação: multa ou perdimento", href: "/blog/subfaturamento-importacao-multa-perdimento-defesa/", tipo: "Artigo" }

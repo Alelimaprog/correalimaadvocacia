@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Arbitramento do preço na importação: arts. 86 a 88 da MP 2.158", href: "/blog/arbitramento-do-preco-na-importacao-fraude-vinculacao-presumida-metodo-substitutivo-arts-86-88-mp-2158-35/", tipo: "Artigo" }
   - { titulo: "Guarda de documentos da importação (art. 70 da Lei 10.833/2003)", href: "/blog/guarda-de-documentos-da-importacao-art-70-lei-10833-multa-5-por-cento-arbitramento-sinistro-48-horas/", tipo: "Artigo" }
   - { titulo: "Solução de consulta sobre classificação fiscal (NCM)", href: "/blog/solucao-de-consulta-classificacao-fiscal-ncm-efeitos/", tipo: "Artigo" }
   - { titulo: "Multa de 1% por erro de NCM revogada pela LC 227", href: "/blog/multa-1-por-cento-erro-ncm-revogada-lc-227/", tipo: "Artigo" }
