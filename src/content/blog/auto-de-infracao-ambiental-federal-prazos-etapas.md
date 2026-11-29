@@ -4,10 +4,11 @@ description: "Etapas do processo de auto de infração ambiental federal no Decr
 h1: "Defesa de auto de infração ambiental na esfera federal: prazos e etapas do processo"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-ambiental"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Prescrição da multa administrativa federal (Lei 9.873)", href: "/blog/prescricao-acao-punitiva-administracao-federal-lei-9873-multa/", tipo: "Artigo" }
   - { titulo: "Auto de infração e multa ambiental", href: "/areas-de-atuacao/direito-ambiental/auto-de-infracao-e-multa-ambiental/", tipo: "Área" }
   - { titulo: "Recebi um auto de infração ambiental: o que fazer", href: "/blog/recebi-auto-de-infracao-ambiental-o-que-fazer/", tipo: "Artigo" }
   - { titulo: "Direito Ambiental: guia completo", href: "/guias/direito-ambiental-guia-completo/", tipo: "Guia" }

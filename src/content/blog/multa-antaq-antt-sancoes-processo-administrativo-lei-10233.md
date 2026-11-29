@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Prescrição da multa administrativa federal (Lei 9.873)", href: "/blog/prescricao-acao-punitiva-administracao-federal-lei-9873-multa/", tipo: "Artigo" }
   - { titulo: "Arrendamento portuário e TUP", href: "/blog/arrendamento-portuario-terminal-de-uso-privado-autorizacao-lei-12815/", tipo: "Artigo" }
   - { titulo: "Vale-pedágio e tempo de espera", href: "/blog/vale-pedagio-tempo-de-espera-carga-descarga-embarcador/", tipo: "Artigo" }
   - { titulo: "Perdimento de veículo e multa ao transportador (Lei 10.833)", href: "/blog/perdimento-de-veiculo-caminhao-multa-transportador-lei-10833/", tipo: "Artigo" }
