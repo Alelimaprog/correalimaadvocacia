@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Multas na bagagem: 200% por comércio e 50% por declaração falsa", href: "/blog/multas-na-bagagem-de-viajante-200-por-cento-bens-para-comercio-50-por-cento-declaracao-falsa-art-713-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Cigarro estrangeiro irregular: perdimento e multa por maço", href: "/blog/cigarros-e-fumo-estrangeiros-sem-controle-fiscal-perdimento-e-multa-de-2-reais-por-maco-arts-693-716-regulamento-aduaneiro-decreto-lei-399/", tipo: "Artigo" }
   - { titulo: "Hipóteses de perdimento de mercadoria (DL 37, art. 105)", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Dano ao erário: hipóteses do art. 23 do DL 1.455", href: "/blog/dano-ao-erario-hipoteses-art-23-decreto-lei-1455-perdimento-multa-substitutiva-interposicao/", tipo: "Artigo" }

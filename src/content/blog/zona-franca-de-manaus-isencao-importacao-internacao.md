@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Multas na bagagem: 200% por comércio e 50% por declaração falsa", href: "/blog/multas-na-bagagem-de-viajante-200-por-cento-bens-para-comercio-50-por-cento-declaracao-falsa-art-713-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Entreposto internacional da ZFM e Amazônia Ocidental", href: "/blog/entreposto-internacional-zona-franca-de-manaus-amazonia-ocidental-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Áreas de livre comércio (ALC): como funciona o regime", href: "/blog/areas-de-livre-comercio-alc-tabatinga-macapa-boa-vista-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "ZPE: zona de processamento de exportação e seus benefícios", href: "/blog/zona-de-processamento-de-exportacao-zpe-regime-suspensao-tributos-lei-11508/", tipo: "Artigo" }
