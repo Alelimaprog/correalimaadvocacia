@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Retenção de mercadoria por indício de perdimento (RA, arts. 793-795)", href: "/blog/retencao-de-mercadoria-por-indicio-de-perdimento-procedimentos-especiais-e-sigilo-bancario-na-fiscalizacao-aduaneira-arts-793-795-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Decadência e prescrição dos tributos aduaneiros", href: "/blog/decadencia-e-prescricao-tributos-aduaneiros-5-anos-drawback-restituicao-arts-752-757-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Impugnação e recurso ao CARF no processo aduaneiro", href: "/blog/impugnacao-recurso-carf-processo-administrativo-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Termo de responsabilidade nos regimes aduaneiros especiais", href: "/blog/termo-de-responsabilidade-regimes-aduaneiros-especiais-garantia-exigencia-do-credito-arts-758-767-regulamento-aduaneiro/", tipo: "Artigo" }

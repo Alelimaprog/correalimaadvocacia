@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Retenção de mercadoria por indício de perdimento (RA, arts. 793-795)", href: "/blog/retencao-de-mercadoria-por-indicio-de-perdimento-procedimentos-especiais-e-sigilo-bancario-na-fiscalizacao-aduaneira-arts-793-795-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Multa igual ao valor comercial (RA, art. 704)", href: "/blog/multa-igual-ao-valor-comercial-entrega-a-consumo-de-mercadoria-estrangeira-irregular-art-704-regulamento-aduaneiro-lei-4502/", tipo: "Artigo" }
   - { titulo: "Perdimento de mercadoria: as hipóteses do art. 105", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Multa substitutiva da pena de perdimento", href: "/blog/perdimento-convertido-em-multa-mercadoria-nao-localizada/", tipo: "Artigo" }
