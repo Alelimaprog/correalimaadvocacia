@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Autoridade portuária e administração aduaneira no porto", href: "/blog/autoridade-portuaria-administracao-do-porto-atribuicoes-cap-alfandegamento-lei-12815/", tipo: "Artigo" }
   - { titulo: "Multa da ANTAQ e da ANTT: sanções e processo", href: "/blog/multa-antaq-antt-sancoes-processo-administrativo-lei-10233/", tipo: "Artigo" }
   - { titulo: "OGMO e trabalho portuário avulso", href: "/blog/ogmo-trabalho-portuario-avulso-capatazia-estiva-registro-lei-12815/", tipo: "Artigo" }
   - { titulo: "Operador portuário: responsabilidade por avaria e perda de carga", href: "/blog/operador-portuario-responsabilidade-avaria-carga-lei-12815/", tipo: "Artigo" }
