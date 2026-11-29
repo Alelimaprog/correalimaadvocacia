@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Importação de OGM e de biodiesel (RA, arts. 616 e 617)", href: "/blog/importacao-de-ogm-transgenicos-ctnbio-e-de-biodiesel-registro-especial-anp-arts-616-617-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Diamantes brutos e Processo de Kimberley (RA, arts. 633 a 636)", href: "/blog/diamantes-brutos-importacao-exportacao-certificado-processo-de-kimberley-arts-633-636-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Mercadoria de importação proibida: apreensão e perdimento", href: "/blog/mercadoria-de-importacao-proibida-apreensao-liminar-perdimento-decreto-lei-1455/", tipo: "Artigo" }
   - { titulo: "Hipóteses de perdimento de mercadoria (art. 105 do DL 37)", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }

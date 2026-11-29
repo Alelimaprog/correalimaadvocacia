@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Importação de OGM e de biodiesel (RA, arts. 616 e 617)", href: "/blog/importacao-de-ogm-transgenicos-ctnbio-e-de-biodiesel-registro-especial-anp-arts-616-617-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Carga retida por Anvisa ou MAPA: como agir", href: "/blog/carga-retida-anvisa-mapa-licenca-de-importacao/", tipo: "Artigo" }
   - { titulo: "LPCO e órgãos anuentes na importação", href: "/blog/lpco-orgaos-anuentes-importacao-duimp/", tipo: "Artigo" }
   - { titulo: "Importação de alimentos: Anvisa, MAPA e LPCO", href: "/blog/importacao-de-alimentos-anvisa-mapa-lpco/", tipo: "Artigo" }
