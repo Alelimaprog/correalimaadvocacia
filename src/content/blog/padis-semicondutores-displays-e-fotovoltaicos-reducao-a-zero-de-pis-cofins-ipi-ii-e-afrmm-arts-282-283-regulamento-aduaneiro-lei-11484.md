@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Redata: regime tributário para datacenters (Lei 15.504/2026)", href: "/blog/redata-regime-especial-de-tributacao-para-servicos-de-datacenter-suspensao-de-pis-cofins-ipi-e-ii-lei-15504-2026/", tipo: "Artigo" }
   - { titulo: "PATVD (TV digital): base legal do programa revogada pela Lei 14.968/2024", href: "/blog/patvd-tv-digital-programa-revogado-pela-lei-14968-arts-284-285-regulamento-aduaneiro-lei-11484/", tipo: "Artigo" }
   - { titulo: "Repes: importação de bens com suspensão para exportadoras de TI", href: "/blog/repes-suspensao-do-pis-cofins-importacao-e-do-ipi-para-exportadoras-de-software-e-ti-arts-264-270-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "Recap: bens de capital com suspensão do PIS/Cofins para exportadoras", href: "/blog/recap-suspensao-do-pis-cofins-importacao-de-bens-de-capital-para-empresa-preponderantemente-exportadora-arts-271-275-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }

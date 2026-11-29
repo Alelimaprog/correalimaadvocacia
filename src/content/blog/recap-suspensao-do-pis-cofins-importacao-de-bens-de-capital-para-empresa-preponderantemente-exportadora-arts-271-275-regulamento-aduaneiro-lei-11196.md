@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Redata: regime tributário para datacenters (Lei 15.504/2026)", href: "/blog/redata-regime-especial-de-tributacao-para-servicos-de-datacenter-suspensao-de-pis-cofins-ipi-e-ii-lei-15504-2026/", tipo: "Artigo" }
   - { titulo: "Máquinas para papel de jornal: suspensão do PIS/Cofins-Importação", href: "/blog/suspensao-do-pis-cofins-importacao-de-maquinas-para-fabricacao-de-papel-de-jornal-e-periodicos-arts-277-281-regulamento-aduaneiro-lei-11196-art-55/", tipo: "Artigo" }
   - { titulo: "Exportadora: insumos importados com suspensão do PIS/Cofins", href: "/blog/pis-cofins-importacao-com-suspensao-para-empresa-preponderantemente-exportadora-insumos-art-276-regulamento-aduaneiro-lei-10865-art-40/", tipo: "Artigo" }
   - { titulo: "Zona Franca de Manaus: suspensão do PIS/Cofins-Importação", href: "/blog/zona-franca-de-manaus-suspensao-do-pis-cofins-importacao-insumos-e-bens-do-ativo-imobilizado-arts-261-263-regulamento-aduaneiro/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Redata: regime tributário para datacenters (Lei 15.504/2026)", href: "/blog/redata-regime-especial-de-tributacao-para-servicos-de-datacenter-suspensao-de-pis-cofins-ipi-e-ii-lei-15504-2026/", tipo: "Artigo" }
   - { titulo: "PATVD (TV digital): base legal do programa revogada pela Lei 14.968/2024", href: "/blog/patvd-tv-digital-programa-revogado-pela-lei-14968-arts-284-285-regulamento-aduaneiro-lei-11484/", tipo: "Artigo" }
   - { titulo: "Padis: semicondutores, displays e o que mudou na lei desde o RA", href: "/blog/padis-semicondutores-displays-e-fotovoltaicos-reducao-a-zero-de-pis-cofins-ipi-ii-e-afrmm-arts-282-283-regulamento-aduaneiro-lei-11484/", tipo: "Artigo" }
   - { titulo: "Recap: bens de capital com suspensão do PIS/Cofins para exportadoras", href: "/blog/recap-suspensao-do-pis-cofins-importacao-de-bens-de-capital-para-empresa-preponderantemente-exportadora-arts-271-275-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
@@ -40,7 +41,7 @@ Direito Aduaneiro-Tributário
 ## O que diz a Lei nº 11.196/2005 hoje
 
 - **Percentual de 50% e datacenter (art. 2º, caput, redação da Lei nº 15.504/2026):** é beneficiária a pessoa jurídica que exerça preponderantemente desenvolvimento de software ou serviços de TI, **exceto serviços de datacenter**, e assuma compromisso de exportação igual ou superior a 50% da receita bruta anual da venda desses bens e serviços. O § 2º do art. 2º, base do § 2º do art. 265 do RA, aparece como revogado pela Lei nº 12.712/2012.
-- **Redata (arts. 1º e 11-A a 11-J, incluídos pela Lei nº 15.504/2026):** a mesma lei criou o Regime Especial de Tributação para Serviços de Datacenter (Redata). O § 4º do art. 2º diz que o pedido de habilitação no Redata não impede a fruição do Repes até o deferimento nesse regime. O Redata não foi analisado neste artigo.
+- **Redata (arts. 1º e 11-A a 11-J, incluídos pela Lei nº 15.504/2026):** a mesma lei criou o Regime Especial de Tributação para Serviços de Datacenter (Redata). O § 4º do art. 2º diz que o pedido de habilitação no Redata não impede a fruição do Repes até o deferimento nesse regime. O Redata é tratado em artigo próprio (ver links relacionados).
 - **Habilitação (art. 1º, parágrafo único):** o Poder Executivo disciplinará em regulamento a habilitação ao Repes; esse regulamento não foi conferido.
 - **Serviços importados (art. 5º, II):** a lei também suspende o PIS/Pasep-Importação e a Cofins-Importação sobre serviços importados diretamente pela beneficiária; os arts. 264 a 270 do RA tratam apenas de bens.
 - **Mercado interno (arts. 4º, I, e 5º, I):** a lei suspende ainda o PIS/Pasep e a Cofins na venda de bens e serviços à beneficiária; na venda de bens, a nota fiscal deve trazer expressão própria (art. 4º, § 1º). Essa hipótese não está no RA, que trata só da importação.
