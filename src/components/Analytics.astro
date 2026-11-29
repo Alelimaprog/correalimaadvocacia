@@ -43,6 +43,13 @@ const { ga4Id, clarityId } = site.analytics;
         // enviava pings sem cookies ao Google mesmo sem consentimento.
         // Os eventos disparados antes do opt-in ficam na fila do dataLayer e só
         // seguem se o visitante aceitar; com "Recusar", nada sai para o Google.
+        // ANA-003: a marcação ?interno=1 / ?interno=0 vale mesmo antes do opt-in
+        // (só grava uma preferência local; nada é enviado ao Google sem consentimento).
+        try {
+          var qi = new URLSearchParams(location.search).get('interno');
+          if (qi === '1') localStorage.setItem('cl_interno', '1');
+          if (qi === '0') localStorage.removeItem('cl_interno');
+        } catch (e) {}
         var gaLoaded = false;
         function loadGA(){
           if (gaLoaded) return; gaLoaded = true;
@@ -55,9 +62,6 @@ const { ga4Id, clarityId } = site.analytics;
           // que o filtro de dados "Internal Traffic" do GA4 exclui.
           var cfg = { anonymize_ip: true };
           try {
-            var qi = new URLSearchParams(location.search).get('interno');
-            if (qi === '1') localStorage.setItem('cl_interno', '1');
-            if (qi === '0') localStorage.removeItem('cl_interno');
             if (localStorage.getItem('cl_interno') === '1') cfg.traffic_type = 'internal';
           } catch (e) {}
           // config uma única vez -> um único page_view por carregamento (sem duplicidade).
