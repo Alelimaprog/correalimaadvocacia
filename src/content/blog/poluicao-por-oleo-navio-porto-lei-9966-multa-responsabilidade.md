@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Crime ambiental na importação e no transporte", href: "/blog/crime-ambiental-importacao-transporte-substancia-perigosa-lei-9605/", tipo: "Artigo" }
   - { titulo: "Arrendamento portuário e TUP", href: "/blog/arrendamento-portuario-terminal-de-uso-privado-autorizacao-lei-12815/", tipo: "Artigo" }
   - { titulo: "Auto de infração da autoridade marítima", href: "/blog/auto-de-infracao-autoridade-maritima-defesa-recurso-apreensao-embarcacao/", tipo: "Artigo" }
   - { titulo: "Tribunal Marítimo: o que julga", href: "/blog/tribunal-maritimo-o-que-julga-efeitos-das-decisoes/", tipo: "Artigo" }
