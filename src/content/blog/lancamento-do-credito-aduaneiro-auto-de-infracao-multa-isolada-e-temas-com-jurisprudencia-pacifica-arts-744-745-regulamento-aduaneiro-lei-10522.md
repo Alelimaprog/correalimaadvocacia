@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Lei de Informática: IPI no art. 816 do RA e crédito financeiro", href: "/blog/lei-de-informatica-beneficio-de-ipi-do-art-816-do-regulamento-aduaneiro-e-credito-financeiro-da-lei-8248-apos-lei-13969/", tipo: "Artigo" }
   - { titulo: "Impugnação e recurso ao CARF no processo aduaneiro", href: "/blog/impugnacao-recurso-carf-processo-administrativo-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Multa e juros de mora sobre tributos aduaneiros", href: "/blog/multa-de-mora-e-juros-selic-tributos-aduaneiros-0-33-por-dia-limite-20-por-cento-arts-746-751-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Decadência e prescrição dos tributos aduaneiros", href: "/blog/decadencia-e-prescricao-tributos-aduaneiros-5-anos-drawback-restituicao-arts-752-757-regulamento-aduaneiro/", tipo: "Artigo" }
