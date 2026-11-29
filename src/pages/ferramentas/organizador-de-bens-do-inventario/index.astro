@@ -1,0 +1,192 @@
+---
+/**
+ * FER-032 (29/11/2026) — Organizador de bens do inventário. Lista montada no
+ * navegador (imóveis, veículos, contas, investimentos, VGBL/PGBL "a verificar",
+ * dívidas), com totais, exportação em CSV e impressão. Nada é enviado; guardar no
+ * armazenamento local do navegador é opcional e tem botão para apagar.
+ * Lógica em src/lib/calc/organizador-bens.js (tests/ferramentas-6b.test.mjs).
+ */
+import ToolLayout from '@/components/ToolLayout.astro';
+import { CATEGORIAS } from '@/lib/calc/organizador-bens.js';
+---
+
+<ToolLayout
+  slug="organizador-de-bens-do-inventario"
+  title="Organizador de bens do inventário: lista, totais e planilha (CSV)"
+  description="Monte a lista de bens e dívidas do inventário (imóveis, veículos, contas, investimentos, VGBL e PGBL), veja os totais e baixe em planilha. Tudo fica no seu navegador."
+  h1="Organizador de bens do inventário"
+  lead="Anote cada bem e cada dívida do falecido, com o valor estimado e a parte que era dele. A ferramenta soma tudo, separa o que precisa ser verificado (VGBL, PGBL e seguros) e gera uma planilha ou uma versão para imprimir e levar à primeira conversa com o advogado ou ao cartório."
+  crumb="Organizador de bens"
+  categoria="Organizador · inventário"
+  atualizado="2026-11-29"
+  area="inventario"
+  privacidade="a lista fica só no seu navegador e nada do que você digita é enviado ao escritório."
+  premissasTitulo="Como a lista funciona"
+  cta="Com a lista pronta, fica mais fácil avaliar se o inventário pode ser feito em cartório, qual o imposto e quais documentos faltam. Se quiser, apresente a situação ao escritório."
+  premissas={[
+    'Os dados ficam só neste navegador. Por padrão, a lista some ao fechar a página. Se você marcar “Guardar a lista neste navegador”, ela é salva no armazenamento local do próprio navegador, sem envio a ninguém; o botão “Apagar a lista” remove tudo, inclusive o que foi guardado.',
+    '“Parte do falecido” é o percentual do bem que pertencia a ele (por exemplo, 50% de um imóvel do casal, quando a outra metade é a meação do cônjuge, ou a cota de um bem em condomínio). O valor considerado é o valor estimado multiplicado por esse percentual.',
+    'Saldo estimado = bens menos dívidas. Itens sem valor aparecem na lista, mas não entram nas somas.',
+    'VGBL, PGBL e seguro de vida ficam fora do saldo, como “a verificar”. A Lei 15.040/2024, art. 116, diz que o capital segurado devido por morte não é herança e equipara a ele a garantia de risco de morte dos planos de previdência complementar. O tratamento do saldo acumulado em VGBL e PGBL no inventário e no ITCMD depende do tipo de plano, do contrato e da lei do estado.',
+    'A planilha (CSV) usa ponto e vírgula e vírgula decimal, e abre no Excel ou no LibreOffice em português.',
+  ]}
+  fontes={[
+    { label: 'Lei 15.040/2024 (normas de seguro privado), art. 116 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15040.htm' },
+    { label: 'Código Civil, art. 1.997 (a herança responde pelas dívidas do falecido; feita a partilha, cada herdeiro responde na proporção da parte que recebeu) (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm' },
+    { label: 'Resolução CNJ 35/2007, art. 22 (documentos dos bens apresentados na escritura) (CNJ)', href: 'https://atos.cnj.jus.br/atos/detalhar/179' },
+  ]}
+  limitacoes={[
+    'Os valores são os que você digita. Para o imposto e para a partilha valem a avaliação ou o valor de referência aceito pelo fisco do estado, que podem ser diferentes.',
+    'A ferramenta não decide o que é meação, o que é herança nem quem herda: isso depende do regime de bens, de testamento e de doações feitas em vida.',
+    'A lista não substitui as certidões e os extratos dos bens, que serão pedidos no inventário.',
+  ]}
+>
+  <form class="calc-form no-print" id="f" novalidate>
+    <fieldset>
+      <legend>Adicionar bem ou dívida</legend>
+      <label>Tipo
+        <select name="categoria" required>
+          <option value="">Escolha…</option>
+          {CATEGORIAS.map((c) => <option value={c.id}>{c.rotulo}</option>)}
+        </select>
+        <small id="dica">Escolha o tipo para ver o que anotar.</small>
+      </label>
+      <label>Descrição
+        <input type="text" name="descricao" maxlength="200" autocomplete="off" placeholder="Ex.: apartamento na Rua das Flores" required />
+      </label>
+      <label>Valor estimado (R$)
+        <input type="text" name="valor" inputmode="decimal" autocomplete="off" placeholder="Ex.: 350.000,00" />
+        <small>Deixe em branco se ainda não sabe.</small>
+      </label>
+      <label>Parte do falecido (%)
+        <input type="text" name="percentual" inputmode="decimal" autocomplete="off" placeholder="100" />
+        <small>Ex.: 50 se metade do bem era do cônjuge.</small>
+      </label>
+      <label>Observações
+        <input type="text" name="obs" maxlength="200" autocomplete="off" placeholder="Ex.: matrícula 12.345, 2º RI" />
+      </label>
+    </fieldset>
+    <button class="btn btn--primary" type="submit">Adicionar à lista</button>
+  </form>
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+
+  <section class="calc-result org-result" id="resultado" aria-labelledby="lista-t">
+    <h2 id="lista-t">Lista de bens e dívidas</h2>
+    <p id="vazio">Nenhum item ainda. Use o formulário acima para começar.</p>
+    <div class="org-wrap" id="wrap" hidden>
+      <table class="calc-table" id="tabela">
+        <caption class="sr-only">Bens e dívidas informados</caption>
+        <thead><tr><th scope="col">Tipo</th><th scope="col">Descrição</th><th scope="col" class="n">Valor</th><th scope="col" class="n">Parte</th><th scope="col" class="n">Valor da parte</th><th scope="col" class="no-print"><span class="sr-only">Ações</span></th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+    </div>
+    <dl class="org-tot" aria-live="polite">
+      <div><dt>Bens</dt><dd id="t-bens">R$ 0,00</dd></div>
+      <div><dt>Dívidas</dt><dd id="t-dividas">R$ 0,00</dd></div>
+      <div class="saldo"><dt>Saldo estimado</dt><dd id="t-saldo">R$ 0,00</dd></div>
+      <div class="aver"><dt>VGBL, PGBL e seguros (a verificar, fora do saldo)</dt><dd id="t-aver">R$ 0,00</dd></div>
+    </dl>
+    <p id="semvalor" hidden></p>
+  </section>
+
+  <div class="org-acoes no-print">
+    <button type="button" class="btn btn--secondary" id="csv">Baixar planilha (CSV)</button>
+    <label class="org-guardar"><input type="checkbox" id="guardar" /> Guardar a lista neste navegador</label>
+    <button type="button" class="btn btn--secondary" id="apagar">Apagar a lista</button>
+    <span class="org-msg" id="msg" role="status" aria-live="polite"></span>
+  </div>
+
+  <section class="calc-explica" slot="explica">
+    <h2>Depois de montar a lista</h2>
+    <p>Veja a <a href="/ferramentas/checklist-documentos-inventario/">lista de documentos do inventário</a>, o verificador <a href="/ferramentas/inventario-em-cartorio/">meu inventário pode ser feito em cartório?</a>, a <a href="/ferramentas/calculadora-de-itcmd-sp/">calculadora de ITCMD em SP</a> e o artigo sobre <a href="/blog/vgbl-pgbl-inventario-itcmd-sao-paulo/">VGBL e PGBL no inventário</a>. Se algum herdeiro mora fora do Brasil, use o <a href="/ferramentas/checklist-herdeiro-no-exterior/">checklist do herdeiro no exterior</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { CATEGORIAS, novoItem, totais, paraCsv, lerSalvo, valorDoFalecido, MAX_ITENS } from '@/lib/calc/organizador-bens.js';
+  const CHAVE = 'clc-organizador-bens-v1';
+  const f = document.getElementById('f') as any;
+  const $ = (id: string) => document.getElementById(id)!;
+  const R = (n: number | null) => (n == null ? '—' : 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  const ROT = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c]));
+  const guardar = $('guardar') as HTMLInputElement;
+  let itens: any[] = [];
+  try {
+    const salvo = localStorage.getItem(CHAVE);
+    if (salvo) { itens = lerSalvo(salvo); guardar.checked = true; }
+  } catch { /* navegador sem armazenamento */ }
+
+  const persistir = () => {
+    try { if (guardar.checked) localStorage.setItem(CHAVE, JSON.stringify(itens)); else localStorage.removeItem(CHAVE); } catch { /* sem armazenamento: só não guarda */ }
+  };
+  const td = (txt: string, cls = '') => { const c = document.createElement('td'); c.textContent = txt; if (cls) c.className = cls; return c; };
+  const render = () => {
+    const tb = $('linhas'); tb.replaceChildren();
+    itens.forEach((it, i) => {
+      const tr = document.createElement('tr');
+      const cat = ROT[it.categoria];
+      if (cat.grupo !== 'ativo') tr.className = cat.grupo === 'divida' ? 'org-divida' : 'org-verificar';
+      tr.append(td(cat.rotulo + (cat.grupo === 'verificar' ? ' (a verificar)' : '')), td(it.descricao + (it.obs ? ` — ${it.obs}` : '')), td(R(it.valor), 'n'), td(String(it.percentual).replace('.', ',') + '%', 'n'), td(R(valorDoFalecido(it)), 'n'));
+      const acao = document.createElement('td'); acao.className = 'no-print';
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'org-rm'; b.dataset.rm = String(i); b.textContent = 'Remover';
+      b.setAttribute('aria-label', `Remover ${it.descricao}`);
+      acao.append(b); tr.append(acao); tb.append(tr);
+    });
+    $('vazio').hidden = itens.length > 0; $('wrap').hidden = itens.length === 0;
+    const t = totais(itens);
+    $('t-bens').textContent = R(t.bens); $('t-dividas').textContent = R(t.dividas); $('t-saldo').textContent = R(t.saldo); $('t-aver').textContent = R(t.aVerificar);
+    const sv = $('semvalor'); sv.hidden = !t.semValor;
+    sv.textContent = t.semValor ? `${t.semValor} item(ns) sem valor informado não entram nas somas.` : '';
+  };
+
+  f.categoria.addEventListener('change', () => { $('dica').textContent = ROT[f.categoria.value]?.dica ?? 'Escolha o tipo para ver o que anotar.'; });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const er = $('erros');
+    if (itens.length >= MAX_ITENS) { er.textContent = `A lista aceita até ${MAX_ITENS} itens.`; er.hidden = false; return; }
+    const r: any = novoItem({ categoria: f.categoria.value, descricao: f.descricao.value, valor: f.valor.value, percentual: f.percentual.value, obs: f.obs.value });
+    if (!r.ok) { er.replaceChildren(...r.erros.map((m: string) => { const p = document.createElement('p'); p.textContent = m; return p; })); er.hidden = false; return; }
+    er.hidden = true; itens.push(r.item); persistir(); render();
+    f.descricao.value = ''; f.valor.value = ''; f.percentual.value = ''; f.obs.value = ''; f.descricao.focus();
+    $('msg').textContent = 'Item adicionado.';
+  });
+  $('linhas').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-rm]');
+    if (!b) return;
+    itens.splice(Number(b.dataset.rm), 1); persistir(); render(); $('msg').textContent = 'Item removido.';
+  });
+  guardar.addEventListener('change', () => { persistir(); $('msg').textContent = guardar.checked ? 'A lista será guardada neste navegador.' : 'A lista não será mais guardada neste navegador.'; });
+  $('apagar').addEventListener('click', () => {
+    if (itens.length && !confirm('Apagar todos os itens da lista? Isso não pode ser desfeito.')) return;
+    itens = []; try { localStorage.removeItem(CHAVE); } catch { /* nada */ }
+    guardar.checked = false; render(); $('msg').textContent = 'Lista apagada.';
+  });
+  $('csv').addEventListener('click', () => {
+    if (!itens.length) { $('msg').textContent = 'Adicione ao menos um item antes de baixar.'; return; }
+    const url = URL.createObjectURL(new Blob([paraCsv(itens)], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'bens-do-inventario.csv';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $('msg').textContent = 'Planilha gerada no seu aparelho.';
+  });
+  render();
+</script>
+
+<style>
+  .org-result { margin-top: var(--space-6); }
+  .org-wrap { overflow-x: auto; max-width: 100%; }
+  .org-wrap table { min-width: 34rem; }
+  .org-divida td:first-child { color: var(--color-danger); }
+  .org-verificar td { color: var(--color-text-muted); font-style: italic; }
+  .org-rm { font: inherit; font-size: var(--text-xs); background: none; border: 1px solid var(--color-border); border-radius: var(--radius-md, 6px); padding: 0.3rem 0.6rem; cursor: pointer; min-height: 2.25rem; }
+  .org-tot { margin-top: var(--space-5); display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-3); }
+  .org-tot div { border: 1px solid var(--color-border); background: #fff; padding: var(--space-3); }
+  .org-tot dt { font-size: var(--text-xs); color: var(--color-text-muted); }
+  .org-tot dd { margin: 0.2rem 0 0; font-family: var(--font-display); font-weight: var(--weight-bold); color: var(--color-ink); font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
+  .org-tot .saldo { border-left: 3px solid var(--color-accent); }
+  .org-acoes { margin-top: var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; max-width: 52rem; }
+  .org-guardar { display: flex; gap: var(--space-2); align-items: center; font-size: var(--text-sm); }
+  .org-guardar input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-green-strong); }
+  .org-msg { font-size: var(--text-sm); color: var(--color-text-muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media print { .org-wrap { overflow: visible; } .org-wrap table { min-width: 0; } }
+</style>

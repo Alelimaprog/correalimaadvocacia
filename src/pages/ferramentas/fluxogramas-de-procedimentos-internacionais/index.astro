@@ -1,0 +1,108 @@
+---
+/**
+ * FER-035 (29/11/2026) — Fluxogramas acessíveis: homologação de decisão
+ * estrangeira no STJ, carta rogatória (exequatur) e auxílio direto. Cada etapa é
+ * um item de lista ordenada com título e base legal (sem imagens). Dados em
+ * src/lib/calc/fluxos-internacionais.js, com as bases conferidas no Planalto e no
+ * STJ em 29/11/2026.
+ */
+import ToolLayout from '@/components/ToolLayout.astro';
+import { FLUXOS } from '@/lib/calc/fluxos-internacionais.js';
+---
+
+<ToolLayout
+  slug="fluxogramas-de-procedimentos-internacionais"
+  title="Homologação, carta rogatória e auxílio direto: fluxogramas passo a passo"
+  description="Fluxogramas em etapas, com a base legal de cada passo: homologação de decisão estrangeira no STJ, carta rogatória (exequatur) e auxílio direto, conforme a Constituição e o CPC."
+  h1="Fluxogramas: homologação, carta rogatória e auxílio direto"
+  lead="Três caminhos da cooperação jurídica internacional, em etapas numeradas e com a norma de cada passo: a homologação de decisão estrangeira no STJ, a carta rogatória e o auxílio direto. Use para entender em que fase está o seu caso e qual procedimento se aplica."
+  crumb="Fluxogramas internacionais"
+  categoria="Guia visual · direito internacional"
+  atualizado="2026-11-29"
+  area="homologacao"
+  privacidade="página só de leitura; nada é coletado."
+  premissasTitulo="Como ler os fluxogramas"
+  cta="Cada caso tem particularidades: tratado aplicável ao país, documentos disponíveis, concordância da outra parte. Para saber qual caminho se aplica à sua decisão ou ao seu pedido, apresente a situação ao escritório."
+  premissas={[
+    'Cada fluxograma é uma lista ordenada: a ordem das etapas é a ordem usual do procedimento. Ao lado de cada etapa está a base legal, conferida no texto oficial em 29/11/2026.',
+    'Os tratados de que o Brasil é parte prevalecem quando trazem regra própria (CPC, arts. 26 e 960). Os fluxogramas mostram a regra geral do CPC.',
+    'A homologação e o exequatur são da competência do Superior Tribunal de Justiça (Constituição, art. 105, I, "i"); o cumprimento depois deles é na Justiça Federal (art. 109, X).',
+    'Quanto ao Regimento Interno do STJ, a página cita só o que o próprio STJ indica em sua página oficial: procedimento nos arts. 216-A a 216-X e requisitos nos arts. 216-C e 216-D.',
+  ]}
+  fontes={[
+    { label: 'Constituição Federal, arts. 105, I, "i", e 109, X (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm' },
+    { label: 'Código de Processo Civil, arts. 23, 26 a 41, 192, 260 e 960 a 965 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm' },
+    { label: 'STJ, página oficial “Sentença estrangeira” (procedimento, requisitos e citação)', href: 'https://www.stj.jus.br/sites/portalp/Processos/Sentenca-Estrangeira' },
+    { label: 'Regimento Interno do STJ (página oficial)', href: 'https://www.stj.jus.br/sites/portalp/Leis-e-normas/Regimento-Interno' },
+    { label: 'Decreto 8.660/2016, que promulga a Convenção da Apostila (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8660.htm' },
+  ]}
+  limitacoes={[
+    'Os fluxogramas não tratam de tratados bilaterais específicos (por exemplo, de cooperação em matéria civil ou de alimentos), que podem mudar o caminho, a autoridade central e os documentos.',
+    'Prazos e custas não aparecem: dependem do país, da citação e do andamento de cada processo.',
+    'A homologação de sentença arbitral estrangeira segue também tratado e lei próprios (CPC, art. 960, § 3º), que não estão detalhados aqui.',
+  ]}
+>
+  <nav class="fx-nav no-print" aria-label="Fluxogramas desta página">
+    <ul>{FLUXOS.map((f) => <li><a href={`#${f.id}`}>{f.titulo}</a></li>)}</ul>
+  </nav>
+
+  {FLUXOS.map((f) => (
+    <section class="fx" id={f.id} aria-labelledby={`${f.id}-t`}>
+      <h2 id={`${f.id}-t`}>{f.titulo}</h2>
+      <p class="fx-quando"><strong>Quando se usa:</strong> {f.quando}</p>
+      <ol class="fx-passos">
+        {f.passos.map((p) => (
+          <li>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+            <p class="fx-base"><span>Base legal:</span> {p.base.join('; ')}</p>
+          </li>
+        ))}
+      </ol>
+      {f.ativa && (
+        <div class="fx-ativa">
+          <h3 class="fx-sub">{f.ativa.titulo}</h3>
+          <ol class="fx-passos">
+            {f.ativa.passos.map((p) => (
+              <li>
+                <h4>{p.titulo}</h4>
+                <p>{p.texto}</p>
+                <p class="fx-base"><span>Base legal:</span> {p.base.join('; ')}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </section>
+  ))}
+
+  <section class="calc-explica" slot="explica">
+    <h2>Qual é a diferença entre os três?</h2>
+    <p>A <strong>homologação</strong> dá efeito no Brasil a uma decisão estrangeira definitiva. A <strong>carta rogatória</strong> leva ao Brasil o pedido de um juiz estrangeiro para que se pratique um ato aqui (como uma citação) ou se cumpra uma decisão interlocutória dele, e depende do exequatur do STJ. O <strong>auxílio direto</strong> serve para pedidos que não dependem de juízo de delibação sobre decisão estrangeira, e tramita entre as autoridades centrais.</p>
+    <p>Veja também o verificador <a href="/ferramentas/preciso-homologar-sentenca-estrangeira/">preciso homologar minha decisão estrangeira?</a>, o <a href="/guias/homologacao-de-sentenca-estrangeira-no-brasil/">guia de homologação de sentença estrangeira</a>, <a href="/blog/diferenca-homologacao-sentenca-estrangeira-carta-rogatoria/">a diferença entre homologação e carta rogatória</a> e <a href="/blog/citacao-de-reu-no-exterior-carta-rogatoria-auxilio-direto/">citação de réu no exterior</a>.</p>
+  </section>
+</ToolLayout>
+
+<style>
+  .fx-nav ul { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); }
+  .fx-nav a { color: var(--color-green-strong); text-decoration: underline; }
+  .fx { margin-top: var(--space-8); max-width: 52rem; scroll-margin-top: 6rem; }
+  .fx h2 { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--color-ink); }
+  .fx-quando { margin-top: var(--space-3); font-size: var(--text-sm); line-height: var(--leading-relaxed); background: var(--surface-cream); border-left: 3px solid var(--color-accent); padding: var(--space-3) var(--space-4); }
+  .fx-passos { list-style: none; counter-reset: passo; padding: 0; margin-top: var(--space-5); display: grid; gap: 0; }
+  .fx-passos > li { counter-increment: passo; position: relative; padding: 0 0 var(--space-5) 3.25rem; }
+  .fx-passos > li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--color-green-strong); color: #fff; font-weight: var(--weight-bold); display: grid; place-items: center; font-size: var(--text-sm); }
+  .fx-passos > li:not(:last-child)::after { content: ''; position: absolute; left: 1.08rem; top: 2.4rem; bottom: 0.2rem; width: 2px; background: var(--color-border); }
+  .fx-passos h3, .fx-passos h4 { font-size: var(--text-md); color: var(--color-ink); line-height: 2.25rem; }
+  .fx-passos p { margin-top: var(--space-1); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+  .fx-base { color: var(--color-text-muted); }
+  .fx-base span { font-weight: var(--weight-semibold); color: var(--color-ink); }
+  .fx-ativa { margin-top: var(--space-2); border-top: 1px dashed var(--color-border); padding-top: var(--space-4); }
+  .fx-sub { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-ink); }
+  @media print {
+    .fx { break-inside: auto; }
+    .fx-passos > li { break-inside: avoid; }
+    .fx-passos > li::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .fx + .fx { break-before: page; }
+  }
+</style>

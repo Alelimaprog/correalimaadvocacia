@@ -363,7 +363,62 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
   await p.goto(B + '/ferramentas/checklists-imprimiveis/');
   ok(`${nome} checklists: listas de exportação e DU-E`, (await p.$$('#exportacao-documentos input[data-item]')).length > 5 && (await p.textContent('#exportacao-due')).includes('IN RFB 1.702/2017, art. 58'));
 
-  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', 'consulta-de-piso-minimo-de-frete', 'inventario-em-cartorio', 'checklist-documentos-inventario', 'comparador-de-regimes-aduaneiros-especiais', 'conversor-de-unidades-logisticas', '']) {
+  // FER-032: organizador de bens do inventário (só no navegador; guardar é opcional).
+  const CH_ORG = 'clc-organizador-bens-v1';
+  await p.goto(B + '/ferramentas/organizador-de-bens-do-inventario/');
+  await p.evaluate((k) => localStorage.removeItem(k), CH_ORG);
+  await p.reload();
+  const addItem = async (cat, desc, valor, pct = '') => { await p.selectOption('#f [name=categoria]', cat); await p.fill('#f [name=descricao]', desc); await p.fill('#f [name=valor]', valor); await p.fill('#f [name=percentual]', pct); await p.$eval('form#f', (f) => f.requestSubmit()); };
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} organizador: sem tipo e descrição gera erro`, (await p.isVisible('#erros')) && (await p.textContent('#erros')).includes('Escolha o tipo'));
+  await addItem('imovel', 'Apartamento <img src=x onerror=alert(1)>', '400.000,00', '50');
+  await addItem('veiculo', 'Carro', '60.000');
+  await addItem('previdencia', 'VGBL', '100.000,00');
+  await addItem('divida', 'Financiamento', '20.000,00');
+  ok(`${nome} organizador: totais (bens 260.000, dívidas 20.000, saldo 240.000, VGBL fora)`, (await p.textContent('#t-bens')).includes('260.000,00') && (await p.textContent('#t-saldo')).includes('240.000,00') && (await p.textContent('#t-aver')).includes('100.000,00'), await p.textContent('#t-saldo'));
+  ok(`${nome} organizador: descrição não injeta HTML`, (await p.$$('#linhas img')).length === 0 && (await p.textContent('#linhas')).includes('<img'));
+  ok(`${nome} organizador: não guarda sem pedir`, (await p.evaluate((k) => localStorage.getItem(k), CH_ORG)) === null);
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#csv')]);
+  const fsP = await import('node:fs/promises');
+  const csvTxt = await fsP.readFile(await dl.path(), 'utf8');
+  ok(`${nome} organizador: CSV baixado com totais`, dl.suggestedFilename() === 'bens-do-inventario.csv' && csvTxt.includes('Saldo estimado') && csvTxt.includes('240000,00'), csvTxt.slice(0, 120));
+  await p.check('#guardar');
+  ok(`${nome} organizador: guarda no navegador quando marcado`, ((await p.evaluate((k) => localStorage.getItem(k), CH_ORG)) || '').includes('Financiamento'));
+  await p.reload();
+  ok(`${nome} organizador: recupera a lista guardada`, (await p.$$('#linhas tr')).length === 4 && (await p.isChecked('#guardar')));
+  await p.click('#linhas [data-rm="1"]');
+  ok(`${nome} organizador: remove item`, (await p.$$('#linhas tr')).length === 3 && (await p.textContent('#t-bens')).includes('200.000,00'));
+  p.once('dialog', (d) => d.accept());
+  await p.click('#apagar');
+  ok(`${nome} organizador: apagar limpa lista e armazenamento`, (await p.$$('#linhas tr')).length === 0 && (await p.evaluate((k) => localStorage.getItem(k), CH_ORG)) === null && !(await p.isChecked('#guardar')));
+  const ldOrg = await p.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent).join(''));
+  ok(`${nome} organizador: autor Equipe e aviso de que nada é enviado`, ldOrg.includes('"Equipe Corrêa Lima Advocacia"') && !ldOrg.includes('"Person"') && (await p.textContent('.calc-meta')).includes('nada do que você digita é enviado'));
+
+  // FER-033: checklist do herdeiro no exterior.
+  const CH_EXT = 'clc-herdeiro-exterior-v1';
+  await p.goto(B + '/ferramentas/checklist-herdeiro-no-exterior/');
+  await p.evaluate((k) => localStorage.removeItem(k), CH_EXT);
+  await p.reload();
+  const txtExt = await p.textContent('main');
+  ok(`${nome} herdeiro exterior: 6 grupos e normas atuais (Prov. 149/2023, Decreto 8.660, Res. 228)`, (await p.$$('[data-lista]')).length === 6 && txtExt.includes('Provimento CNJ 149/2023, art. 286') && txtExt.includes('Decreto 8.660/2016') && txtExt.includes('Res. CNJ 228/2016') && txtExt.includes('revogado pelo Provimento CNJ 149/2023'));
+  await p.$eval('input[data-item="cpf:cpf-ativo"]', (i) => i.click());
+  await p.$eval('input[data-item="apostila:ap-emitir"]', (i) => i.click());
+  ok(`${nome} herdeiro exterior: conta marcados`, (await p.textContent('#conta-total')) === '2');
+  await p.reload();
+  ok(`${nome} herdeiro exterior: recupera marcações`, (await p.isChecked('input[data-item="cpf:cpf-ativo"]')) && (await p.textContent('#conta-total')) === '2');
+  await p.click('#limpar');
+  ok(`${nome} herdeiro exterior: limpa marcações`, (await p.textContent('#conta-total')) === '0' && (await p.evaluate((k) => localStorage.getItem(k), CH_EXT)) === null);
+  await p.emulateMedia({ media: 'print' });
+  ok(`${nome} herdeiro exterior: impressão esconde botões e mostra a lista`, !(await p.isVisible('#limpar')) && (await p.isVisible('#procuracao .ck')));
+  await p.emulateMedia({ media: 'screen' });
+
+  // FER-035: fluxogramas acessíveis (listas ordenadas, sem imagem).
+  await p.goto(B + '/ferramentas/fluxogramas-de-procedimentos-internacionais/');
+  const fx = await p.evaluate(() => [...document.querySelectorAll('section.fx')].map((s) => ({ id: s.id, h2: !!s.querySelector('h2'), passos: s.querySelectorAll('ol.fx-passos > li').length, semBase: [...s.querySelectorAll('ol.fx-passos > li')].filter((li) => !li.querySelector('.fx-base') || !li.querySelector('h3, h4')).length })));
+  ok(`${nome} fluxos: 3 fluxogramas em listas ordenadas, toda etapa com título e base legal`, fx.map((x) => x.id).join() === 'homologacao,rogatoria,auxilio' && fx.every((x) => x.h2 && x.passos >= 3 && x.semBase === 0), JSON.stringify(fx));
+  ok(`${nome} fluxos: sem imagens no conteúdo e bases citadas`, (await p.$$('main .fx img, main .fx svg')).length === 0 && (await p.textContent('#homologacao')).includes('CPC, art. 963') && (await p.textContent('#auxilio')).includes('CPC, art. 28') && (await p.textContent('#rogatoria')).includes('CPC, art. 36'));
+
+  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', 'consulta-de-piso-minimo-de-frete', 'inventario-em-cartorio', 'checklist-documentos-inventario', 'comparador-de-regimes-aduaneiros-especiais', 'conversor-de-unidades-logisticas', 'organizador-de-bens-do-inventario', 'checklist-herdeiro-no-exterior', 'fluxogramas-de-procedimentos-internacionais', '']) {
     await p.goto(B + '/ferramentas/' + (u ? u + '/' : ''));
     const w = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(`${nome} sem rolagem horizontal ${u || 'índice'}`, w <= 1, String(w));
