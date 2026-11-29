@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Zona Franca de Manaus: suspensão do PIS/Cofins-Importação", href: "/blog/zona-franca-de-manaus-suspensao-do-pis-cofins-importacao-insumos-e-bens-do-ativo-imobilizado-arts-261-263-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Repes: importação de bens com suspensão para exportadoras de TI", href: "/blog/repes-suspensao-do-pis-cofins-importacao-e-do-ipi-para-exportadoras-de-software-e-ti-arts-264-270-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "Recap: bens de capital com suspensão do PIS/Cofins para exportadoras", href: "/blog/recap-suspensao-do-pis-cofins-importacao-de-bens-de-capital-para-empresa-preponderantemente-exportadora-arts-271-275-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "Reidi: suspensão do PIS/Cofins-Importação em obras de infraestrutura", href: "/blog/reidi-suspensao-do-pis-cofins-importacao-em-obras-de-infraestrutura-portos-energia-mineracao-arts-286-290-regulamento-aduaneiro-lei-11488/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Zona Franca de Manaus: suspensão do PIS/Cofins-Importação", href: "/blog/zona-franca-de-manaus-suspensao-do-pis-cofins-importacao-insumos-e-bens-do-ativo-imobilizado-arts-261-263-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Lei de Informática: IPI no art. 816 do RA e crédito financeiro", href: "/blog/lei-de-informatica-beneficio-de-ipi-do-art-816-do-regulamento-aduaneiro-e-credito-financeiro-da-lei-8248-apos-lei-13969/", tipo: "Artigo" }
   - { titulo: "Multas na bagagem: 200% por comércio e 50% por declaração falsa", href: "/blog/multas-na-bagagem-de-viajante-200-por-cento-bens-para-comercio-50-por-cento-declaracao-falsa-art-713-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Entreposto internacional da ZFM e Amazônia Ocidental", href: "/blog/entreposto-internacional-zona-franca-de-manaus-amazonia-ocidental-regulamento-aduaneiro/", tipo: "Artigo" }

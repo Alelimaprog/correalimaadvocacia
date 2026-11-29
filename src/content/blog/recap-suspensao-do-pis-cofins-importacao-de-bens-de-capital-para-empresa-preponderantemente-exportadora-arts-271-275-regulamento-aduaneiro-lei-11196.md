@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Zona Franca de Manaus: suspensão do PIS/Cofins-Importação", href: "/blog/zona-franca-de-manaus-suspensao-do-pis-cofins-importacao-insumos-e-bens-do-ativo-imobilizado-arts-261-263-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Padis: semicondutores, displays e o que mudou na lei desde o RA", href: "/blog/padis-semicondutores-displays-e-fotovoltaicos-reducao-a-zero-de-pis-cofins-ipi-ii-e-afrmm-arts-282-283-regulamento-aduaneiro-lei-11484/", tipo: "Artigo" }
   - { titulo: "Repes: importação de bens com suspensão para exportadoras de TI", href: "/blog/repes-suspensao-do-pis-cofins-importacao-e-do-ipi-para-exportadoras-de-software-e-ti-arts-264-270-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "Registro Especial Brasileiro (REB): Bandeira e Tripulação", href: "/blog/registro-especial-brasileiro-reb-bandeira-tripulacao-lei-9432/", tipo: "Artigo" }
