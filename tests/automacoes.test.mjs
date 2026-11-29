@@ -14,7 +14,7 @@ const ids = (t) => citacoes(t, normas).map((c) => c.norma.id).sort();
 test('normas-alteradas: só dispositivos conferidos; art. 173 do CTN fora da lista', () => {
   for (const n of normas) {
     assert.match(n.data, /^\d{4}-\d{2}-\d{2}$/);
-    assert.match(n.fonte, /^https:\/\/www\.planalto\.gov\.br\//);
+    assert.match(n.fonte, /^https:\/\/(www\.planalto\.gov\.br|atos\.cnj\.jus\.br)\//);
     assert.ok(n.artigos.length);
   }
   assert.ok(!normas.some((n) => n.artigos.includes('173')));
