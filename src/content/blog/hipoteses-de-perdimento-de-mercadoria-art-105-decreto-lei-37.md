@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Relevação de penalidades aduaneiras e da pena de perdimento", href: "/blog/relevacao-de-penalidades-e-da-pena-de-perdimento-multa-de-1-por-cento-arts-736-739-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Perdimento de dinheiro em espécie na entrada ou saída do País", href: "/blog/perdimento-de-moeda-em-especie-entrada-saida-do-pais-art-700-regulamento-aduaneiro-lei-14286/", tipo: "Artigo" }
   - { titulo: "Importação de cigarros: registro especial e selo (RA, arts. 599 a 604)", href: "/blog/importacao-e-exportacao-de-cigarros-registro-especial-selo-de-controle-marca-arts-599-604-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Penalidades aduaneiras e denúncia espontânea: arts. 96 a 103 do DL 37", href: "/blog/penalidades-aduaneiras-especies-graduacao-concurso-de-infracoes-denuncia-espontanea-arts-96-103-decreto-lei-37/", tipo: "Artigo" }

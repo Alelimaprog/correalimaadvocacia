@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Relevação de penalidades aduaneiras e da pena de perdimento", href: "/blog/relevacao-de-penalidades-e-da-pena-de-perdimento-multa-de-1-por-cento-arts-736-739-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bagagem de viajante: isenção e tributação especial (DL 2.120)", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "Bagagem retida no aeroporto: cota, multa e como liberar", href: "/blog/bagagem-retida-aeroporto-receita-federal/", tipo: "Artigo" }
   - { titulo: "Zona primária, zona secundária e porto seco", href: "/blog/zona-primaria-zona-secundaria-porto-seco-recinto-alfandegado-regulamento-aduaneiro/", tipo: "Artigo" }

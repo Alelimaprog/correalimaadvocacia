@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Relevação de penalidades aduaneiras e da pena de perdimento", href: "/blog/relevacao-de-penalidades-e-da-pena-de-perdimento-multa-de-1-por-cento-arts-736-739-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Perdimento de dinheiro em espécie na entrada ou saída do País", href: "/blog/perdimento-de-moeda-em-especie-entrada-saida-do-pais-art-700-regulamento-aduaneiro-lei-14286/", tipo: "Artigo" }
   - { titulo: "Bagagem retida no aeroporto pela Receita Federal", href: "/blog/bagagem-retida-aeroporto-receita-federal/", tipo: "Artigo" }
   - { titulo: "Loja franca (free shop) e cidades gêmeas", href: "/blog/loja-franca-free-shop-duty-free-regime-aduaneiro-cidades-gemeas/", tipo: "Artigo" }
