@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "PATVD (TV digital): base legal do programa revogada pela Lei 14.968/2024", href: "/blog/patvd-tv-digital-programa-revogado-pela-lei-14968-arts-284-285-regulamento-aduaneiro-lei-11484/", tipo: "Artigo" }
   - { titulo: "Repes: importação de bens com suspensão para exportadoras de TI", href: "/blog/repes-suspensao-do-pis-cofins-importacao-e-do-ipi-para-exportadoras-de-software-e-ti-arts-264-270-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "Recap: bens de capital com suspensão do PIS/Cofins para exportadoras", href: "/blog/recap-suspensao-do-pis-cofins-importacao-de-bens-de-capital-para-empresa-preponderantemente-exportadora-arts-271-275-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "AFRMM: adicional ao frete, alíquotas e quem paga", href: "/blog/afrmm-adicional-ao-frete-marinha-mercante-aliquota-fato-gerador-lei-10893/", tipo: "Artigo" }
@@ -38,7 +39,7 @@ Direito Aduaneiro-Tributário
 ## O que diz a Lei nº 11.484/2007 hoje
 
 - **Habilitação (art. 2º, caput, redação da Lei nº 14.968/2024):** "poderão habilitar-se ao Padis" as pessoas jurídicas que invistam em pesquisa, desenvolvimento e inovação (art. 6º) e exerçam no País, isoladamente ou em conjunto, as atividades listadas. Os §§ 1º e 6º remetem às habilitações concedidas na forma do art. 5º-A.
-- **Atividades ampliadas (art. 2º, I e II):** em semicondutores, a lista atual inclui corte da lâmina (wafer), encapsulamento e teste; corte do substrato, encapsulamento e teste de circuitos integrados de multicomponentes (MCOs); produção de insumos, máquinas e equipamentos para design ou fabricação de semicondutores; e células, módulos ou painéis fotovoltaicos e seus insumos e equipamentos. Em displays, inclui a produção de insumos, máquinas e equipamentos destinados a eles. Os incisos I e II do § 1º, que definiam "isoladamente" e "em conjunto", aparecem como revogados pela Lei nº 13.969/2019.
+- **Atividades ampliadas (art. 2º, I e II):** em semicondutores, a lista atual inclui corte da lâmina (wafer), encapsulamento e teste; corte do substrato, encapsulamento e teste de circuitos integrados de multicomponentes (MCOs); produção de insumos, máquinas e equipamentos para design ou fabricação de semicondutores; e células, módulos ou painéis fotovoltaicos e seus insumos e equipamentos. Em displays, inclui a produção de insumos, máquinas e equipamentos destinados a eles. A Lei nº 14.968/2024 (art. 12, I, "f") revogou ainda os arts. 12 a 22 da Lei nº 11.484/2007, que tratavam do PATVD. Os incisos I e II do § 1º, que definiam "isoladamente" e "em conjunto", aparecem como revogados pela Lei nº 13.969/2019.
 - **Acumuladores elétricos (art. 2º, IV):** incluído pela Lei nº 15.103/2025 e com redação da Lei nº 15.503/2026: acumuladores elétricos e seus separadores dos códigos 8507.60 e 8507.80 da NCM, nas atividades de concepção, fabricação, montagem e produção de insumos.
 - **Exclusividade (art. 2º, §§ 3º e 7º):** a empresa deve exercer exclusivamente atividades de pesquisa, desenvolvimento e inovação, projeto, produção, prestação de serviços ou outras atividades nas áreas de semicondutores, displays e componentes para energia fotovoltaica; o § 7º, incluído pela Lei nº 15.503/2026, acrescenta acumuladores elétricos e seus separadores.
 - **Tributos reduzidos a zero (art. 3º, caput, redação da Lei nº 14.968/2024):** quando as mercadorias são compradas no mercado interno ou importadas por empresa habilitada, para as atividades dos incisos I e II do art. 2º, ficam a zero o PIS/Pasep e a Cofins sobre a receita da vendedora, o PIS/Pasep-Importação e a Cofins-Importação, o IPI na importação ou na saída, o **imposto de importação** e o **AFRMM**.
@@ -50,7 +51,7 @@ Direito Aduaneiro-Tributário
 
 ## O que não foi conferido
 
-- **Vigência das alterações:** o Planalto marca com "Vigência" as redações da Lei nº 14.968/2024; as datas de vigência e de produção de efeitos dessa lei e das Leis nº 15.103/2025 e 15.503/2026 não foram conferidas.
+- **Vigência das alterações:** pelo art. 13 da Lei nº 14.968/2024, ela entrou em vigor em 1º de janeiro de 2025 (conferido no Planalto); regras de transição e as datas de vigência e de produção de efeitos das Leis nº 15.103/2025 e 15.503/2026 não foram conferidas.
 - **Demais artigos:** os arts. 4º a 7º da Lei nº 11.484/2007 (incluídos os arts. 4º-A a 4º-H e 5º-A) e o restante do art. 3º-A não foram conferidos.
 - **Acumuladores e tributos:** o caput do art. 3º, na redação conferida, fala nas atividades dos incisos I e II do art. 2º; como fica a redução para as atividades do inciso IV (acumuladores) não foi conferido.
 - **Regulamento:** o Decreto nº 6.233/2007 e atos posteriores não foram conferidos.
@@ -61,11 +62,11 @@ Direito Aduaneiro-Tributário
 
 **O RA ainda serve para entender o Padis?**
 
-Serve como ponto de partida, mas está desatualizado. Os arts. 282 e 283 tiveram a última alteração em 2013 (Decreto nº 8.010/2013), e a lei foi reescrita depois pelas Leis nº 13.969/2019, 14.968/2024, 15.103/2025 e 15.503/2026. Nas diferenças, convém partir do texto atual da Lei nº 11.484/2007 e confirmar as datas de vigência, que não foram conferidas aqui.
+Serve como ponto de partida, mas está desatualizado. Os arts. 282 e 283 tiveram a última alteração em 2013 (Decreto nº 8.010/2013), e a lei foi reescrita depois pelas Leis nº 13.969/2019, 14.968/2024, 15.103/2025 e 15.503/2026. Nas diferenças, convém partir do texto atual da Lei nº 11.484/2007 e confirmar as datas de vigência: a Lei nº 14.968/2024 entrou em vigor em 1º de janeiro de 2025 (art. 13), e as das Leis nº 15.103/2025 e 15.503/2026 não foram conferidas aqui.
 
 **O Padis zera o imposto de importação?**
 
-Pela redação atual do art. 3º, IV, da lei, sim (as datas de vigência e as demais condições da lei não foram conferidas aqui), na importação de mercadorias por empresa habilitada para as atividades dos incisos I e II do art. 2º, mas a redução não se aplica a mercadorias com similar nacional (art. 3º, § 7º). No RA (art. 282, § 5º), a redução do imposto de importação dependia de ato do Poder Executivo.
+Pela redação atual do art. 3º, IV, da lei, sim (a Lei nº 14.968/2024 entrou em vigor em 1º de janeiro de 2025; as demais condições da lei não foram conferidas aqui), na importação de mercadorias por empresa habilitada para as atividades dos incisos I e II do art. 2º, mas a redução não se aplica a mercadorias com similar nacional (art. 3º, § 7º). No RA (art. 282, § 5º), a redução do imposto de importação dependia de ato do Poder Executivo.
 
 **Fábrica de painéis solares pode usar o Padis?**
 
