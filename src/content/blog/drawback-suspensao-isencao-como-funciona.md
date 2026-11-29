@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "ZPE: zona de processamento de exportação e seus benefícios", href: "/blog/zona-de-processamento-de-exportacao-zpe-regime-suspensao-tributos-lei-11508/", tipo: "Artigo" }
   - { titulo: "Zona Franca de Manaus: isenções e internação", href: "/blog/zona-franca-de-manaus-isencao-importacao-internacao/", tipo: "Artigo" }
   - { titulo: "Revisão da tributação na importação", href: "/areas-de-atuacao/direito-aduaneiro-tributario/revisao-da-tributacao-na-importacao/", tipo: "Área" }
   - { titulo: "Simulador de tributos na importação", href: "/ferramentas/simulador-de-tributos-na-importacao/", tipo: "Ferramenta" }
