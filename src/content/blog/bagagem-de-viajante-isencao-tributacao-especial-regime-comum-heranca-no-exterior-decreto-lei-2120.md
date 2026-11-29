@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Carro de diplomata ou servidor que volta do exterior", href: "/blog/automovel-de-diplomata-e-servidor-publico-que-regressa-do-exterior-isencao-do-imposto-de-importacao-arts-187-189-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Cidades de fronteira: isenção para bens de subsistência", href: "/blog/bens-de-subsistencia-em-cidades-de-fronteira-isencao-do-imposto-de-importacao-art-170-regulamento-aduaneiro-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "Diplomatas e organismos internacionais: isenção na importação", href: "/blog/importacao-por-missoes-diplomaticas-consulados-e-organismos-internacionais-isencao-e-venda-de-automovel-arts-142-146-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Multas na bagagem: 200% por comércio e 50% por declaração falsa", href: "/blog/multas-na-bagagem-de-viajante-200-por-cento-bens-para-comercio-50-por-cento-declaracao-falsa-art-713-regulamento-aduaneiro/", tipo: "Artigo" }

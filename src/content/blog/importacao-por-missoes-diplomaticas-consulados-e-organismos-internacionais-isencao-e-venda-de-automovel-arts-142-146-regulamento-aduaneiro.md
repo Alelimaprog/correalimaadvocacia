@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Carro de diplomata ou servidor que volta do exterior", href: "/blog/automovel-de-diplomata-e-servidor-publico-que-regressa-do-exterior-isencao-do-imposto-de-importacao-arts-187-189-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bazar beneficente com doações de embaixadas: isenção na importação", href: "/blog/doacoes-de-representacoes-diplomaticas-venda-em-bazares-beneficentes-com-isencao-art-178-regulamento-aduaneiro-lei-8218/", tipo: "Artigo" }
   - { titulo: "Importação por partidos e entidades de educação e assistência social", href: "/blog/importacao-por-partidos-politicos-instituicoes-de-educacao-e-assistencia-social-requisitos-da-isencao-art-141-regulamento-aduaneiro-lei-9532/", tipo: "Artigo" }
   - { titulo: "Admissão temporária: prazos e pagamento proporcional", href: "/blog/admissao-temporaria-prazos-pagamento-proporcional/", tipo: "Artigo" }
