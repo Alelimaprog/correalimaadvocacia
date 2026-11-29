@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Contrato de agência e distribuição", href: "/blog/contrato-de-agencia-e-distribuicao-codigo-civil-zona-exclusividade-aviso-previo/", tipo: "Artigo" }
   - { titulo: "Armazéns gerais: conhecimento de depósito e warrant", href: "/blog/armazens-gerais-conhecimento-de-deposito-warrant-decreto-1102/", tipo: "Artigo" }
   - { titulo: "Armazenagem de produtos agropecuários (Lei 9.973)", href: "/blog/armazenagem-de-produtos-agropecuarios-contrato-de-deposito-responsabilidade-lei-9973/", tipo: "Artigo" }
   - { titulo: "Transporte de coisas no Código Civil", href: "/blog/transporte-de-coisas-codigo-civil-desistencia-destinatario-deposito-carga/", tipo: "Artigo" }
