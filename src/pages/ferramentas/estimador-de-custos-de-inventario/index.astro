@@ -13,7 +13,7 @@ import ToolLayout from '@/components/ToolLayout.astro';
   atualizado="2026-11-28"
   area="inventario"
   premissas={[
-    'ITCMD calculado pela Lei SP 10.705/2000: 4% sobre a base informada (art. 16) e multa de 10% ou 20% se o inventário for requerido depois de 60 ou 180 dias do óbito (art. 21, I). Para conferir isenções em UFESP, use a <a href="/ferramentas/calculadora-de-itcmd-sp/">calculadora de ITCMD SP</a> e informe aqui o valor encontrado.',
+    'ITCMD calculado pela Lei SP 10.705/2000: 4% sobre a base informada (art. 16) e multa de 10% se o inventário for requerido depois de 60 dias do óbito e de 20% "se o atraso exceder a 180 dias" (art. 21, I); a ferramenta conta os 180 dias do óbito, a leitura mais onerosa. Para conferir isenções em UFESP, use a <a href="/ferramentas/calculadora-de-itcmd-sp/">calculadora de ITCMD SP</a> e informe aqui o valor encontrado.',
     'Emolumentos, custas, registro, certidões, tradução juramentada e apostila são digitados por você. A ferramenta não traz tabela de emolumentos de cartório nem preços de tradutor, porque variam conforme o valor dos bens, o cartório, o número de páginas e a data.',
     'Quantidade × valor unitário vale para certidões, páginas de tradução e apostilas.',
     'Honorários advocatícios não entram no total. A página não informa honorários.',
@@ -82,7 +82,7 @@ import ToolLayout from '@/components/ToolLayout.astro';
 
   <section class="calc-explica" slot="explica">
     <h2>O que costuma pesar no custo</h2>
-    <p>O ITCMD tende a ser o maior item. Antes de estimar, separe a meação do cônjuge com o <a href="/ferramentas/simulador-de-partilha/">simulador de partilha</a> e confira as isenções na <a href="/ferramentas/calculadora-de-itcmd-sp/">calculadora de ITCMD SP</a>. Atraso de mais de 60 dias para requerer o inventário gera multa sobre o imposto.</p>
+    <p>O ITCMD é calculado sobre o valor dos bens transmitidos. Antes de estimar, separe a meação do cônjuge com o <a href="/ferramentas/simulador-de-partilha/">simulador de partilha</a> e confira as isenções na <a href="/ferramentas/calculadora-de-itcmd-sp/">calculadora de ITCMD SP</a>. Atraso de mais de 60 dias para requerer o inventário gera multa sobre o imposto.</p>
     <p>Com herdeiro no exterior, documentos estrangeiros costumam precisar de apostila (ou legalização) e tradução juramentada, e a procuração do herdeiro pode ter de ser feita no consulado ou apostilada. Veja também se o caso admite a via extrajudicial em <a href="/ferramentas/inventario-em-cartorio/">meu inventário pode ser feito em cartório?</a> e organize os papéis com o <a href="/ferramentas/checklist-documentos-inventario/">checklist de documentos</a>.</p>
   </section>
 </ToolLayout>
@@ -112,7 +112,7 @@ import ToolLayout from '@/components/ToolLayout.astro';
     if (modo() === 'calcular') {
       const base = v('baseItcmd');
       if (base !== undefined) {
-        const r = itcmdSP({ tipo: 'causa-mortis', data: g('obito').value, outrosBens: base, pedido: g('pedido').value || undefined });
+        const r = itcmdSP({ tipo: 'causa-mortis', data: g('obito').value, ufesp: 1, outrosBens: base, pedido: g('pedido').value || undefined });
         if (!r.ok) return falha(r.erros);
         itens.push({ grupo: 'ITCMD', item: 'ITCMD (4%)', valor: r.imposto });
         if (r.multa) itens.push({ grupo: 'ITCMD', item: `Multa por atraso (${r.multaPercentual}%)`, valor: r.multa });

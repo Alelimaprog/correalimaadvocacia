@@ -4,7 +4,7 @@ description: "Quanto tempo leva um inventário em cartório e na Justiça, o que
 h1: "Quanto tempo demora um inventário extrajudicial e judicial"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-07
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "inventario-e-patrimonio"
 readingMinutes: 6
 relacionados:
@@ -33,12 +33,12 @@ Em São Paulo, há ainda o prazo fiscal: a Lei estadual 10.705/2000 prevê multa
 
 ## Inventário em cartório: etapas
 
-O inventário extrajudicial é feito por escritura pública em tabelionato de notas, com advogado. Depois que os documentos estão reunidos e o imposto está pago, a escritura em si costuma ser um ato rápido. O tempo total se concentra antes dela:
+O inventário extrajudicial é feito por escritura pública em tabelionato de notas, com advogado. Depois que os documentos estão reunidos e o imposto está declarado, a escritura em si costuma ser um ato rápido. O tempo total se concentra antes dela:
 
 1. Reunião inicial e lista de documentos do falecido, dos herdeiros e dos bens.
 2. Obtenção de certidões (pessoais, de imóveis, negativas fiscais e de testamento).
 3. Definição do valor dos bens e do plano de partilha entre os herdeiros.
-4. Declaração e pagamento do ITCMD na Secretaria da Fazenda.
+4. Declaração e pagamento do ITCMD na Secretaria da Fazenda (desde 28/08/2026 a escritura não depende da prova do pagamento prévio, mas o imposto continua devido e o registro dos imóveis costuma exigir a quitação).
 5. Conferência da minuta pelo cartório e agendamento da assinatura.
 6. Assinatura da escritura.
 7. Registro da partilha nos órgãos competentes (cartório de imóveis, Detran, bancos, Junta Comercial).
@@ -51,7 +51,7 @@ Desde a Resolução CNJ nº 571/2024, o cartório também pode ser usado, sob co
 
 Na Justiça, o tempo varia muito conforme haja ou não acordo:
 
-- **Arrolamento (consensual):** quando os herdeiros concordam com a partilha, o rito é simplificado. O processo tende a andar com menos atos, mas ainda depende da pauta do fórum, da manifestação da Fazenda sobre o imposto e da expedição do formal de partilha.
+- **Arrolamento (consensual):** quando os herdeiros concordam com a partilha, o rito é simplificado. O processo tende a andar com menos atos, mas ainda depende da pauta do fórum, da intimação do fisco para o lançamento do imposto (CPC, art. 659, § 2º) e da expedição do formal de partilha.
 - **Inventário litigioso:** quando há disputa sobre bens, valores, quem é herdeiro ou quem administra o espólio, o processo passa por mais fases (primeiras declarações, citações, impugnações, avaliação judicial, últimas declarações, cálculo do imposto e partilha). Recursos e perícias podem estender bastante o prazo.
 
 Em qualquer caso, o juiz nomeia um inventariante, que administra os bens até a partilha. A escolha de alguém organizado e aceito pelos demais herdeiros já reduz atritos. Saiba mais sobre o [inventário judicial](/areas-de-atuacao/inventario-e-patrimonio/inventario-judicial/).

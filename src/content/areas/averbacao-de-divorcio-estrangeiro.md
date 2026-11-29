@@ -31,7 +31,7 @@ A análise do inteiro teor da decisão é o que define, com segurança, qual pro
 
 ## Documentos e como o escritório atua
 
-Em regra: cópia integral da sentença estrangeira; **comprovação do trânsito em julgado**; apostila (ou chancela consular, para país fora da Convenção); tradução juramentada; e a certidão de casamento brasileira. Não é preciso advogado (Provimento CNJ 53/2016). Se o casamento foi feito no exterior e **nunca foi transcrito no Brasil**, a transcrição vem antes da averbação.
+Em regra: cópia integral da sentença estrangeira; **comprovação do trânsito em julgado**; apostila (ou chancela consular, para país fora da Convenção); tradução juramentada; e a certidão de casamento brasileira. Não é preciso advogado (Provimento CNJ 53/2016, hoje consolidado no Provimento CNJ 149/2023). Se o casamento foi feito no exterior e **nunca foi transcrito no Brasil**, a transcrição vem antes da averbação.
 
 O escritório verifica o enquadramento na averbação direta, orienta o apostilamento e a tradução, e conduz o procedimento perante o cartório competente — ou, se for o caso, encaminha a homologação no STJ.
 
@@ -43,7 +43,7 @@ Não. Se o divórcio foi consensual e a decisão estrangeira não dispõe sobre 
 
 **O que preciso para averbar meu divórcio direto no cartório?**
 
-Em regra: cópia integral da sentença estrangeira; **comprovação do trânsito em julgado**; apostila (ou chancela consular, para país fora da Convenção); tradução juramentada; e a certidão de casamento brasileira. Não é preciso advogado (Provimento CNJ 53/2016). Se o casamento foi feito no exterior e **nunca foi transcrito no Brasil**, a transcrição vem antes da averbação. Cada cartório pode ter exigências específicas.
+Em regra: cópia integral da sentença estrangeira; **comprovação do trânsito em julgado**; apostila (ou chancela consular, para país fora da Convenção); tradução juramentada; e a certidão de casamento brasileira. Não é preciso advogado (Provimento CNJ 53/2016, hoje consolidado no Provimento CNJ 149/2023). Se o casamento foi feito no exterior e **nunca foi transcrito no Brasil**, a transcrição vem antes da averbação. Cada cartório pode ter exigências específicas.
 
 **A averbação direta é mais rápida que a homologação?**
 

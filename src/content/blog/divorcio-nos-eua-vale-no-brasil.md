@@ -4,7 +4,7 @@ description: "Divórcio feito nos EUA vale no Brasil? Quando basta averbar no ca
 h1: "Divórcio feito nos Estados Unidos vale no Brasil?"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-07
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 7
 relacionados:
@@ -115,6 +115,6 @@ Sim, depois que o divórcio estiver averbado no registro brasileiro, diretamente
 
 **Quem é divorciado no Brasil pode se casar nos EUA?**
 
-Os requisitos para casar nos EUA são definidos pela lei de cada estado americano, sobre a qual o escritório não orienta. Do lado brasileiro, a prova do divórcio é a certidão de casamento com a averbação do divórcio, emitida pelo cartório de registro civil; se o órgão americano exigir a legalização do documento, ela é feita por apostila emitida no Brasil, já que os dois países fazem parte da Convenção da Apostila. Depois, o novo casamento celebrado nos EUA precisa ser registrado no Brasil para produzir efeitos aqui.
+Os requisitos para casar nos EUA são definidos pela lei de cada estado americano, sobre a qual o escritório não orienta. Do lado brasileiro, a prova do divórcio é a certidão de casamento com a averbação do divórcio, emitida pelo cartório de registro civil; se o órgão americano exigir a legalização do documento, ela é feita por apostila emitida no Brasil, já que os dois países fazem parte da Convenção da Apostila. Depois, o casamento de brasileiro celebrado nos EUA deve ser registrado no cartório brasileiro competente em 180 dias da volta ao Brasil (Código Civil, art. 1.544).
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

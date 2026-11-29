@@ -47,3 +47,8 @@ test('ano sem UFESP na tabela exige o valor; validações', () => {
   assert.equal(itcmdSP({ tipo: 'causa-mortis', data: '2026-01-01', outrosBens: -1 }).ok, false);
   assert.equal(itcmdSP({ tipo: 'causa-mortis', data: '2026-02-01', pedido: '2026-01-01', outrosBens: 1 }).ok, false);
 });
+test('móveis que guarnecem o imóvel único não afastam a isenção do art. 6º, I, "b" (alínea "c")', () => {
+  const r = itcmdSP({ tipo: 'causa-mortis', data: '2026-05-01', outrosImoveis: 90000, qtdOutrosImoveis: 1, moveis: 5000 });
+  assert.equal(r.base, 0);
+  assert.ok(r.linhas.some((l) => l.regra === 'art. 6º, I, "c"'));
+});

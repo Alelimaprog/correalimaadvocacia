@@ -4,7 +4,7 @@ description: "A homologação de sentença estrangeira no STJ é pedida por advo
 h1: "Homologação de sentença estrangeira precisa de advogado?"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-08
-updatedDate: 2026-11-08
+updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 7
 relacionados:
@@ -111,7 +111,7 @@ Só se for inscrito na OAB. O exercício da advocacia no Brasil é privativo dos
 
 **Preciso de advogado para averbar o divórcio consensual no cartório?**
 
-Não, quando se trata de divórcio consensual simples, que só dissolve o casamento. O Provimento CNJ 53/2016 dispensa advogado ou defensor público nesse caso.
+Não, quando se trata de divórcio consensual simples, que só dissolve o casamento. As regras da averbação direta (Provimento CNJ 53/2016, hoje consolidado no Provimento CNJ 149/2023) dispensam advogado ou defensor público nesse caso.
 
 **Quem não tem condições de pagar as custas pode pedir gratuidade?**
 

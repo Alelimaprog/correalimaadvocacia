@@ -4,7 +4,7 @@ description: "Como citar no exterior a parte de um processo brasileiro: carta ro
 h1: "Citação de pessoa no exterior em processo brasileiro: carta rogatória ou auxílio direto"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 7
 relacionados:
@@ -55,7 +55,7 @@ O que a convenção prevê, pelo texto promulgado:
 - **Autoridade Central brasileira.** O decreto designou o Ministério da Justiça e Segurança Pública (art. 2º, § 1º).
 - **Outras vias.** A convenção admite, se o Estado de destino não se opuser, remessa postal direta e entrega por agentes do país de destino (Artigo 10), além da via diplomática ou consular (Artigo 8º).
 
-O Brasil fez reserva aos Artigos 8º e 10 e se opõe a esses métodos **para documentos destinados ao seu território** (Decreto nº 9.734/2019, art. 1º, parágrafo único). Quando o Brasil é o país de origem, o que vale são as declarações do país de destino. Por isso, antes de pensar em correio ou consulado, confira o que aquele país aceita.
+O Brasil fez reserva aos Artigos 8º e 10 e declarou que se opõe ao uso desses métodos (Decreto nº 9.734/2019, art. 1º, parágrafo único). Pela Convenção, a oposição opera quando o Brasil é o Estado destinatário (Artigo 10). Quando o Brasil é o país de origem, o que vale são as declarações do país de destino. Por isso, antes de pensar em correio ou consulado, confira o que aquele país aceita.
 
 Para países fora da Convenção da Haia, a via dependerá de outro tratado bilateral ou regional, ou da reciprocidade diplomática do art. 26, § 1º, do CPC.
 

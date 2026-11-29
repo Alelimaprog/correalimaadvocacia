@@ -13,7 +13,7 @@ export type EsPage = EnPage;
 export const esPages: EsPage[] = [
   {
     slug: 'herencia-en-brasil-herederos-en-el-exterior',
-    title: 'Herencia en Brasil con herederos en el exterior, sin viajar',
+    title: 'Herencia en Brasil con herederos en el exterior',
     description: 'Cómo reclamar una herencia en Brasil viviendo en el exterior: sucesión judicial o ante notario, poder, apostilla, impuesto ITCMD y envío de fondos.',
     h1: 'Herencia en Brasil para herederos que viven en el exterior',
     lead: 'Los bienes situados en Brasil se heredan mediante un procedimiento sucesorio brasileño (inventário), aunque el fallecido o los herederos vivieran en el exterior. Por regla general, los herederos no necesitan viajar: el proceso puede tramitarse mediante un poder.',

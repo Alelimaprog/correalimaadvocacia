@@ -47,7 +47,7 @@ Em regra, não. Por estar em língua portuguesa, o documento de Portugal costuma
 
 **Divórcio feito em conservatória em Portugal vale no Brasil?**
 
-O divórcio por mútuo consentimento decretado na conservatória do registo civil é um ato não judicial com natureza de sentença. Se não dispuser sobre guarda, alimentos ou partilha, pode ser averbado diretamente no cartório brasileiro, sem STJ (Prov. CNJ 53/2016). Se dispuser, o STJ homologa (o RISTJ, art. 216-A, §1º, admite homologar provimento não judicial com natureza de sentença).
+O divórcio por mútuo consentimento decretado na conservatória do registo civil é um ato não judicial com natureza de sentença. Se não dispuser sobre guarda, alimentos ou partilha, pode ser averbado diretamente no cartório brasileiro, sem STJ (Prov. CNJ 53/2016, hoje consolidado no Prov. CNJ 149/2023). Se dispuser, o STJ homologa (o RISTJ, art. 216-A, §1º, admite homologar provimento não judicial com natureza de sentença).
 
 **A decisão portuguesa precisa de apostila?**
 

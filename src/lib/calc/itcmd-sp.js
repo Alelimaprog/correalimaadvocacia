@@ -101,8 +101,9 @@ export function itcmdSP(p) {
 
   const isResid = res > 0 && !!p.residenciaCondicoes && res <= U(LIMITES.residencia);
   const qtdImoveis = (res > 0 ? 1 : 0) + qtdOutros;
-  // "desde que seja o único transmitido": leitura conservadora — o imóvel é o único bem tributável da herança.
-  const unico = qtdImoveis === 1 && moveis + dep + demais === 0;
+  // "desde que seja o único transmitido": leitura conservadora — o imóvel é o único bem tributável da herança,
+  // além dos móveis que o guarnecem (a alínea "c" isenta os móveis dos imóveis das alíneas "a" e "b").
+  const unico = qtdImoveis === 1 && dep + demais === 0;
   const valorUnico = res > 0 ? res : outros;
   const isUnico = !isResid && unico && valorUnico <= U(LIMITES.imovelUnico);
   const isMoveis = moveis > 0 && (isResid || isUnico) && moveis <= U(LIMITES.moveisGuarnecem);

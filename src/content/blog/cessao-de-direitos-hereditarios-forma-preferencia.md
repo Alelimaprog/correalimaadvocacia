@@ -4,7 +4,7 @@ description: "Como fazer a cessão de direitos hereditários: escritura pública
 h1: "Cessão de direitos hereditários: forma, efeitos e direito de preferência dos coerdeiros"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "inventario-e-patrimonio"
 readingMinutes: 6
 relacionados:
@@ -37,7 +37,7 @@ O que a lei **não** admite:
 
 A cessão exige **escritura pública** (art. 1.793, *caput*). Instrumento particular não cumpre a exigência legal.
 
-A razão está no art. 80, II, do Código Civil: o direito à sucessão aberta é considerado **bem imóvel** para os efeitos legais, mesmo que a herança só tenha dinheiro ou bens móveis. Por essa mesma qualificação, convém verificar, conforme o regime de bens, se o cônjuge do herdeiro cedente precisa participar do ato.
+A razão está no art. 80, II, do Código Civil: o direito à sucessão aberta é considerado **bem imóvel** para os efeitos legais, mesmo que a herança só tenha dinheiro ou bens móveis. Por essa mesma qualificação, o cedente casado precisa da autorização do cônjuge, salvo no regime da separação absoluta (art. 1.647, I).
 
 Algumas consequências práticas da cessão:
 
@@ -68,7 +68,7 @@ A regra protege a composição da herança: os herdeiros têm interesse em não 
 1. **Quanto vale o quinhão.** A fração depende do número de herdeiros, da meação do cônjuge e das dívidas do espólio. O [simulador de partilha](/ferramentas/simulador-de-partilha/) dá uma estimativa inicial da divisão.
 2. **Dívidas e encargos.** O herdeiro não responde por encargos superiores às forças da herança (art. 1.792), mas o quinhão cedido é líquido: dívidas do espólio reduzem o que o cessionário receberá.
 3. **Preferência.** Se o cessionário é estranho, ofereça a quota aos coerdeiros nas mesmas condições.
-4. **Cônjuge do cedente.** Verifique a necessidade de sua participação conforme o regime de bens.
+4. **Cônjuge do cedente.** Colha a autorização do cônjuge, salvo separação absoluta (art. 1.647, I).
 5. **Impostos.** A cessão pode gerar tributo diferente do ITCMD da herança, conforme seja onerosa ou gratuita e conforme a lei local. Confira antes de fixar o preço.
 
 ## Perguntas frequentes

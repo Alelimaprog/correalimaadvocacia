@@ -4,7 +4,7 @@ description: "A Resolução CNJ 695/2026 tirou a exigência de pagar o ITCMD ant
 h1: "Inventário em cartório sem pagar o ITCMD antes: o que mudou com a Resolução CNJ 695/2026"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-25
-updatedDate: 2026-11-25
+updatedDate: 2026-11-29
 cluster: "inventario-e-patrimonio"
 readingMinutes: 5
 relacionados:
@@ -30,13 +30,13 @@ O imposto **continua devido**. O que saiu foi a exigência de pagar antes de lav
 
 ## A posição da Fazenda de São Paulo
 
-Em setembro de 2026, a Sefaz-SP informou que, para ela, o ITCMD ainda deve ser recolhido antes da lavratura da escritura, porque a Lei estadual 10.705/2000 continua valendo e a orientação do CNJ não vincularia o Estado.
+Em página oficial sobre o tema, a Sefaz-SP afirma que a mudança tem natureza notarial e procedimental, não dispensa o ITCMD nem revoga a legislação estadual, e que continua vigente o art. 31, I, "b", do Decreto 46.655/2002. A Sefaz abriu no SIPET o serviço de comunicação de escritura lavrada sem recolhimento prévio e diz que isso não significa autorização ou anuência ao não recolhimento.
 
 Na prática, isso significa que em São Paulo:
 
 - tabelionatos podem adotar posturas diferentes enquanto a questão não se assenta;
 - registrar a partilha de imóveis no cartório de registro de imóveis pode esbarrar na exigência de comprovação do imposto;
-- a falta de pagamento sujeita os herdeiros a multa e juros. Em SP, a lei prevê multa quando o inventário não é aberto em 60 dias do falecimento, maior depois de 180 dias.
+- em SP, o imposto não pago em 180 dias do óbito sofre juros (Lei 10.705/2000, art. 17, § 1º), e há multa de 10% se o inventário não for requerido em 60 dias, e de 20% depois de 180 dias (art. 21, I).
 
 ## O que fazer no seu caso
 
