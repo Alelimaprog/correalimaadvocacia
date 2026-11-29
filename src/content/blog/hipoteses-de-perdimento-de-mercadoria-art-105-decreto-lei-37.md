@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Penalidades aduaneiras e denúncia espontânea: arts. 96 a 103 do DL 37", href: "/blog/penalidades-aduaneiras-especies-graduacao-concurso-de-infracoes-denuncia-espontanea-arts-96-103-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Bagagem de viajante: isenção e tributação especial (DL 2.120)", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "RTU: importação do Paraguai com tributação unificada", href: "/blog/regime-de-tributacao-unificada-rtu-importacao-do-paraguai-aliquota-42-25-microempresa-simples-lei-11898/", tipo: "Artigo" }
   - { titulo: "Dano ao Erário na importação: as hipóteses do art. 23 do DL 1.455", href: "/blog/dano-ao-erario-hipoteses-art-23-decreto-lei-1455-perdimento-multa-substitutiva-interposicao/", tipo: "Artigo" }

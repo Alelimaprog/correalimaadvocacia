@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Penalidades aduaneiras e denúncia espontânea: arts. 96 a 103 do DL 37", href: "/blog/penalidades-aduaneiras-especies-graduacao-concurso-de-infracoes-denuncia-espontanea-arts-96-103-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Advertência, suspensão e cancelamento na aduana: art. 76", href: "/blog/sancoes-administrativas-intervenientes-comercio-exterior-advertencia-suspensao-cancelamento-art-76-lei-10833/", tipo: "Artigo" }
   - { titulo: "Manifesto de carga e veículo: pelo que o transportador responde", href: "/blog/controle-aduaneiro-de-veiculos-informacao-de-carga-manifesto-responsabilidade-transportador-arts-37-43-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Perdimento de mercadoria: as 19 hipóteses do art. 105", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }
