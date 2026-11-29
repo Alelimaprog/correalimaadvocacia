@@ -7,7 +7,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { campos, acumularArquivo, janelaMeses, montarPainel } from '../scripts/lib/comexstat.mjs';
+import { campos, acumularArquivo, janelaMeses, montarPainel, urfsAlfandegas, montarAlfandegas } from '../scripts/lib/comexstat.mjs';
 import { urlPeriodo, janelaPtax, mediasMensais, ehFechamento } from '../scripts/lib/ptax.mjs';
 
 const CAB_EXP = '"CO_ANO";"CO_MES";"CO_NCM";"CO_UNID";"CO_PAIS";"SG_UF_NCM";"CO_VIA";"CO_URF";"QT_ESTAT";"KG_LIQUIDO";"VL_FOB"';
@@ -86,10 +86,14 @@ test('scripts gravam o JSON a partir de arquivos locais (modo fixture)', () => {
     writeFileSync(join(dir, 'ncm', `EXP_${ano}.csv`), e.join('\r\n') + '\r\n');
     writeFileSync(join(dir, 'ncm', `IMP_${ano}.csv`), i.join('\r\n') + '\r\n');
   }
+  writeFileSync(join(dir, 'tabelas', 'URF.csv'), '"CO_URF";"NO_URF"\r\n"0817600";"ALF - PORTO DE SANTOS"\r\n"0817900";"IRF - PORTO DE SANTOS"\r\n"0917800";"ALF - PORTO DE PARANAGUÁ"\r\n', 'latin1');
   writeFileSync(join(dir, 'tabelas', 'NCM_SH.csv'), '"CO_SH6";"CO_SH2";"NO_SH2_POR"\r\n"120000";"12";"Capítulo doze (teste)"\r\n', 'latin1');
   const saida = join(dir, 'comexstat.json');
-  execFileSync(process.execPath, ['scripts/atualizar-comexstat.mjs'], { env: { ...process.env, COMEXSTAT_FIXTURE: dir, COMEXSTAT_HOJE: '2026-11-28', COMEXSTAT_SAIDA: saida }, stdio: 'pipe' });
+  const saidaAlf = join(dir, 'alf.json');
+  execFileSync(process.execPath, ['scripts/atualizar-comexstat.mjs'], { env: { ...process.env, COMEXSTAT_FIXTURE: dir, COMEXSTAT_HOJE: '2026-11-28', COMEXSTAT_SAIDA: saida, COMEXSTAT_SAIDA_ALF: saidaAlf }, stdio: 'pipe' });
   const p = JSON.parse(readFileSync(saida, 'utf8'));
+  // DAD-003 (rota alternativa): Santos achado pelo nome na tabela URF; Paranaguá sem linhas, então nada é gravado.
+  assert.throws(() => readFileSync(saidaAlf, 'utf8'));
   assert.deepEqual(p.periodo, { inicio: '2024-11', fim: '2026-10' });
   assert.equal(p.mensal[0].exportacoes, 780); assert.equal(p.mensal[0].importacoes, 1560);
   assert.equal(p.capitulosImportados.itens[0].nome, 'Capítulo doze (teste)');
@@ -108,4 +112,31 @@ test('scripts gravam o JSON a partir de arquivos locais (modo fixture)', () => {
   // Falha na fonte: o arquivo anterior fica intacto.
   execFileSync(process.execPath, ['scripts/atualizar-ptax.mjs'], { env: { ...process.env, PTAX_FIXTURE: join(dir, 'nao-existe'), PTAX_HOJE: '2026-11-28', PTAX_SAIDA: saidaPtax }, stdio: 'pipe' });
   assert.deepEqual(JSON.parse(readFileSync(saidaPtax, 'utf8')), x);
+});
+
+test('alfândegas de Santos e Paranaguá: URF pelo nome, só via marítima, 24 meses', async () => {
+  const urfs = await urfsAlfandegas(['"CO_URF";"NO_URF"', '"0817800";"ALF - PORTO DE SANTOS"', '"0817801";"IRF PORTO DE SANTOS"', '"0917800";"ALF - PORTO DE PARANAGUA"', '"0817600";"AEROPORTO"']);
+  assert.deepEqual(urfs.map((u) => u.codigo), ['0817800', '0917800']);
+  await assert.rejects(urfsAlfandegas(['"CO_URF";"NO_URF"', '"1";"ALF - PORTO DE SANTOS"']), /Paranaguá: 0/);
+  const set = new Set(urfs.map((u) => u.codigo));
+  const linhas = (fluxo) => {
+    const L = ['CO_ANO;CO_MES;CO_NCM;CO_UNID;CO_PAIS;SG_UF_NCM;CO_VIA;CO_URF;QT_ESTAT;KG_LIQUIDO;VL_FOB'];
+    for (const mes of janelaMeses('2026-10', 24)) {
+      const [a, m] = mes.split('-');
+      for (const urf of ['0817800', '0917800']) {
+        L.push(`${a};${m};84000000;10;160;SP;01;${urf};1;1000;${fluxo}`);
+        L.push(`${a};${m};84000000;10;160;SP;04;${urf};1;5000;999`); // via aérea: fora
+      }
+      L.push(`${a};${m};84000000;10;160;SP;01;0817600;1;7000;777`); // outra URF: fora
+    }
+    return L;
+  };
+  const e = await acumularArquivo(linhas(10), { urfs: set });
+  const i = await acumularArquivo(linhas(20), { urfs: set });
+  const p = montarAlfandegas({ urfs, expUrf: e.porUrf, impUrf: i.porUrf, fim: '2026-10', hoje: '2026-11-29' });
+  assert.deepEqual(p.periodo, { inicio: '2024-11', fim: '2026-10' });
+  assert.equal(p.alfandegas[0].mensal.length, 24);
+  assert.deepEqual(p.alfandegas[1].mensal[23], { mes: '2026-10', expKg: 1000, expFob: 10, impKg: 1000, impFob: 20 });
+  assert.equal(e.porMes['2026-10'], 10 + 999 + 10 + 999 + 777); // o total do país continua com todas as vias
+  assert.throws(() => montarAlfandegas({ urfs, expUrf: {}, impUrf: i.porUrf, fim: '2026-10', hoje: '2026-11-29' }), /meses sem dados/);
 });

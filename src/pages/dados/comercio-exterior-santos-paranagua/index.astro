@@ -1,0 +1,148 @@
+---
+/**
+ * /dados/comercio-exterior-santos-paranagua/ — DAD-003, rota alternativa
+ * (decisão por 3 jurados em 29/11/2026, unânime). O download do Estatístico
+ * Aquaviário da ANTAQ responde 403 ao GitHub Actions; este painel usa os mesmos
+ * CSV abertos do Comex Stat (MDIC) que o CI já baixa, recortados por via
+ * marítima e pela alfândega de despacho. Dados em src/data/alfandegas-portuarias.json,
+ * gravados por scripts/atualizar-comexstat.mjs.
+ *
+ * Ressalvas dos jurados: não chamar de "movimentação portuária" nem citar a ANTAQ
+ * como fonte; dizer que não inclui cabotagem, transbordo nem TEU; meses recentes
+ * são preliminares; não somar nem comparar com dados da ANTAQ; noindex até a
+ * revisão do texto (REVISADO abaixo).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/Container.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import GraficoLinhas from '@/components/dados/GraficoLinhas.astro';
+import FichaFonte from '@/components/dados/FichaFonte.astro';
+import dados from '@/data/alfandegas-portuarias.json';
+import { fichaComexAlfandegas, mesCurto, mesLongo, num, usdMi } from '@/lib/dados';
+import { site } from '@/lib/site.config';
+import '@/styles/dados.css';
+
+// Só passa a true depois da revisão do texto (ver lotes-revisao na pasta do projeto).
+const REVISADO = false;
+
+interface Mes { mes: string; expKg: number; expFob: number; impKg: number; impFob: number }
+interface Alf { chave: string; codigo: string; nome: string; nomeOficial: string; mensal: Mes[] }
+const d = dados as unknown as { atualizadoEm: string | null; periodo: { inicio: string; fim: string } | null; alfandegas: Alf[] };
+const santos = d.alfandegas.find((a) => a.chave === 'santos');
+const pgua = d.alfandegas.find((a) => a.chave === 'paranagua');
+const carregado = !!d.atualizadoEm && !!d.periodo && !!santos?.mensal.length && !!pgua?.mensal.length;
+const base = site.url.replace(/\/$/, '');
+const canonical = `${base}/dados/comercio-exterior-santos-paranagua/`;
+const titulo = 'Comércio exterior marítimo despachado nas alfândegas de Santos e Paranaguá';
+const descricao = 'Importações e exportações mensais por via marítima despachadas nas alfândegas dos portos de Santos e de Paranaguá, em US$ FOB e em quilos líquidos, nos últimos 24 meses, com os dados abertos do Comex Stat (MDIC).';
+
+const meses = santos?.mensal.map((m) => m.mes) ?? [];
+const soma = (a: number[]) => a.reduce((s, v) => s + v, 0);
+const col = (a: Alf | undefined, k: keyof Mes) => (a?.mensal.map((m) => m[k] as number) ?? []);
+const impS = col(santos, 'impFob'), impP = col(pgua, 'impFob');
+const expS = col(santos, 'expFob'), expP = col(pgua, 'expFob');
+const usd = (n: number) => `US$ ${usdMi(n)} mi`;
+const usdB = (n: number) => `US$ ${num(n / 1e9, 1)} bi`;
+const milT = (kg: number) => num(kg / 1e6, 1);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Comércio exterior por via marítima despachado nas alfândegas de Santos e Paranaguá (Comex Stat)',
+    description: descricao + ' Somas mensais dos arquivos abertos oficiais, filtradas por via de transporte marítima e unidade da Receita Federal de despacho.',
+    url: canonical,
+    isAccessibleForFree: true,
+    inLanguage: 'pt-BR',
+    ...(carregado && d.periodo ? { temporalCoverage: `${d.periodo.inicio}/${d.periodo.fim}`, dateModified: d.atualizadoEm } : {}),
+    isBasedOn: fichaComexAlfandegas.fonteHref,
+    creator: { '@type': 'Organization', name: 'Secretaria de Comércio Exterior (Secex/MDIC)', url: 'https://www.gov.br/mdic/' },
+    publisher: { '@type': 'Organization', name: site.name, url: base + '/' },
+    variableMeasured: ['Valor FOB em dólares (US$)', 'Peso líquido (kg)'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: base + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Dados', item: `${base}/dados/` },
+      { '@type': 'ListItem', position: 3, name: 'Comércio exterior em Santos e Paranaguá', item: canonical },
+    ],
+  },
+];
+---
+<BaseLayout title="Comércio exterior marítimo nas alfândegas de Santos e Paranaguá (Comex Stat) | Corrêa Lima Advocacia" description={descricao} canonical={canonical} noindex={!carregado || !REVISADO}>
+  <JsonLd schema={schema} />
+  <main id="conteudo-principal" data-pagefind-body class="cx dados">
+    <section class="cx-hero">
+      <Container>
+        <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'Dados', href: '/dados/' }, { label: 'Comércio exterior em Santos e Paranaguá' }]} />
+        <p class="eyebrow"><span class="dot"></span>Dados públicos</p>
+        <h1>{titulo}</h1>
+        <p class="cx-hero-desc">{descricao}</p>
+      </Container>
+    </section>
+
+    <section class="cx-section">
+      <Container>
+        <div class="dados-corpo">
+          <p class="dados-nota"><strong>O que este painel não é:</strong> não é a movimentação total dos portos. Os números contam só as operações de comércio exterior por via marítima cuja declaração foi registrada nessas duas alfândegas; não incluem cabotagem, transbordo, carga em trânsito nem contagem de contêineres (TEU).</p>
+          {!carregado ? (
+            <p class="dados-vazio" role="status"><strong>Dados ainda não carregados.</strong> Os números são baixados do Comex Stat na próxima publicação do site. Enquanto isso, consulte a fonte oficial no link abaixo.</p>
+          ) : (
+            <>
+              <p>Período: {mesLongo(d.periodo!.inicio)} a {mesLongo(d.periodo!.fim)}. Nos 24 meses, as importações marítimas despachadas na alfândega de Santos somaram {usdB(soma(impS))} e na de Paranaguá, {usdB(soma(impP))}; as exportações, {usdB(soma(expS))} e {usdB(soma(expP))}.</p>
+
+              {[
+                { id: 'g-imp', nome: 'Importações', s: impS, p: impP, kgS: col(santos, 'impKg'), kgP: col(pgua, 'impKg') },
+                { id: 'g-exp', nome: 'Exportações', s: expS, p: expP, kgS: col(santos, 'expKg'), kgP: col(pgua, 'expKg') },
+              ].map((g) => (
+                <>
+                  <h2>{g.nome} por via marítima, por mês</h2>
+                  <GraficoLinhas
+                    id={g.id}
+                    titulo={`${g.nome} por via marítima despachadas nas alfândegas de Santos e Paranaguá por mês, em US$ FOB, ${mesCurto(d.periodo!.inicio)} a ${mesCurto(d.periodo!.fim)}`}
+                    descricao={`Duas linhas mensais. No mês mais recente (${mesLongo(d.periodo!.fim)}), Santos registrou ${usd(g.s[g.s.length - 1])} e Paranaguá, ${usd(g.p[g.p.length - 1])}. A tabela a seguir traz todos os valores, também em toneladas.`}
+                    meses={meses}
+                    series={[{ nome: 'Santos', valores: g.s, classe: 's1' }, { nome: 'Paranaguá', valores: g.p, classe: 's2' }]}
+                    eixo={(n) => num(n / 1e9, 1)}
+                    valor={usd}
+                    zeroNaBase
+                  >
+                    <p class="dados-nota">Eixo vertical em bilhões de dólares (US$ FOB).</p>
+                    <details class="dados-tabela">
+                      <summary>Ver os dados em tabela</summary>
+                      <div class="dados-rolagem" tabindex="0" role="region" aria-label={`Tabela de ${g.nome.toLowerCase()} por mês`}>
+                        <table>
+                          <caption>{g.nome} por via marítima por mês: US$ FOB (milhões) e peso líquido (mil toneladas)</caption>
+                          <thead><tr><th scope="col">Mês</th><th scope="col">Santos, US$ mi</th><th scope="col">Santos, mil t</th><th scope="col">Paranaguá, US$ mi</th><th scope="col">Paranaguá, mil t</th></tr></thead>
+                          <tbody>
+                            {meses.map((m, i) => (
+                              <tr><th scope="row">{mesCurto(m)}</th><td>{usdMi(g.s[i])}</td><td>{milT(g.kgS[i])}</td><td>{usdMi(g.p[i])}</td><td>{milT(g.kgP[i])}</td></tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </details>
+                  </GraficoLinhas>
+                </>
+              ))}
+            </>
+          )}
+
+          <h2>Como ler estes números</h2>
+          <ul>
+            <li>O recorte é a <strong>unidade da Receita Federal onde a declaração foi despachada</strong> (campo CO_URF do Comex Stat){carregado && santos && pgua ? <> — {santos.nomeOficial} ({santos.codigo}) e {pgua.nomeOficial} ({pgua.codigo})</> : null}, com via de transporte marítima (CO_VIA 1). A alfândega de despacho pode ser diferente do porto físico de embarque ou de desembarque.</li>
+            <li>Valores em dólares no local de embarque (FOB) e peso líquido da mercadoria, sem embalagem nem contêiner.</li>
+            <li>O MDIC revisa meses já publicados; trate os meses mais recentes como preliminares. A cada atualização, o painel recalcula todo o período.</li>
+            <li>Estes números não são somáveis nem comparáveis aos da movimentação portuária publicada pela ANTAQ, que mede outra coisa (toneladas de carga movimentada no cais, inclusive cabotagem, e contêineres em TEU).</li>
+          </ul>
+          <p>Para entender quem faz o quê em cada porto, veja <a href="/blog/importar-pelo-porto-de-santos-entidades-fluxo-custos/">importar pelo Porto de Santos</a> e <a href="/blog/importar-pelo-porto-de-paranagua-como-funciona/">importar pelo Porto de Paranaguá</a>. Para o comércio exterior do país como um todo, veja o <a href="/dados/comercio-exterior/">painel de comércio exterior</a>.</p>
+
+          <FichaFonte ficha={fichaComexAlfandegas} atualizadoEm={d.atualizadoEm} ultimoMes={d.periodo?.fim ?? null} />
+        </div>
+      </Container>
+    </section>
+  </main>
+</BaseLayout>

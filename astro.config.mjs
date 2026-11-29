@@ -13,6 +13,8 @@ const EXCLUDE = [
   ...(semDados('ptax.json') ? ['/dados/cambio-ptax/'] : []),
   ...(semDados('comexstat.json') ? ['/dados/comercio-exterior/'] : []),
   ...(semDados('antaq.json') ? ['/dados/estatisticas-portuarias/'] : []),
+  // DAD-003 (rota alternativa): noindex até a revisão do texto (REVISADO na página).
+  '/dados/comercio-exterior-santos-paranagua/',
   '/contato/obrigado/',
   '/404',
   // Busca interna (noindex): página utilitária, resultados não devem ser indexados.
