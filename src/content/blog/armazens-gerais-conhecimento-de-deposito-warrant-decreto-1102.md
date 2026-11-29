@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "CDA e Warrant Agropecuário (Lei 11.076)", href: "/blog/cda-warrant-agropecuario-wa-lei-11076-emissao-circulacao-retirada-do-produto/", tipo: "Artigo" }
   - { titulo: "Armazenagem de produtos agropecuários (Lei 9.973)", href: "/blog/armazenagem-de-produtos-agropecuarios-contrato-de-deposito-responsabilidade-lei-9973/", tipo: "Artigo" }
   - { titulo: "Transporte de coisas no Código Civil", href: "/blog/transporte-de-coisas-codigo-civil-desistencia-destinatario-deposito-carga/", tipo: "Artigo" }
   - { titulo: "Avaria ou falta de carga no porto", href: "/blog/avaria-ou-falta-de-carga-no-porto-ressalva-vistoria-prazos/", tipo: "Artigo" }

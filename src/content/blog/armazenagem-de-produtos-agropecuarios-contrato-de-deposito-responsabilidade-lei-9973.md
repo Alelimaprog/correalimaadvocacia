@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "CDA e Warrant Agropecuário (Lei 11.076)", href: "/blog/cda-warrant-agropecuario-wa-lei-11076-emissao-circulacao-retirada-do-produto/", tipo: "Artigo" }
   - { titulo: "Contrato de depósito no Código Civil", href: "/blog/contrato-de-deposito-codigo-civil-guarda-restituicao-retencao-depositario/", tipo: "Artigo" }
   - { titulo: "Armazéns gerais: conhecimento de depósito e warrant", href: "/blog/armazens-gerais-conhecimento-de-deposito-warrant-decreto-1102/", tipo: "Artigo" }
   - { titulo: "Transporte de coisas no Código Civil", href: "/blog/transporte-de-coisas-codigo-civil-desistencia-destinatario-deposito-carga/", tipo: "Artigo" }
