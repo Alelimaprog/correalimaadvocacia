@@ -1,0 +1,171 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import indices from '@/data/indices.json';
+import { CHECKLIST_EXECUCAO_COTAS } from '@/lib/calc/inadimplencia-condominial.js';
+const ult = indices.ultimo?.ipca ? indices.ultimo.ipca.split('-').reverse().join('/') : null;
+---
+
+<ToolLayout
+  slug="controle-de-inadimplencia-condominial"
+  title="Controle de inadimplência do condomínio: débito atualizado por unidade"
+  description="Tabela de unidades com cotas em atraso: débito de cada uma com correção, juros da convenção ou taxa legal (Selic menos IPCA) e multa de até 2%, total do condomínio, alerta de cotas com mais de 5 anos e checklist de execução."
+  h1="Controle de inadimplência condominial"
+  lead="Lance cada unidade com cotas em aberto: valor da cota, vencimento da primeira em atraso e quantas estão em aberto. A ferramenta calcula o débito atualizado de cada unidade com a mesma conta da calculadora de condomínio atrasado, ordena da maior para a menor dívida, soma o total do condomínio e aponta as cotas que passaram de 5 anos."
+  crumb="Inadimplência condominial"
+  categoria="Controle · cobrança condominial"
+  atualizado="2026-11-29"
+  area="cobranca-condominial"
+  privacidade="o cálculo é feito no seu navegador; nada do que você digita é enviado nem fica salvo depois que a página é fechada."
+  premissas={[
+    'O cálculo de cada cota é o mesmo da <a href="/ferramentas/calculadora-de-condominio-atrasado/">calculadora de condomínio atrasado</a>: correção composta pelo índice escolhido, juros pro rata (dias ÷ 30) ou taxa legal mês a mês, e multa sobre o valor corrigido.',
+    'Código Civil, art. 1.336, § 1º (redação da Lei 14.905/2024): o condômino em atraso paga correção monetária, os juros da convenção ou, se ela não os previr, os juros do art. 406 (taxa legal: Selic menos IPCA, nunca negativa), e multa de até 2%.',
+    'Para atrasos anteriores a 30/08/2024 (início da vigência da Lei 14.905/2024), a regra antiga previa juros de 1% ao mês quando a convenção era omissa: use os juros da convenção com 1% para esse período.',
+    'Cada unidade tem cotas mensais seguidas, a partir da primeira em aberto, de mesmo valor. Para cotas de valores diferentes ou com meses pagos no meio, use a calculadora de condomínio atrasado para aquela unidade.',
+    'Alerta de 5 anos: cotas cujo vencimento somado a 5 anos é anterior à data de atualização, pelo prazo da cobrança de cotas (Código Civil, art. 206, § 5º, I; STJ, Tema 949). O alerta não considera interrupção nem suspensão da prescrição.',
+  ]}
+  fontes={[
+    { label: 'Código Civil, arts. 406, 1.336 e 1.345 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm' },
+    { label: 'Código de Processo Civil, arts. 784, X, 798, 827 a 829, 915 e 916 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm' },
+    { label: 'Banco Central do Brasil — SGS (IPCA, INPC, IGP-M, Selic)', href: 'https://www3.bcb.gov.br/sgspub/' },
+  ]}
+  limitacoes={[
+    'A convenção do condomínio pode prever índice de correção e juros diferentes: ajuste os campos. Em cobrança judicial, o tribunal pode aplicar a sua tabela de atualização.',
+    'Não inclui honorários, custas nem cotas que ainda vão vencer durante a cobrança.',
+    'Os nomes das unidades e os valores não ficam salvos: exporte o CSV antes de fechar a página se quiser guardar a tabela.',
+  ]}
+>
+  <script type="application/json" id="indices" set:html={JSON.stringify({ ultimo: indices.ultimo, series: { ipca: indices.series.ipca, inpc: indices.series.inpc, igpm: indices.series.igpm, selic: indices.series.selic } })} />
+  <p class="calc-meta">{ult ? `Índices do Banco Central disponíveis até ${ult}.` : 'Índices do Banco Central indisponíveis nesta versão: a correção e a taxa legal não serão aplicadas.'}</p>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset id="unids">
+      <legend>Unidades com cotas em aberto</legend>
+      <div class="un-row" data-un>
+        <label>Unidade <input type="text" name="unidade" maxlength="40" placeholder="ex.: Apto 12" /></label>
+        <label>Valor da cota (R$) <input type="text" inputmode="decimal" name="valor" /></label>
+        <label>1ª cota em aberto <input type="date" name="primeira" /></label>
+        <label>Cotas em aberto <input type="text" inputmode="numeric" name="quantidade" /></label>
+        <button type="button" class="btn btn--secondary" data-rm aria-label="Remover unidade">Remover</button>
+      </div>
+      <button type="button" class="btn btn--secondary" id="add" style="justify-self:start">+ Adicionar unidade</button>
+    </fieldset>
+    <fieldset>
+      <legend>Encargos</legend>
+      <label>Atualizar até <input type="date" name="fim" required /></label>
+      <label>Índice de correção <select name="indice"><option value="ipca">IPCA</option><option value="inpc">INPC</option><option value="igpm">IGP-M</option><option value="">Sem correção</option></select></label>
+      <label>Juros <select name="jtipo"><option value="taxaLegal">Taxa legal, art. 406 (convenção omissa)</option><option value="simples">Percentual da convenção</option><option value="nenhum">Sem juros</option></select></label>
+      <label>Juros da convenção (% ao mês) <input type="text" inputmode="decimal" name="juros" value="1" /></label>
+      <label>Multa (%) <small>limite legal: 2%</small><input type="text" inputmode="decimal" name="multa" value="2" /></label>
+    </fieldset>
+    <button class="btn btn--primary btn--lg" type="submit">Calcular a inadimplência</button>
+  </form>
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Estimativa</p>
+    <h2>Inadimplência total</h2>
+    <p class="big" id="total"></p>
+    <p id="resumo"></p>
+    <div class="un-wrap" role="region" aria-label="Débito por unidade" tabindex="0">
+      <table class="calc-table">
+        <caption class="sr-only">Débito atualizado por unidade, do maior para o menor</caption>
+        <thead><tr><th>Unidade</th><th class="n">Cotas</th><th class="n">Original</th><th class="n">Corrigido</th><th class="n">Juros</th><th class="n">Multa</th><th class="n">Total</th></tr></thead>
+        <tbody id="linhas"></tbody>
+        <tfoot><tr><td>Total</td><td class="n" id="tq"></td><td class="n" id="to"></td><td class="n" id="tc"></td><td class="n" id="tj"></td><td class="n" id="tm"></td><td class="n" id="tt"></td></tr></tfoot>
+      </table>
+    </div>
+    <ul id="avisos" class="un-avisos"></ul>
+    <p class="no-print"><button type="button" class="btn btn--secondary" id="csv">Baixar planilha (CSV)</button></p>
+  </div>
+
+  <section class="ck-sec" id="execucao" data-lista="execucao" aria-labelledby="execucao-t">
+    <h2 id="execucao-t">Checklist de execução de cotas</h2>
+    <p class="ck-intro">As cotas previstas na convenção ou aprovadas em assembleia, documentalmente comprovadas, são título executivo extrajudicial (CPC, art. 784, X). Antes de levar a cobrança à Justiça, reúna:</p>
+    <p class="ck-prog" aria-live="polite"><strong data-conta>0</strong> de {CHECKLIST_EXECUCAO_COTAS.length} reunidos</p>
+    <ul class="ck">
+      {CHECKLIST_EXECUCAO_COTAS.map(([id, txt, norma]) => (
+        <li><label><input type="checkbox" data-item={id} /><span>{txt}{norma && <small class="ck-norma"> ({norma})</small>}</span></label></li>
+      ))}
+    </ul>
+    <div class="ck-acoes no-print">
+      <button type="button" class="btn btn--secondary" data-limpar="execucao">Limpar marcações</button>
+    </div>
+  </section>
+
+  <section class="calc-explica" slot="explica">
+    <h2>Próximos passos na cobrança</h2>
+    <p>Veja <a href="/blog/como-cobrar-taxa-condominial-em-atraso-passo-a-passo/">como cobrar taxa condominial em atraso</a>, <a href="/blog/execucao-de-cota-condominial-como-funciona/">como funciona a execução de cotas</a>, <a href="/blog/imovel-com-condominio-atrasado-quem-paga/">quem paga o condomínio atrasado de um imóvel vendido</a> e o <a href="/blog/prazo-prescricional-cobranca-taxa-condominial/">prazo prescricional da taxa condominial</a>. Para a conta cota a cota, use a <a href="/ferramentas/calculadora-de-condominio-atrasado/">calculadora de condomínio atrasado</a>; para propor um acordo, o <a href="/ferramentas/simulador-de-parcelamento/">simulador de parcelamento</a>. Página da área: <a href="/areas-de-atuacao/cobranca-condominial/">cobrança condominial</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { controleInadimplencia, inadimplenciaCSV } from '@/lib/calc/inadimplencia-condominial.js';
+  import { num } from '@/lib/calc/comex.js';
+  const idx = JSON.parse(document.getElementById('indices')!.textContent || '{}');
+  const f = document.getElementById('f') as HTMLFormElement;
+  const box = document.getElementById('unids')!; const add = document.getElementById('add')!;
+  const R = (n: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const br = (s: string) => s.split('-').reverse().join('/');
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const el = (r: Element, n: string) => r.querySelector(`[name=${n}]`) as HTMLInputElement;
+  (f.elements.namedItem('fim') as HTMLInputElement).value = new Date().toISOString().slice(0, 10);
+  add.addEventListener('click', () => { const rows = box.querySelectorAll('[data-un]'); if (rows.length >= 300) return; const n = rows[0].cloneNode(true) as HTMLElement; n.querySelectorAll('input').forEach((i) => (i.value = '')); add.before(n); });
+  box.addEventListener('click', (e) => { const t = e.target as HTMLElement; if (t.matches('[data-rm]') && box.querySelectorAll('[data-un]').length > 1) t.closest('[data-un]')!.remove(); });
+  let ultimo: any = null;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
+    const er = document.getElementById('erros')!, res = document.getElementById('res')!;
+    const ind = v('indice');
+    const unidades = [...box.querySelectorAll('[data-un]')].map((r) => ({ unidade: el(r, 'unidade').value, valor: num(el(r, 'valor').value), primeira: el(r, 'primeira').value, quantidade: el(r, 'quantidade').value.trim() === '' ? 0 : num(el(r, 'quantidade').value) }));
+    const r = controleInadimplencia({
+      unidades, fim: v('fim'), indice: ind ? idx.series?.[ind] || {} : null, multaPct: num(v('multa')) || 0,
+      juros: v('jtipo') === 'taxaLegal' ? { tipo: 'taxaLegal', selic: idx.series?.selic || {}, ipca: idx.series?.ipca || {} } : v('jtipo') === 'simples' ? { tipo: 'simples', taxaMes: num(v('juros')) } : { tipo: 'nenhum' },
+    });
+    if (!r.ok) { er.innerHTML = '<strong>Confira os dados:</strong><ul>' + r.erros.map((x: string) => `<li>${esc(x)}</li>`).join('') + '</ul>'; er.hidden = false; res.hidden = true; return; }
+    er.hidden = true; ultimo = r;
+    const t = r.totais;
+    document.getElementById('total')!.textContent = 'R$ ' + R(t.total);
+    document.getElementById('resumo')!.textContent = `${t.unidades} unidade(s) e ${t.cotas} cota(s) em aberto, atualizadas até ${br(v('fim'))}.`;
+    document.getElementById('linhas')!.innerHTML = r.linhas.map((l: any) => `<tr><td>${esc(l.unidade)}${l.prescritas ? ` <small class="un-alerta">${l.prescritas} cota(s) com mais de 5 anos</small>` : ''}</td><td class="n">${l.cotas}</td><td class="n">${R(l.original)}</td><td class="n">${R(l.corrigido)}</td><td class="n">${R(l.juros)}</td><td class="n">${R(l.multa)}</td><td class="n">${R(l.total)}</td></tr>`).join('');
+    document.getElementById('tq')!.textContent = String(t.cotas); document.getElementById('to')!.textContent = R(t.original); document.getElementById('tc')!.textContent = R(t.corrigido); document.getElementById('tj')!.textContent = R(t.juros); document.getElementById('tm')!.textContent = R(t.multa); document.getElementById('tt')!.textContent = R(t.total);
+    const avisos: string[] = [];
+    if (t.prescritas) avisos.push(`${t.prescritas} cota(s) venceram há mais de 5 anos. Confira na <a href="/ferramentas/calculadora-de-prazos-de-prescricao/">calculadora de prescrição</a> se houve interrupção antes de cobrá-las.`);
+    const prox = r.linhas.filter((l: any) => l.proxPrescricao).sort((a: any, b: any) => (a.proxPrescricao < b.proxPrescricao ? -1 : 1))[0];
+    if (prox) avisos.push(`A próxima cota a completar 5 anos é da unidade ${esc(prox.unidade)}, em ${br(prox.proxPrescricao)}.`);
+    if (r.faltando.length) avisos.push(`Atenção: ${r.faltando.length} mês(es) sem índice publicado ficaram fora da correção ou dos juros.`);
+    document.getElementById('avisos')!.innerHTML = avisos.map((a) => `<li>${a}</li>`).join('');
+    res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('csv')!.addEventListener('click', () => {
+    if (!ultimo) return;
+    const url = URL.createObjectURL(new Blob(['﻿' + inadimplenciaCSV(ultimo)], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'inadimplencia-condominial.csv'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  // Checklist: marcações salvas só neste navegador.
+  const CHAVE = 'clc-checklist-execucao-cotas-v1';
+  const sec = document.getElementById('execucao')!;
+  const conta = () => { sec.querySelector('[data-conta]')!.textContent = String(sec.querySelectorAll('input:checked').length); };
+  try { const m = new Set(JSON.parse(localStorage.getItem(CHAVE) || '[]')); sec.querySelectorAll<HTMLInputElement>('input[data-item]').forEach((i) => { i.checked = m.has(i.dataset.item!); }); } catch { /* nada */ }
+  conta();
+  sec.addEventListener('change', () => { try { localStorage.setItem(CHAVE, JSON.stringify([...sec.querySelectorAll<HTMLInputElement>('input[data-item]:checked')].map((i) => i.dataset.item))); } catch { /* nada */ } conta(); });
+  sec.querySelector('[data-limpar]')!.addEventListener('click', () => { sec.querySelectorAll<HTMLInputElement>('input[data-item]').forEach((i) => (i.checked = false)); try { localStorage.removeItem(CHAVE); } catch { /* nada */ } conta(); });
+</script>
+
+<style>
+  .un-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-3); align-items: end; grid-column: 1 / -1; }
+  .un-row button { min-height: 2.75rem; }
+  .un-wrap { max-width: 100%; overflow-x: auto; }
+  .un-alerta { display: block; color: var(--color-danger); font-size: var(--text-xs); }
+  .un-avisos { margin-top: var(--space-4); padding-left: 1.2rem; list-style: disc; font-size: var(--text-sm); }
+  .ck-sec { margin-top: var(--space-8); max-width: 52rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); background: var(--surface); }
+  .ck-sec h2 { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-ink); }
+  .ck-intro { margin-top: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+  .ck-prog { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+  .ck { list-style: none; padding: 0; margin-top: var(--space-4); display: grid; gap: var(--space-2); }
+  .ck label { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-snug); cursor: pointer; }
+  .ck input { width: 1.1rem; height: 1.1rem; flex: none; margin-top: 0.15rem; accent-color: var(--color-green-strong); }
+  .ck-norma { color: var(--color-text-muted); }
+  .ck-acoes { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  @media print { .ck-sec { border: 0; padding: 0; } .ck li { break-inside: avoid; } }
+</style>

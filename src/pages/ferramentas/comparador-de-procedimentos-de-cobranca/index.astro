@@ -1,0 +1,103 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { LINHAS, PROCEDIMENTOS, FONTES } from '@/lib/calc/procedimentos-cobranca.js';
+const cols = Object.entries(PROCEDIMENTOS) as [keyof typeof PROCEDIMENTOS, string][];
+---
+
+<ToolLayout
+  slug="comparador-de-procedimentos-de-cobranca"
+  title="Cobrança extrajudicial, monitória, execução ou cumprimento de sentença: comparador"
+  description="Compare notificação e protesto, ação monitória, execução de título extrajudicial e cumprimento de sentença: documento necessário, etapas, prazos e defesa do devedor, com os artigos do CPC e da Lei 9.492/1997."
+  h1="Comparador de procedimentos de cobrança"
+  lead="Veja lado a lado os quatro caminhos para cobrar uma dívida: a cobrança extrajudicial (notificação e protesto), a ação monitória, a execução de título extrajudicial e o cumprimento de sentença. Responda a até três perguntas para destacar a coluna que corresponde ao documento que você tem."
+  crumb="Procedimentos de cobrança"
+  categoria="Referência · recuperação de crédito"
+  atualizado="2026-11-29"
+  area="recuperacao-de-credito"
+  privacidade="a tabela funciona no seu navegador e nada do que você escolhe é enviado."
+  premissas={[
+    'Os resumos são do escritório, com palavras próprias. Cada linha indica os dispositivos em que se apoia; o texto oficial prevalece.',
+    'Textos conferidos em 29/11/2026 no Planalto: Código de Processo Civil (Lei 13.105/2015), Lei 9.492/1997 e Código Civil.',
+    'A tabela trata de dívida em dinheiro entre particulares. A monitória e a execução também servem para entrega de coisa e obrigações de fazer, com regras próprias que não estão aqui.',
+    'O indicador segue só a natureza do documento. Ele não avalia se o documento cumpre todos os requisitos, se a dívida está prescrita nem se o devedor tem bens.',
+  ]}
+  fontes={Object.values(FONTES)}
+  limitacoes={[
+    'Não cobre a execução fiscal, a cobrança contra a Fazenda Pública por precatório, os juizados especiais, a recuperação judicial ou a falência do devedor, nem a busca e apreensão em alienação fiduciária.',
+    'Prazos processuais em dias contam só os dias úteis (CPC, art. 219) e começam conforme a forma de citação ou intimação. Custas judiciais e emolumentos do protesto dependem das tabelas locais.',
+    'Antes de escolher o caminho, confira o prazo de prescrição na <a href="/ferramentas/calculadora-de-prazos-de-prescricao/">calculadora de prescrição</a>.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Você tem título executivo?</legend>
+      <label>Já existe decisão judicial (sentença ou acordo homologado) que reconhece a dívida?
+        <select name="sentenca"><option value="">Escolha…</option><option value="sim">Sim</option><option value="nao">Não</option></select>
+      </label>
+      <label data-q="titulo" hidden>O documento é título executivo extrajudicial? <small>cheque, nota promissória, duplicata, escritura pública, contrato assinado pelo devedor e por duas testemunhas, cotas de condomínio, aluguel</small>
+        <select name="titulo"><option value="">Escolha…</option><option value="sim">Sim</option><option value="nao">Não ou não sei</option></select>
+      </label>
+      <label data-q="provaEscrita" hidden>Há prova escrita da dívida? <small>documento assinado pelo devedor, confissão por escrito, troca de mensagens reconhecendo o débito</small>
+        <select name="provaEscrita"><option value="">Escolha…</option><option value="sim">Sim</option><option value="nao">Não</option></select>
+      </label>
+    </fieldset>
+  </form>
+
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Indicação</p>
+    <h2 id="proc"></h2>
+    <p id="motivo"></p>
+    <p id="extra">A notificação extrajudicial pode vir antes de qualquer caminho judicial e costuma abrir espaço para um acordo.</p>
+  </div>
+
+  <div class="mod-wrap" role="region" aria-label="Comparação dos procedimentos de cobrança" tabindex="0">
+    <table class="calc-table mod" id="tabela">
+      <caption class="sr-only">Cobrança extrajudicial, ação monitória, execução de título extrajudicial e cumprimento de sentença</caption>
+      <thead><tr><th scope="col">Aspecto</th>{cols.map(([k, v]) => <th scope="col" data-col={k}>{v}</th>)}</tr></thead>
+      <tbody>
+        {LINHAS.map((l) => (
+          <tr>
+            <th scope="row">{l.aspecto}<br /><small>{l.ref}</small></th>
+            {cols.map(([k]) => <td data-col={k}>{l[k]}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <section class="calc-explica" slot="explica" aria-labelledby="ex-t">
+    <h2 id="ex-t">Como escolher o caminho</h2>
+    <p>O que define o procedimento é o documento que o credor tem. Com título executivo, a cobrança começa direto pela execução, sem uma fase para discutir se a dívida existe. Sem título, mas com prova escrita, a monitória dá ao devedor a chance de pagar com honorários reduzidos e, se ele ficar em silêncio, transforma a prova em título judicial. Sem nenhum documento, resta a ação de cobrança pelo procedimento comum. Veja mais em <a href="/blog/diferenca-cobranca-monitoria-execucao/">diferença entre ação de cobrança, monitória e execução</a>, <a href="/blog/acao-monitoria-como-funciona-prazos-embargos/">como funciona a ação monitória</a>, <a href="/blog/cheque-nota-promissoria-duplicata-titulo-executivo/">cheque, nota promissória e duplicata como título executivo</a> e <a href="/blog/quando-vale-a-pena-ajuizar-execucao-titulo-extrajudicial/">quando vale a pena ajuizar a execução</a>.</p>
+    <p>Outras ferramentas: <a href="/ferramentas/atualizacao-de-divida/">atualização de dívida</a>, <a href="/ferramentas/simulador-de-parcelamento/">simulador de parcelamento</a> e <a href="/ferramentas/calculadora-de-multa-contratual/">calculadora de multa contratual</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { indicarProcedimento, PROCEDIMENTOS } from '@/lib/calc/procedimentos-cobranca.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const g = (n: string) => (f.elements.namedItem(n) as HTMLSelectElement).value;
+  const res = document.getElementById('res')!;
+  const mostra = (q: string, v: boolean) => { const l = f.querySelector<HTMLElement>(`[data-q=${q}]`)!; l.hidden = !v; if (!v) (l.querySelector('select') as HTMLSelectElement).value = ''; };
+  const atualizar = () => {
+    mostra('titulo', g('sentenca') === 'nao');
+    mostra('provaEscrita', g('sentenca') === 'nao' && g('titulo') === 'nao');
+    const r = indicarProcedimento({ sentenca: g('sentenca'), titulo: g('titulo'), provaEscrita: g('provaEscrita') });
+    document.querySelectorAll('#tabela [data-col]').forEach((c) => c.classList.toggle('destaque', c.getAttribute('data-col') === r.procedimento));
+    if (!r.procedimento) { res.hidden = true; return; }
+    document.getElementById('proc')!.textContent = r.procedimento === 'comum' ? 'Ação de cobrança (procedimento comum)' : (PROCEDIMENTOS as any)[r.procedimento];
+    res.dataset.proc = r.procedimento;
+    document.getElementById('motivo')!.textContent = r.motivo;
+    res.hidden = false;
+  };
+  f.addEventListener('change', atualizar);
+  f.addEventListener('submit', (e) => { e.preventDefault(); atualizar(); });
+</script>
+
+<style>
+  .mod-wrap { margin-top: var(--space-6); max-width: 100%; overflow-x: auto; }
+  .mod { min-width: 56rem; }
+  .mod th small { font-weight: 400; color: var(--color-text-muted); font-size: var(--text-xs); }
+  .mod th[scope='row'] { width: 18%; }
+  .mod :global(.destaque) { background: var(--surface-cream); box-shadow: inset 3px 0 0 var(--color-accent); }
+  .calc-form label[hidden] { display: none; }
+</style>

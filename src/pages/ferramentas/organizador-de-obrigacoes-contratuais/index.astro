@@ -1,0 +1,164 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+---
+
+<ToolLayout
+  slug="organizador-de-obrigacoes-contratuais"
+  title="Organizador de obrigações contratuais: cronologia, CSV e agenda (.ics)"
+  description="Liste as obrigações dos seus contratos com as datas de vencimento, veja a linha do tempo com o que está vencido e o que vence logo e exporte para planilha (CSV) ou para a agenda (ICS). Tudo no navegador."
+  h1="Organizador de obrigações contratuais"
+  lead="Lance as obrigações dos seus contratos (pagamentos, entregas, relatórios, renovações, avisos prévios) com a data de cada uma. A ferramenta monta a cronologia em ordem, mostra o que já venceu e o que vence nos próximos dias e exporta a lista para planilha ou para a agenda do celular."
+  crumb="Organizador de obrigações"
+  categoria="Organizador · contratos"
+  atualizado="2026-11-29"
+  area="empresarial"
+  privacidade="a lista fica salva só neste navegador e nada é enviado; os arquivos CSV e ICS são gerados no seu aparelho."
+  premissas={[
+    'A ferramenta só organiza as datas que você informa. Ela não lê o contrato, não interpreta cláusulas e não calcula prazos legais (de prescrição, de aviso, de recurso).',
+    'Situação: “vencida” é a obrigação não cumprida com data anterior à de referência; “próxima” é a que vence dentro do aviso antecipado escolhido; obrigações marcadas como cumpridas ficam na lista, mas fora da agenda.',
+    'Repetições mensais, trimestrais ou anuais mantêm o dia do mês; se ele não existir (31 em fevereiro, por exemplo), usa o último dia do mês.',
+    'A lista fica salva só no armazenamento local deste navegador. Para apagar, use “Apagar a lista”. Os arquivos exportados ficam no seu aparelho; ninguém mais os recebe.',
+    'O arquivo .ics cria um evento de dia inteiro por vencimento, com lembrete antes da data quando o aviso antecipado é maior que zero. Ele pode ser importado no Google Agenda, no Outlook e no calendário do iPhone.',
+  ]}
+  fontes={[
+    { label: 'Datas e obrigações: o próprio contrato, aditivos, propostas aceitas e notificações trocadas entre as partes (fontes primárias).' },
+    { label: 'Formato do calendário: iCalendar (RFC 5545, IETF)', href: 'https://www.rfc-editor.org/rfc/rfc5545' },
+  ]}
+  limitacoes={[
+    'Não considera feriados nem dias úteis: se o contrato conta prazos em dias úteis, informe a data já ajustada.',
+    'Não avisa por e-mail nem por mensagem: os lembretes só existem se você importar o arquivo .ics na sua agenda.',
+    'Se você limpar os dados do navegador ou usar outro aparelho, a lista não estará lá. Exporte o CSV para guardar uma cópia.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset id="obs">
+      <legend>Obrigações</legend>
+      <div class="ob-row" data-ob>
+        <label class="ob-desc">Obrigação <input type="text" name="descricao" maxlength="200" placeholder="ex.: pagar a 2ª parcela" /></label>
+        <label>Contrato <small>opcional</small><input type="text" name="contrato" maxlength="120" placeholder="ex.: fornecimento 2026" /></label>
+        <label>Responsável <small>opcional</small><input type="text" name="responsavel" maxlength="120" /></label>
+        <label>Vencimento <input type="date" name="vencimento" /></label>
+        <label>Repetir <select name="repetir"><option value="nao">Não repete</option><option value="mensal">Todo mês</option><option value="trimestral">A cada 3 meses</option><option value="anual">Todo ano</option></select></label>
+        <label>Quantas vezes <input type="text" inputmode="numeric" name="vezes" value="1" /></label>
+        <label class="chk"><input type="checkbox" name="cumprida" /> Já cumprida</label>
+        <button type="button" class="btn btn--secondary" data-rm aria-label="Remover obrigação">Remover</button>
+      </div>
+      <button type="button" class="btn btn--secondary" id="add" style="justify-self:start">+ Adicionar obrigação</button>
+    </fieldset>
+    <fieldset>
+      <legend>Referência</legend>
+      <label>Data de referência <input type="date" name="hoje" /></label>
+      <label>Aviso antecipado (dias) <small>marca como “próxima” e define o lembrete da agenda</small><input type="text" inputmode="numeric" name="alerta" value="15" /></label>
+    </fieldset>
+    <button class="btn btn--primary btn--lg" type="submit">Montar a cronologia</button>
+  </form>
+
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Cronologia</p>
+    <h2>Obrigações em ordem de vencimento</h2>
+    <p class="big" id="total"></p>
+    <p id="resumo"></p>
+    <div class="ob-wrap" role="region" aria-label="Cronologia das obrigações" tabindex="0">
+      <table class="calc-table">
+        <caption class="sr-only">Obrigações por data de vencimento</caption>
+        <thead><tr><th>Vencimento</th><th>Obrigação</th><th>Contrato</th><th>Situação</th><th class="n">Dias</th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+    </div>
+    <div class="ob-acoes no-print">
+      <button type="button" class="btn btn--secondary" id="csv">Baixar planilha (CSV)</button>
+      <button type="button" class="btn btn--secondary" id="ics">Baixar agenda (.ics)</button>
+    </div>
+  </div>
+  <p class="no-print ob-limpar"><button type="button" class="btn btn--secondary" id="limpar">Apagar a lista deste navegador</button> <span id="limpo" role="status" aria-live="polite"></span></p>
+
+  <section class="calc-explica" slot="explica" aria-labelledby="ex-t">
+    <h2 id="ex-t">Para que serve a cronologia do contrato</h2>
+    <p>Muitos litígios contratuais começam por um prazo perdido: a renovação automática que ninguém avisou a tempo, a multa por entrega atrasada, a parcela que venceu sem que o financeiro soubesse. Ter todas as obrigações numa só linha do tempo, com o responsável por cada uma, ajuda a cumprir o contrato e a documentar o que cada parte fez e quando.</p>
+    <p>Para conferir o contrato antes de assinar, use o <a href="/ferramentas/checklists-empresariais/">checklist contratual</a>. Se a outra parte atrasou, a <a href="/ferramentas/calculadora-de-multa-contratual/">calculadora de multa contratual</a> e a <a href="/ferramentas/atualizacao-de-divida/">atualização de dívida</a> ajudam a estimar valores, e o <a href="/ferramentas/comparador-de-procedimentos-de-cobranca/">comparador de procedimentos de cobrança</a> mostra os caminhos.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { cronologiaObrigacoes, paraCSV, paraICS, ROTULO_SITUACAO, br } from '@/lib/calc/obrigacoes-contratuais.js';
+  import { num } from '@/lib/calc/comex.js';
+  const CHAVE = 'clc-obrigacoes-v1';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const box = document.getElementById('obs')!; const add = document.getElementById('add')!;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const campos = ['descricao', 'contrato', 'responsavel', 'vencimento', 'repetir', 'vezes'] as const;
+  const el = (r: Element, n: string) => r.querySelector(`[name=${n}]`) as HTMLInputElement;
+  const novaLinha = (o: any = {}) => {
+    const rows = box.querySelectorAll('[data-ob]'); if (rows.length >= 200) return;
+    const n = rows[0].cloneNode(true) as HTMLElement;
+    for (const c of campos) el(n, c).value = o[c] ?? (c === 'repetir' ? 'nao' : c === 'vezes' ? '1' : '');
+    el(n, 'cumprida').checked = !!o.cumprida;
+    add.before(n);
+  };
+  const ler = () => [...box.querySelectorAll('[data-ob]')].map((r) => ({ ...Object.fromEntries(campos.map((c) => [c, el(r, c).value])), cumprida: el(r, 'cumprida').checked }));
+  const gravar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(ler())); } catch { /* sem armazenamento: só não salva */ } };
+  const hoje = f.elements.namedItem('hoje') as HTMLInputElement;
+  hoje.value = new Date().toISOString().slice(0, 10);
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE) || '[]');
+    if (Array.isArray(salvo) && salvo.length) {
+      const first = box.querySelector('[data-ob]')!;
+      for (const c of campos) el(first, c).value = salvo[0][c] ?? el(first, c).value;
+      el(first, 'cumprida').checked = !!salvo[0].cumprida;
+      salvo.slice(1).forEach((o: any) => novaLinha(o));
+    }
+  } catch { /* ignora dado corrompido */ }
+  add.addEventListener('click', () => { novaLinha(); gravar(); });
+  box.addEventListener('click', (e) => { const t = e.target as HTMLElement; if (t.matches('[data-rm]')) { const rows = box.querySelectorAll('[data-ob]'); if (rows.length > 1) t.closest('[data-ob]')!.remove(); else { const r = rows[0]; for (const c of campos) el(r, c).value = c === 'repetir' ? 'nao' : c === 'vezes' ? '1' : ''; el(r, 'cumprida').checked = false; } gravar(); } });
+  box.addEventListener('input', gravar); box.addEventListener('change', gravar);
+  document.getElementById('limpar')!.addEventListener('click', () => {
+    try { localStorage.removeItem(CHAVE); } catch { /* nada */ }
+    box.querySelectorAll('[data-ob]').forEach((r, i) => { if (i > 0) r.remove(); });
+    const r = box.querySelector('[data-ob]')!; for (const c of campos) el(r, c).value = c === 'repetir' ? 'nao' : c === 'vezes' ? '1' : ''; el(r, 'cumprida').checked = false;
+    document.getElementById('res')!.hidden = true;
+    document.getElementById('limpo')!.textContent = 'Lista apagada deste navegador.';
+  });
+
+  let ultimo: any = null; let alertaAtual = 0;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const er = document.getElementById('erros')!, res = document.getElementById('res')!;
+    const alerta = num((f.elements.namedItem('alerta') as HTMLInputElement).value);
+    const obrigacoes = ler().map((o: any) => ({ ...o, vezes: o.repetir === 'nao' ? 1 : num(o.vezes) }));
+    const r = cronologiaObrigacoes({ obrigacoes, hoje: hoje.value, alertaDias: alerta });
+    if (!r.ok) { er.innerHTML = '<strong>Confira os dados:</strong><ul>' + r.erros.map((x: string) => `<li>${esc(x)}</li>`).join('') + '</ul>'; er.hidden = false; res.hidden = true; return; }
+    er.hidden = true; ultimo = r; alertaAtual = alerta;
+    const s = r.resumo;
+    document.getElementById('total')!.textContent = `${s.total} vencimento(s)`;
+    document.getElementById('resumo')!.textContent = `${s.vencidas} vencida(s), ${s.hoje} vence(m) hoje, ${s.proximas} nos próximos ${alerta} dia(s), ${s.futuras} futura(s) e ${s.cumpridas} cumprida(s).`;
+    document.getElementById('linhas')!.innerHTML = r.linha.map((l: any) => `<tr data-sit="${l.situacao}"><td>${br(l.vencimento)}</td><td>${esc(l.descricao)}${l.parcela ? ` <small>(${l.parcela})</small>` : ''}${l.responsavel ? `<br><small>${esc(l.responsavel)}</small>` : ''}</td><td>${esc(l.contrato)}</td><td><span class="sit sit-${l.situacao}">${(ROTULO_SITUACAO as any)[l.situacao]}</span></td><td class="n">${l.dias}</td></tr>`).join('');
+    res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  const baixar = (nome: string, tipo: string, conteudo: string) => {
+    const url = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+    const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  document.getElementById('csv')!.addEventListener('click', () => { if (ultimo) baixar('obrigacoes-contratuais.csv', 'text/csv;charset=utf-8', '﻿' + paraCSV(ultimo.linha)); });
+  document.getElementById('ics')!.addEventListener('click', () => {
+    if (!ultimo) return;
+    const agora = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    baixar('obrigacoes-contratuais.ics', 'text/calendar;charset=utf-8', paraICS(ultimo.linha, { agora, alertaDias: alertaAtual }));
+  });
+</script>
+
+<style>
+  .ob-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-3); align-items: end; grid-column: 1 / -1; padding-bottom: var(--space-4); border-bottom: 1px dashed var(--color-border); }
+  .ob-row .ob-desc { grid-column: 1 / -1; }
+  .ob-row label.chk { grid-column: auto; align-self: center; }
+  .ob-row button { min-height: 2.75rem; }
+  .ob-wrap { max-width: 100%; overflow-x: auto; }
+  .ob-acoes { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+  .ob-limpar { margin-top: var(--space-4); font-size: var(--text-sm); }
+  .sit { font-size: var(--text-xs); font-weight: var(--weight-bold); padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--surface-muted); white-space: nowrap; }
+  .sit-vencida { background: #fdf3f2; color: var(--color-danger); }
+  .sit-hoje, .sit-proxima { background: var(--surface-cream); color: var(--color-ink); }
+  .sit-cumprida { color: var(--color-text-muted); }
+</style>

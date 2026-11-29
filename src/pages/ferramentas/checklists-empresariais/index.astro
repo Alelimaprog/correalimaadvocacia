@@ -1,0 +1,127 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { CHECKLISTS_EMPRESARIAIS as CHECKLISTS } from '@/lib/calc/checklists-empresariais.js';
+---
+
+<ToolLayout
+  slug="checklists-empresariais"
+  title="Checklist contratual e checklist de compliance para imprimir"
+  description="Dois checklists imprimíveis: o que conferir num contrato empresarial (partes, objeto, preço, prazo, multa, foro e assinatura eletrônica) e os 15 parâmetros do programa de integridade do Decreto 11.129/2022."
+  h1="Checklist contratual e de compliance"
+  lead="Duas listas para empresas: os pontos a conferir antes de assinar um contrato, da qualificação das partes à assinatura eletrônica, e os parâmetros com que o programa de integridade é avaliado na Lei Anticorrupção. Marque o que já está atendido e imprima."
+  crumb="Checklists empresariais"
+  categoria="Checklist · direito empresarial"
+  atualizado="2026-11-29"
+  area="empresarial"
+  privacidade="as marcações ficam salvas só neste navegador e nada é enviado."
+  premissas={[
+    'As marcações ficam salvas só neste navegador (armazenamento local do próprio navegador). Nada é enviado ao escritório; para apagar, use “Limpar marcações”.',
+    'Onde há uma norma ao lado do item, ela foi conferida no texto oficial publicado no Planalto em 29/11/2026. Itens sem norma são boas práticas de redação e de organização.',
+    'A lista de compliance reproduz, com palavras próprias, os 15 parâmetros do art. 57 do Decreto 11.129/2022, que regulamenta o art. 7º, VIII, da Lei 12.846/2013.',
+    'O botão “Imprimir esta lista” imprime só a lista escolhida; o botão do fim da página imprime as duas.',
+  ]}
+  fontes={[
+    { label: 'Código Civil, arts. 78, 104 e 408 a 416 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm' },
+    { label: 'Código de Processo Civil, arts. 63 (redação da Lei 14.879/2024) e 784, III e § 4º (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm' },
+    { label: 'Medida Provisória 2.200-2/2001 (ICP-Brasil), art. 10 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/mpv/antigas_2001/2200-2.htm' },
+    { label: 'Lei 14.063/2020 (assinaturas eletrônicas), arts. 1º e 4º (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14063.htm' },
+    { label: 'Lei 12.846/2013 (Lei Anticorrupção), arts. 1º e 7º, VIII (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12846.htm' },
+    { label: 'Decreto 11.129/2022, arts. 56 e 57 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/decreto/d11129.htm' },
+  ]}
+  limitacoes={[
+    'Cada contrato tem riscos próprios (consumidor, locação, trabalho, setor regulado, contrato internacional). A lista não é exaustiva nem diz se uma cláusula é válida no seu caso.',
+    'A Lei 14.063/2020 trata das assinaturas eletrônicas sobretudo nas interações com entes públicos. Entre particulares, vale o art. 10, § 2º, da MP 2.200-2/2001: o meio de assinatura aceito pelas partes. A classificação do art. 4º serve de referência para escolher o nível de segurança.',
+    'O checklist de compliance é uma conferência inicial. A avaliação oficial do programa é feita pela autoridade, caso a caso, considerando o porte e os riscos da empresa.',
+  ]}
+>
+  <nav class="ck-nav no-print" aria-label="Listas desta página">
+    <ul>{CHECKLISTS.map((c) => <li><a href={`#${c.id}`}>{c.titulo}</a></li>)}</ul>
+  </nav>
+
+  {CHECKLISTS.map((c) => (
+    <section class="ck-sec" id={c.id} data-lista={c.id} aria-labelledby={`${c.id}-t`}>
+      <h2 id={`${c.id}-t`}>{c.titulo}</h2>
+      <p class="ck-intro">{c.intro}</p>
+      <p class="ck-prog" aria-live="polite"><strong data-conta>0</strong> de {c.itens.length} reunidos</p>
+      <ul class="ck">
+        {c.itens.map(([id, txt, norma]) => (
+          <li>
+            <label>
+              <input type="checkbox" data-item={id} />
+              <span>{txt}{norma && <small class="ck-norma"> ({norma})</small>}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <div class="ck-acoes no-print">
+        <button type="button" class="btn btn--secondary" data-imprimir={c.id}>Imprimir esta lista</button>
+        <button type="button" class="btn btn--secondary" data-limpar={c.id}>Limpar marcações</button>
+      </div>
+    </section>
+  ))}
+
+  <section class="calc-explica" slot="explica">
+    <h2>Depois de conferir</h2>
+    <p>Para a multa do contrato, use a <a href="/ferramentas/calculadora-de-multa-contratual/">calculadora de multa contratual</a>, que confere o limite do art. 412 do Código Civil. Para organizar os prazos e vencimentos do contrato, use o <a href="/ferramentas/organizador-de-obrigacoes-contratuais/">organizador de obrigações contratuais</a>. Se o contrato não for cumprido, o <a href="/ferramentas/comparador-de-procedimentos-de-cobranca/">comparador de procedimentos de cobrança</a> mostra os caminhos. Veja também a área de <a href="/areas-de-atuacao/direito-empresarial/">direito empresarial</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  const CHAVE = 'clc-checklists-empresariais-v1';
+  const ler = (): Record<string, string[]> => { try { return JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch { return {}; } };
+  const gravar = (d: Record<string, string[]>) => { try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch { /* navegador sem armazenamento: só não salva */ } };
+  const secs = [...document.querySelectorAll<HTMLElement>('[data-lista]')];
+  const salvo = ler();
+  const conta = (s: HTMLElement) => { s.querySelector('[data-conta]')!.textContent = String(s.querySelectorAll('input:checked').length); };
+  for (const s of secs) {
+    const id = s.dataset.lista!;
+    const marcados = new Set(salvo[id] || []);
+    s.querySelectorAll<HTMLInputElement>('input[data-item]').forEach((i) => { i.checked = marcados.has(i.dataset.item!); });
+    conta(s);
+    s.addEventListener('change', () => {
+      const d = ler();
+      d[id] = [...s.querySelectorAll<HTMLInputElement>('input[data-item]:checked')].map((i) => i.dataset.item!);
+      if (!d[id].length) delete d[id];
+      gravar(d); conta(s);
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    if (b.dataset.limpar) {
+      const s = document.querySelector<HTMLElement>(`[data-lista="${b.dataset.limpar}"]`)!;
+      s.querySelectorAll<HTMLInputElement>('input[data-item]').forEach((i) => (i.checked = false));
+      const d = ler(); delete d[b.dataset.limpar]; gravar(d); conta(s);
+    }
+    if (b.dataset.imprimir) {
+      secs.forEach((s) => s.classList.toggle('ck-fora', s.dataset.lista !== b.dataset.imprimir));
+      document.body.classList.add('ck-so-uma');
+      const fim = () => { secs.forEach((s) => s.classList.remove('ck-fora')); document.body.classList.remove('ck-so-uma'); window.removeEventListener('afterprint', fim); };
+      window.addEventListener('afterprint', fim);
+      window.print();
+      setTimeout(fim, 1000);
+    }
+  });
+</script>
+
+<style>
+  .ck-nav ul { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); }
+  .ck-nav a { color: var(--color-green-strong); text-decoration: underline; }
+  .ck-sec { margin-top: var(--space-8); max-width: 52rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); background: var(--surface); scroll-margin-top: 6rem; }
+  .ck-sec h2 { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-ink); }
+  .ck-intro { margin-top: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+  .ck-prog { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+  .ck { list-style: none; padding: 0; margin-top: var(--space-4); display: grid; gap: var(--space-2); }
+  .ck label { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-snug); cursor: pointer; }
+  .ck input { width: 1.1rem; height: 1.1rem; flex: none; margin-top: 0.15rem; accent-color: var(--color-green-strong); }
+  .ck-norma { color: var(--color-text-muted); }
+  .ck-acoes { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  @media print {
+    .ck-sec { border: 0; padding: 0; margin-top: 1.2rem; break-inside: auto; }
+    .ck li { break-inside: avoid; }
+    .ck input { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .ck-sec + .ck-sec { break-before: page; }
+    body.ck-so-uma .ck-fora, body.ck-so-uma .calc-info, body.ck-so-uma .calc-explica, body.ck-so-uma .calc-meta, body.ck-so-uma .lead { display: none !important; }
+    body.ck-so-uma .ck-sec { break-before: auto; }
+  }
+</style>
