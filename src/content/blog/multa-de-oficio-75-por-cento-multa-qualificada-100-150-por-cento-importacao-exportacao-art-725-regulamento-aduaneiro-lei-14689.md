@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Multa igual ao valor comercial (RA, art. 704)", href: "/blog/multa-igual-ao-valor-comercial-entrega-a-consumo-de-mercadoria-estrangeira-irregular-art-704-regulamento-aduaneiro-lei-4502/", tipo: "Artigo" }
   - { titulo: "Redução da multa de ofício no Regulamento Aduaneiro", href: "/blog/reducao-da-multa-de-lancamento-de-oficio-pagamento-parcelamento-arts-732-734-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Multa e juros de mora sobre tributos aduaneiros", href: "/blog/multa-de-mora-e-juros-selic-tributos-aduaneiros-0-33-por-dia-limite-20-por-cento-arts-746-751-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Impugnação e recurso ao CARF no processo aduaneiro", href: "/blog/impugnacao-recurso-carf-processo-administrativo-aduaneiro/", tipo: "Artigo" }

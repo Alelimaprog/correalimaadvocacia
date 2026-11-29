@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Multa igual ao valor comercial (RA, art. 704)", href: "/blog/multa-igual-ao-valor-comercial-entrega-a-consumo-de-mercadoria-estrangeira-irregular-art-704-regulamento-aduaneiro-lei-4502/", tipo: "Artigo" }
   - { titulo: "Imposto de Importação: fato gerador, base e quem paga", href: "/blog/imposto-de-importacao-fato-gerador-base-de-calculo-contribuinte-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "PIS e Cofins-Importação: fato gerador, base e alíquotas", href: "/blog/pis-cofins-importacao-fato-gerador-base-de-calculo-aliquotas-lei-10865/", tipo: "Artigo" }
   - { titulo: "Simulador de tributos na importação", href: "/ferramentas/simulador-de-tributos-na-importacao/", tipo: "Ferramenta" }
