@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Contrato de corretagem: remuneração e exclusividade", href: "/blog/contrato-de-corretagem-codigo-civil-remuneracao-exclusividade-intermediacao-de-negocios/", tipo: "Artigo" }
   - { titulo: "Contrato de comissão e cláusula del credere", href: "/blog/contrato-de-comissao-mercantil-codigo-civil-comissario-clausula-del-credere/", tipo: "Artigo" }
   - { titulo: "Representante comercial autônomo (Lei 4.886)", href: "/blog/representante-comercial-autonomo-comissoes-aviso-previo-indenizacao-lei-4886/", tipo: "Artigo" }
   - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }

@@ -19,7 +19,7 @@ Direito Internacional
 
 29/11/2026•5 min de leitura•Por Equipe Corrêa Lima Advocacia
 
-**Resposta direta:** pelo contrato de corretagem, uma pessoa, não ligada a outra por mandato, prestação de serviços ou qualquer relação de dependência, obriga-se a obter para a segunda um ou mais negócios, conforme as instruções recebidas (Código Civil, art. 722). A remuneração é devida quando o corretor consegue o resultado previsto no contrato de mediação, ainda que o negócio não se efetive por arrependimento das partes (art. 725). Se o negócio for iniciado e concluído diretamente entre as partes, nenhuma remuneração é devida, salvo se tiver sido ajustada por escrito a corretagem com exclusividade, caso em que o corretor tem direito à remuneração integral, salvo se comprovada sua inércia ou ociosidade (art. 726). As regras do Código não excluem normas da legislação especial (art. 729).
+**Resposta direta:** pelo contrato de corretagem, uma pessoa, não ligada a outra por mandato, prestação de serviços ou qualquer relação de dependência, obriga-se a obter para a segunda um ou mais negócios, conforme as instruções recebidas (Código Civil, art. 722). A remuneração é devida quando o corretor consegue o resultado previsto no contrato de mediação, ainda que o negócio não se efetive por arrependimento das partes (art. 725). Se o negócio for iniciado e concluído diretamente entre as partes, nenhuma remuneração é devida; mas, se a corretagem com exclusividade tiver sido ajustada por escrito, o corretor tem direito à remuneração integral, ainda que o negócio se realize sem a sua mediação, a menos que se comprove sua inércia ou ociosidade (art. 726). As regras do Código não excluem normas da legislação especial (art. 729).
 
 ## Deveres e remuneração
 
@@ -27,9 +27,9 @@ Direito Internacional
 |---|---|---|
 | Conceito | Obter para outra pessoa um ou mais negócios, conforme as instruções recebidas, sem vínculo de mandato, prestação de serviços ou dependência | art. 722 |
 | Diligência e informação | Executar a mediação com diligência e prudência e prestar ao cliente, espontaneamente, todas as informações sobre o andamento do negócio | art. 723 |
-| Esclarecimentos sobre risco | Sob pena de responder por perdas e danos, prestar ao cliente todos os esclarecimentos sobre a segurança ou o risco do negócio, as alterações de valores e outros fatores que possam influir nos resultados da incumbência | art. 723, parágrafo único |
+| Esclarecimentos sobre risco | Sob pena de responder por perdas e danos, prestar ao cliente todos os esclarecimentos acerca da segurança ou o risco do negócio, as alterações de valores e outros fatores que possam influir nos resultados da incumbência | art. 723, parágrafo único |
 | Valor da remuneração | Se não fixada em lei nem ajustada entre as partes, é arbitrada segundo a natureza do negócio e os usos locais | art. 724 |
-| Quando é devida | Quando o corretor consegue o resultado previsto no contrato de mediação, ou ainda que este não se efetive por arrependimento das partes | art. 725 |
+| Quando é devida | Quando o corretor consegue o resultado previsto no contrato de mediação, ou ainda que o negócio não se efetive por arrependimento das partes | art. 725 |
 
 ## Negócio feito sem o corretor, dispensa e vários corretores
 
@@ -45,20 +45,20 @@ Direito Internacional
 ## Cuidados práticos
 
 - Ajuste por escrito o valor da remuneração, o resultado que a torna devida e o prazo, porque, sem ajuste nem lei, o valor é arbitrado segundo a natureza do negócio e os usos locais (art. 724).
-- Se a intenção é dar exclusividade ao corretor, isso precisa estar ajustado por escrito para gerar o direito do art. 726.
-- O corretor deve guardar registro das informações e dos esclarecimentos de risco prestados ao cliente (art. 723).
-- Ao dispensar um corretor, registre a data e quais contatos e propostas ele apresentou, já que o negócio realizado depois como fruto da sua mediação gera remuneração (art. 727).
-- Verifique se a atividade tem regra em lei especial, que o Código preserva (art. 729), e se a relação não é, na verdade, de agência, representação comercial, comissão ou prestação de serviços, que têm regras próprias.
+- Se a intenção é dar exclusividade ao corretor, isso precisa estar ajustado por escrito para gerar o direito à remuneração integral do art. 726, que cede se comprovada a inércia ou ociosidade do corretor.
+- Como o art. 723 impõe ao corretor o dever de informar e de esclarecer riscos, é prudente que ele guarde registro das informações e dos esclarecimentos prestados ao cliente.
+- Ao dispensar um corretor contratado sem prazo determinado, registre a data e quais contatos e propostas ele apresentou, já que, se o negócio realizado depois for fruto da sua mediação, a corretagem é devida (art. 727).
+- Verifique se a atividade tem regra em lei especial, que o Código preserva (art. 729), e se a relação não é, na verdade, de mandato, prestação de serviços ou dependência (excluídos pelo art. 722), ou de outro contrato com disciplina legal própria, como agência, representação comercial ou comissão.
 
 ## Perguntas frequentes
 
-**O corretor recebe se o comprador desistir depois de fechar o acordo?**
+**O corretor recebe se uma das partes se arrepender e o negócio não se concretizar?**
 
 O art. 725 prevê que a remuneração é devida quando o corretor consegue o resultado previsto no contrato de mediação, ainda que este não se efetive em virtude de arrependimento das partes. Se o resultado previsto foi alcançado depende do que o contrato definiu e dos fatos do caso.
 
 **Se eu fechar o negócio diretamente com a outra parte, devo comissão ao corretor?**
 
-Pela regra geral, se o negócio foi iniciado e concluído diretamente entre as partes, nenhuma remuneração é devida (art. 726). Há exceções: exclusividade ajustada por escrito (art. 726) e negócio realizado depois da dispensa do corretor, ou após o prazo, como fruto ou por efeito do trabalho dele (art. 727).
+Pela regra geral, se o negócio foi iniciado e concluído diretamente entre as partes, nenhuma remuneração é devida (art. 726). O próprio art. 726 ressalva a exclusividade ajustada por escrito, salvo inércia ou ociosidade comprovada do corretor. Além disso, o art. 727 prevê que a corretagem é devida se, não havendo prazo determinado, o corretor for dispensado e o negócio se realizar depois como fruto da sua mediação, ou se o negócio se realizar após o prazo contratual por efeito dos trabalhos dele.
 
 **O que acontece se dois corretores participaram?**
 
@@ -66,7 +66,7 @@ A remuneração é paga a todos em partes iguais, salvo ajuste em contrário (ar
 
 **O corretor responde se não avisar sobre os riscos do negócio?**
 
-O parágrafo único do art. 723 prevê que o corretor prestará ao cliente todos os esclarecimentos sobre a segurança ou o risco do negócio, as alterações de valores e outros fatores que possam influir nos resultados, sob pena de responder por perdas e danos.
+O parágrafo único do art. 723 prevê que o corretor prestará ao cliente todos os esclarecimentos acerca da segurança ou o risco do negócio, as alterações de valores e outros fatores que possam influir nos resultados da incumbência, sob pena de responder por perdas e danos.
 
 ## Quando buscar orientação jurídica
 
