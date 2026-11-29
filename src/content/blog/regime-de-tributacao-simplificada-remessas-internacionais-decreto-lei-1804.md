@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Isenções do IPI na importação: produto, destinação e paralelo com o II", href: "/blog/isencoes-do-ipi-na-importacao-isencao-vinculada-ao-produto-e-desvio-de-destinacao-arts-243-245-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Cabotagem e remessas postais no Regulamento Aduaneiro", href: "/blog/cabotagem-e-remessas-postais-controle-aduaneiro-deposito-em-recinto-alfandegado-busca-arts-668-672-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bagagem de viajante: isenção e tributação especial (DL 2.120)", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "RTU: importação do Paraguai com tributação unificada", href: "/blog/regime-de-tributacao-unificada-rtu-importacao-do-paraguai-aliquota-42-25-microempresa-simples-lei-11898/", tipo: "Artigo" }

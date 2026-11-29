@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Isenções do IPI na importação: produto, destinação e paralelo com o II", href: "/blog/isencoes-do-ipi-na-importacao-isencao-vinculada-ao-produto-e-desvio-de-destinacao-arts-243-245-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação para pesquisa científica: isenção e CNPq", href: "/blog/importacao-para-pesquisa-cientifica-isencao-cnpq-ict-limite-global-arts-147-148-regulamento-aduaneiro-lei-8010/", tipo: "Artigo" }
   - { titulo: "Lei de Informática: IPI no art. 816 do RA e crédito financeiro", href: "/blog/lei-de-informatica-beneficio-de-ipi-do-art-816-do-regulamento-aduaneiro-e-credito-financeiro-da-lei-8248-apos-lei-13969/", tipo: "Artigo" }
   - { titulo: "Multa igual ao valor comercial (RA, art. 704)", href: "/blog/multa-igual-ao-valor-comercial-entrega-a-consumo-de-mercadoria-estrangeira-irregular-art-704-regulamento-aduaneiro-lei-4502/", tipo: "Artigo" }
