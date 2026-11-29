@@ -5,7 +5,9 @@
       "id": "mp-2158-35-art-84",
       "rotulo": "MP 2.158-35/2001, art. 84 (multa de 1% por erro de classificação)",
       "diploma": "2\\.158-35",
-      "artigos": ["84"],
+      "artigos": [
+        "84"
+      ],
       "alteracao": "revogado",
       "por": "LC 227/2026",
       "data": "2026-01-13",
@@ -17,7 +19,9 @@
       "id": "lei-10833-art-69",
       "rotulo": "Lei 10.833/2003, art. 69 (limite e cálculo da multa de 1%)",
       "diploma": "10\\.833",
-      "artigos": ["69"],
+      "artigos": [
+        "69"
+      ],
       "alteracao": "revogado",
       "por": "LC 227/2026",
       "data": "2026-01-13",
@@ -29,7 +33,9 @@
       "id": "ctn-art-150",
       "rotulo": "CTN, art. 150 (§§ 5º e 6º: decadência com dolo/fraude/simulação e com pagamento parcial)",
       "diploma": "\\bCTN\\b|C[óo]digo Tribut[áa]rio Nacional|5\\.172",
-      "artigos": ["150"],
+      "artigos": [
+        "150"
+      ],
       "alteracao": "alterado",
       "por": "LC 236/2026",
       "data": "2026-09-04",
@@ -41,7 +47,9 @@
       "id": "ctn-art-174",
       "rotulo": "CTN, art. 174 (novas causas de interrupção da prescrição; § 3º)",
       "diploma": "\\bCTN\\b|C[óo]digo Tribut[áa]rio Nacional|5\\.172",
-      "artigos": ["174"],
+      "artigos": [
+        "174"
+      ],
       "alteracao": "alterado",
       "por": "LC 236/2026",
       "data": "2026-09-04",
@@ -53,7 +61,9 @@
       "id": "ctn-art-107",
       "rotulo": "CTN, art. 107 (§§ 1º a 3º: solução de consulta e pareceres jurídicos; efeitos vinculantes restritos ao órgão emissor)",
       "diploma": "\\bCTN\\b|C[óo]digo Tribut[áa]rio Nacional|5\\.172",
-      "artigos": ["107"],
+      "artigos": [
+        "107"
+      ],
       "alteracao": "alterado",
       "por": "LC 236/2026",
       "data": "2026-09-04",
@@ -65,7 +75,9 @@
       "id": "ctn-art-138",
       "rotulo": "CTN, art. 138 (denúncia espontânea: exclusão da responsabilidade, inclusive em relação à multa de mora)",
       "diploma": "\\bCTN\\b|C[óo]digo Tribut[áa]rio Nacional|5\\.172",
-      "artigos": ["138"],
+      "artigos": [
+        "138"
+      ],
       "alteracao": "alterado",
       "por": "LC 236/2026",
       "data": "2026-09-04",
@@ -77,7 +89,9 @@
       "id": "ctn-art-165-a",
       "rotulo": "CTN, art. 165-A (atualização dos indébitos tributários pelos mesmos índices dos créditos tributários)",
       "diploma": "\\bCTN\\b|C[óo]digo Tribut[áa]rio Nacional|5\\.172",
-      "artigos": ["165-A"],
+      "artigos": [
+        "165-A"
+      ],
       "alteracao": "alterado",
       "por": "LC 236/2026",
       "data": "2026-09-04",
@@ -89,7 +103,9 @@
       "id": "ctn-art-168",
       "rotulo": "CTN, art. 168 (§§ 1º a 3º: prazo de restituição aplicado à habilitação do indébito, contado da certificação do trânsito em julgado)",
       "diploma": "\\bCTN\\b|C[óo]digo Tribut[áa]rio Nacional|5\\.172",
-      "artigos": ["168"],
+      "artigos": [
+        "168"
+      ],
       "alteracao": "alterado",
       "por": "LC 236/2026",
       "data": "2026-09-04",
@@ -101,13 +117,49 @@
       "id": "dl-37-arts-31-32",
       "rotulo": "Decreto-Lei 37/1966, arts. 31 e 32 (conta e ordem: o adquirente promove a entrada; quem registra a declaração em nome próprio e o encomendante respondem solidariamente)",
       "diploma": "Decreto-Lei n?[ºo°]? ?37\\b|\\bDL ?37\\b",
-      "artigos": ["31", "32"],
+      "artigos": [
+        "31",
+        "32"
+      ],
       "alteracao": "alterado",
       "por": "LC 227/2026",
       "data": "2026-01-13",
       "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
       "conferido": "2026-11-28",
       "obs": "LC 227, art. 176, com efeitos desde a publicação (art. 182, III): incluiu o parágrafo único do art. 31 e deu nova redação aos incisos III e IV do parágrafo único do art. 32. Texto compilado do DL 37 também conferido no Planalto."
+    },
+    {
+      "id": "cc-arts-757-802-seguro",
+      "rotulo": "Código Civil, arts. 757 a 802 (contrato de seguro), revogados pela Lei 15.040/2024 (marco legal dos seguros)",
+      "diploma": "C[óo]digo Civil|\\bCC\\b",
+      "artigos": [
+        "786",
+        "794",
+        "757",
+        "771",
+        "787",
+        "789"
+      ],
+      "alteracao": "revogado",
+      "por": "Lei 15.040/2024",
+      "data": "2025-12-11",
+      "fonte": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15040.htm",
+      "conferido": "2026-11-28",
+      "obs": "Art. 133 revoga os arts. 757 a 802 do CC; vigência um ano após a publicação no DOU de 10/12/2024 (art. 134). Sub-rogação da seguradora: art. 94; capital no seguro de vida não é herança: art. 116."
+    },
+    {
+      "id": "res-cnj-35-art-15",
+      "rotulo": "Resolução CNJ 35/2007, art. 15 (escritura de inventário sem prova prévia do pagamento do ITCMD)",
+      "diploma": "Resolu[çc][ãa]o (CNJ )?n?[ºo°]? ?35(/2007)?\\b",
+      "artigos": [
+        "15"
+      ],
+      "alteracao": "alterado",
+      "por": "Resolução CNJ 695/2026",
+      "data": "2026-08-28",
+      "fonte": "https://atos.cnj.jus.br/atos/detalhar/7010",
+      "conferido": "2026-11-28",
+      "obs": "Res. 695 de 26/08/2026, publicada no DJe/CNJ 206/2026 de 28/08/2026, em vigor na publicação."
     }
   ]
 }
