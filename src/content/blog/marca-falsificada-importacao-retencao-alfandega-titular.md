@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "CISG: direitos de terceiros e propriedade intelectual", href: "/blog/cisg-direitos-de-terceiros-propriedade-intelectual-mercadoria-importada/", tipo: "Artigo" }
   - { titulo: "Mercadoria retida pela Receita Federal: o que fazer", href: "/blog/mercadoria-retida-receita-federal-o-que-fazer/", tipo: "Artigo" }
   - { titulo: "Encomenda internacional retida ou apreendida", href: "/blog/encomenda-internacional-retida-apreendida-como-contestar/", tipo: "Artigo" }
   - { titulo: "Mandado de segurança para liberar mercadoria importada", href: "/blog/mandado-de-seguranca-liberacao-mercadoria-importada/", tipo: "Artigo" }
