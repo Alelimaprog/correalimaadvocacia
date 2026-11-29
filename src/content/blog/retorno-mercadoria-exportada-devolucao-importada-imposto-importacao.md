@@ -55,7 +55,7 @@ Considera-se erro inequívoco de expedição aquele que, por sua evidência, dem
 1. **Prove o motivo.** Tanto no retorno da exportada quanto na reposição da importada, o benefício depende de demonstrar a hipótese legal com documentos.
 2. **Siga a regulamentação.** Várias hipóteses do art. 71 dependem de regulamentação do Ministério da Fazenda e de procedimentos da Receita Federal, que devem ser conferidos antes da operação.
 3. **Olhe os outros tributos.** Os arts. 70 e 71 tratam do Imposto de Importação. IPI, PIS/Cofins-Importação e ICMS seguem regras próprias, que precisam ser verificadas em cada caso.
-4. **Compare com regimes especiais.** Quando a mercadoria nacional sai já com intenção de retorno, a exportação temporária pode ser mais adequada. Quando a mercadoria estrangeira entra para ficar pouco tempo, o regime próprio é a [admissão temporária](/blog/admissao-temporaria-prazos-pagamento-proporcional/).
+4. **Compare com regimes especiais.** Quando a mercadoria nacional sai já com intenção de retorno, a [exportação temporária](/blog/exportacao-temporaria-aperfeicoamento-passivo-prazos-reparo/) pode ser mais adequada. Quando a mercadoria estrangeira entra para ficar pouco tempo, o regime próprio é a [admissão temporária](/blog/admissao-temporaria-prazos-pagamento-proporcional/).
 
 ## Perguntas frequentes
 
