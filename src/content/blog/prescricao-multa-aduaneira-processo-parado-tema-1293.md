@@ -11,6 +11,7 @@ relacionados:
   - { titulo: "Impugnação e recurso ao CARF no processo aduaneiro", href: "/blog/impugnacao-recurso-carf-processo-administrativo-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Simulador de multas aduaneiras", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }
   - { titulo: "Multa aduaneira e retenção de mercadoria: o que fazer", href: "/blog/multa-aduaneira-retencao-de-mercadoria-o-que-fazer/", tipo: "Artigo" }
+  - { titulo: "Multa de R$ 5.000 por não informar carga no prazo", href: "/blog/multa-informacao-carga-agente-de-carga-art-107-iv-e/", tipo: "Artigo" }
   - { titulo: "Defesa administrativa aduaneira", href: "/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/", tipo: "Área" }
 ---
 
