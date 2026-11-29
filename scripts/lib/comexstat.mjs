@@ -101,11 +101,15 @@ export const ALFANDEGAS = [
 export async function urfsAlfandegas(linhas) {
   let idx = null;
   const achadas = Object.fromEntries(ALFANDEGAS.map((a) => [a.chave, []]));
+  const amostra = []; // diagnóstico: unidades da 9ª Região Fiscal (código 09...), onde fica Paranaguá
+  let total = 0;
   for await (const linha of linhas) {
     if (!linha.trim()) continue;
     if (!idx) { idx = indicesCabecalho(linha, ['CO_URF', 'NO_URF']); continue; }
     const f = campos(linha);
     const nome = f[idx.NO_URF] || '';
+    total++;
+    if (/^0?9/.test(String(f[idx.CO_URF])) && amostra.length < 60) amostra.push(`${f[idx.CO_URF]} ${nome}`);
     for (const a of ALFANDEGAS) if (a.padrao.test(nome)) achadas[a.chave].push({ codigo: String(f[idx.CO_URF]).padStart(7, '0'), nomeOficial: nome });
   }
   // Se o nome casar com mais de uma unidade (ex.: inspetoria ou aeroporto), fica a alfândega do porto.
@@ -114,7 +118,7 @@ export async function urfsAlfandegas(linhas) {
     const doPorto = alf.filter((x) => /PORTO/i.test(x.nomeOficial));
     achadas[a.chave] = doPorto.length ? doPorto : alf;
   }
-  for (const a of ALFANDEGAS) if (achadas[a.chave].length !== 1) throw new Error(`URF de ${a.nome}: ${achadas[a.chave].length} correspondências na tabela URF.csv${achadas[a.chave].length ? ` (${achadas[a.chave].map((x) => `${x.codigo} ${x.nomeOficial}`).join('; ')})` : ''}`);
+  for (const a of ALFANDEGAS) if (achadas[a.chave].length !== 1) throw new Error(`URF de ${a.nome}: ${achadas[a.chave].length} correspondências em ${total} linhas da tabela URF.csv${achadas[a.chave].length ? '' : ` [unidades 09: ${amostra.join(' | ')}]`}${achadas[a.chave].length ? ` (${achadas[a.chave].map((x) => `${x.codigo} ${x.nomeOficial}`).join('; ')})` : ''}`);
   return ALFANDEGAS.map((a) => ({ chave: a.chave, nome: a.nome, ...achadas[a.chave][0] }));
 }
 
