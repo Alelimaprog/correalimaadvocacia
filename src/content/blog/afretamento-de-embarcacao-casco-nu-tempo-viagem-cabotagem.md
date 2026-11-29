@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }
   - { titulo: "Registro Especial Brasileiro (REB)", href: "/blog/registro-especial-brasileiro-reb-bandeira-tripulacao-lei-9432/", tipo: "Artigo" }
   - { titulo: "Registro de embarcação e hipoteca naval", href: "/blog/registro-de-embarcacao-hipoteca-naval-tribunal-maritimo-lei-7652/", tipo: "Artigo" }
   - { titulo: "Praticagem: obrigatoriedade e preço", href: "/blog/praticagem-obrigatoria-preco-isencao-lei-9537/", tipo: "Artigo" }

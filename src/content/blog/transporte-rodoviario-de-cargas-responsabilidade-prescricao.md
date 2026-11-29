@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }
   - { titulo: "RNTRC: registro de TAC, ETC e CTC na ANTT", href: "/blog/rntrc-transportador-autonomo-tac-etc-registro-antt-lei-11442/", tipo: "Artigo" }
   - { titulo: "Vale-pedágio e tempo de espera na carga e descarga", href: "/blog/vale-pedagio-tempo-de-espera-carga-descarga-embarcador/", tipo: "Artigo" }
   - { titulo: "Transporte multimodal: responsabilidade do OTM e prazo", href: "/blog/transporte-multimodal-otm-responsabilidade-prescricao-lei-9611/", tipo: "Artigo" }
