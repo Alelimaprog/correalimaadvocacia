@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Carga aérea doméstica: protesto e prazos (CBA)", href: "/blog/transporte-aereo-domestico-de-carga-codigo-brasileiro-de-aeronautica-protesto/", tipo: "Artigo" }
   - { titulo: "Avaria e extravio de carga", href: "/areas-de-atuacao/direito-maritimo-portuario/avaria-e-extravio-de-carga/", tipo: "Área" }
   - { titulo: "Avaria ou falta de carga no porto: ressalva, vistoria e prazos", href: "/blog/avaria-ou-falta-de-carga-no-porto-ressalva-vistoria-prazos/", tipo: "Artigo" }
   - { titulo: "Seguro de transporte, sub-rogação e ação regressiva da seguradora", href: "/blog/seguro-de-transporte-sub-rogacao-acao-regressiva-seguradora/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Carga aérea doméstica: protesto e prazos (CBA)", href: "/blog/transporte-aereo-domestico-de-carga-codigo-brasileiro-de-aeronautica-protesto/", tipo: "Artigo" }
   - { titulo: "Avaria ou falta de carga no porto: ressalva e prazos", href: "/blog/avaria-ou-falta-de-carga-no-porto-ressalva-vistoria-prazos/", tipo: "Artigo" }
   - { titulo: "Conhecimento de embarque (BL)", href: "/blog/conhecimento-de-embarque-bl-funcoes-endosso-extravio/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas: responsabilidade e prazo", href: "/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/", tipo: "Artigo" }
