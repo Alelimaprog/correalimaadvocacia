@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Zona primária, zona secundária e porto seco", href: "/blog/zona-primaria-zona-secundaria-porto-seco-recinto-alfandegado-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importar pelo Porto de Santos: entidades, fluxo e custos", href: "/blog/importar-pelo-porto-de-santos-entidades-fluxo-custos/", tipo: "Artigo" }
   - { titulo: "Avaria ou falta de carga no porto: ressalva, vistoria e prazos", href: "/blog/avaria-ou-falta-de-carga-no-porto-ressalva-vistoria-prazos/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas: responsabilidade e prescrição", href: "/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/", tipo: "Artigo" }
