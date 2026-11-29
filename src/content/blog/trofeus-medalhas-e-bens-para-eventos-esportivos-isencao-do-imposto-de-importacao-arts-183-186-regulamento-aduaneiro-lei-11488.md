@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Isenções do PIS/Cofins-Importação: hipóteses e transferência dos bens", href: "/blog/isencoes-do-pis-pasep-importacao-e-cofins-importacao-hipoteses-transferencia-e-destinacao-arts-256-258-a-regulamento-aduaneiro-lei-10865/", tipo: "Artigo" }
   - { titulo: "Materiais esportivos para atletas: isenção encerrada", href: "/blog/materiais-esportivos-para-atletas-isencao-do-imposto-de-importacao-encerrada-em-2015-arts-186-a-186-d-regulamento-aduaneiro-lei-10451/", tipo: "Artigo" }
   - { titulo: "Mercadorias para feiras, congressos e exposições: isenção", href: "/blog/mercadorias-para-consumo-em-feiras-congressos-e-exposicoes-internacionais-isencao-art-179-regulamento-aduaneiro-lei-8383/", tipo: "Artigo" }
   - { titulo: "Objetos de arte doados a museus: isenção do II", href: "/blog/objetos-de-arte-doados-a-museus-isencao-do-imposto-de-importacao-art-180-regulamento-aduaneiro-lei-8961/", tipo: "Artigo" }

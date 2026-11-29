@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Isenções do PIS/Cofins-Importação: hipóteses e transferência dos bens", href: "/blog/isencoes-do-pis-pasep-importacao-e-cofins-importacao-hipoteses-transferencia-e-destinacao-arts-256-258-a-regulamento-aduaneiro-lei-10865/", tipo: "Artigo" }
   - { titulo: "Empresas em projetos de PD&I: isenção e CNPq", href: "/blog/importacao-por-empresas-em-projetos-de-pesquisa-desenvolvimento-e-inovacao-isencao-habilitacao-cnpq-arts-186-e-186-f-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Medicamentos e instrumental para aids: isenção", href: "/blog/medicamentos-e-instrumental-cientifico-para-tratamento-e-pesquisa-da-aids-isencao-do-imposto-de-importacao-art-175-regulamento-aduaneiro-lei-8032/", tipo: "Artigo" }
   - { titulo: "Urnas eletrônicas: isenção na importação de insumos e componentes", href: "/blog/bens-para-coletores-eletronicos-de-votos-urnas-isencao-de-ii-e-ipi-art-182-regulamento-aduaneiro-lei-9643/", tipo: "Artigo" }
