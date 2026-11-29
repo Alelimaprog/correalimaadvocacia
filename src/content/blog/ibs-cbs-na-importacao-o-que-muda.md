@@ -8,6 +8,7 @@ updatedDate: 2026-11-26
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "PIS e Cofins-Importação: fato gerador, base e alíquotas", href: "/blog/pis-cofins-importacao-fato-gerador-base-de-calculo-aliquotas-lei-10865/", tipo: "Artigo" }
   - { titulo: "Revisão da tributação na importação", href: "/areas-de-atuacao/direito-aduaneiro-tributario/revisao-da-tributacao-na-importacao/", tipo: "Área" }
   - { titulo: "DUIMP e o fim da DI", href: "/blog/duimp-fim-da-di-o-que-muda-para-o-importador/", tipo: "Artigo" }
   - { titulo: "Valoração aduaneira", href: "/blog/valoracao-aduaneira-como-a-receita-questiona-o-valor/", tipo: "Artigo" }

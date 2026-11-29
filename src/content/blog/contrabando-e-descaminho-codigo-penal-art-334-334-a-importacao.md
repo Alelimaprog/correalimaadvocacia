@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Crimes contra a ordem tributária: Lei 8.137/1990", href: "/blog/crimes-contra-a-ordem-tributaria-lei-8137-condutas-penas-importacao/", tipo: "Artigo" }
   - { titulo: "Interposição fraudulenta na importação", href: "/blog/interposicao-fraudulenta-importacao-defesa/", tipo: "Artigo" }
   - { titulo: "Importação de bens usados: regras e proibições", href: "/blog/importacao-de-bens-usados-regras-proibicoes/", tipo: "Artigo" }
   - { titulo: "Marca falsificada na importação", href: "/blog/marca-falsificada-importacao-retencao-alfandega-titular/", tipo: "Artigo" }

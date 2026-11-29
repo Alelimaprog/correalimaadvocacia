@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "IPI na importação: fato gerador, base e contribuinte", href: "/blog/ipi-na-importacao-fato-gerador-desembaraco-base-de-calculo-contribuinte/", tipo: "Artigo" }
   - { titulo: "Regime de tributação simplificada das remessas internacionais", href: "/blog/regime-de-tributacao-simplificada-remessas-internacionais-decreto-lei-1804/", tipo: "Artigo" }
   - { titulo: "IBS e CBS na importação: o que muda", href: "/blog/ibs-cbs-na-importacao-o-que-muda/", tipo: "Artigo" }
   - { titulo: "Importação por conta e ordem e por encomenda", href: "/blog/importacao-conta-e-ordem-encomenda-diferencas/", tipo: "Artigo" }
