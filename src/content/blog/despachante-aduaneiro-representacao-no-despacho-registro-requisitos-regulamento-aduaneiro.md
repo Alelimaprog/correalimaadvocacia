@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Perícia aduaneira, assistente técnico e Programa OEA", href: "/blog/pericia-aduaneira-assistente-tecnico-e-programa-oea-operador-economico-autorizado-arts-813-814-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Advertência, suspensão e cancelamento na aduana: art. 76", href: "/blog/sancoes-administrativas-intervenientes-comercio-exterior-advertencia-suspensao-cancelamento-art-76-lei-10833/", tipo: "Artigo" }
   - { titulo: "Despacho de importação: declaração, conferência e desembaraço", href: "/blog/despacho-aduaneiro-de-importacao-declaracao-fatura-conferencia-desembaraco-arts-44-54-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Despacho de exportação: etapas no Regulamento Aduaneiro", href: "/blog/despacho-de-exportacao-declaracao-conferencia-desembaraco-averbacao-regulamento-aduaneiro/", tipo: "Artigo" }

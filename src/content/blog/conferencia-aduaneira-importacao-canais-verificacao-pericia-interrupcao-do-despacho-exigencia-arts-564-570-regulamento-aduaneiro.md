@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Perícia aduaneira, assistente técnico e Programa OEA", href: "/blog/pericia-aduaneira-assistente-tecnico-e-programa-oea-operador-economico-autorizado-arts-813-814-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Declaração de importação: registro, prazos e documentos", href: "/blog/registro-da-declaracao-de-importacao-inicio-do-despacho-prazos-licenciamento-instrucao-arts-542-553-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Desembaraço aduaneiro: condições, ICMS e cancelamento da DI", href: "/blog/desembaraco-aduaneiro-condicoes-mercadoria-nociva-icms-cancelamento-di-entrega-antecipada-arts-571-579-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Despacho de importação: declaração, conferência e desembaraço", href: "/blog/despacho-aduaneiro-de-importacao-declaracao-fatura-conferencia-desembaraco-arts-44-54-decreto-lei-37/", tipo: "Artigo" }

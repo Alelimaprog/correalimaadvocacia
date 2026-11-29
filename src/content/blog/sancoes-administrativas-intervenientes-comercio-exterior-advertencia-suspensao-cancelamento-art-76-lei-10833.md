@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Perícia aduaneira, assistente técnico e Programa OEA", href: "/blog/pericia-aduaneira-assistente-tecnico-e-programa-oea-operador-economico-autorizado-arts-813-814-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Mercadorias presumidas idênticas: o art. 68 da Lei 10.833", href: "/blog/mercadorias-presumidas-identicas-art-68-lei-10833-dever-de-guarda-intervenientes-art-71/", tipo: "Artigo" }
   - { titulo: "RTU: importação do Paraguai com tributação unificada", href: "/blog/regime-de-tributacao-unificada-rtu-importacao-do-paraguai-aliquota-42-25-microempresa-simples-lei-11898/", tipo: "Artigo" }
   - { titulo: "Guarda de documentos da importação: o que diz o art. 70", href: "/blog/guarda-de-documentos-da-importacao-art-70-lei-10833-multa-5-por-cento-arbitramento-sinistro-48-horas/", tipo: "Artigo" }
