@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Multa e juros de mora sobre tributos aduaneiros", href: "/blog/multa-de-mora-e-juros-selic-tributos-aduaneiros-0-33-por-dia-limite-20-por-cento-arts-746-751-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Representação fiscal para fins penais no Regulamento Aduaneiro", href: "/blog/representacao-fiscal-para-fins-penais-aduaneira-e-importacao-por-orgao-publico-sem-licenca-arts-740-743-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Impugnação e recurso ao CARF no processo aduaneiro", href: "/blog/impugnacao-recurso-carf-processo-administrativo-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Transação tributária de multas aduaneiras", href: "/blog/transacao-tributaria-multas-aduaneiras-perdimento/", tipo: "Artigo" }

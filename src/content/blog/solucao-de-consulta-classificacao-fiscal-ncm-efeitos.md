@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
+  - { titulo: "Multa e juros de mora sobre tributos aduaneiros", href: "/blog/multa-de-mora-e-juros-selic-tributos-aduaneiros-0-33-por-dia-limite-20-por-cento-arts-746-751-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Mercadorias presumidas idênticas: o art. 68 da Lei 10.833", href: "/blog/mercadorias-presumidas-identicas-art-68-lei-10833-dever-de-guarda-intervenientes-art-71/", tipo: "Artigo" }
   - { titulo: "Infração aduaneira: quem responde e quando não há multa", href: "/blog/infracao-aduaneira-responsabilidade-objetiva-quem-responde-art-94-95-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Direito antidumping na importação", href: "/blog/direito-antidumping-importacao-cobranca-garantia-multa/", tipo: "Artigo" }

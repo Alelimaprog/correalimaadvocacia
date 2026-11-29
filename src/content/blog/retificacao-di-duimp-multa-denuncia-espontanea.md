@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Multa e juros de mora sobre tributos aduaneiros", href: "/blog/multa-de-mora-e-juros-selic-tributos-aduaneiros-0-33-por-dia-limite-20-por-cento-arts-746-751-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Penalidades aduaneiras e denúncia espontânea: arts. 96 a 103 do DL 37", href: "/blog/penalidades-aduaneiras-especies-graduacao-concurso-de-infracoes-denuncia-espontanea-arts-96-103-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Declaração de importação: registro, prazos e documentos", href: "/blog/registro-da-declaracao-de-importacao-inicio-do-despacho-prazos-licenciamento-instrucao-arts-542-553-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Revisão aduaneira depois do desembaraço", href: "/blog/revisao-aduaneira-apos-desembaraco-prazo/", tipo: "Artigo" }

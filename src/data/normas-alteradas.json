@@ -203,6 +203,20 @@
       "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp225.htm",
       "conferido": "2026-11-29",
       "obs": "No Planalto (l9430.htm), § 5º com 'Redação dada pela Lei Complementar nº 225, de 2026' e § 7º incluído por ela. LC 225 assinada em 08/01/2026; vigência na publicação para esses dispositivos (art. 58, II). A data de publicação no DOU não foi conferida; a data usada aqui é a da assinatura."
+    },
+    {
+      "id": "ctn-art-161",
+      "rotulo": "CTN, art. 161 (§ 3º: liminar ou tutela provisória interrompe a multa de mora)",
+      "diploma": "\\bCTN\\b|C[óo]digo Tribut[áa]rio Nacional|5\\.172",
+      "artigos": [
+        "161"
+      ],
+      "alteracao": "alterado",
+      "por": "LC 236/2026",
+      "data": "2026-09-04",
+      "fonte": "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm",
+      "conferido": "2026-11-29",
+      "obs": "Conferido no texto compilado do CTN no Planalto em 29/11/2026: § 3º incluído pela LC 236/2026; caput e §§ 1º e 2º sem anotação. Data da LC 236 conforme a entrada ctn-art-150."
     }
   ]
 }
