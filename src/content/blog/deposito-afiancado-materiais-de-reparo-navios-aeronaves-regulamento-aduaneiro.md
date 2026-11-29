@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Peças para aeronaves e embarcações: isenção do imposto de importação", href: "/blog/isencao-do-imposto-de-importacao-para-pecas-de-reparo-revisao-e-manutencao-de-aeronaves-e-embarcacoes-art-174-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Depósito especial: estoque de peças com suspensão", href: "/blog/deposito-especial-pecas-de-reposicao-suspensao-tributos-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Loja franca (free shop): regras do regime aduaneiro", href: "/blog/loja-franca-free-shop-duty-free-regime-aduaneiro-cidades-gemeas/", tipo: "Artigo" }
   - { titulo: "Entreposto aduaneiro: o que é e quando compensa", href: "/blog/entreposto-aduaneiro-importacao-quando-compensa/", tipo: "Artigo" }
