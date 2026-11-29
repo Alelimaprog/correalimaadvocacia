@@ -16,6 +16,8 @@ relacionados:
   - { titulo: "AFRMM: base de cálculo, alíquotas e isenções", href: "/blog/afrmm-base-de-calculo-aliquotas-isencoes/", tipo: "Artigo" }
   - { titulo: "Avaria grossa: rateio e regulação", href: "/blog/avaria-grossa-o-que-e-rateio-regulador-garantia/", tipo: "Artigo" }
   - { titulo: "Avaria e extravio de carga", href: "/areas-de-atuacao/direito-maritimo-portuario/avaria-e-extravio-de-carga/", tipo: "Área" }
+  - { titulo: "BR do Mar: cabotagem, habilitação e afretamento", href: "/blog/br-do-mar-cabotagem-habilitacao-afretamento-lei-14301/", tipo: "Artigo" }
+  - { titulo: "Estadia e sobrestadia de navio no fretamento", href: "/blog/estadia-e-sobrestadia-de-navio-fretamento-carta-partida-codigo-comercial/", tipo: "Artigo" }
 ---
 
 Direito Marítimo, Portuário e Transportes

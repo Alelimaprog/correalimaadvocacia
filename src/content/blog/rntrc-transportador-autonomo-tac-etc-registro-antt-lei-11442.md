@@ -15,6 +15,7 @@ relacionados:
   - { titulo: "Multas e sanções da ANTAQ e da ANTT", href: "/blog/multa-antaq-antt-sancoes-processo-administrativo-lei-10233/", tipo: "Artigo" }
   - { titulo: "Recurso administrativo federal (Lei 9.784)", href: "/blog/recurso-administrativo-federal-prazos-efeito-suspensivo-lei-9784/", tipo: "Artigo" }
   - { titulo: "Direito marítimo e portuário", href: "/areas-de-atuacao/direito-maritimo-portuario/", tipo: "Área" }
+  - { titulo: "Piso mínimo de frete: Lei 13.703, ANTT e sanções", href: "/blog/piso-minimo-de-frete-lei-13703-antt-indenizacao-ciot-multa/", tipo: "Artigo" }
 ---
 
 Direito Marítimo, Portuário e Transportes

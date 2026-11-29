@@ -12,6 +12,7 @@ relacionados:
   - { titulo: "Registro de embarcação e hipoteca naval", href: "/blog/registro-de-embarcacao-hipoteca-naval-tribunal-maritimo-lei-7652/", tipo: "Artigo" }
   - { titulo: "Comandante do navio: poderes e deveres", href: "/blog/comandante-de-navio-poderes-deveres-tripulacao-lei-9537/", tipo: "Artigo" }
   - { titulo: "Direito marítimo e portuário", href: "/areas-de-atuacao/direito-maritimo-portuario/", tipo: "Área" }
+  - { titulo: "BR do Mar: cabotagem, habilitação e afretamento", href: "/blog/br-do-mar-cabotagem-habilitacao-afretamento-lei-14301/", tipo: "Artigo" }
 ---
 
 Direito Marítimo, Portuário e Transportes

@@ -13,6 +13,7 @@ relacionados:
   - { titulo: "Mercadoria retida pela Receita Federal: o que fazer", href: "/blog/mercadoria-retida-receita-federal-o-que-fazer/", tipo: "Artigo" }
   - { titulo: "Calculadora de demurrage", href: "/ferramentas/calculadora-de-demurrage/", tipo: "Ferramenta" }
   - { titulo: "Observatório TJSP: demurrage e THC2/SSE", href: "/observatorio/demurrage-e-thc/", tipo: "Jurisprudência" }
+  - { titulo: "Estadia e sobrestadia de navio no fretamento", href: "/blog/estadia-e-sobrestadia-de-navio-fretamento-carta-partida-codigo-comercial/", tipo: "Artigo" }
 ---
 
 Direito Marítimo, Portuário e Transportes

@@ -14,6 +14,7 @@ relacionados:
   - { titulo: "Transporte multimodal e responsabilidade do OTM", href: "/blog/transporte-multimodal-otm-responsabilidade-prescricao-lei-9611/", tipo: "Artigo" }
   - { titulo: "Perdimento de veículo e multa ao transportador", href: "/blog/perdimento-de-veiculo-caminhao-multa-transportador-lei-10833/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas", href: "/areas-de-atuacao/direito-maritimo-portuario/transporte-rodoviario-de-cargas/", tipo: "Área" }
+  - { titulo: "Piso mínimo de frete: Lei 13.703, ANTT e sanções", href: "/blog/piso-minimo-de-frete-lei-13703-antt-indenizacao-ciot-multa/", tipo: "Artigo" }
 ---
 
 Direito Marítimo, Portuário e Transportes
