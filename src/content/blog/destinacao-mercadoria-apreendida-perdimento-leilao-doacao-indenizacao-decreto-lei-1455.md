@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Perdimento abaixo de US$ 500: procedimento simplificado", href: "/blog/perdimento-mercadoria-ate-500-dolares-procedimento-simplificado-edital-decreto-lei-1455/", tipo: "Artigo" }
   - { titulo: "Abandono de mercadoria importada e perdimento", href: "/blog/abandono-de-mercadoria-importada-perdimento/", tipo: "Artigo" }
   - { titulo: "Perdimento convertido em multa: mercadoria não localizada", href: "/blog/perdimento-convertido-em-multa-mercadoria-nao-localizada/", tipo: "Artigo" }
   - { titulo: "Simulador de multas aduaneiras", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }
