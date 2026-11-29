@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Abandono ao segurador no seguro marítimo: quando cabe", href: "/blog/abandono-ao-segurador-seguro-maritimo-perda-total-codigo-comercial-arts-753-760/", tipo: "Artigo" }
   - { titulo: "Arribada forçada do navio: causas e responsabilidade", href: "/blog/arribada-forcada-navio-causas-justas-protesto-responsabilidade-codigo-comercial/", tipo: "Artigo" }
   - { titulo: "Tribunal Marítimo: o que julga e efeitos da decisão", href: "/blog/tribunal-maritimo-o-que-julga-efeitos-das-decisoes/", tipo: "Artigo" }
   - { titulo: "Avaria grossa: o que é, quem paga e como funciona a regulação", href: "/blog/avaria-grossa-o-que-e-rateio-regulador-garantia/", tipo: "Artigo" }
