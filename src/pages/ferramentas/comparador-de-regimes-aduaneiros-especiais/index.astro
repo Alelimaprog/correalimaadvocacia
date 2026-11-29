@@ -1,0 +1,84 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { REGIMES, COLUNAS, FONTES, OBJETIVOS } from '@/lib/calc/regimes-aduaneiros.js';
+---
+
+<ToolLayout
+  slug="comparador-de-regimes-aduaneiros-especiais"
+  title="Drawback, entreposto, admissão temporária, RECOF e ex-tarifário: comparador"
+  description="Compare drawback suspensão e isenção, RECOF, entreposto aduaneiro, admissão temporária e ex-tarifário: o que é, quem pode usar, benefício, obrigação e base legal."
+  h1="Comparador de regimes aduaneiros especiais"
+  lead="Veja lado a lado o drawback nas modalidades suspensão e isenção, o RECOF, o entreposto aduaneiro na importação, a admissão temporária e o ex-tarifário. Escolha o que você quer fazer para destacar os regimes ligados a esse objetivo."
+  crumb="Regimes aduaneiros especiais"
+  categoria="Referência · comércio exterior"
+  atualizado="2026-11-29"
+  privacidade="a tabela funciona no seu navegador e nada do que você escolhe é enviado."
+  premissas={[
+    'Os resumos são do escritório, com palavras próprias. Cada linha indica os dispositivos em que se apoia; o texto oficial prevalece.',
+    'Textos conferidos em 29/11/2026 no Planalto (Regulamento Aduaneiro, Lei nº 11.945/2009 e Lei nº 12.350/2010) e no portal do MDIC (Resolução Gecex nº 512/2023, versão compilada).',
+    'O ex-tarifário aparece na tabela por ser uma alternativa comum na importação de máquinas, mas não é regime aduaneiro especial: é uma redução temporária da alíquota do Imposto de Importação.',
+    'Os prazos citados são os do Regulamento Aduaneiro. Atos da Secex e da Receita Federal detalham os procedimentos e podem trazer condições adicionais: confira sempre o ato concessório ou a habilitação.',
+  ]}
+  fontes={Object.values(FONTES)}
+  limitacoes={[
+    'A tabela não cobre todos os regimes especiais (trânsito aduaneiro, exportação temporária, Repetro, Reporto, depósitos especiais e outros) nem o entreposto na exportação.',
+    'Não trata do ICMS, que depende da legislação de cada estado, nem dos efeitos do IBS e da CBS sobre cada regime.',
+    'Os procedimentos detalhados (Portarias Secex, instruções normativas da Receita Federal, habilitações e garantias) mudam com frequência e não estão resumidos aqui.',
+    'A escolha do regime depende da operação concreta, dos contratos e dos controles da empresa; a tabela é só um ponto de partida.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>O que você quer fazer?</legend>
+      <label>Objetivo da operação
+        <select name="objetivo"><option value="">Mostrar todos os regimes</option>{Object.entries(OBJETIVOS).map(([k, t]) => <option value={k}>{t}</option>)}</select>
+      </label>
+    </fieldset>
+  </form>
+  <p class="reg-cont" id="contagem" aria-live="polite">{REGIMES.length} de {REGIMES.length} regimes</p>
+
+  <div class="reg-wrap" role="region" aria-label="Comparação dos regimes aduaneiros especiais" tabindex="0">
+    <table class="calc-table reg" id="tabela">
+      <caption class="sr-only">Regimes aduaneiros especiais e ex-tarifário: o que é, quem pode usar, benefício, obrigação e base legal</caption>
+      <thead><tr><th scope="col">Regime</th>{COLUNAS.map(([, t]) => <th scope="col">{t}</th>)}</tr></thead>
+      <tbody>
+        {REGIMES.map((r) => (
+          <tr data-regime={r.id}>
+            <th scope="row">{r.nome}{r.artigo && <><br /><small><a href={r.artigo.href}>Leia: {r.artigo.titulo}</a></small></>}</th>
+            {COLUNAS.map(([k]) => <td class={k === 'base' ? 'reg-base' : undefined}>{(r as any)[k]}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <section class="calc-explica" slot="explica" aria-labelledby="ex-t">
+    <h2 id="ex-t">Por que comparar os regimes</h2>
+    <p>Os regimes aduaneiros especiais suspendem, isentam ou reduzem tributos em troca de uma obrigação: exportar, reexportar, dar destino à mercadoria no prazo ou cumprir as condições de uma habilitação. Quando a obrigação não é cumprida, os tributos suspensos podem ser exigidos com acréscimos. Por isso, mais do que o benefício, vale olhar o controle que cada regime exige da empresa. Leia mais sobre <a href="/blog/drawback-suspensao-isencao-como-funciona/">drawback suspensão e isenção</a>, <a href="/blog/entreposto-aduaneiro-importacao-quando-compensa/">entreposto aduaneiro na importação</a>, <a href="/blog/admissao-temporaria-prazos-pagamento-proporcional/">admissão temporária</a> e <a href="/blog/ex-tarifario-reducao-imposto-de-importacao/">ex-tarifário</a>.</p>
+    <p>Outras ferramentas: <a href="/ferramentas/simulador-de-tributos-na-importacao/">simulador de tributos na importação</a>, <a href="/ferramentas/comparador-de-modalidades-de-importacao/">comparador de modalidades de importação</a> e <a href="/ferramentas/consulta-ncm/">consulta NCM</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { filtrarRegimes, REGIMES } from '@/lib/calc/regimes-aduaneiros.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const sel = f.elements.namedItem('objetivo') as HTMLSelectElement;
+  const atualizar = () => {
+    const ids = new Set(filtrarRegimes(sel.value));
+    document.querySelectorAll<HTMLTableRowElement>('#tabela tbody tr').forEach((tr) => { tr.hidden = !ids.has(tr.dataset.regime!); });
+    document.getElementById('contagem')!.textContent = `${ids.size} de ${REGIMES.length} regimes`;
+  };
+  sel.addEventListener('change', atualizar);
+  f.addEventListener('submit', (e) => { e.preventDefault(); atualizar(); });
+</script>
+
+<style>
+  .reg-cont { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
+  .reg-wrap { margin-top: var(--space-4); max-width: 100%; overflow-x: auto; }
+  .reg { min-width: 60rem; }
+  .reg th[scope='row'] { width: 14%; }
+  .reg th small { font-weight: 400; font-size: var(--text-xs); }
+  .reg td { vertical-align: top; font-size: var(--text-sm); }
+  .reg-base { color: var(--color-text-muted); font-size: var(--text-xs) !important; }
+  @media print { .reg { min-width: 0; } .reg tr[hidden] { display: none; } }
+</style>

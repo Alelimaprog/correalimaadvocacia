@@ -1,0 +1,92 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { GRANDEZAS } from '@/lib/calc/conversores.js';
+const grandezas = Object.entries(GRANDEZAS);
+const peso = GRANDEZAS.peso.unidades;
+---
+
+<ToolLayout
+  slug="conversor-de-unidades-logisticas"
+  title="Conversor de unidades: kg, toneladas, libras, m³, pés cúbicos e °C/°F"
+  description="Converta peso (kg, t, lb, short ton e long ton), volume (m³, ft³ e litros), comprimento (m, pés e polegadas) e temperatura de contêiner reefer (°C e °F)."
+  h1="Conversor de unidades logísticas"
+  lead="Converta as unidades que aparecem em BL, packing list, booking e ficha de contêiner: peso, volume, comprimento e a temperatura programada do contêiner refrigerado."
+  crumb="Conversor de unidades"
+  categoria="Calculadora · logística"
+  atualizado="2026-11-29"
+  area="empresarial"
+  premissas={[
+    'Fatores exatos da definição internacional de 1959: 1 lb = 0,45359237 kg; 1 ft = 0,3048 m; 1 in = 0,0254 m. Daí: 1 short ton = 2.000 lb = 907,18474 kg; 1 long ton = 2.240 lb = 1.016,0469088 kg; 1 ft³ = 0,028316846592 m³.',
+    '1 t (tonelada métrica) = 1.000 kg; 1 m³ = 1.000 L.',
+    'Temperatura: °F = °C × 9/5 + 32 e °C = (°F − 32) × 5/9.',
+    'Números podem ser digitados com vírgula decimal (1.234,5) ou ponto decimal (1234.5). Um número como 1.000, sem vírgula, é lido como mil.',
+    'Os resultados aparecem com até seis casas decimais; o cálculo usa a precisão completa.',
+  ]}
+  fontes={[
+    { label: 'Definições da libra e da jarda internacionais (acordo de 1959), de onde vêm os fatores exatos de lb, ft e in.' },
+    { label: 'Conversão de escalas de temperatura Celsius e Fahrenheit (relação linear, sem arredondamento).' },
+  ]}
+  limitacoes={[
+    'A ferramenta só converte unidades. Não calcula frete, cubagem, peso taxável nem limite de carga de contêiner: para isso, use a calculadora de cubagem.',
+    'Contratos, BLs e tabelas de frete podem usar arredondamentos próprios (por exemplo, 1 t ≈ 2.205 lb). Em caso de divergência, vale o que foi contratado.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>O que converter</legend>
+      <label>Grandeza
+        <select name="grandeza">{grandezas.map(([k, g]) => <option value={k}>{g.rotulo}</option>)}</select>
+      </label>
+      <label>Valor <input type="text" inputmode="decimal" name="valor" placeholder="ex.: 1.000" required /></label>
+      <label>Unidade de origem
+        <select name="de">{Object.entries(peso).map(([u, d]) => <option value={u}>{d.nome}</option>)}</select>
+      </label>
+    </fieldset>
+    <button class="btn btn--primary btn--lg" type="submit">Converter</button>
+  </form>
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Resultado</p>
+    <h2 id="titulo"></h2>
+    <table class="calc-table"><caption class="sr-only">Valor convertido em cada unidade</caption><tbody id="linhas"></tbody></table>
+  </div>
+
+  <section class="calc-explica" slot="explica" aria-labelledby="ex-t">
+    <h2 id="ex-t">Unidades diferentes nos documentos da carga</h2>
+    <p>É comum que o exportador informe peso em libras ou toneladas curtas, que o armador use toneladas métricas e que o contêiner refrigerado seja programado em graus Fahrenheit. Uma divergência entre o peso ou a temperatura declarados e os reais pode gerar cobrança adicional de frete, discussão sobre avaria e exigências na conferência aduaneira. Mantenha as unidades coerentes entre fatura, packing list e conhecimento de embarque. Veja também <a href="/blog/clausulas-importantes-contratos-de-importacao/">cláusulas importantes nos contratos de importação</a>.</p>
+    <p>Outras ferramentas: <a href="/ferramentas/calculadora-de-cubagem/">calculadora de cubagem e peso cubado</a>, <a href="/ferramentas/validador-de-conteiner/">validador de número de contêiner</a> e <a href="/ferramentas/checklists-imprimiveis/">checklists de comércio exterior</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { GRANDEZAS, converter, lerNumero } from '@/lib/calc/conversores.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const selG = f.elements.namedItem('grandeza') as HTMLSelectElement;
+  const selU = f.elements.namedItem('de') as HTMLSelectElement;
+  const fmt = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 6 });
+  selG.addEventListener('change', () => {
+    const g = (GRANDEZAS as any)[selG.value];
+    selU.replaceChildren(...Object.entries(g.unidades).map(([u, d]: [string, any]) => new Option(d.nome, u)));
+  });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const valor = lerNumero((f.elements.namedItem('valor') as HTMLInputElement).value);
+    const r = converter({ grandeza: selG.value, valor, de: selU.value });
+    const erros = document.getElementById('erros')!, res = document.getElementById('res')!;
+    if (!r.ok) {
+      erros.replaceChildren(Object.assign(document.createElement('strong'), { textContent: 'Confira os dados: ' }), document.createTextNode(r.erros.join(' ')));
+      erros.hidden = false; res.hidden = true; return;
+    }
+    erros.hidden = true;
+    const g = (GRANDEZAS as any)[selG.value];
+    document.getElementById('titulo')!.textContent = `${fmt(valor)} ${g.unidades[selU.value].nome}`;
+    const tb = document.getElementById('linhas')!;
+    tb.replaceChildren(...r.resultados.map((x) => {
+      const tr = document.createElement('tr'); tr.dataset.unidade = x.unidade;
+      const a = document.createElement('td'); a.textContent = x.nome;
+      const b = document.createElement('td'); b.className = 'n'; b.textContent = fmt(x.valor);
+      tr.append(a, b); return tr;
+    }));
+    res.hidden = false;
+  });
+</script>

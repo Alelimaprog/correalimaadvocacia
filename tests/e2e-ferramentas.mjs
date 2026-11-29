@@ -170,7 +170,7 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
 
   // Checklists imprimíveis (FER-013/023): marcação salva só no navegador.
   await p.goto(B + '/ferramentas/checklists-imprimiveis/');
-  ok(`${nome} checklists: 9 listas`, (await p.$$('[data-lista]')).length === 9);
+  ok(`${nome} checklists: 11 listas`, (await p.$$('[data-lista]')).length === 11);
   ok(`${nome} checklists: lista do auto aduaneiro traz 20 dias úteis`, (await p.textContent('#auto')).includes('20 dias úteis'));
   await p.$eval('#demurrage input[data-item=bl]', (i) => i.click());
   await p.$eval('#avaria input[data-item=vistoria]', (i) => i.click());
@@ -339,7 +339,31 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
   const txtChk = await p.textContent('main');
   ok(`${nome} checklist inventário: itens de testamento e CCIR, autor Organization`, txtChk.includes('CCIR') && txtChk.includes('abertura e cumprimento') && ldChk.includes('"Equipe Corrêa Lima Advocacia"') && !ldChk.includes('"Person"'));
 
-  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', 'consulta-de-piso-minimo-de-frete', 'inventario-em-cartorio', 'checklist-documentos-inventario', '']) {
+  // FER-025: comparador de regimes aduaneiros especiais.
+  await p.goto(B + '/ferramentas/comparador-de-regimes-aduaneiros-especiais/');
+  ok(`${nome} regimes: seis linhas na tabela`, (await p.$$('#tabela tbody tr')).length === 6);
+  await p.selectOption('[name=objetivo]', 'exportar');
+  ok(`${nome} regimes: filtro exportar deixa drawback e RECOF`, (await p.$$eval('#tabela tbody tr:not([hidden])', (rs) => rs.map((r) => r.dataset.regime).join())) === 'drawback-suspensao,drawback-isencao,recof' && (await p.textContent('#contagem')).includes('3 de 6'));
+  await p.selectOption('[name=objetivo]', '');
+  ok(`${nome} regimes: linka os artigos e cita as fontes oficiais`, (await p.$$('a[href="/blog/entreposto-aduaneiro-importacao-quando-compensa/"]')).length > 0 && (await p.$$('.calc-info a[href*="l11945"]')).length === 1 && (await p.$$('.calc-info a[href*="resolucao-gecex-no-512"]')).length === 1);
+  const ldReg = await p.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => x.textContent).join(''));
+  ok(`${nome} regimes: JSON-LD com autor Organization`, ldReg.includes('"Equipe Corrêa Lima Advocacia"') && !ldReg.includes('"Person"'));
+
+  // FER-028: conversor de unidades logísticas.
+  await p.goto(B + '/ferramentas/conversor-de-unidades-logisticas/');
+  await p.fill('[name=valor]', '1.000'); await p.selectOption('[name=de]', 'kg');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} conversor: 1.000 kg = 1 t e 2.204,622622 lb`, (await p.textContent('[data-unidade=t]')).includes('1') && (await p.textContent('[data-unidade=lb]')).includes('2.204,622622'), await p.textContent('#linhas'));
+  await p.selectOption('[name=grandeza]', 'temperatura');
+  ok(`${nome} conversor: troca as unidades ao trocar a grandeza`, (await p.$$eval('[name=de] option', (os) => os.map((o) => o.value).join())) === 'C,F');
+  await p.fill('[name=valor]', '-18'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} conversor: −18 °C = −0,4 °F`, (await p.textContent('[data-unidade=F]')).includes('-0,4'), await p.textContent('#linhas'));
+  await p.fill('[name=valor]', '<b>x</b>'); await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} conversor: valor inválido gera erro sem injetar HTML`, (await p.isVisible('#erros')) && (await p.$$('#erros b')).length === 0);
+  await p.goto(B + '/ferramentas/checklists-imprimiveis/');
+  ok(`${nome} checklists: listas de exportação e DU-E`, (await p.$$('#exportacao-documentos input[data-item]')).length > 5 && (await p.textContent('#exportacao-due')).includes('IN RFB 1.702/2017, art. 58'));
+
+  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', 'consulta-de-piso-minimo-de-frete', 'inventario-em-cartorio', 'checklist-documentos-inventario', 'comparador-de-regimes-aduaneiros-especiais', 'conversor-de-unidades-logisticas', '']) {
     await p.goto(B + '/ferramentas/' + (u ? u + '/' : ''));
     const w = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(`${nome} sem rolagem horizontal ${u || 'índice'}`, w <= 1, String(w));

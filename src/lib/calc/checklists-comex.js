@@ -1,5 +1,6 @@
 // Checklists imprimíveis de documentos de comércio exterior. Dados puros, testados em tests/incoterms-checklists.test.mjs.
 // Só documentos comuns da prática; a norma só aparece onde foi lida no texto oficial (Planalto ou Receita Federal), em 28/11/2026.
+// As duas listas de exportação (29/11/2026) citam o Decreto 6.759/2009 (Planalto) e a IN RFB 1.702/2017, visão vigente no sistema Normas da Receita.
 
 export const CHECKLISTS = [
   {
@@ -168,6 +169,46 @@ export const CHECKLISTS = [
       ['mercadoria', 'Verificar se há mercadoria retida ligada ao auto e os custos de armazenagem e demurrage que continuam correndo'],
       ['procuracao', 'Procuração e atos societários de quem vai assinar a impugnação'],
       ['protocolo', 'Confirmar o canal de protocolo indicado na intimação (em regra, processo digital no e-CAC) e guardar o recibo'],
+    ],
+  },
+  {
+    id: 'exportacao-documentos', titulo: 'Exportação: documentos',
+    intro: 'Documentos que costumam acompanhar uma exportação processada por Declaração Única de Exportação (DU-E). Os exigidos por órgão anuente ou pelo comprador variam conforme a mercadoria e o destino.',
+    itens: [
+      ['nfe', 'Nota fiscal eletrônica de exportação: é a base da DU-E, salvo quando a legislação dispensa a emissão', 'IN RFB 1.702/2017, art. 10'],
+      ['mesmo-importador', 'Conferir que todas as notas da mesma DU-E se referem a um só importador no exterior', 'IN RFB 1.702/2017, art. 15'],
+      ['fatura', 'Fatura comercial (commercial invoice) e, se houver, fatura proforma aceita pelo comprador'],
+      ['packing', 'Romaneio de carga (packing list), com pesos, volumes, marcações e números de contêiner'],
+      ['contrato', 'Contrato de compra e venda ou pedido do comprador, com o Incoterm e as condições de pagamento'],
+      ['conhecimento', 'Conhecimento de carga (BL, AWB ou CRT) emitido pelo transportador'],
+      ['terrestre', 'Na exportação por via terrestre, fluvial ou lacustre: via original do conhecimento e do manifesto internacional de carga', 'IN RFB 1.702/2017, art. 17'],
+      ['lpco', 'Licenças, permissões, certificados e outros documentos (LPCO) exigidos por órgão anuente, quando a mercadoria tiver tratamento administrativo', 'IN RFB 1.702/2017, art. 22'],
+      ['anexacao', 'Documentos de instrução disponibilizados em meio digital pela funcionalidade de anexação de documentos do Portal Siscomex', 'IN RFB 1.702/2017, art. 18'],
+      ['origem', 'Certificado de origem, se o comprador for usar preferência tarifária no destino'],
+      ['seguro', 'Apólice ou certificado de seguro de transporte, quando o seguro couber ao exportador pelo Incoterm'],
+      ['cambio', 'Documentos do recebimento do exterior (contrato de câmbio ou registro do pagamento)'],
+      ['tecnico', 'Fichas técnicas e catálogos que sustentam a classificação fiscal na NCM'],
+      ['habilitacao', 'Habilitação do exportador no Siscomex e procuração do despachante ou representante'],
+    ],
+  },
+  {
+    id: 'exportacao-due', titulo: 'Exportação: DU-E passo a passo',
+    intro: 'Etapas do despacho de exportação por DU-E no Portal Siscomex, na ordem em que costumam acontecer. Despachos com embarque antecipado, domiciliares ou posteriores ao embarque têm regras próprias.',
+    itens: [
+      ['forma', 'Definir a forma da exportação: própria, por operador de remessa expressa ou postal, ou por conta e ordem de terceiro', 'IN RFB 1.702/2017, art. 11'],
+      ['cadastro', 'Conferir se não há irregularidade cadastral em nome do declarante e do exportador, condição para registrar a DU-E', 'IN RFB 1.702/2017, art. 21'],
+      ['elaboracao', 'Elaborar a DU-E no módulo próprio do Portal Siscomex, a partir dos dados da NF-e', 'IN RFB 1.702/2017, arts. 8º e 10'],
+      ['tratamento', 'Verificar o tratamento administrativo informado no registro e obter as anuências exigidas', 'IN RFB 1.702/2017, art. 22'],
+      ['registro', 'Registrar a DU-E: o registro marca o início do despacho de exportação', 'IN RFB 1.702/2017, art. 20'],
+      ['ruc', 'Anotar o número da DU-E e a Referência Única de Carga (RUC), usada para acompanhar a situação da carga', 'IN RFB 1.702/2017, arts. 25 a 27'],
+      ['recepcao', 'Entregar a carga no local de despacho e confirmar o registro da recepção no módulo CCT (pré-requisito, salvo exceções)', 'IN RFB 1.702/2017, art. 54'],
+      ['retificar', 'Retificar o que for preciso antes da apresentação da carga: depois dela, retificação e cancelamento dependem da fiscalização', 'IN RFB 1.702/2017, art. 56'],
+      ['canal', 'Acompanhar o canal de conferência: verde (desembaraço automático), laranja (análise documental) ou vermelho (análise documental e verificação da mercadoria)', 'IN RFB 1.702/2017, art. 58'],
+      ['exigencias', 'Responder às exigências da conferência aduaneira e guardar as respostas'],
+      ['desembaraco', 'Aguardar o desembaraço: o embarque ou a transposição de fronteira só ocorre depois dele, sob controle aduaneiro', 'IN RFB 1.702/2017, art. 80'],
+      ['manifestacao', 'Cobrar do transportador o registro da manifestação de embarque no CCT, no prazo de até 7 dias do embarque', 'IN RFB 1.702/2017, art. 82'],
+      ['data-embarque', 'Conferir a data de embarque considerada: no marítimo, a da cláusula shipped on board do conhecimento; no aéreo, a do voo', 'IN RFB 1.702/2017, art. 85'],
+      ['averbacao', 'Confirmar a averbação do embarque (a confirmação da saída dos bens do País) e guardar o extrato da DU-E', 'IN RFB 1.702/2017, art. 2º, XVI'],
     ],
   },
 ];
