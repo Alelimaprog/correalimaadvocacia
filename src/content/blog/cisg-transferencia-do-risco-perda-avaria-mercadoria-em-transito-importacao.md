@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 5
 relacionados:
+  - { titulo: "CISG: violação antecipada e entregas sucessivas", href: "/blog/cisg-violacao-antecipada-suspensao-do-cumprimento-entregas-sucessivas-importacao/", tipo: "Artigo" }
   - { titulo: "CISG (Convenção de Viena) na importação", href: "/blog/cisg-convencao-de-viena-compra-e-venda-internacional-importacao-decreto-8327/", tipo: "Artigo" }
   - { titulo: "CISG: obrigações do comprador e direitos do vendedor", href: "/blog/cisg-obrigacoes-do-comprador-pagamento-recebimento-direitos-do-vendedor-exportacao/", tipo: "Artigo" }
   - { titulo: "Incoterms e responsabilidade contratual", href: "/blog/incoterms-responsabilidade-contratual-importadores/", tipo: "Artigo" }
