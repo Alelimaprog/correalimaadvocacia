@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Repes: importação de bens com suspensão para exportadoras de TI", href: "/blog/repes-suspensao-do-pis-cofins-importacao-e-do-ipi-para-exportadoras-de-software-e-ti-arts-264-270-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }
   - { titulo: "Registro Especial Brasileiro (REB): Bandeira e Tripulação", href: "/blog/registro-especial-brasileiro-reb-bandeira-tripulacao-lei-9432/", tipo: "Artigo" }
   - { titulo: "Suspensão do IPI na importação: autopeças e insumos (arts. 246 a 248)", href: "/blog/suspensao-do-ipi-na-importacao-autopecas-insumos-de-empresa-preponderantemente-exportadora-arts-246-248-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Reidi: suspensão do PIS/Cofins-Importação em obras de infraestrutura", href: "/blog/reidi-suspensao-do-pis-cofins-importacao-em-obras-de-infraestrutura-portos-energia-mineracao-arts-286-290-regulamento-aduaneiro-lei-11488/", tipo: "Artigo" }
