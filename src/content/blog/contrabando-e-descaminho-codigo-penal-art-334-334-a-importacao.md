@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Cigarro estrangeiro irregular: perdimento e multa por maço", href: "/blog/cigarros-e-fumo-estrangeiros-sem-controle-fiscal-perdimento-e-multa-de-2-reais-por-maco-arts-693-716-regulamento-aduaneiro-decreto-lei-399/", tipo: "Artigo" }
   - { titulo: "Multa igual ao valor comercial (RA, art. 704)", href: "/blog/multa-igual-ao-valor-comercial-entrega-a-consumo-de-mercadoria-estrangeira-irregular-art-704-regulamento-aduaneiro-lei-4502/", tipo: "Artigo" }
   - { titulo: "Representação fiscal para fins penais no Regulamento Aduaneiro", href: "/blog/representacao-fiscal-para-fins-penais-aduaneira-e-importacao-por-orgao-publico-sem-licenca-arts-740-743-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Mercadoria de importação proibida: apreensão e perdimento", href: "/blog/mercadoria-de-importacao-proibida-apreensao-liminar-perdimento-decreto-lei-1455/", tipo: "Artigo" }
