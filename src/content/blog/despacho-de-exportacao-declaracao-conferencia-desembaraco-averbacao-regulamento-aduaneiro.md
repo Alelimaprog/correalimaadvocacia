@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Repex: importação de petróleo e derivados para exportação", href: "/blog/repex-importacao-petroleo-bruto-derivados-exportacao-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Depósito alfandegado certificado (DAC): como funciona", href: "/blog/deposito-alfandegado-certificado-dac-exportacao-ficta-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Imposto de exportação: base de cálculo e alíquota", href: "/blog/imposto-de-exportacao-base-de-calculo-aliquota-restituicao/", tipo: "Artigo" }
   - { titulo: "Despachante aduaneiro: quem pode representar no despacho", href: "/blog/despachante-aduaneiro-representacao-no-despacho-registro-requisitos-regulamento-aduaneiro/", tipo: "Artigo" }

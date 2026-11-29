@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Repex: importação de petróleo e derivados para exportação", href: "/blog/repex-importacao-petroleo-bruto-derivados-exportacao-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação por conta e ordem ou por encomenda: diferenças", href: "/blog/importacao-conta-e-ordem-encomenda-diferencas/", tipo: "Artigo" }
   - { titulo: "Recof: entreposto industrial sob controle informatizado", href: "/blog/recof-entreposto-industrial-controle-informatizado-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Drawback suspensão e isenção: como funciona e riscos", href: "/blog/drawback-suspensao-isencao-como-funciona/", tipo: "Artigo" }
