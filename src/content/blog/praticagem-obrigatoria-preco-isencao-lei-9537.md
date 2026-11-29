@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Comandante do navio: poderes e deveres", href: "/blog/comandante-de-navio-poderes-deveres-tripulacao-lei-9537/", tipo: "Artigo" }
   - { titulo: "Auto de infração da autoridade marítima", href: "/blog/auto-de-infracao-autoridade-maritima-defesa-recurso-apreensao-embarcacao/", tipo: "Artigo" }
   - { titulo: "Afretamento de embarcação: casco nu, tempo e viagem", href: "/blog/afretamento-de-embarcacao-casco-nu-tempo-viagem-cabotagem/", tipo: "Artigo" }
   - { titulo: "Tribunal Marítimo: o que julga e efeitos das decisões", href: "/blog/tribunal-maritimo-o-que-julga-efeitos-das-decisoes/", tipo: "Artigo" }
