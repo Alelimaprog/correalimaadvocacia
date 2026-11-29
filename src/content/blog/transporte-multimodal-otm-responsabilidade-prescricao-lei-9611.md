@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Transporte ferroviário de cargas: responsabilidade por avaria", href: "/blog/transporte-ferroviario-de-cargas-responsabilidade-avaria-regulamento-decreto-1832/", tipo: "Artigo" }
   - { titulo: "Responsabilidade do transportador marítimo: limites e excludentes", href: "/blog/responsabilidade-do-transportador-maritimo-limites-excludentes/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas: responsabilidade e prescrição", href: "/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/", tipo: "Artigo" }
   - { titulo: "Seguro de transporte e ação regressiva da seguradora", href: "/blog/seguro-de-transporte-sub-rogacao-acao-regressiva-seguradora/", tipo: "Artigo" }
