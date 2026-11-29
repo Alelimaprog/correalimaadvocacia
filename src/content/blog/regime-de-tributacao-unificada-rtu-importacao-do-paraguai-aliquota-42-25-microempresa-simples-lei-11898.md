@@ -1,6 +1,6 @@
 ---
 title: "RTU: importação do Paraguai com tributação unificada"
-description: "Lei 11.898/2009: quem pode optar pelo RTU, mercadorias vedadas, alíquota única de 42,25%, prazo de 30 dias para iniciar o despacho, suspensão, exclusão e multas."
+description: "Lei 11.898/2009: quem pode optar pelo RTU, mercadorias vedadas, alíquota de 42,25%, prazo de 30 dias para iniciar o despacho, suspensão e multas."
 h1: "Regime de Tributação Unificada (RTU) na importação do Paraguai: quem pode optar, alíquota, controle aduaneiro e penalidades (Lei nº 11.898/2009)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29
