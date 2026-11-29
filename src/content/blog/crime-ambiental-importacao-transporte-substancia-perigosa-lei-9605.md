@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Importação de resíduos sólidos e rejeitos (RA, art. 636-A)", href: "/blog/importacao-de-residuos-solidos-e-rejeitos-proibicao-devolucao-convencao-da-basileia-art-636-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Poluição por óleo em portos e navios (Lei 9.966)", href: "/blog/poluicao-por-oleo-navio-porto-lei-9966-multa-responsabilidade/", tipo: "Artigo" }
   - { titulo: "Importação de produtos controlados pelo Ibama", href: "/blog/importacao-produtos-controlados-ibama-anuencia/", tipo: "Artigo" }
   - { titulo: "Auto de infração ambiental federal", href: "/blog/auto-de-infracao-ambiental-federal-prazos-etapas/", tipo: "Artigo" }
