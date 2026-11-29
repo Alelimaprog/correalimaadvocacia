@@ -54,6 +54,7 @@ Fontes, conferidas no navegador em 28/11/2026:
 | Siscomex Exportação | `.../noticias-siscomex-exportacao/noticias-siscomex-exportacao/rss.xml` | RSS 2.0, igual ao anterior |
 | Siscomex Sistemas | `.../noticias-siscomex-sistemas/noticias-siscomex-sistemas/rss.xml` | RSS 2.0, igual ao anterior |
 | ANTAQ, notícias | `https://www.gov.br/antaq/++api++/pt-br/central-de-conteudos/noticias/@search?portal_type=News%20Item&sort_on=effective&sort_order=reverse&b_size=40&metadata_fields=effective&metadata_fields=Subject` | JSON da API REST do Plone 6. A página pública é montada por JavaScript e vem sem notícias no HTML. |
+| Google Notícias, páginas oficiais (rota alternativa, 29/11/2026) | `https://news.google.com/rss/search?q=site:gov.br/receitafederal OR site:gov.br/siscomex OR site:gov.br/antaq OR site:in.gov.br` (codificado em `radar-fontes.json`) | RSS 2.0 público, sem conta. Entra porque o gov.br recusa conexões do GitHub Actions (execução 46200398829). Só aponta a notícia; o item precisa ser conferido na fonte oficial antes de qualquer uso. |
 
 Se uma fonte falhar (rede, HTTP, formato mudado), o relatório mostra o aviso e as outras fontes seguem normalmente. Os testes usam os exemplos de `tests/fixtures/radar` (com `RADAR_FIXTURES`) e não acessam a internet.
 

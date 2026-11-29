@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Fixture sintética no formato do RSS de busca do Google Notícias, para testes. Não é notícia real. -->
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Busca - Google Notícias</title><link>https://news.google.com/</link>
+<item><title>Exemplo de teste: Receita altera prazo da Duimp - gov.br</title><link>https://news.google.com/rss/articles/EXEMPLO1</link><guid isPermaLink="false">EXEMPLO1</guid><pubDate>Mon, 24 Nov 2026 13:00:00 GMT</pubDate><description>&lt;a href="https://news.google.com/rss/articles/EXEMPLO1"&gt;Exemplo de teste: Receita altera prazo da Duimp&lt;/a&gt;</description><source url="https://www.gov.br">gov.br</source></item>
+<item><title>Exemplo de teste: concurso público - gov.br</title><link>https://news.google.com/rss/articles/EXEMPLO2</link><guid isPermaLink="false">EXEMPLO2</guid><pubDate>Tue, 25 Nov 2026 10:00:00 GMT</pubDate><description>Exemplo sem palavra-chave</description><source url="https://www.gov.br">gov.br</source></item>
+</channel></rss>

@@ -88,6 +88,7 @@ test('radar: janela de 7 dias, palavras-chave e falha de fonte isolada', async (
   assert.match(por['siscomex-sistemas'].erro, /nenhum item/);
   assert.equal(por.antaq.itens.length, 2);
   const md = mdRadar(res);
-  assert.match(md, /itens com palavra-chave: 6/);
+  assert.match(md, /itens com palavra-chave: 7/);
+  assert.match(md, /Google Notícias — páginas oficiais.*\| 2 \| 2 \| 1 \| ok \|/); // RAD-001: rota alternativa ao gov.br
   assert.match(md, /Fila de leitura apenas/);
 });

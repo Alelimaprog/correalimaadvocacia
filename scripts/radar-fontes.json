@@ -1,18 +1,54 @@
 {
-  "_leia": "Fontes do radar normativo (RAD-001), conferidas no navegador em 28/11/2026. 'formato': rfb-html (listagem HTML do Plone clássico da Receita: ul.noticias > li, h2.titulo > a, span.data DD/MM/AAAA, span.descricao), rss2 (RSS 2.0 do Plone: item/title/description/pubDate/guid) ou plone-json (API REST do Plone 6/Volto: @search com Accept: application/json; items[].title/description/effective/@id/Subject). 'fixture' é o arquivo de exemplo em tests/fixtures/radar usado nos testes (RADAR_FIXTURES). As palavras-chave são comparadas sem acento e sem diferenciar maiúsculas; cada uma é uma expressão regular.",
+  "_leia": "Fontes do radar normativo (RAD-001), conferidas no navegador em 28/11/2026. 'formato': rfb-html (listagem HTML do Plone clássico da Receita: ul.noticias > li, h2.titulo > a, span.data DD/MM/AAAA, span.descricao), rss2 (RSS 2.0 do Plone: item/title/description/pubDate/guid) ou plone-json (API REST do Plone 6/Volto: @search com Accept: application/json; items[].title/description/effective/@id/Subject). 'fixture' é o arquivo de exemplo em tests/fixtures/radar usado nos testes (RADAR_FIXTURES). As palavras-chave são comparadas sem acento e sem diferenciar maiúsculas; cada uma é uma expressão regular. A fonte google-news-oficial é redundância para quando o gov.br recusar o GitHub Actions (RAD-001).",
   "palavrasChave": [
-    { "rotulo": "aduan", "re": "aduan" },
-    { "rotulo": "alfândega", "re": "alfandeg" },
-    { "rotulo": "importação", "re": "importa[cç]" },
-    { "rotulo": "Siscomex", "re": "siscomex" },
-    { "rotulo": "DUIMP", "re": "\\bduimp" },
-    { "rotulo": "AFRMM", "re": "\\bafrmm" },
-    { "rotulo": "demurrage", "re": "demurrage|sobre-?estadia" },
-    { "rotulo": "porto", "re": "\\bporto|\\bportuari" },
-    { "rotulo": "ANTAQ", "re": "\\bantaq\\b" },
-    { "rotulo": "LC 214", "re": "\\b(lc|lei complementar)\\s*(n[ºo°.]*\\s*)?214\\b" },
-    { "rotulo": "IBS", "re": "\\b(cg)?ibs\\b" },
-    { "rotulo": "CBS", "re": "\\bcbs\\b" }
+    {
+      "rotulo": "aduan",
+      "re": "aduan"
+    },
+    {
+      "rotulo": "alfândega",
+      "re": "alfandeg"
+    },
+    {
+      "rotulo": "importação",
+      "re": "importa[cç]"
+    },
+    {
+      "rotulo": "Siscomex",
+      "re": "siscomex"
+    },
+    {
+      "rotulo": "DUIMP",
+      "re": "\\bduimp"
+    },
+    {
+      "rotulo": "AFRMM",
+      "re": "\\bafrmm"
+    },
+    {
+      "rotulo": "demurrage",
+      "re": "demurrage|sobre-?estadia"
+    },
+    {
+      "rotulo": "porto",
+      "re": "\\bporto|\\bportuari"
+    },
+    {
+      "rotulo": "ANTAQ",
+      "re": "\\bantaq\\b"
+    },
+    {
+      "rotulo": "LC 214",
+      "re": "\\b(lc|lei complementar)\\s*(n[ºo°.]*\\s*)?214\\b"
+    },
+    {
+      "rotulo": "IBS",
+      "re": "\\b(cg)?ibs\\b"
+    },
+    {
+      "rotulo": "CBS",
+      "re": "\\bcbs\\b"
+    }
   ],
   "fontes": [
     {
@@ -53,6 +89,15 @@
       "link": "https://www.gov.br/antaq/pt-br/central-de-conteudos/noticias",
       "formato": "plone-json",
       "fixture": "antaq-search.json"
+    },
+    {
+      "id": "google-news-oficial",
+      "nome": "Google Notícias — páginas oficiais (Receita, Siscomex, ANTAQ, DOU)",
+      "url": "https://news.google.com/rss/search?q=site%3Agov.br%2Freceitafederal%20OR%20site%3Agov.br%2Fsiscomex%20OR%20site%3Agov.br%2Fantaq%20OR%20site%3Ain.gov.br&hl=pt-BR&gl=BR&ceid=BR%3Apt-419",
+      "link": "https://news.google.com/search?q=site%3Agov.br%2Freceitafederal%20OR%20site%3Agov.br%2Fsiscomex%20OR%20site%3Agov.br%2Fantaq%20OR%20site%3Ain.gov.br&hl=pt-BR&gl=BR&ceid=BR%3Apt-419",
+      "formato": "rss2",
+      "fixture": "google-news-oficial.xml",
+      "_nota": "Rota alternativa (RAD-001): o gov.br recusa conexões do GitHub Actions; o Google Notícias indexa as páginas oficiais e entrega RSS público sem conta. Só aponta a notícia; a conferência continua na fonte oficial."
     }
   ]
 }
