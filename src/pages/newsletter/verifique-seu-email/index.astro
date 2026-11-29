@@ -1,0 +1,25 @@
+---
+/** /newsletter/verifique-seu-email/ — etapa do opt-in duplo (NEW-002). Fora do índice e do sitemap. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Container from '@/components/Container.astro';
+import { site } from '@/lib/site.config';
+---
+
+<BaseLayout title="Confirme no seu e-mail" description="Newsletter da Corrêa Lima Advocacia." canonical={`${site.url}/newsletter/verifique-seu-email/`} noindex footerCta={false}>
+  <main id="conteudo-principal" class="nl-etapa">
+    <PageHeader title="Confirme no seu e-mail" />
+    <Container>
+      <div class="doc doc--reading">
+        <p>Enviamos um link de confirmação para o endereço informado. A inscrição só vale depois que você abrir esse link e clicar em <strong>Confirmar inscrição</strong>.</p>
+        <p>O link vale por 7 dias. Se a mensagem não chegar em alguns minutos, olhe a caixa de spam ou de promoções. Ela sai de {site.contact.email}.</p>
+        <p><a href="/blog/">Ver os artigos do site</a></p>
+      </div>
+    </Container>
+  </main>
+</BaseLayout>
+
+<style>
+  .nl-etapa { padding-bottom: var(--section-y); }
+  .nl-etapa .doc { padding-top: var(--space-6, 2rem); }
+</style>

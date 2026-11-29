@@ -1,0 +1,24 @@
+---
+/** /newsletter/descadastro-concluido/ — etapa do opt-in duplo (NEW-002). Fora do índice e do sitemap. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Container from '@/components/Container.astro';
+import { site } from '@/lib/site.config';
+---
+
+<BaseLayout title="Inscrição cancelada" description="Newsletter da Corrêa Lima Advocacia." canonical={`${site.url}/newsletter/descadastro-concluido/`} noindex footerCta={false}>
+  <main id="conteudo-principal" class="nl-etapa">
+    <PageHeader title="Inscrição cancelada" />
+    <Container>
+      <div class="doc doc--reading">
+        <p>Seu e-mail saiu da lista e não vai receber novas mensagens da newsletter. O endereço e o IP foram apagados; ficou só um registro anônimo da data do consentimento e do cancelamento.</p>
+        <p>Se mudar de ideia, é só <a href="/newsletter/">fazer a inscrição de novo</a>.</p>
+      </div>
+    </Container>
+  </main>
+</BaseLayout>
+
+<style>
+  .nl-etapa { padding-bottom: var(--section-y); }
+  .nl-etapa .doc { padding-top: var(--space-6, 2rem); }
+</style>

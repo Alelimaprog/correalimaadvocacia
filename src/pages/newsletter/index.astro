@@ -1,0 +1,66 @@
+---
+/**
+ * /newsletter/ — inscrição voluntária na newsletter (NEW-002).
+ * Opt-in duplo e descadastro no PHP próprio do servidor (public/newsletter/api/).
+ * Conteúdo informativo (Provimento CFOAB 205/2021): avisos de artigos novos, sem
+ * oferta de serviço, sem análise de caso e sem promessa de resultado.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Container from '@/components/Container.astro';
+import NewsletterForm from '@/components/NewsletterForm.astro';
+import { site } from '@/lib/site.config';
+---
+
+<BaseLayout
+  title="Newsletter: artigos novos do site por e-mail"
+  description="Receba por e-mail, uma vez por mês, os artigos e guias novos do site da Corrêa Lima Advocacia. Inscrição com confirmação e cancelamento em um clique."
+  canonical={`${site.url}/newsletter/`}
+>
+  <main id="conteudo-principal" class="nl-page" data-pagefind-body>
+    <PageHeader
+      title="Newsletter"
+      description="Os artigos e guias novos do site, reunidos num e-mail por mês."
+      breadcrumb={[{ label: 'Início', href: '/' }, { label: 'Newsletter' }]}
+    />
+    <Container>
+      <div class="doc doc--reading">
+        <section id="inscricao" aria-labelledby="nl-insc">
+          <h2 id="nl-insc">Inscrição</h2>
+          <NewsletterForm id="nl-pagina" />
+        </section>
+
+        <h2>O que você recebe</h2>
+        <ul>
+          <li>No máximo um e-mail por mês, e só quando houver conteúdo novo no site.</li>
+          <li>Títulos e resumos dos artigos, guias e ferramentas publicados no período, com o link para cada um.</li>
+          <li>Temas do site: direito aduaneiro e tributário, comércio exterior, direito marítimo e portuário, inventário e família internacional, direito empresarial e recuperação de crédito.</li>
+        </ul>
+        <p>O conteúdo é informativo. A newsletter não traz análise de caso concreto, não substitui uma consulta e não é oferta de serviço.</p>
+
+        <h2>Como funciona a inscrição</h2>
+        <ol>
+          <li>Você informa o e-mail e marca a caixa de consentimento.</li>
+          <li>Enviamos um link de confirmação para esse endereço. Ele vale por 7 dias.</li>
+          <li>A inscrição só começa depois que você abre o link e clica em <strong>Confirmar inscrição</strong>. Sem isso, nada é enviado e o pedido é apagado.</li>
+        </ol>
+
+        <h2>Como cancelar</h2>
+        <p>Todo e-mail tem o link <strong>Cancelar a inscrição</strong>. Um clique basta, sem login e sem justificativa. Quem usa Gmail, Outlook ou Apple Mail também vê o botão de cancelamento do próprio programa. Se preferir, escreva para <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+
+        <h2>Seus dados</h2>
+        <p>Guardamos o e-mail, a data e o IP da inscrição e da confirmação, como prova do seu consentimento (art. 7º, I, e art. 8º, § 2º, da Lei 13.709/2018). Os dados ficam no servidor de hospedagem do próprio site, não são compartilhados com plataformas de e-mail marketing e não são usados para outra finalidade. Ao cancelar, o e-mail e o IP são apagados. Detalhes na <a href="/politica-de-privacidade/#newsletter">Política de Privacidade</a>.</p>
+
+        <h2>Prefere sem e-mail?</h2>
+        <p>Os mesmos conteúdos saem no <a href="/rss.xml">feed RSS do site</a>, que funciona em qualquer leitor de feeds e não pede nenhum dado.</p>
+      </div>
+    </Container>
+  </main>
+</BaseLayout>
+
+<style>
+  .nl-page { padding-bottom: var(--section-y); }
+  .nl-page .doc { padding-top: var(--space-6, 2rem); }
+  #inscricao { margin-bottom: var(--space-8, 3rem); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); background: var(--color-surface-1); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+  #inscricao h2 { margin-top: 0; }
+</style>

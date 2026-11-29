@@ -1,0 +1,12 @@
+# Newsletter (NEW-002). Só os quatro pontos de entrada respondem por HTTP.
+Options -Indexes
+<FilesMatch "^(lib|config|modelos)\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(json|jsonl|lock|csv|log)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+  Header always set Cache-Control "no-store"
+</IfModule>

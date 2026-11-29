@@ -3,6 +3,7 @@
  * /blog/[slug]/ — rota dinâmica das páginas da coleção "blog" (Fase 4).
  * Conteúdo em Markdown (Content Collection); head e JSON-LD preservados.
  */
+import NewsletterForm from '@/components/NewsletterForm.astro';
 import { getCollection, render } from 'astro:content';
 import EntryPage from '@/layouts/EntryPage.astro';
 import { buildChildHead } from '@/lib/child-head';
@@ -48,4 +49,15 @@ const relacionados = entry.data.relacionados ?? [];
 <EntryPage head={head} jsonld={jsonld} crumbs={crumbs}>
   <Content />
   <RelatedHub cluster={entry.data.cluster} currentPath={path} curated={relacionados} />
+  <aside class="nl-artigo" aria-labelledby="nl-artigo-t" data-pagefind-ignore>
+    <h2 id="nl-artigo-t">Artigos novos por e-mail</h2>
+    <p>No máximo um e-mail por mês, só com o que foi publicado no site. <a href="/newsletter/">Como funciona</a>.</p>
+    <NewsletterForm id="nl-artigo" compacto />
+  </aside>
 </EntryPage>
+
+<style>
+  .nl-artigo { margin-top: var(--space-8, 3rem); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); background: var(--color-surface-1); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+  .nl-artigo h2 { margin-top: 0; font-size: var(--text-xl, 1.25rem); }
+  .nl-artigo p { color: var(--color-text-muted); }
+</style>

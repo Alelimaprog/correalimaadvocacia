@@ -1,0 +1,116 @@
+---
+/**
+ * NewsletterForm — inscrição na newsletter (NEW-002), primeira etapa do opt-in duplo.
+ * Envia para /newsletter/api/inscrever.php (PHP do próprio servidor, sem terceiros).
+ * Funciona sem JavaScript (POST comum, redireciona); com JavaScript, mostra o
+ * resultado no lugar sem sair da página.
+ * O texto do consentimento é o mesmo de NL_TEXTO_CONSENTIMENTO em
+ * public/newsletter/api/lib.php: se mudar aqui, mude lá e troque a versão.
+ * Analytics: nenhum dado digitado é enviado; só o evento "newsletter_inscricao".
+ */
+interface Props {
+  /** Prefixo único dos ids, para poder haver mais de um formulário na página. */
+  id?: string;
+  compacto?: boolean;
+}
+const { id = 'nl', compacto = false } = Astro.props;
+const origem = Astro.url.pathname;
+---
+
+<div class:list={['nlf', compacto && 'nlf--compacto']} data-nl data-pagefind-ignore>
+  <form class="nlf-form" action="/newsletter/api/inscrever.php" method="POST" data-nl-form>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="nlf-hp" />
+    <input type="hidden" name="origem" value={origem} />
+    <div class="nlf-linha">
+      <label for={`${id}-email`} class="nlf-label">Seu e-mail</label>
+      <input id={`${id}-email`} class="nlf-email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="254" />
+    </div>
+    <div class="nlf-consent">
+      <input id={`${id}-consent`} name="consentimento" type="checkbox" value="sim" required />
+      <label for={`${id}-consent`}>
+        Quero receber, por e-mail, os artigos novos do site da Corrêa Lima Advocacia. Posso cancelar quando quiser
+        pelo link em cada mensagem. Meus dados serão usados só para esse envio, conforme a{' '}
+        <a href="/politica-de-privacidade/#newsletter">Política de Privacidade</a>.
+      </label>
+    </div>
+    <button type="submit" class="nlf-btn" data-nl-btn>Inscrever</button>
+    <p class="nlf-msg" data-nl-msg role="status" aria-live="polite" hidden></p>
+  </form>
+</div>
+
+<script>
+  const MSG: Record<string, string> = {
+    email: 'Confira o e-mail digitado.',
+    consentimento: 'Marque a caixa de consentimento para continuar.',
+    limite: 'Muitas tentativas seguidas. Tente de novo mais tarde.',
+    indisponivel: 'A inscrição não está disponível agora. Tente de novo mais tarde.',
+  };
+  document.querySelectorAll<HTMLElement>('[data-nl]').forEach((box) => {
+    const form = box.querySelector<HTMLFormElement>('[data-nl-form]')!;
+    const msg = box.querySelector<HTMLElement>('[data-nl-msg]')!;
+    const btn = box.querySelector<HTMLButtonElement>('[data-nl-btn]')!;
+    const mostrar = (t: string, ok = false) => {
+      msg.textContent = t;
+      msg.hidden = false;
+      msg.classList.toggle('is-ok', ok);
+    };
+    form.addEventListener('submit', async (ev) => {
+      if (!form.checkValidity()) return; // deixa o navegador apontar o campo
+      ev.preventDefault();
+      btn.disabled = true;
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const j = await r.json().catch(() => ({ ok: false, erro: 'indisponivel' }));
+        if (j.ok) {
+          form.querySelectorAll('input:not([type=hidden])').forEach((i) => ((i as HTMLInputElement).disabled = true));
+          mostrar('Quase lá: enviamos um link para o seu e-mail. A inscrição só vale depois que você clicar nele e confirmar. Se não chegar em alguns minutos, olhe a caixa de spam.', true);
+          (window as any).gtag?.('event', 'newsletter_inscricao');
+        } else {
+          mostrar(MSG[j.erro] ?? MSG.indisponivel);
+          btn.disabled = false;
+        }
+      } catch {
+        mostrar(MSG.indisponivel);
+        btn.disabled = false;
+      }
+    });
+    const erro = new URLSearchParams(location.search).get('erro');
+    if (erro && MSG[erro]) mostrar(MSG[erro]);
+  });
+</script>
+
+<style>
+  .nlf { max-width: 40rem; }
+  .nlf-form { display: flex; flex-direction: column; gap: var(--space-4); }
+  .nlf-hp { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); border: 0; padding: 0; }
+  .nlf-linha { display: flex; flex-direction: column; gap: var(--space-2); }
+  .nlf-label { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-ink); }
+  .nlf-email {
+    width: 100%; max-width: 28rem; min-width: 0; box-sizing: border-box; font-family: var(--font-body); font-size: var(--text-base);
+    color: var(--color-ink); padding: 0.8rem 0.95rem; border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm); background: var(--surface);
+  }
+  .nlf-email:focus { outline: none; border-color: var(--color-accent); box-shadow: var(--ring); }
+  .nlf-btn {
+    align-self: flex-start; min-height: 3rem; background: var(--color-navy); color: #fff; border: 1px solid transparent;
+    border-radius: var(--radius-sm); padding: 0.8rem 1.5rem; font-family: var(--font-ui);
+    font-weight: var(--weight-semibold); font-size: var(--text-sm); cursor: pointer;
+  }
+  .nlf-btn:hover { background: var(--color-green-hover); }
+  .nlf-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .nlf-btn:disabled { opacity: 0.55; cursor: default; }
+  .nlf-consent { display: flex; gap: var(--space-3); align-items: flex-start; }
+  .nlf-consent input { margin-top: 0.1rem; width: 1.5rem; height: 1.5rem; flex: none; accent-color: var(--color-navy); }
+  .nlf-consent label { color: var(--color-text-muted); line-height: var(--leading-normal); font-size: var(--text-sm); }
+  .nlf-consent a { color: var(--color-navy); }
+  .nlf-msg {
+    margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); font-size: var(--text-sm);
+    border: 1px solid color-mix(in srgb, var(--color-warn) 35%, transparent);
+    background: color-mix(in srgb, var(--color-warn) 8%, var(--surface)); color: var(--color-ink);
+  }
+  .nlf-msg.is-ok {
+    border-color: color-mix(in srgb, var(--color-success) 35%, transparent);
+    background: color-mix(in srgb, var(--color-success) 8%, var(--surface));
+  }
+  .nlf-msg[hidden] { display: none; }
+</style>

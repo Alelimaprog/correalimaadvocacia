@@ -73,6 +73,16 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
       - run: npm run build
+      - name: Chave do envio da newsletter (config.php, fora do repositório)
+        # NEW-002: a chave que autoriza o envio de edições é derivada do segredo
+        # FTP_PASSWORD (quem tem esse segredo já controla o servidor). Nada vai para o git.
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -n "$FTP_PASSWORD" ]; then
+            CHAVE=$(printf 'newsletter:%s' "$FTP_PASSWORD" | sha256sum | cut -d' ' -f1)
+            printf "<?php return ['chave_envio' => '%s'];\n" "$CHAVE" > dist/newsletter/api/config.php
+          fi
       - name: Validar dados estruturados (JSON-LD) do build
         run: node scripts/validar-jsonld.mjs dist
       - name: Enviar para a hospedagem
@@ -87,6 +97,21 @@ jobs:
           else
             npm run deploy
           fi
+      - name: Conferir a newsletter no ar (sem enviar e-mail)
+        if: ${{ inputs.simular != true }}
+        continue-on-error: true
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sleep 5
+          S=https://correalimaadvocacia.com.br
+          c=$(curl -s -o /dev/null -w '%{http_code}' "$S/newsletter/api/inscrever.php"); echo "GET inscrever: $c (esperado 405)"
+          c=$(curl -s -o /dev/null -w '%{http_code}' "$S/newsletter/api/lib.php"); echo "GET lib.php: $c (esperado 403)"
+          c=$(curl -s -o /dev/null -w '%{http_code}' -H 'Accept: application/json' -d 'email=x&consentimento=sim' "$S/newsletter/api/inscrever.php"); echo "POST e-mail inválido: $c (esperado 400)"
+          export NEWSLETTER_KEY=$(printf 'newsletter:%s' "$FTP_PASSWORD" | sha256sum | cut -d' ' -f1)
+          SAUDE=$(node scripts/newsletter.mjs --saude 2>&1 | tr '\n' ' ')
+          echo "$SAUDE"
+          echo "::warning title=newsletter::$SAUDE"
       - name: Avisar buscadores (IndexNow) sobre as URLs desta publicação
         if: ${{ inputs.simular != true }}
         continue-on-error: true

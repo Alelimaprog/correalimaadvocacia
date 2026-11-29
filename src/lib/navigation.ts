@@ -59,6 +59,7 @@ export const footerInstitucional: NavLink[] = [
   { label: 'Dados', href: '/dados/' },
   { label: 'Legislação', href: '/legislacao/' },
   { label: 'Calendário regulatório', href: '/calendario-regulatorio/' },
+  { label: 'Newsletter', href: '/newsletter/' },
   { label: 'Contato', href: '/contato/' },
   { label: 'English', href: '/en/' },
   { label: 'Español', href: '/es/' },

@@ -1,0 +1,25 @@
+---
+/** /newsletter/inscricao-confirmada/ — etapa do opt-in duplo (NEW-002). Fora do índice e do sitemap. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Container from '@/components/Container.astro';
+import { site } from '@/lib/site.config';
+---
+
+<BaseLayout title="Inscrição confirmada" description="Newsletter da Corrêa Lima Advocacia." canonical={`${site.url}/newsletter/inscricao-confirmada/`} noindex footerCta={false}>
+  <main id="conteudo-principal" class="nl-etapa">
+    <PageHeader title="Inscrição confirmada" />
+    <Container>
+      <div class="doc doc--reading">
+        <p>Pronto. Você vai receber os artigos novos do site por e-mail, no máximo uma vez por mês.</p>
+        <p>Para sair, use o link <strong>Cancelar a inscrição</strong> que vai em cada mensagem.</p>
+        <p><a href="/blog/">Ver os artigos do site</a> · <a href="/ferramentas/">Ferramentas</a></p>
+      </div>
+    </Container>
+  </main>
+</BaseLayout>
+
+<style>
+  .nl-etapa { padding-bottom: var(--section-y); }
+  .nl-etapa .doc { padding-top: var(--space-6, 2rem); }
+</style>

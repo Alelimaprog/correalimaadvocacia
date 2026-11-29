@@ -16,6 +16,10 @@ const EXCLUDE = [
   // DAD-003 (rota alternativa): noindex até a revisão do texto (REVISADO na página).
   '/dados/comercio-exterior-santos-paranagua/',
   '/contato/obrigado/',
+  // Etapas do opt-in duplo da newsletter (noindex).
+  '/newsletter/verifique-seu-email/',
+  '/newsletter/inscricao-confirmada/',
+  '/newsletter/descadastro-concluido/',
   '/404',
   // Busca interna (noindex): página utilitária, resultados não devem ser indexados.
   '/busca/',

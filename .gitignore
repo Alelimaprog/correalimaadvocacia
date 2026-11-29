@@ -42,3 +42,4 @@ Thumbs.db
 
 # Relatório local do monitor (scripts/monitor.mjs)
 monitor-relatorio.md
+public/newsletter/api/config.php
