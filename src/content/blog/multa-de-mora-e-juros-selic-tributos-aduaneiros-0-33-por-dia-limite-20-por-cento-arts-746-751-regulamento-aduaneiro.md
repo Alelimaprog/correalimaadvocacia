@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Lançamento aduaneiro, multa isolada e temas pacificados", href: "/blog/lancamento-do-credito-aduaneiro-auto-de-infracao-multa-isolada-e-temas-com-jurisprudencia-pacifica-arts-744-745-regulamento-aduaneiro-lei-10522/", tipo: "Artigo" }
   - { titulo: "Multa de ofício de 75% e multa qualificada", href: "/blog/multa-de-oficio-75-por-cento-multa-qualificada-100-150-por-cento-importacao-exportacao-art-725-regulamento-aduaneiro-lei-14689/", tipo: "Artigo" }
   - { titulo: "Decadência e prescrição dos tributos aduaneiros", href: "/blog/decadencia-e-prescricao-tributos-aduaneiros-5-anos-drawback-restituicao-arts-752-757-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Redução da multa de ofício no Regulamento Aduaneiro", href: "/blog/reducao-da-multa-de-lancamento-de-oficio-pagamento-parcelamento-arts-732-734-regulamento-aduaneiro/", tipo: "Artigo" }

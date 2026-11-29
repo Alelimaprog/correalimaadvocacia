@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
+  - { titulo: "Lançamento aduaneiro, multa isolada e temas pacificados", href: "/blog/lancamento-do-credito-aduaneiro-auto-de-infracao-multa-isolada-e-temas-com-jurisprudencia-pacifica-arts-744-745-regulamento-aduaneiro-lei-10522/", tipo: "Artigo" }
   - { titulo: "Multa de ofício de 75% e multa qualificada", href: "/blog/multa-de-oficio-75-por-cento-multa-qualificada-100-150-por-cento-importacao-exportacao-art-725-regulamento-aduaneiro-lei-14689/", tipo: "Artigo" }
   - { titulo: "Medida cautelar fiscal e arrolamento de bens", href: "/blog/medida-cautelar-fiscal-e-arrolamento-de-bens-credito-aduaneiro-arts-796-800-regulamento-aduaneiro-lei-8397/", tipo: "Artigo" }
   - { titulo: "Representação fiscal para fins penais no Regulamento Aduaneiro", href: "/blog/representacao-fiscal-para-fins-penais-aduaneira-e-importacao-por-orgao-publico-sem-licenca-arts-740-743-regulamento-aduaneiro/", tipo: "Artigo" }
