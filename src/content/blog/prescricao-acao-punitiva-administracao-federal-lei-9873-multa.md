@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Recurso administrativo federal (Lei 9.784)", href: "/blog/recurso-administrativo-federal-prazos-efeito-suspensivo-lei-9784/", tipo: "Artigo" }
   - { titulo: "Prescrição da multa aduaneira e o Tema 1293", href: "/blog/prescricao-multa-aduaneira-processo-parado-tema-1293/", tipo: "Artigo" }
   - { titulo: "Multas e sanções da ANTAQ e da ANTT", href: "/blog/multa-antaq-antt-sancoes-processo-administrativo-lei-10233/", tipo: "Artigo" }
   - { titulo: "Auto de infração ambiental federal", href: "/blog/auto-de-infracao-ambiental-federal-prazos-etapas/", tipo: "Artigo" }

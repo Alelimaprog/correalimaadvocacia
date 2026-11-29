@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Recurso administrativo federal (Lei 9.784)", href: "/blog/recurso-administrativo-federal-prazos-efeito-suspensivo-lei-9784/", tipo: "Artigo" }
   - { titulo: "Comandante do navio: poderes e deveres", href: "/blog/comandante-de-navio-poderes-deveres-tripulacao-lei-9537/", tipo: "Artigo" }
   - { titulo: "Poluição por óleo: Lei 9.966", href: "/blog/poluicao-por-oleo-navio-porto-lei-9966-multa-responsabilidade/", tipo: "Artigo" }
   - { titulo: "Salvamento marítimo: remuneração e prazo", href: "/blog/salvamento-maritimo-remuneracao-prescricao-lei-7203/", tipo: "Artigo" }
