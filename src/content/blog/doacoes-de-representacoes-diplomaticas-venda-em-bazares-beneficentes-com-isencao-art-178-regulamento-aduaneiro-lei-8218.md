@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 3
 relacionados:
+  - { titulo: "Obras de arte doadas a museus: isenção do imposto de importação", href: "/blog/objetos-de-arte-doados-a-museus-isencao-do-imposto-de-importacao-art-180-regulamento-aduaneiro-lei-8961/", tipo: "Artigo" }
   - { titulo: "Feiras e exposições internacionais: isenção do que é consumido", href: "/blog/mercadorias-para-consumo-em-feiras-congressos-e-exposicoes-internacionais-isencao-art-179-regulamento-aduaneiro-lei-8383/", tipo: "Artigo" }
   - { titulo: "Diplomatas e organismos internacionais: isenção na importação", href: "/blog/importacao-por-missoes-diplomaticas-consulados-e-organismos-internacionais-isencao-e-venda-de-automovel-arts-142-146-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação por partidos e entidades de educação e assistência social", href: "/blog/importacao-por-partidos-politicos-instituicoes-de-educacao-e-assistencia-social-requisitos-da-isencao-art-141-regulamento-aduaneiro-lei-9532/", tipo: "Artigo" }

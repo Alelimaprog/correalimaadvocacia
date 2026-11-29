@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Obras de arte doadas a museus: isenção do imposto de importação", href: "/blog/objetos-de-arte-doados-a-museus-isencao-do-imposto-de-importacao-art-180-regulamento-aduaneiro-lei-8961/", tipo: "Artigo" }
   - { titulo: "Admissão temporária: prazos e pagamento proporcional", href: "/blog/admissao-temporaria-prazos-pagamento-proporcional/", tipo: "Artigo" }
   - { titulo: "Bazar beneficente com doações de embaixadas: isenção na importação", href: "/blog/doacoes-de-representacoes-diplomaticas-venda-em-bazares-beneficentes-com-isencao-art-178-regulamento-aduaneiro-lei-8218/", tipo: "Artigo" }
 ---

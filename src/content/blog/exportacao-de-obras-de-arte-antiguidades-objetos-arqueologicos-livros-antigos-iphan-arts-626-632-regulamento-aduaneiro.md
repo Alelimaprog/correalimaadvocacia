@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Obras de arte doadas a museus: isenção do imposto de importação", href: "/blog/objetos-de-arte-doados-a-museus-isencao-do-imposto-de-importacao-art-180-regulamento-aduaneiro-lei-8961/", tipo: "Artigo" }
   - { titulo: "Livros, mídias, direito autoral e réplicas de armas", href: "/blog/livros-fonogramas-obras-audiovisuais-direito-autoral-e-simulacros-de-armas-importacao-arts-609-611-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Exportação temporária: prazos e reparo", href: "/blog/exportacao-temporaria-aperfeicoamento-passivo-prazos-reparo/", tipo: "Artigo" }
   - { titulo: "Despacho de exportação: declaração, conferência e averbação", href: "/blog/despacho-de-exportacao-declaracao-conferencia-desembaraco-averbacao-regulamento-aduaneiro/", tipo: "Artigo" }
