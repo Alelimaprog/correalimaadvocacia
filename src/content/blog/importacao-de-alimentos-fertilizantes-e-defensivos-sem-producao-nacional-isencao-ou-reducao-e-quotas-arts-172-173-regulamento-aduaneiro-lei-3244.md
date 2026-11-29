@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Acetona para defensivos agropecuários: suspensão do PIS/Cofins", href: "/blog/acetona-para-defensivos-agropecuarios-suspensao-do-pis-cofins-importacao-mipa-art-291-regulamento-aduaneiro-lei-11727-art-25/", tipo: "Artigo" }
   - { titulo: "Similar nacional e isenção do imposto de importação", href: "/blog/similar-nacional-e-pais-de-origem-isencao-imposto-de-importacao-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Ex-tarifário: redução do imposto de importação", href: "/blog/ex-tarifario-reducao-imposto-de-importacao/", tipo: "Artigo" }
   - { titulo: "Importação para pesquisa científica: isenção e CNPq", href: "/blog/importacao-para-pesquisa-cientifica-isencao-cnpq-ict-limite-global-arts-147-148-regulamento-aduaneiro-lei-8010/", tipo: "Artigo" }
