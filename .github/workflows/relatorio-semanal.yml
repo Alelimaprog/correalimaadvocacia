@@ -12,13 +12,18 @@
 #   4. scripts/conteudo-desatualizado.mjs (RAD-002: revisão > 12 meses e normas alteradas);
 #   5. scripts/radar.mjs (RAD-001: notícias oficiais da semana com palavras-chave);
 #   6. tests/e2e-producao.mjs (AUDX-008: navegador contra o site real, só leitura; nunca
-#      envia o formulário de contato, aborta toda requisição que não seja GET/HEAD).
+#      envia o formulário de contato, aborta toda requisição que não seja GET/HEAD);
+#   7. scripts/monitor-concorrentes.mjs (OBR-008: URLs novas nos sitemaps públicos dos
+#      concorrentes; o estado anterior vem do artefato "concorrentes-estado" da última execução);
+#   8. scripts/pagespeed-campo.mjs (OBR-011: p75 de LCP/INP/CLS do CrUX via PSI sem chave);
+#   9. scripts/uso-actions.mjs (OBR-009: minutos de Actions em 30 dias; checklist mensal de custos).
 # Tudo vai numa única issue "Relatório semanal do site — AAAA-MM-DD"; a issue da semana
 # anterior é fechada com um link para a nova. Se o monitor encontrar falha, também abre
 # (ou comenta) a issue "Monitor do site: falhas encontradas", como fazia o monitor.yml.
 # Nada é publicado no site: o radar é só uma fila de leitura.
 #
-# Não usa segredos: só o GITHUB_TOKEN automático (ler o código e escrever issues).
+# Não usa segredos: só o GITHUB_TOKEN automático (ler o código, ler execuções/artefatos
+# do Actions e escrever issues).
 name: Relatório semanal do site
 
 on:
@@ -33,6 +38,7 @@ on:
 permissions:
   contents: read
   issues: write
+  actions: read
 
 concurrency:
   group: relatorio-semanal
@@ -106,6 +112,58 @@ jobs:
           E2E_RELATORIO: e2e-relatorio.md
         run: node tests/e2e-producao.mjs > e2e.log 2>&1 || { tail -n 80 e2e.log; exit 1; }
 
+      - name: Restaurar o estado do monitor de concorrentes
+        id: conc_estado
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        # Artefato (90 dias) em vez de actions/cache: cache sem acesso há 7 dias é apagado,
+        # e o intervalo do relatório é de 7 dias.
+        run: |
+          id=$(gh api "repos/$GH_REPO/actions/artifacts?name=concorrentes-estado&per_page=20" --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | reverse | .[0].id // empty')
+          if [ -n "$id" ]; then
+            gh api "repos/$GH_REPO/actions/artifacts/$id/zip" > conc-estado.zip
+            unzip -o -q conc-estado.zip concorrentes-estado.json
+            echo "Estado restaurado do artefato $id"
+          else
+            echo "Sem estado anterior: esta execução grava a linha de base."
+          fi
+
+      - name: Monitor de concorrentes (sitemaps públicos)
+        id: concorrentes
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          CONCORRENTES_ESTADO: concorrentes-estado.json
+          CONCORRENTES_RELATORIO: concorrentes-relatorio.md
+        run: node scripts/monitor-concorrentes.mjs > /dev/null
+
+      - name: Guardar o estado do monitor de concorrentes
+        if: always() && hashFiles('concorrentes-estado.json') != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: concorrentes-estado
+          path: concorrentes-estado.json
+          retention-days: 90
+
+      - name: PageSpeed, dados de campo (CrUX)
+        id: pagespeed
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          PSI_RELATORIO: pagespeed-relatorio.md
+        run: node scripts/pagespeed-campo.mjs > /dev/null
+
+      - name: Uso do GitHub Actions (custos)
+        id: uso
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USO_RELATORIO: uso-actions.md
+        run: node scripts/uso-actions.mjs > /dev/null
+
       - name: Montar o relatório
         if: always()
         env:
@@ -116,6 +174,9 @@ jobs:
           S_DESAT: ${{ steps.desatualizado.outcome }}
           S_RADAR: ${{ steps.radar.outcome }}
           S_E2E: ${{ steps.e2e.outcome }}
+          S_CONC: ${{ steps.concorrentes.outcome }}
+          S_PSI: ${{ steps.pagespeed.outcome }}
+          S_USO: ${{ steps.uso.outcome }}
           EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           sit() { case "$1" in success) echo "ok";; failure) echo "**falhou**";; skipped) echo "não rodou";; *) echo "${1:-não rodou}";; esac; }
@@ -134,6 +195,9 @@ jobs:
             echo "| Conteúdo desatualizado | $(sit "$S_DESAT") |"
             echo "| Radar normativo | $(sit "$S_RADAR") |"
             echo "| Teste de navegador em produção | $(sit "$S_E2E") |"
+            echo "| Monitor de concorrentes | $(sit "$S_CONC") |"
+            echo "| PageSpeed (campo) | $(sit "$S_PSI") |"
+            echo "| Uso do Actions | $(sit "$S_USO") |"
             echo
             if [ "$S_BUILD" = failure ] && [ -f build.log ]; then
               echo "## Build: fim do log"; echo; echo '```'; tail -n 40 build.log; echo '```'; echo
@@ -153,6 +217,9 @@ jobs:
             [ -f radar-relatorio.md ] && { cat radar-relatorio.md; echo; } || { echo "## Radar normativo"; echo; echo "Não gerado; veja o log."; echo; }
             if [ -f e2e-relatorio.md ]; then cat e2e-relatorio.md; echo
             else echo "## Teste de navegador em produção (e2e)"; echo; echo "Não gerado; veja o log."; [ -f e2e.log ] && { echo; echo '```'; tail -n 30 e2e.log; echo '```'; }; echo; fi
+            [ -f pagespeed-relatorio.md ] && { cat pagespeed-relatorio.md; echo; } || { echo "## PageSpeed: dados de campo"; echo; echo "Não gerado; veja o log."; echo; }
+            [ -f uso-actions.md ] && { cat uso-actions.md; echo; } || { echo "## Custos: uso do GitHub Actions"; echo; echo "Não gerado; veja o log."; echo; }
+            [ -f concorrentes-relatorio.md ] && { cat concorrentes-relatorio.md; echo; } || { echo "## Concorrentes"; echo; echo "Não gerado; veja o log."; echo; }
           } > relatorio.md
           cat relatorio.md >> "$GITHUB_STEP_SUMMARY"
           # Corpo de issue tem limite de 65 536 caracteres.
