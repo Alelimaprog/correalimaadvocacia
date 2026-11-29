@@ -89,7 +89,7 @@ export const enPages: EnPage[] = [
   {
     slug: 'brazilian-maritime-and-port-law',
     title: 'Brazilian Maritime, Port and Transport Law',
-    description: 'Cargo damage and loss, container demurrage, terminal and storage charges, release of cargo and transport contracts in Brazil, for importers and logistics companies.',
+    description: 'Cargo damage and loss, container demurrage, terminal charges, cargo release and transport contracts in Brazil, for importers and logistics companies.',
     h1: 'Brazilian maritime, port and transport law',
     lead: 'Legal support in Brazil for importers, exporters and logistics companies in disputes with carriers, NVOCCs, freight forwarders, port terminals and trucking companies.',
     sections: [
@@ -121,7 +121,7 @@ export const enPages: EnPage[] = [
   {
     slug: 'recognition-of-foreign-judgments-brazil',
     title: 'Recognition of Foreign Judgments in Brazil (STJ)',
-    description: 'How to enforce a foreign judgment, divorce or arbitral award in Brazil: recognition by the Superior Court of Justice (STJ), documents, apostille and translation.',
+    description: 'Enforcing a foreign judgment, divorce or arbitral award in Brazil: recognition by the STJ, documents, apostille and translation.',
     h1: 'Recognition of foreign judgments and divorces in Brazil',
     lead: 'A judgment, divorce decree or arbitral award issued abroad generally needs to be recognised in Brazil before it produces effects here. Recognition is granted by the Superior Court of Justice (STJ) in Brasília.',
     sections: [

@@ -29,7 +29,7 @@ const carregado = !!d.atualizadoEm && !!d.periodo && !!santos?.mensal.length && 
 const base = site.url.replace(/\/$/, '');
 const canonical = `${base}/dados/estatisticas-portuarias/`;
 const titulo = 'Estatísticas portuárias: movimentação mensal de Santos e Paranaguá';
-const descricao = 'Movimentação mensal de carga, em toneladas, e de contêineres, em TEU, nos portos organizados de Santos e Paranaguá nos últimos 24 meses disponíveis, com os dados abertos do Estatístico Aquaviário da ANTAQ.';
+const descricao = 'Carga em toneladas e contêineres em TEU nos portos de Santos e Paranaguá, mês a mês, nos últimos 24 meses disponíveis (Estatístico Aquaviário, ANTAQ).';
 
 const meses = santos?.mensal.map((m) => m.mes) ?? [];
 const soma = (a: number[]) => a.reduce((s, v) => s + v, 0);

@@ -16,7 +16,7 @@ const itens = [...cal.itens].sort((a, b) => a.data.localeCompare(b.data));
 const base = site.url.replace(/\/$/, '');
 const canonical = `${base}/calendario-regulatorio/`;
 const titulo = 'Calendário regulatório para importadores';
-const descricao = 'Datas da transição do IBS e da CBS (2026 a 2033), do desligamento da DI com a Duimp e de prazos de transação aduaneira, cada uma com a fonte oficial e a data em que foi conferida.';
+const descricao = 'Datas da transição do IBS e da CBS (2026 a 2033), do fim da DI com a Duimp e de prazos de transação aduaneira, com fonte oficial e data de conferência.';
 const conferencia = itens.map((i) => i.conferido).sort().at(-1)!;
 
 const schema = [

@@ -1,6 +1,6 @@
 ---
 title: "Direito Marítimo e Transporte de Cargas: Guia | Corrêa Lima Advocacia"
-description: "Guia de direito marítimo e transporte de cargas: BL, carga retida pelo armador, demurrage, armazenagem, avaria, responsabilidade, seguro, Tribunal Marítimo e prazos."
+description: "Guia de direito marítimo e transporte de cargas: BL, carga retida, demurrage, armazenagem, avaria, seguro, Tribunal Marítimo e prazos."
 h1: "Guia de direito marítimo e transporte de cargas"
 author: "Equipe Corrêa Lima Advocacia"
 updatedDate: 2026-11-28

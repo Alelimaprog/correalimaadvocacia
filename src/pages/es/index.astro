@@ -10,7 +10,7 @@ const url = `${site.url}/es/`;
 const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Corrêa Lima Advocacia — Derecho brasileño en español', inLanguage: 'es', url, mainEntity: { '@type': 'ItemList', itemListElement: esPages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.h1, url: `${site.url}/es/${p.slug}/` })) } };
 const wa = `https://wa.me/${site.contact.whatsapp.number}?text=${encodeURIComponent('Hola, encontré el sitio de Corrêa Lima Advocacia y me gustaría hablar sobre un asunto en Brasil.')}`;
 ---
-<BaseLayout title="Abogado brasileño en São Paulo: herencias, aduana y marítimo" description="Despacho de abogados en São Paulo: herencias en Brasil con herederos en el exterior, homologación de sentencias extranjeras, aduana, demurrage y derecho marítimo." canonical={url} lang="es">
+<BaseLayout title="Abogado brasileño en São Paulo: herencias, aduana y marítimo" description="Abogados en São Paulo: herencias en Brasil con herederos en el exterior, homologación de sentencias extranjeras, aduana y derecho marítimo." canonical={url} lang="es">
   <JsonLd schema={schema} />
   <main id="conteudo-principal" class="enp">
     <Container>

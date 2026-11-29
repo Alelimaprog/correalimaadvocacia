@@ -20,7 +20,7 @@ const bib = await montarBiblioteca({ raiz: process.cwd(), normasAlteradas: norma
 const base = site.url.replace(/\/$/, '');
 const canonical = `${base}/legislacao/`;
 const titulo = 'Biblioteca de legislação';
-const descricao = `Índice por área das ${bib.totalNormas} normas citadas nos artigos, guias e ferramentas do site, com link para o texto oficial, as páginas que citam cada norma e os artigos alterados ou revogados.`;
+const descricao = `Índice por área das ${bib.totalNormas} normas citadas no site, com link para o texto oficial, as páginas que citam cada uma e o que foi alterado ou revogado.`;
 const verbo = (a: string) => (a === 'revogado' ? 'revogado' : 'alterado');
 const arts = (l: string[]) => (l.length > 1 ? `arts. ${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : `art. ${l[0]}`);
 

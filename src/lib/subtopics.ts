@@ -68,7 +68,7 @@ export const subtopics: SubTopic[] = [
     label: 'Avaria e extravio de carga',
     h1: 'Avaria, Falta e Extravio de Carga no Transporte',
     seoTitle: 'Avaria e Extravio de Carga: Reclamação e Indenização',
-    seoDescription: 'Carga chegou avariada, com falta de volumes ou foi extraviada? Prazos para reclamar, provas necessárias e responsabilidade de armador, terminal e transportadora.',
+    seoDescription: 'Carga avariada, com falta de volumes ou extraviada: prazos para reclamar, provas e responsabilidade de armador, terminal e transportadora.',
     heroDescription: 'Em caso de avaria ou extravio, as primeiras horas após a entrega decidem a prova. Ressalva, vistoria e aviso por escrito precisam ser feitos no prazo.',
     problem: 'O transportador responde pela carga desde o recebimento até a entrega ao destinatário (Código Civil, arts. 749 e 750). Quando a carga passa por armador, terminal, operador portuário e transportadora rodoviária, é preciso identificar em que etapa o dano aconteceu e quem responde por ele, observando os limites e as cláusulas do conhecimento de embarque.',
     situations: [

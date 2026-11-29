@@ -29,7 +29,7 @@ const carregado = !!d.atualizadoEm && d.mensal.length > 0 && !!d.periodo;
 const base = site.url.replace(/\/$/, '');
 const canonical = `${base}/dados/comercio-exterior/`;
 const titulo = 'Painel de comércio exterior do Brasil: exportações e importações mensais';
-const descricao = 'Exportações e importações brasileiras mensais em US$ FOB nos últimos 24 meses e os 10 capítulos do Sistema Harmonizado mais importados no último ano, com dados públicos do Comex Stat (MDIC).';
+const descricao = 'Exportações e importações mensais do Brasil em US$ FOB nos últimos 24 meses e os 10 capítulos do SH mais importados (Comex Stat, MDIC).';
 
 const meses = d.mensal.map((m) => m.mes);
 const exp = d.mensal.map((m) => m.exportacoes);

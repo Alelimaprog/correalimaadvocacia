@@ -35,7 +35,7 @@ const carregado = !!d.atualizadoEm && !!d.periodo && !!santos?.mensal.length && 
 const base = site.url.replace(/\/$/, '');
 const canonical = `${base}/dados/comercio-exterior-santos-paranagua/`;
 const titulo = 'Comércio exterior marítimo despachado nas alfândegas de Santos e Paranaguá';
-const descricao = 'Importações e exportações mensais por via marítima despachadas nas alfândegas dos portos de Santos e de Paranaguá, em US$ FOB e em quilos líquidos, nos últimos 24 meses, com os dados abertos do Comex Stat (MDIC).';
+const descricao = 'Importações e exportações marítimas mensais nas alfândegas de Santos e Paranaguá, em US$ FOB e quilos, nos últimos 24 meses (Comex Stat, MDIC).';
 
 const meses = santos?.mensal.map((m) => m.mes) ?? [];
 const soma = (a: number[]) => a.reduce((s, v) => s + v, 0);

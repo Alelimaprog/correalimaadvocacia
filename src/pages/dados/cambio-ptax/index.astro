@@ -23,7 +23,7 @@ const ficha = d.metodo === 'sgs' ? fichaPtaxSgs : fichaPtax;
 const base = site.url.replace(/\/$/, '');
 const canonical = `${base}/dados/cambio-ptax/`;
 const titulo = 'Câmbio PTAX do dólar e do euro: média mensal';
-const descricao = 'Média mensal da taxa PTAX de venda do dólar americano e do euro nos últimos 24 meses completos, calculada com os boletins de fechamento publicados pelo Banco Central.';
+const descricao = 'Média mensal da PTAX de venda do dólar e do euro nos últimos 24 meses completos, calculada com os boletins de fechamento do Banco Central.';
 const meses = d.mensal.map((m) => m.mes);
 const ult = d.mensal[d.mensal.length - 1];
 
