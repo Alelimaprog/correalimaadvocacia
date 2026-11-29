@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 6
 relacionados:
+  - { titulo: "CISG: obrigações do comprador e direitos do vendedor", href: "/blog/cisg-obrigacoes-do-comprador-pagamento-recebimento-direitos-do-vendedor-exportacao/", tipo: "Artigo" }
   - { titulo: "Lei aplicável ao contrato internacional (LINDB art. 9º)", href: "/blog/lei-aplicavel-contrato-internacional-lindb-art-9-foro-arbitragem-importacao/", tipo: "Artigo" }
   - { titulo: "CISG: proposta, aceitação e contraproposta", href: "/blog/cisg-formacao-do-contrato-proposta-aceitacao-contraproposta-importacao/", tipo: "Artigo" }
   - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }

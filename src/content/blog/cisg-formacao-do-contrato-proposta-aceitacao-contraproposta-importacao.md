@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 5
 relacionados:
+  - { titulo: "CISG: obrigações do comprador e direitos do vendedor", href: "/blog/cisg-obrigacoes-do-comprador-pagamento-recebimento-direitos-do-vendedor-exportacao/", tipo: "Artigo" }
   - { titulo: "CISG (Convenção de Viena) na importação", href: "/blog/cisg-convencao-de-viena-compra-e-venda-internacional-importacao-decreto-8327/", tipo: "Artigo" }
   - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }
   - { titulo: "Contrato de comissão e cláusula del credere", href: "/blog/contrato-de-comissao-mercantil-codigo-civil-comissario-clausula-del-credere/", tipo: "Artigo" }
