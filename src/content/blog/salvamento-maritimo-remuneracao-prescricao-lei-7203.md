@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Naufrágio e embarcação afundada: remoção e prazos", href: "/blog/naufragio-remocao-de-embarcacao-afundada-bens-perdidos-lei-7542/", tipo: "Artigo" }
   - { titulo: "Avaria grossa: rateio e regulação", href: "/blog/avaria-grossa-o-que-e-rateio-regulador-garantia/", tipo: "Artigo" }
   - { titulo: "Tribunal Marítimo: o que julga e efeitos das decisões", href: "/blog/tribunal-maritimo-o-que-julga-efeitos-das-decisoes/", tipo: "Artigo" }
   - { titulo: "Auto de infração da autoridade marítima", href: "/blog/auto-de-infracao-autoridade-maritima-defesa-recurso-apreensao-embarcacao/", tipo: "Artigo" }
