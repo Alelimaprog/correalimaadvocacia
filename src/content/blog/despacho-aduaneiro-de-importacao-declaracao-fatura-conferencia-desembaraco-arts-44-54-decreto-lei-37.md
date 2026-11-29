@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Mercadoria de naufrágio: entrega à aduana e prazo de 60 dias", href: "/blog/mercadoria-de-naufragio-ou-sinistro-reparticao-aduaneira-prazo-60-dias-gratificacao-arts-55-57-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Canal vermelho e canal cinza na importação", href: "/blog/canal-vermelho-canal-cinza-importacao-prazo/", tipo: "Artigo" }
   - { titulo: "Revisão aduaneira após o desembaraço", href: "/blog/revisao-aduaneira-apos-desembaraco-prazo/", tipo: "Artigo" }
   - { titulo: "Despachante aduaneiro: representação no despacho", href: "/blog/despachante-aduaneiro-representacao-no-despacho-registro-requisitos-regulamento-aduaneiro/", tipo: "Artigo" }

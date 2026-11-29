@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Mercadoria de naufrágio: entrega à aduana e prazo de 60 dias", href: "/blog/mercadoria-de-naufragio-ou-sinistro-reparticao-aduaneira-prazo-60-dias-gratificacao-arts-55-57-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Salvamento marítimo: remuneração e prescrição", href: "/blog/salvamento-maritimo-remuneracao-prescricao-lei-7203/", tipo: "Artigo" }
   - { titulo: "Avaria grossa: o que é, rateio e garantia", href: "/blog/avaria-grossa-o-que-e-rateio-regulador-garantia/", tipo: "Artigo" }
   - { titulo: "Auto de infração da autoridade marítima: defesa e recurso", href: "/blog/auto-de-infracao-autoridade-maritima-defesa-recurso-apreensao-embarcacao/", tipo: "Artigo" }
