@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Salvamento marítimo: remuneração e prazo", href: "/blog/salvamento-maritimo-remuneracao-prescricao-lei-7203/", tipo: "Artigo" }
   - { titulo: "Carga retida pelo armador: frete, garantia e liberação", href: "/blog/carga-retida-pelo-armador-frete-garantia-liberacao/", tipo: "Artigo" }
   - { titulo: "Seguro de transporte, sub-rogação e ação regressiva", href: "/blog/seguro-de-transporte-sub-rogacao-acao-regressiva-seguradora/", tipo: "Artigo" }
   - { titulo: "Conhecimento de embarque (BL): funções, endosso e extravio", href: "/blog/conhecimento-de-embarque-bl-funcoes-endosso-extravio/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Salvamento marítimo: remuneração e prazo", href: "/blog/salvamento-maritimo-remuneracao-prescricao-lei-7203/", tipo: "Artigo" }
   - { titulo: "Tribunal Marítimo: o que julga e efeitos das decisões", href: "/blog/tribunal-maritimo-o-que-julga-efeitos-das-decisoes/", tipo: "Artigo" }
   - { titulo: "Praticagem: obrigatoriedade e preço", href: "/blog/praticagem-obrigatoria-preco-isencao-lei-9537/", tipo: "Artigo" }
   - { titulo: "Afretamento de embarcação: casco nu, tempo e viagem", href: "/blog/afretamento-de-embarcacao-casco-nu-tempo-viagem-cabotagem/", tipo: "Artigo" }
