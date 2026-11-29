@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 5
 relacionados:
+  - { titulo: "CISG: obrigações do vendedor, entrega e documentos", href: "/blog/cisg-obrigacoes-do-vendedor-entrega-documentos-transporte-seguro-importacao/", tipo: "Artigo" }
   - { titulo: "CISG: conservação, depósito e venda da mercadoria", href: "/blog/cisg-conservacao-das-mercadorias-recusa-deposito-venda-pela-parte-importacao/", tipo: "Artigo" }
   - { titulo: "CISG: violação antecipada e entregas sucessivas", href: "/blog/cisg-violacao-antecipada-suspensao-do-cumprimento-entregas-sucessivas-importacao/", tipo: "Artigo" }
   - { titulo: "CISG: transferência do risco", href: "/blog/cisg-transferencia-do-risco-perda-avaria-mercadoria-em-transito-importacao/", tipo: "Artigo" }
