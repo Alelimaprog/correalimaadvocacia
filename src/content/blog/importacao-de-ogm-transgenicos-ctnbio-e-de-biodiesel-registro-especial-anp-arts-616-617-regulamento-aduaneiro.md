@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Produtos químicos controlados pela PF", href: "/blog/importacao-de-produtos-quimicos-controlados-pela-policia-federal-precursores-e-drogas-arts-597-598-regulamento-aduaneiro-lei-10357/", tipo: "Artigo" }
   - { titulo: "Importação de gás natural e de agrotóxicos (RA, arts. 618-A a 619-A)", href: "/blog/importacao-de-gas-natural-e-de-agrotoxicos-autorizacao-anp-registro-ddt-arts-618-a-619-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação de medicamentos e cosméticos (RA, art. 615)", href: "/blog/importacao-de-medicamentos-cosmeticos-saneantes-empresa-autorizada-ministerio-da-saude-art-615-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação de cigarros: registro especial e selo (RA, arts. 599 a 604)", href: "/blog/importacao-e-exportacao-de-cigarros-registro-especial-selo-de-controle-marca-arts-599-604-regulamento-aduaneiro/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Produtos químicos controlados pela PF", href: "/blog/importacao-de-produtos-quimicos-controlados-pela-policia-federal-precursores-e-drogas-arts-597-598-regulamento-aduaneiro-lei-10357/", tipo: "Artigo" }
   - { titulo: "Importação de medicamentos e cosméticos (RA, art. 615)", href: "/blog/importacao-de-medicamentos-cosmeticos-saneantes-empresa-autorizada-ministerio-da-saude-art-615-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Desembaraço aduaneiro: condições, ICMS e cancelamento da DI", href: "/blog/desembaraco-aduaneiro-condicoes-mercadoria-nociva-icms-cancelamento-di-entrega-antecipada-arts-571-579-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "LPCO e órgãos anuentes na importação", href: "/blog/lpco-orgaos-anuentes-importacao-duimp/", tipo: "Artigo" }

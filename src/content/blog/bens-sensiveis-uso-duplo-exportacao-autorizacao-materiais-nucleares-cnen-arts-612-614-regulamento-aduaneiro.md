@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Produtos químicos controlados pela PF", href: "/blog/importacao-de-produtos-quimicos-controlados-pela-policia-federal-precursores-e-drogas-arts-597-598-regulamento-aduaneiro-lei-10357/", tipo: "Artigo" }
   - { titulo: "Livros, mídias, direito autoral e réplicas de armas", href: "/blog/livros-fonogramas-obras-audiovisuais-direito-autoral-e-simulacros-de-armas-importacao-arts-609-611-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação de medicamentos e cosméticos (RA, art. 615)", href: "/blog/importacao-de-medicamentos-cosmeticos-saneantes-empresa-autorizada-ministerio-da-saude-art-615-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Despacho de exportação: declaração, conferência e averbação", href: "/blog/despacho-de-exportacao-declaracao-conferencia-desembaraco-averbacao-regulamento-aduaneiro/", tipo: "Artigo" }
