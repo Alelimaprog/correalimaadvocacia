@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Vale-pedágio e tempo de espera na carga e descarga", href: "/blog/vale-pedagio-tempo-de-espera-carga-descarga-embarcador/", tipo: "Artigo" }
   - { titulo: "Transporte multimodal: responsabilidade do OTM e prazo", href: "/blog/transporte-multimodal-otm-responsabilidade-prescricao-lei-9611/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas", href: "/areas-de-atuacao/direito-maritimo-portuario/transporte-rodoviario-de-cargas/", tipo: "Área" }
   - { titulo: "Seguro de transporte e ação regressiva da seguradora", href: "/blog/seguro-de-transporte-sub-rogacao-acao-regressiva-seguradora/", tipo: "Artigo" }
