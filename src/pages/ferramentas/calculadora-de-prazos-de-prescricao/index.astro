@@ -91,7 +91,7 @@ for (const [k, s] of Object.entries(SITUACOES)) (grupos[s.grupo] ||= []).push([k
     if (r.extra) rows.push([r.extra.rotulo, br(r.extra.data)]);
     document.getElementById('linhas')!.innerHTML = rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
     const notas = [r.nota,
-      r.limiteFimDeSemana ? 'A data-limite cai em fim de semana. Se o prazo se prorroga para o dia útil seguinte (Código Civil, art. 132, § 1º) é questão a conferir; por segurança, aja antes.' : '',
+      r.limiteFimDeSemana ? 'A data-limite cai em fim de semana. O Código Civil (art. 132, § 1º) prorroga até o dia útil seguinte o prazo que vence em feriado; se isso vale para o seu caso deve ser conferido. Por segurança, aja antes.' : '',
       'Suspensão e interrupção mudam o prazo: protesto, citação, reconhecimento da dívida pelo devedor, parcelamento e processos em curso podem fazer o prazo parar ou recomeçar. Este cálculo é uma estimativa.'].filter(Boolean);
     document.getElementById('notas')!.innerHTML = notas.map((x: string) => `<li>${esc(x)}</li>`).join('');
     res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });

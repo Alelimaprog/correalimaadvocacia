@@ -79,7 +79,7 @@ test('trabalhista: seis listas, ids únicos e normas só das fontes conferidas',
   assert.equal(CHECKLISTS_TRABALHISTAS.length, 6);
   const ids = CHECKLISTS_TRABALHISTAS.flatMap((c) => c.itens.map((i) => i[0]));
   assert.equal(new Set(ids).size, ids.length);
-  const permitidas = /^(CLT, art\. (14|29|41|74|134|135|137|145|157|168|200|459|464|477)\b|Lei 8\.036\/1990, art\. (15|18)\b|Lei 8\.213\/1991, art\. (22|58)\b|Decreto 8\.373\/2014|NR-(1|5|6|7|9)\b)/;
+  const permitidas = /^(CLT, art\. (14|29|41|74|134|135|137|145|157|168|200|459|464|477|484)\b|Lei 8\.036\/1990, art\. (15|18)\b|Lei 8\.213\/1991, art\. (22|58)\b|Decreto 8\.373\/2014|NR-(1|5|6|7|9)\b)/;
   for (const c of CHECKLISTS_TRABALHISTAS) for (const [, , norma] of c.itens) if (norma) for (const parte of norma.split('; ')) assert.match(parte, permitidas, parte);
 });
 test('trabalhista: pontos-chave conferidos no texto', () => {

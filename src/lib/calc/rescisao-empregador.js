@@ -108,7 +108,10 @@ export function rescisaoEmpregador(p) {
   const add = (item, valor, base, fgts = false) => { valor = r2(valor); if (valor !== 0) linhas.push({ item, valor, base, fgts }); };
 
   // Saldo de salário: dias trabalhados no mês do desligamento (mês comercial de 30 dias).
-  const diasMes = Math.min(30, fim.getUTCDate() - (adm.getUTCFullYear() === fim.getUTCFullYear() && adm.getUTCMonth() === fim.getUTCMonth() ? adm.getUTCDate() - 1 : 0));
+  const mesmoMes = adm.getUTCFullYear() === fim.getUTCFullYear() && adm.getUTCMonth() === fim.getUTCMonth();
+  // Mês comercial de 30 dias: o mês trabalhado inteiro (inclusive fevereiro) vale o salário cheio.
+  const mesInteiro = !mesmoMes && fim.getUTCDate() === fimDoMes(fim.getUTCFullYear(), fim.getUTCMonth());
+  const diasMes = mesInteiro ? 30 : Math.min(30, fim.getUTCDate() - (mesmoMes ? adm.getUTCDate() - 1 : 0));
   add(`Saldo de salário (${diasMes} dia${diasMes > 1 ? 's' : ''})`, dia * diasMes, 'salário ÷ 30 × dias', true);
 
   if (avisoTipo === 'indenizado') {

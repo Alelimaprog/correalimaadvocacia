@@ -99,7 +99,7 @@ export function inadimplenciaCSV(r) {
 export const CHECKLIST_EXECUCAO_COTAS = [
   ['convencao', 'Convenção do condomínio, com a regra de rateio, os juros e a multa de atraso, se previstos', 'CPC, art. 784, X; Código Civil, art. 1.336, I e § 1º'],
   ['ata-orcamento', 'Ata da assembleia que aprovou o orçamento ou a cota extraordinária cobrada', 'CPC, art. 784, X'],
-  ['ata-sindico', 'Ata de eleição do síndico em vigor (ou contrato da administradora) para comprovar quem representa o condomínio'],
+  ['ata-sindico', 'Ata de eleição do síndico em vigor (ou contrato da administradora) para comprovar quem representa o condomínio', 'CPC, art. 75, XI'],
   ['comprovacao', 'Documentos que comprovam cada cota: boletos, demonstrativos de rateio e lançamentos', 'CPC, art. 784, X ("documentalmente comprovadas")'],
   ['demonstrativo', 'Demonstrativo do débito atualizado até a data da propositura, com índice, juros, multa, termo inicial e final', 'CPC, art. 798, I, b, e parágrafo único'],
   ['multa', 'Multa de atraso limitada a 2% e juros da convenção ou, se ela for omissa, a taxa legal', 'Código Civil, arts. 1.336, § 1º, e 406'],

@@ -4,7 +4,7 @@ description: "Como saber se o devedor tem bens e localizá-los na execução: pe
 h1: "Como localizar bens do devedor em uma execução"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-07-03
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "recuperacao-de-credito"
 ---
 
@@ -39,7 +39,7 @@ Em muitos casos, a busca eletrônica não revela bens suficientes — seja porqu
 
 ## O que fazer quando não se encontra patrimônio
 
-Se não forem localizados bens penhoráveis, a execução é suspensa por até um ano (CPC, art. 921, III e § 1º) e, depois, arquivada. A prescrição intercorrente conta-se da ciência da primeira tentativa frustrada de localizar bens, suspensa uma única vez por até um ano (art. 921, § 4º). Por isso, é importante voltar a pesquisar periodicamente e registrar cada tentativa. Isso reforça que uma estratégia de localização patrimonial bem estruturada desde o início — e não apenas reativa — tende a fazer diferença real no resultado da execução.
+Se não forem localizados bens penhoráveis, a execução é suspensa por até um ano (CPC, art. 921, III e § 1º) e, depois, arquivada (§ 2º). A prescrição intercorrente conta-se da ciência da primeira tentativa frustrada de localizar bens, suspensa uma única vez por até um ano (art. 921, § 4º). Por isso, é importante voltar a pesquisar periodicamente e registrar cada tentativa.
 
 ## Perguntas frequentes
 
@@ -53,7 +53,7 @@ Não. Os sistemas são operados pelo juízo, a pedido do credor, e o resultado �
 
 **O que acontece se nenhum bem for encontrado?**
 
-A execução é suspensa por até um ano e, depois, arquivada (CPC, art. 921, III e § 1º). A prescrição intercorrente conta da ciência da primeira tentativa frustrada de localizar bens (art. 921, § 4º), por isso vale repetir as pesquisas periodicamente.
+A execução é suspensa por até um ano e, depois, arquivada (CPC, art. 921, III, §§ 1º e 2º). A prescrição intercorrente conta da ciência da primeira tentativa frustrada de localizar bens (art. 921, § 4º), por isso vale repetir as pesquisas periodicamente.
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.
 

@@ -87,7 +87,7 @@ export const CHECKLISTS_TRABALHISTAS = [
     itens: [
       ['res-anota', 'Baixa na CTPS e comunicação da dispensa aos órgãos competentes', 'CLT, art. 477, caput'],
       ['res-prazo', 'Pagamento das verbas e entrega dos documentos em até 10 dias do término do contrato', 'CLT, art. 477, § 6º'],
-      ['res-fgts', 'FGTS do mês da rescisão e do mês anterior depositado e, na dispensa sem justa causa, a indenização sobre o saldo', 'Lei 8.036/1990, art. 18'],
+      ['res-fgts', 'FGTS do mês da rescisão e do mês anterior depositado e, na dispensa sem justa causa, a indenização de 40% sobre o montante dos depósitos do contrato (20% no acordo do art. 484-A da CLT)', 'Lei 8.036/1990, art. 18, caput e § 1º; CLT, art. 484-A, I, "b"'],
       ['res-exame', 'Exame médico demissional feito', 'CLT, art. 168, II'],
       ['res-termo', 'Termo de rescisão assinado e comprovantes de pagamento guardados'],
     ],

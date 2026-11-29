@@ -4,7 +4,7 @@ description: "Devedor vendeu bens para escapar da dívida? Veja a diferença ent
 h1: "Fraude à execução e fraude contra credores: qual a diferença e o que o credor pode fazer"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "recuperacao-de-credito"
 readingMinutes: 7
 relacionados:
@@ -87,7 +87,7 @@ A averbação tem responsabilidades: o credor deve comunicar ao juízo as averba
 
 1. **Mapeie o patrimônio cedo.** Pesquisas de bens no início da cobrança mostram o que existe e o que saiu. Veja [como localizar bens do devedor em uma execução](/blog/como-localizar-bens-do-devedor-em-uma-execucao/).
 2. **Averbe a execução** nos registros dos bens encontrados, assim que admitida.
-3. **Guarde as datas.** A data do negócio, da citação e da averbação decide qual figura se aplica. Para o prazo de quatro anos da fraude contra credores, uma referência de cálculo está na [calculadora de prazos de prescrição](/ferramentas/calculadora-de-prazos-de-prescricao/), lembrando que esse prazo é de decadência e não se interrompe como a prescrição.
+3. **Guarde as datas.** A data do negócio, da citação e da averbação decide qual figura se aplica. O prazo de quatro anos da fraude contra credores (CC, art. 178, II) é de decadência: salvo disposição legal em contrário, não se aplicam a ele as normas que impedem, suspendem ou interrompem a prescrição (CC, art. 207).
 4. **Reúna indícios de má-fé** do comprador: parentesco, preço vil, manutenção do devedor na posse.
 
 ## Perguntas frequentes

@@ -51,3 +51,9 @@ test('validações', () => {
   assert.equal(rescisaoEmpregador({ modalidade: 'pedido', admissao: '2026-01-01', desligamento: '2026-02-01', salario: 0 }).ok, false);
   assert.equal(rescisaoEmpregador({ modalidade: 'pedido', admissao: '2026-01-01', desligamento: '2026-02-01', salario: 1, feriasVencidas: 1, feriasEmDobro: 2 }).ok, false);
 });
+test('fevereiro trabalhado inteiro gera saldo de salário cheio (mês comercial de 30 dias)', () => {
+  const r = rescisaoEmpregador({ modalidade: 'sem-justa-causa', admissao: '2024-03-01', desligamento: '2026-02-28', salario: 3000, aviso: 'indenizado' });
+  const linha = (r.linhas || r.itens || []).find((l) => /Saldo de salário/.test(l.item || l.rotulo || ''));
+  assert.ok(linha, JSON.stringify(r).slice(0, 300));
+  assert.match(linha.item || linha.rotulo, /30 dias/);
+});

@@ -4,7 +4,7 @@ description: "Como funciona o incidente de desconsideração da personalidade ju
 h1: "Incidente de desconsideração da personalidade jurídica: requisitos e passo a passo"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "recuperacao-de-credito"
 readingMinutes: 6
 relacionados:
@@ -46,7 +46,7 @@ Na prática, o pedido precisa apontar fatos concretos de abuso e indicar quem se
 
 O [CPC](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm) tornou obrigatório o incidente para a desconsideração (art. 795, § 4º). O rito é este:
 
-**1. Quem pede.** A parte ou o Ministério Público, quando lhe couber intervir (art. 133). O pedido deve observar os pressupostos previstos em lei (art. 133, § 1º), ou seja, os do art. 50 do Código Civil nas relações civis e empresariais. O mesmo capítulo se aplica à desconsideração inversa (art. 133, § 2º).
+**1. Quem pede.** A parte ou o Ministério Público, quando lhe couber intervir (art. 133). O pedido deve observar os pressupostos previstos em lei (art. 133, § 1º): nas relações civis e empresariais, os do art. 50 do Código Civil. Outras leis têm regras próprias, como o Código de Defesa do Consumidor (art. 28), que este texto não aborda. O mesmo capítulo se aplica à desconsideração inversa (art. 133, § 2º).
 
 **2. Quando.** Em todas as fases do processo de conhecimento, no cumprimento de sentença e na execução de título extrajudicial (art. 134). O incidente também se aplica aos juizados especiais (art. 1.062).
 

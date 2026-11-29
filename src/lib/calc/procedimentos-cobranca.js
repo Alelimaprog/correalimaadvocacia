@@ -46,11 +46,11 @@ export const LINHAS = [
   },
   {
     aspecto: 'Defesa do devedor',
-    extrajudicial: 'Não há defesa formal no tabelionato. O devedor discute o débito ou o protesto na Justiça, se for o caso.',
+    extrajudicial: 'Não há defesa formal no tabelionato. O devedor discute o débito ou o protesto na Justiça, inclusive pedindo a sustação judicial do protesto (Lei 9.492/1997, art. 17), se for o caso.',
     monitoria: 'Embargos à monitória, nos próprios autos, no prazo de 15 dias, sem garantir o juízo. Pode alegar tudo o que alegaria no procedimento comum. Os embargos suspendem a ordem de pagamento até o julgamento em primeiro grau.',
     execucao: 'Embargos à execução, em 15 dias, sem precisar de penhora, depósito ou caução. Pode alegar, entre outros, inexequibilidade do título, excesso de execução e qualquer defesa do processo de conhecimento.',
     cumprimento: 'Impugnação, em 15 dias contados do fim do prazo para pagar, nos próprios autos e sem penhora. As matérias são limitadas (por exemplo, excesso de execução e pagamento ou prescrição posteriores à sentença).',
-    ref: 'CPC, arts. 702, caput, §§ 1º e 4º, 914, 915, 917 e 525, caput e § 1º',
+    ref: 'Lei 9.492/1997, art. 17; CPC, arts. 702, caput, §§ 1º e 4º, 914, 915, 917 e 525, caput e § 1º',
   },
   {
     aspecto: 'Se o devedor não paga nem se defende',

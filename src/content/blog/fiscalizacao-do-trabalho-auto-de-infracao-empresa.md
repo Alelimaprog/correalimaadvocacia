@@ -4,7 +4,7 @@ description: "Como a empresa deve se preparar para a fiscalização do trabalho:
 h1: "Fiscalização do trabalho e auto de infração: como a empresa deve se preparar"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "recuperacao-de-credito"
 readingMinutes: 7
 relacionados:
@@ -75,6 +75,8 @@ Assinar o auto não equivale a confessar a infração. A assinatura apenas regis
 | Recurso contra a decisão que impõe multa | 10 dias contados do recebimento da notificação | CLT, art. 636, caput |
 | Pagamento com redução de 50% | 10 dias contados da notificação, renunciando ao recurso | CLT, art. 636, § 6º |
 
+Os prazos acima são os da CLT. A forma de contagem e a data de ciência das comunicações pelo Domicílio Eletrônico Trabalhista seguem a regulamentação do Ministério do Trabalho; confira o prazo indicado na própria notificação.
+
 Na defesa, a empresa pode pedir a oitiva de testemunhas e as diligências que entender necessárias, cabendo à autoridade decidir sobre a necessidade das provas (CLT, art. 632).
 
 **Depósito prévio.** O art. 636, § 1º, da CLT ainda condiciona o seguimento do recurso à prova do depósito da multa. O Supremo Tribunal Federal, porém, editou a [Súmula Vinculante 21](https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1255): "É inconstitucional a exigência de depósito ou arrolamento prévios de dinheiro ou bens para admissibilidade de recurso administrativo."
@@ -98,7 +100,7 @@ Não. A CLT garante livre acesso às dependências (art. 630, § 3º), e a recus
 
 **Qual o prazo para defesa contra auto de infração trabalhista?**
 
-Dez dias, contados do recebimento do auto (CLT, art. 629, § 3º).
+Dez dias, contados do recebimento do auto (CLT, art. 629, § 3º). Confira a data de ciência no Domicílio Eletrônico Trabalhista e o prazo indicado na própria notificação.
 
 **Pequena empresa sempre tem direito à dupla visita?**
 
