@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Conferência aduaneira: verificação e interrupção do despacho", href: "/blog/conferencia-aduaneira-importacao-canais-verificacao-pericia-interrupcao-do-despacho-exigencia-arts-564-570-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Despacho de importação: declaração, conferência e desembaraço", href: "/blog/despacho-aduaneiro-de-importacao-declaracao-fatura-conferencia-desembaraco-arts-44-54-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Canal vermelho e canal cinza na importação", href: "/blog/canal-vermelho-canal-cinza-importacao-prazo/", tipo: "Artigo" }
   - { titulo: "AFRMM: alíquota e fato gerador", href: "/blog/afrmm-adicional-ao-frete-marinha-mercante-aliquota-fato-gerador-lei-10893/", tipo: "Artigo" }

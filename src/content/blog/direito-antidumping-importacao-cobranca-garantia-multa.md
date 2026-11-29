@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Conferência aduaneira: verificação e interrupção do despacho", href: "/blog/conferencia-aduaneira-importacao-canais-verificacao-pericia-interrupcao-do-despacho-exigencia-arts-564-570-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Solução de consulta de classificação fiscal (NCM) e seus efeitos", href: "/blog/solucao-de-consulta-classificacao-fiscal-ncm-efeitos/", tipo: "Artigo" }
   - { titulo: "Restituição e compensação de tributos pagos a maior", href: "/blog/restituicao-compensacao-tributos-pagos-a-maior-importacao/", tipo: "Artigo" }
   - { titulo: "Impugnação e recurso ao CARF", href: "/blog/impugnacao-recurso-carf-processo-administrativo-aduaneiro/", tipo: "Artigo" }
