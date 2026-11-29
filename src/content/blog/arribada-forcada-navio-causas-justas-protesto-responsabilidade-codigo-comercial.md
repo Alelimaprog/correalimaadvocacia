@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Ratificação de protesto marítimo no CPC: prazo e rito", href: "/blog/ratificacao-de-protesto-maritimo-diario-da-navegacao-cpc-arts-766-770/", tipo: "Artigo" }
   - { titulo: "Abalroação de navios: quem paga o dano (Código Comercial)", href: "/blog/abalroacao-de-navios-responsabilidade-pelo-dano-codigo-comercial-arts-749-752/", tipo: "Artigo" }
   - { titulo: "Avaria grossa: o que é, quem paga e como funciona a regulação", href: "/blog/avaria-grossa-o-que-e-rateio-regulador-garantia/", tipo: "Artigo" }
   - { titulo: "Comandante do navio: poderes, deveres e tripulação", href: "/blog/comandante-de-navio-poderes-deveres-tripulacao-lei-9537/", tipo: "Artigo" }
