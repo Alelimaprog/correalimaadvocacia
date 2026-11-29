@@ -1,0 +1,126 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { CHECKLISTS_TRABALHISTAS as CHECKLISTS } from '@/lib/calc/checklists-trabalhistas.js';
+---
+
+<ToolLayout
+  slug="checklists-trabalhistas-do-empregador"
+  title="Checklist trabalhista do empregador: auditoria de registro, ponto, férias, FGTS, CAT e PPP"
+  description="Seis checklists para conferir a documentação trabalhista da empresa: registro e CTPS digital/eSocial, controle de jornada (CLT, art. 74, § 2º), férias, salário e FGTS, saúde e segurança (CAT, PPP e NRs) e rescisão."
+  h1="Checklists trabalhistas do empregador"
+  lead="Uma auditoria básica da documentação trabalhista, área por área: registro e eSocial, ponto, férias, salário e FGTS, saúde e segurança do trabalho e rescisão. Marque o que já está em ordem e imprima a lista."
+  crumb="Checklists trabalhistas"
+  categoria="Checklist · trabalhista empresarial"
+  atualizado="2026-11-29"
+  area="empresarial"
+  privacidade="as marcações ficam salvas só neste navegador e nada é enviado."
+  premissasTitulo="Como usar"
+  premissas={[
+    'As marcações ficam salvas só neste navegador (armazenamento local). Nada é enviado ao escritório; para apagar, use “Limpar marcações”.',
+    'Onde há uma norma ao lado do item, ela foi conferida no texto oficial publicado no Planalto ou no portal do Ministério do Trabalho e Emprego em 29/11/2026. Itens sem norma são boas práticas de organização.',
+    'As Normas Regulamentadoras aparecem só pelo número e título, como estão na lista oficial do Ministério do Trabalho e Emprego. Quais se aplicam, e com que exigências, depende da atividade, do grau de risco e do número de empregados.',
+    'Esta página é só checklist: não estima passivo trabalhista. Estimar passivo exigiria supor valores, prazos e resultados de processos, e um número assim poderia induzir a erro.',
+  ]}
+  fontes={[
+    { label: 'CLT (Decreto-Lei 5.452/1943), arts. 14, 29, 41, 74, 134, 135, 137, 145, 157, 168, 200, 459, 464 e 477 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm' },
+    { label: 'Lei 8.036/1990 (FGTS), arts. 15 e 18 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm' },
+    { label: 'Lei 8.213/1991, arts. 22 (CAT) e 58 (LTCAT e PPP) (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm' },
+    { label: 'Decreto 8.373/2014 (eSocial), arts. 1º e 2º (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/decreto/d8373.htm' },
+    { label: 'Ministério do Trabalho e Emprego — Normas Regulamentadoras (lista oficial)', href: 'https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/ctpp-nrs/normas-regulamentadoras-nrs' },
+  ]}
+  limitacoes={[
+    'Convenções e acordos coletivos da categoria podem trazer regras próprias (jornada, pisos, prazos). A lista não as cobre.',
+    'Empregador doméstico, trabalho temporário, terceirização, teletrabalho e setores com regras especiais têm exigências adicionais.',
+    'Marcar todos os itens não significa que a empresa está livre de risco trabalhista: a lista é uma conferência inicial de documentos, não uma auditoria jurídica.',
+  ]}
+>
+  <nav class="ck-nav no-print" aria-label="Listas desta página">
+    <ul>{CHECKLISTS.map((c) => <li><a href={`#${c.id}`}>{c.titulo}</a></li>)}</ul>
+  </nav>
+
+  {CHECKLISTS.map((c) => (
+    <section class="ck-sec" id={c.id} data-lista={c.id} aria-labelledby={`${c.id}-t`}>
+      <h2 id={`${c.id}-t`}>{c.titulo}</h2>
+      <p class="ck-intro">{c.intro}</p>
+      <p class="ck-prog" aria-live="polite"><strong data-conta>0</strong> de {c.itens.length} reunidos</p>
+      <ul class="ck">
+        {c.itens.map(([id, txt, norma]) => (
+          <li>
+            <label>
+              <input type="checkbox" data-item={id} />
+              <span>{txt}{norma && <small class="ck-norma"> ({norma})</small>}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <div class="ck-acoes no-print">
+        <button type="button" class="btn btn--secondary" data-imprimir={c.id}>Imprimir esta lista</button>
+        <button type="button" class="btn btn--secondary" data-limpar={c.id}>Limpar marcações</button>
+      </div>
+    </section>
+  ))}
+
+  <section class="calc-explica" slot="explica">
+    <h2>Depois de conferir</h2>
+    <p>Para estimar o custo de um desligamento, use a <a href="/ferramentas/calculadora-de-verbas-rescisorias-empregador/">calculadora de custo da rescisão para o empregador</a>. Para entender como a documentação pesa numa fiscalização ou numa reclamação, leia <a href="/blog/fiscalizacao-do-trabalho-auto-de-infracao-empresa/">fiscalização do trabalho e auto de infração</a> e <a href="/blog/passivo-trabalhista-como-identificar-prevenir-riscos/">passivo trabalhista: como identificar e prevenir riscos</a>. Veja também a área de <a href="/areas-de-atuacao/trabalhista-empresarial/">trabalhista empresarial</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  const CHAVE = 'clc-checklists-trabalhistas-v1';
+  const ler = (): Record<string, string[]> => { try { return JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch { return {}; } };
+  const gravar = (d: Record<string, string[]>) => { try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch { /* navegador sem armazenamento: só não salva */ } };
+  const secs = [...document.querySelectorAll<HTMLElement>('[data-lista]')];
+  const salvo = ler();
+  const conta = (s: HTMLElement) => { s.querySelector('[data-conta]')!.textContent = String(s.querySelectorAll('input:checked').length); };
+  for (const s of secs) {
+    const id = s.dataset.lista!;
+    const marcados = new Set(salvo[id] || []);
+    s.querySelectorAll<HTMLInputElement>('input[data-item]').forEach((i) => { i.checked = marcados.has(i.dataset.item!); });
+    conta(s);
+    s.addEventListener('change', () => {
+      const d = ler();
+      d[id] = [...s.querySelectorAll<HTMLInputElement>('input[data-item]:checked')].map((i) => i.dataset.item!);
+      if (!d[id].length) delete d[id];
+      gravar(d); conta(s);
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    if (b.dataset.limpar) {
+      const s = document.querySelector<HTMLElement>(`[data-lista="${b.dataset.limpar}"]`)!;
+      s.querySelectorAll<HTMLInputElement>('input[data-item]').forEach((i) => (i.checked = false));
+      const d = ler(); delete d[b.dataset.limpar]; gravar(d); conta(s);
+    }
+    if (b.dataset.imprimir) {
+      secs.forEach((s) => s.classList.toggle('ck-fora', s.dataset.lista !== b.dataset.imprimir));
+      document.body.classList.add('ck-so-uma');
+      const fim = () => { secs.forEach((s) => s.classList.remove('ck-fora')); document.body.classList.remove('ck-so-uma'); window.removeEventListener('afterprint', fim); };
+      window.addEventListener('afterprint', fim);
+      window.print();
+      setTimeout(fim, 1000);
+    }
+  });
+</script>
+
+<style>
+  .ck-nav ul { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); }
+  .ck-nav a { color: var(--color-green-strong); text-decoration: underline; }
+  .ck-sec { margin-top: var(--space-8); max-width: 52rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); background: var(--surface); scroll-margin-top: 6rem; }
+  .ck-sec h2 { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-ink); }
+  .ck-intro { margin-top: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+  .ck-prog { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+  .ck { list-style: none; padding: 0; margin-top: var(--space-4); display: grid; gap: var(--space-2); }
+  .ck label { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-snug); cursor: pointer; }
+  .ck input { width: 1.1rem; height: 1.1rem; flex: none; margin-top: 0.15rem; accent-color: var(--color-green-strong); }
+  .ck-norma { color: var(--color-text-muted); }
+  .ck-acoes { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  @media print {
+    .ck-sec { border: 0; padding: 0; margin-top: 1.2rem; break-inside: auto; }
+    .ck li { break-inside: avoid; }
+    .ck input { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    body.ck-so-uma .ck-fora, body.ck-so-uma .calc-info, body.ck-so-uma .calc-explica, body.ck-so-uma .calc-meta, body.ck-so-uma .lead { display: none !important; }
+    body.ck-so-uma .ck-sec { break-before: auto; }
+  }
+</style>

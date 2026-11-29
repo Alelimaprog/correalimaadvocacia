@@ -1,0 +1,230 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { CHECKLIST_DEFESA, DOCUMENTOS, SITUACOES } from '@/lib/calc/defesa-ambiental.js';
+---
+
+<ToolLayout
+  slug="defesa-de-auto-de-infracao-ambiental"
+  title="Auto de infração ambiental federal: prazo de defesa de 20 dias, checklist, documentos e calendário RAPP/TCFA"
+  description="Calcule o último dia dos 20 dias para defesa de auto de infração ambiental federal (Decreto 6.514/2008, art. 113), siga o checklist, organize os documentos e veja as datas anuais do RAPP e da TCFA do Ibama."
+  h1="Defesa de auto de infração ambiental federal"
+  lead="Quatro ferramentas para quem recebeu um auto de infração do Ibama ou de outro órgão ambiental federal: o prazo de defesa, um checklist do que fazer nos 20 dias, um organizador dos documentos e o calendário das obrigações federais que se repetem todo ano."
+  crumb="Defesa ambiental"
+  categoria="Checklist · direito ambiental"
+  atualizado="2026-11-29"
+  area="ambiental"
+  privacidade="as datas, as marcações e a situação dos documentos ficam só neste navegador e nada é enviado."
+  premissasTitulo="Premissas"
+  premissas={[
+    'Prazo de defesa: 20 dias contados da ciência da autuação (Decreto 6.514/2008, art. 113; Lei 9.605/1998, art. 71, I). A contagem segue a Lei 9.784/1999, art. 66, que se aplica de forma subsidiária (art. 69): exclui-se o dia da ciência, os dias são contínuos e, se o último cair em dia sem expediente, o prazo passa para o primeiro dia útil seguinte.',
+    'Só são considerados fins de semana e feriados nacionais (Lei 662/1949, com a redação da Lei 10.607/2002; Lei 6.802/1980; Lei 14.759/2023). Feriados locais, pontos facultativos e dias sem expediente no órgão podem adiar o prazo; por isso a data mostrada nunca é posterior à real. Não conte com o adiamento: protocole antes.',
+    'RAPP: entrega obrigatória para quem está sujeito à TCFA, até 31 de março, com os dados do ano anterior (Lei 6.938/1981, art. 17-C, § 1º). O período regular de preenchimento, segundo a página oficial do serviço no gov.br, vai de 1º de fevereiro a 31 de março; a regulamentação é a IN Ibama nº 22/2021.',
+    'TCFA: devida no último dia útil de cada trimestre e recolhida até o 5º dia útil do mês seguinte (Lei 6.938/1981, art. 17-G). As datas do calendário são estimadas com a mesma regra de dias úteis acima.',
+    'O checklist reaproveita os pontos do Decreto 6.514/2008 já conferidos no Planalto para os artigos do site sobre auto de infração ambiental. A audiência de conciliação ambiental não aparece porque foi revogada (Decreto 11.373/2023).',
+  ]}
+  fontes={[
+    { label: 'Decreto 6.514/2008, arts. 96 a 98, 113 a 117, 122, 127, 128 e 142 (Planalto, texto compilado)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6514.htm' },
+    { label: 'Decreto 11.373/2023 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/D11373.htm' },
+    { label: 'Lei 9.605/1998, art. 71 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/l9605.htm' },
+    { label: 'Lei 9.784/1999, arts. 66 e 69 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/l9784.htm' },
+    { label: 'Lei 6.938/1981, arts. 17, II, 17-C e 17-G (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/l6938.htm' },
+    { label: 'gov.br — Entregar o Relatório Anual de Atividades Potencialmente Poluidoras e Utilizadoras de Recursos Ambientais (Rapp), serviço do Ibama', href: 'https://www.gov.br/pt-br/servicos/entregar-o-relatorio-anual-de-atividades-potencialmente-poluidoras-e-utilizadoras-de-recursos-ambientais' },
+    { label: 'Lei 662/1949, Lei 6.802/1980 e Lei 14.759/2023 (feriados nacionais) (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/l0662.htm' },
+  ]}
+  limitacoes={[
+    'Vale para o processo administrativo federal. Autos de órgãos estaduais e municipais seguem a legislação própria, com prazos que podem ser diferentes.',
+    'A data da ciência depende de como a intimação foi feita (pessoal, postal, eletrônica ou por edital). Se houver dúvida sobre ela, considere a data mais cedo.',
+    'O calendário traz só obrigações federais recorrentes que puderam ser conferidas em fonte oficial (RAPP e TCFA). Licenças, condicionantes e obrigações estaduais ou municipais têm datas próprias, que não estão aqui.',
+    'Escolher entre defender e aderir a uma solução legal tem efeitos difíceis de desfazer (a adesão exige confissão irrevogável do débito).',
+  ]}
+>
+  <nav class="ck-nav no-print" aria-label="Partes desta página">
+    <ul>
+      <li><a href="#prazo">Prazo de defesa</a></li>
+      <li><a href="#checklist">Checklist da defesa</a></li>
+      <li><a href="#documentos">Organizador de documentos</a></li>
+      <li><a href="#calendario">Calendário RAPP e TCFA</a></li>
+    </ul>
+  </nav>
+
+  <section class="ck-sec" id="prazo" aria-labelledby="prazo-t">
+    <h2 id="prazo-t">1. Prazo de defesa</h2>
+    <form class="calc-form" id="fp" novalidate>
+      <fieldset>
+        <legend>Ciência da autuação</legend>
+        <label>Data em que você foi cientificado do auto <input type="date" name="ciencia" required /></label>
+        <label>Hoje <input type="date" name="hoje" /></label>
+      </fieldset>
+      <button class="btn btn--primary" type="submit">Calcular o prazo</button>
+    </form>
+    <div class="calc-erros" id="erros-p" hidden role="alert"></div>
+    <div class="calc-result" id="res-p" hidden aria-live="polite">
+      <p class="result-tag">Estimativa · Decreto 6.514/2008, art. 113</p>
+      <p class="big" id="final"></p>
+      <p id="detalhe"></p>
+      <p id="faltam"></p>
+    </div>
+  </section>
+
+  <section class="ck-sec" id="checklist" data-lista="defesa" aria-labelledby="checklist-t">
+    <h2 id="checklist-t">2. Checklist da defesa</h2>
+    <p class="ck-prog" aria-live="polite"><strong data-conta>0</strong> de {CHECKLIST_DEFESA.length} feitos</p>
+    <ul class="ck">
+      {CHECKLIST_DEFESA.map(([id, txt, norma]) => (
+        <li><label><input type="checkbox" data-item={id} /><span>{txt}{norma && <small class="ck-norma"> ({norma})</small>}</span></label></li>
+      ))}
+    </ul>
+    <div class="ck-acoes no-print"><button type="button" class="btn btn--secondary" data-limpar="defesa">Limpar marcações</button></div>
+  </section>
+
+  <section class="ck-sec" id="documentos" aria-labelledby="documentos-t">
+    <h2 id="documentos-t">3. Organizador de documentos</h2>
+    <p class="ck-intro">Para cada documento, marque se você já tem, se falta pedir ou se não se aplica ao seu caso.</p>
+    <p class="ck-prog" id="doc-resumo" aria-live="polite"></p>
+    <ul class="docs">
+      {DOCUMENTOS.map(([id, nome]) => (
+        <li><label><span>{nome}</span>
+          <select data-doc={id}>{Object.entries(SITUACOES).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+        </label></li>
+      ))}
+    </ul>
+    <p id="doc-faltam"></p>
+    <div class="ck-acoes no-print"><button type="button" class="btn btn--secondary" id="doc-limpar">Limpar situação dos documentos</button></div>
+  </section>
+
+  <section class="ck-sec" id="calendario" aria-labelledby="calendario-t">
+    <h2 id="calendario-t">4. Calendário de obrigações federais recorrentes</h2>
+    <p class="ck-intro">Para quem exerce atividade potencialmente poluidora ou utilizadora de recursos ambientais. A inscrição no Cadastro Técnico Federal (CTF/APP) é obrigatória para essas atividades (Lei 6.938/1981, art. 17, II) e deve ser mantida em dia; ela não tem data anual fixa.</p>
+    <form class="calc-form" id="fc" novalidate>
+      <fieldset>
+        <legend>Ano</legend>
+        <label>Ano do calendário <input type="text" inputmode="numeric" name="ano" maxlength="4" /></label>
+      </fieldset>
+      <button class="btn btn--primary" type="submit">Montar o calendário</button>
+    </form>
+    <div class="calc-erros" id="erros-c" hidden role="alert"></div>
+    <div class="calc-result" id="res-c" hidden aria-live="polite">
+      <div style="overflow-x:auto">
+        <table class="calc-table">
+          <thead><tr><th>Data</th><th>Obrigação</th><th>Base</th></tr></thead>
+          <tbody id="cal"></tbody>
+        </table>
+      </div>
+      <p style="font-size:var(--text-sm)">Se a atividade não está sujeita à TCFA, o RAPP e a taxa não se aplicam. Confira o enquadramento no CTF/APP.</p>
+      <button type="button" class="btn btn--secondary no-print" id="ics">Baixar para a agenda (.ics)</button>
+    </div>
+  </section>
+
+  <section class="calc-explica" slot="explica">
+    <h2>Para entender o processo</h2>
+    <p>As etapas completas, da defesa ao recurso, estão em <a href="/blog/auto-de-infracao-ambiental-federal-prazos-etapas/">auto de infração ambiental federal: prazos e etapas</a>. Os primeiros cuidados logo depois da autuação estão em <a href="/blog/recebi-auto-de-infracao-ambiental-o-que-fazer/">recebi um auto de infração ambiental: o que fazer</a>. Veja também a área de <a href="/areas-de-atuacao/direito-ambiental/">direito ambiental</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { prazoDefesa, diasAte, calendarioAmbiental, resumoDocumentos } from '@/lib/calc/defesa-ambiental.js';
+  import { paraICS } from '@/lib/calc/obrigacoes-contratuais.js';
+  const CHAVE = 'clc-defesa-ambiental-v1';
+  type Estado = { ciencia?: string; defesa?: string[]; docs?: Record<string, string> };
+  const ler = (): Estado => { try { return JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch { return {}; } };
+  const gravar = (d: Estado) => { try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch { /* sem armazenamento */ } };
+  const BR = (s: string) => s.split('-').reverse().join('/');
+  const hojeISO = (() => { const h = new Date(); return new Date(h.getTime() - h.getTimezoneOffset() * 60000).toISOString().slice(0, 10); })();
+  const salvo = ler();
+
+  // 1. Prazo
+  const fp = document.getElementById('fp') as HTMLFormElement;
+  const gp = (n: string) => fp.elements.namedItem(n) as HTMLInputElement;
+  gp('hoje').value = hojeISO;
+  if (salvo.ciencia) gp('ciencia').value = salvo.ciencia;
+  fp.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const r: any = prazoDefesa(gp('ciencia').value);
+    const er = document.getElementById('erros-p')!, res = document.getElementById('res-p')!;
+    if (!r.ok) { er.textContent = r.erro; er.hidden = false; res.hidden = true; return; }
+    er.hidden = true;
+    const d = ler(); d.ciencia = r.ciencia; gravar(d);
+    document.getElementById('final')!.textContent = 'Último dia: ' + BR(r.final);
+    document.getElementById('detalhe')!.textContent = `Ciência em ${BR(r.ciencia)}; 20 dias contados a partir do dia seguinte terminam em ${BR(r.nominal)}` + (r.prorrogado ? `, que não é dia útil: o prazo passa para ${BR(r.final)}.` : '.');
+    const ref = gp('hoje').value || hojeISO;
+    const n = diasAte(ref, r.final);
+    const fa = document.getElementById('faltam')!;
+    fa.textContent = n > 0 ? `Faltam ${n} dia(s) a partir de ${BR(ref)}.` : n === 0 ? 'O prazo termina hoje.' : `O prazo terminou há ${-n} dia(s). Procure orientação sobre o que ainda pode ser feito no processo.`;
+    res.dataset.vencido = String(n < 0);
+    res.hidden = false;
+  });
+
+  // 2. Checklist
+  const sec = document.querySelector<HTMLElement>('[data-lista=defesa]')!;
+  const marc = new Set(salvo.defesa || []);
+  sec.querySelectorAll<HTMLInputElement>('input[data-item]').forEach((i) => (i.checked = marc.has(i.dataset.item!)));
+  const conta = () => { sec.querySelector('[data-conta]')!.textContent = String(sec.querySelectorAll('input:checked').length); };
+  conta();
+  sec.addEventListener('change', () => { const d = ler(); d.defesa = [...sec.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.dataset.item!); gravar(d); conta(); });
+  sec.querySelector('[data-limpar]')!.addEventListener('click', () => { sec.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false)); const d = ler(); delete d.defesa; gravar(d); conta(); });
+
+  // 3. Documentos
+  const sels = [...document.querySelectorAll<HTMLSelectElement>('select[data-doc]')];
+  const docs = salvo.docs || {};
+  sels.forEach((s) => (s.value = docs[s.dataset.doc!] || ''));
+  const resumo = () => {
+    const est: Record<string, string> = {};
+    sels.forEach((s) => { if (s.value) est[s.dataset.doc!] = s.value; });
+    const r = resumoDocumentos(est);
+    document.getElementById('doc-resumo')!.textContent = `${r.tenho} já reunido(s), ${r.pedir} a pedir, ${r.nao} não se aplica(m), ${r.pendente} ainda não visto(s).`;
+    const fl = document.getElementById('doc-faltam')!;
+    fl.textContent = r.faltam.length ? 'Falta pedir: ' + r.faltam.join('; ') + '.' : '';
+    return est;
+  };
+  resumo();
+  document.getElementById('documentos')!.addEventListener('change', () => { const d = ler(); d.docs = resumo(); if (!Object.keys(d.docs).length) delete d.docs; gravar(d); });
+  document.getElementById('doc-limpar')!.addEventListener('click', () => { sels.forEach((s) => (s.value = '')); const d = ler(); delete d.docs; gravar(d); resumo(); });
+
+  // 4. Calendário
+  const fc = document.getElementById('fc') as HTMLFormElement;
+  const ano = fc.elements.namedItem('ano') as HTMLInputElement;
+  ano.value = hojeISO.slice(0, 4);
+  let eventos: any[] = [];
+  const monta = () => {
+    const r: any = calendarioAmbiental(ano.value.trim());
+    const er = document.getElementById('erros-c')!, res = document.getElementById('res-c')!;
+    if (!r.ok) { er.textContent = r.erro; er.hidden = false; res.hidden = true; return; }
+    er.hidden = true; eventos = r.eventos;
+    document.getElementById('cal')!.innerHTML = '';
+    for (const ev of r.eventos) {
+      const tr = document.createElement('tr'); tr.dataset.tipo = ev.tipo;
+      for (const t of [BR(ev.data), ev.titulo, ev.base]) { const td = document.createElement('td'); td.textContent = t; tr.append(td); }
+      document.getElementById('cal')!.append(tr);
+    }
+    res.hidden = false;
+  };
+  fc.addEventListener('submit', (e) => { e.preventDefault(); monta(); });
+  monta();
+  document.getElementById('ics')!.addEventListener('click', () => {
+    const agora = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const linhas = eventos.map((ev) => ({ vencimento: ev.data, descricao: ev.titulo, parcela: '', contrato: '', responsavel: ev.base, situacao: 'futura', origem: ev.tipo }));
+    const blob = new Blob([paraICS(linhas, { agora, alertaDias: 7 })], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `obrigacoes-ambientais-${ano.value.trim()}.ics`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+</script>
+
+<style>
+  .ck-nav ul { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); }
+  .ck-nav a { color: var(--color-green-strong); text-decoration: underline; }
+  .ck-sec { margin-top: var(--space-8); max-width: 52rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); background: var(--surface); scroll-margin-top: 6rem; }
+  .ck-sec h2 { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-ink); }
+  .ck-sec .calc-form, .ck-sec .calc-result { margin-top: var(--space-4); }
+  .ck-intro { margin-top: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+  .ck-prog { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+  .ck, .docs { list-style: none; padding: 0; margin-top: var(--space-4); display: grid; gap: var(--space-2); }
+  .ck label { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-snug); cursor: pointer; }
+  .ck input { width: 1.1rem; height: 1.1rem; flex: none; margin-top: 0.15rem; accent-color: var(--color-green-strong); }
+  .ck-norma { color: var(--color-text-muted); }
+  .docs label { display: grid; grid-template-columns: 1fr minmax(9rem, 12rem); gap: var(--space-3); align-items: center; font-size: var(--text-sm); }
+  .docs select { font: inherit; font-size: var(--text-sm); padding: 0.45rem 0.5rem; border: 1px solid var(--color-border-strong, #b9bcbf); border-radius: var(--radius-md, 6px); background: #fff; min-height: 2.5rem; width: 100%; }
+  .ck-acoes { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .calc-result[data-vencido='true'] { border-left-color: var(--color-danger); }
+  @media (max-width: 560px) { .docs label { grid-template-columns: 1fr; gap: var(--space-1); } }
+  @media print { .ck-sec { border: 0; padding: 0; } .ck li { break-inside: avoid; } }
+</style>

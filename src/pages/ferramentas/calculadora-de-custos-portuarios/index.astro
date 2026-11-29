@@ -1,0 +1,181 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { ITENS_SUGERIDOS, BASES } from '@/lib/calc/custos-portuarios.js';
+import { MOEDAS } from '@/lib/calc/ptax.js';
+const moedas = ['BRL', ...Object.keys(MOEDAS)];
+---
+
+<ToolLayout
+  slug="calculadora-de-custos-portuarios"
+  title="Calculadora de custos portuários: THC, armazenagem, scanner e SSE por contêiner e por kg"
+  description="Some as cobranças do terminal (THC, armazenagem, scanner, SSE/THC2 e outras) com os valores da tabela pública do seu terminal, converta pela PTAX e veja o custo por contêiner e por quilo."
+  h1="Calculadora de custos portuários"
+  lead="Digite cada cobrança do terminal com o valor da tabela pública dele: THC, armazenagem, scanner, SSE/THC2 e outras. A calculadora soma, converte o que estiver em moeda estrangeira e mostra o custo total, por contêiner e por quilo."
+  crumb="Custos portuários"
+  categoria="Calculadora · comércio exterior"
+  atualizado="2026-11-29"
+  privacidade="o cálculo é feito no seu navegador; só a busca opcional da PTAX vai direto ao Banco Central, com a moeda e a data."
+  premissas={[
+    '<strong>A calculadora não traz preço de nenhum terminal.</strong> Os campos começam vazios: use os valores da tabela pública vigente do terminal ou do recinto onde a carga está.',
+    'Cada cobrança pode ser <strong>por contêiner</strong> (multiplicada pela quantidade de contêineres) ou <strong>total do processo</strong> (entra uma vez só).',
+    'Valores em moeda estrangeira são convertidos pela taxa que você digitar (reais por 1 unidade). O botão “Buscar PTAX de venda” preenche a taxa com a PTAX de venda de fechamento do Banco Central na data escolhida (sem boletim no dia, usa o último dia anterior com cotação).',
+    'O custo por quilo divide o total pelo peso bruto informado; o custo por tonelada é o mesmo valor vezes mil.',
+    'Para a armazenagem calculada por períodos (percentual do CIF e mínimo), use a <a href="/ferramentas/calculadora-de-armazenagem-portuaria/">calculadora de armazenagem portuária</a> e traga o resultado para cá como “total do processo”.',
+  ]}
+  fontes={[
+    { label: 'Tabela pública de preços do terminal ou do recinto alfandegado onde a carga está (fonte primária dos valores).' },
+    { label: 'ANTAQ — regulação dos serviços portuários e dos terminais', href: 'https://www.gov.br/antaq/' },
+    { label: 'Banco Central do Brasil — PTAX (API Olinda, dados abertos)', href: 'https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios' },
+  ]}
+  limitacoes={[
+    'Os nomes e o conteúdo das cobranças variam de terminal para terminal. Confira na tabela o que cada uma inclui, para não somar o mesmo serviço duas vezes.',
+    'Tributos sobre os serviços, descontos negociados e regras de carga perigosa ou refrigerada não entram, a não ser que você os digite como uma linha.',
+    'A taxa de câmbio que vale para a fatura é a que a tabela ou o contrato definir (data e tipo de taxa). A PTAX de venda é só uma referência.',
+    'A ferramenta não diz se uma cobrança é devida. A legalidade de cobranças como o SSE/THC2 é tema regulatório próprio; confira a regra vigente da ANTAQ e o seu caso.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset id="itens">
+      <legend>Cobranças do terminal</legend>
+      <p class="aviso-ex" style="grid-column:1/-1;margin:0;font-size:var(--text-sm)">Os nomes abaixo são só sugestões e os valores começam vazios. Deixe em branco o que não foi cobrado e acrescente linhas se precisar.</p>
+      {ITENS_SUGERIDOS.map((it) => (
+        <div class="it-row" data-it>
+          <label>Cobrança <input type="text" name="descricao" value={it.descricao} maxlength="80" /></label>
+          <label>Valor <input type="text" inputmode="decimal" name="valor" placeholder="da tabela do terminal" /></label>
+          <label>Moeda
+            <select name="moeda">{moedas.map((m) => <option value={m}>{m}</option>)}</select>
+          </label>
+          <label>Cobrado
+            <select name="base">{Object.entries(BASES).map(([k, v]) => <option value={k} selected={k === it.base}>{v}</option>)}</select>
+          </label>
+          <button type="button" class="btn btn--secondary" data-rm aria-label="Remover cobrança">Remover</button>
+        </div>
+      ))}
+      <button type="button" class="btn btn--secondary" id="add" style="justify-self:start">+ Adicionar cobrança</button>
+    </fieldset>
+    <fieldset>
+      <legend>Carga</legend>
+      <label>Quantidade de contêineres <input type="text" inputmode="numeric" name="qtd" value="1" required /></label>
+      <label>Peso bruto total (kg) <small>opcional, para o custo por kg</small><input type="text" inputmode="decimal" name="peso" placeholder="ex.: 21.500" /></label>
+    </fieldset>
+    <fieldset id="cambio">
+      <legend>Câmbio</legend>
+      <p id="sem-cambio" style="grid-column:1/-1;margin:0;font-size:var(--text-sm)">Nenhuma cobrança em moeda estrangeira.</p>
+      <div id="taxas" class="taxas"></div>
+      <label>Data da PTAX <input type="date" name="dataPtax" /></label>
+      <div style="display:grid;align-content:end"><button type="button" class="btn btn--secondary" id="ptax">Buscar PTAX de venda</button></div>
+      <p id="status" role="status" aria-live="polite" style="grid-column:1/-1;font-size:var(--text-sm);color:var(--color-text-muted);margin:0"></p>
+    </fieldset>
+    <button class="btn btn--primary btn--lg" type="submit">Calcular</button>
+  </form>
+
+  <div class="calc-erros" id="erros" hidden role="alert"></div>
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag">Soma dos valores informados</p>
+    <h2>Custo portuário total</h2>
+    <p class="big" id="total"></p>
+    <p id="unit"></p>
+    <div style="overflow-x:auto">
+      <table class="calc-table">
+        <thead><tr><th>Cobrança</th><th class="n">Valor informado</th><th class="n">Taxa</th><th class="n">Em reais</th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="calc-explica" slot="explica">
+    <h2>O que costuma aparecer na conta do terminal</h2>
+    <p>A <strong>THC</strong> (terminal handling charge) remunera a movimentação do contêiner no terminal. A <strong>armazenagem</strong> é cobrada por período enquanto a carga fica no recinto. O <strong>scanner</strong> ou a inspeção não invasiva, o posicionamento para vistoria e a pesagem costumam vir em linhas próprias. O <strong>SSE</strong> (serviço de segregação e entrega), também chamado de THC2, aparece em algumas faturas de cargas retiradas por outro recinto. Conferir cada linha com a tabela pública do terminal é o primeiro passo para contestar uma cobrança.</p>
+    <p>Se a carga ficou retida, o tempo pesa no custo: veja <a href="/blog/mercadoria-retida-porto-de-santos-como-liberar/">mercadoria retida no Porto de Santos</a>. Outras ferramentas: <a href="/ferramentas/calculadora-de-armazenagem-portuaria/">armazenagem portuária</a>, <a href="/ferramentas/calculadora-de-demurrage/">demurrage e detention</a> e <a href="/ferramentas/conversor-de-cambio-ptax/">conversor pela PTAX</a>. Veja também a área de <a href="/areas-de-atuacao/direito-maritimo-portuario/">direito marítimo e portuário</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { custosPortuarios } from '@/lib/calc/custos-portuarios.js';
+  import { buscarPtax } from '@/lib/calc/ptax.js';
+  import { num } from '@/lib/calc/comex.js';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const box = document.getElementById('itens')!;
+  const add = document.getElementById('add')!;
+  const taxasBox = document.getElementById('taxas')!;
+  const g = (n: string) => f.elements.namedItem(n) as HTMLInputElement;
+  const R = (n: number, m = 'BRL') => (m === 'BRL' ? 'R$ ' : m + ' ') + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const hoje = new Date();
+  g('dataPtax').value = new Date(hoje.getTime() - hoje.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  const linhas = () => [...box.querySelectorAll<HTMLElement>('[data-it]')];
+  const campo = (row: HTMLElement, n: string) => row.querySelector(`[name=${n}]`) as HTMLInputElement;
+  const moedasUsadas = () => [...new Set(linhas().map((r) => campo(r, 'moeda').value).filter((m) => m !== 'BRL'))];
+  function atualizaTaxas() {
+    const usadas = moedasUsadas();
+    const atuais: Record<string, string> = {};
+    taxasBox.querySelectorAll<HTMLInputElement>('input[data-moeda]').forEach((i) => (atuais[i.dataset.moeda!] = i.value));
+    taxasBox.innerHTML = '';
+    for (const m of usadas) {
+      const l = document.createElement('label');
+      l.textContent = `Taxa ${m} (R$ por 1 ${m}) `;
+      const i = document.createElement('input');
+      i.type = 'text'; i.inputMode = 'decimal'; i.dataset.moeda = m; i.name = 'taxa-' + m; i.value = atuais[m] || '';
+      l.append(i); taxasBox.append(l);
+    }
+    document.getElementById('sem-cambio')!.hidden = usadas.length > 0;
+    (document.getElementById('ptax') as HTMLButtonElement).disabled = usadas.length === 0;
+  }
+  atualizaTaxas();
+  box.addEventListener('change', (e) => { if ((e.target as HTMLElement).matches('[name=moeda]')) atualizaTaxas(); });
+  box.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.matches('[data-rm]') && linhas().length > 1) { t.closest('[data-it]')!.remove(); atualizaTaxas(); }
+  });
+  add.addEventListener('click', () => {
+    const rows = linhas();
+    if (rows.length >= 20) return;
+    const novo = rows[rows.length - 1].cloneNode(true) as HTMLElement;
+    novo.querySelectorAll('input').forEach((i) => (i.value = ''));
+    campo(novo, 'moeda').value = 'BRL';
+    add.before(novo); atualizaTaxas();
+  });
+  document.getElementById('ptax')!.addEventListener('click', async () => {
+    const st = document.getElementById('status')!;
+    const data = g('dataPtax').value;
+    st.textContent = 'Consultando o Banco Central…';
+    const msgs: string[] = [];
+    try {
+      for (const m of moedasUsadas()) {
+        const r: any = await buscarPtax(fetch.bind(window), m, data);
+        const i = taxasBox.querySelector<HTMLInputElement>(`input[data-moeda="${m}"]`);
+        if (r.ok && i) { i.value = r.venda.toLocaleString('pt-BR', { maximumFractionDigits: 6 }); msgs.push(`${m}: PTAX de venda de ${r.data.split('-').reverse().join('/')}`); }
+        else msgs.push(`${m}: ${r.erro || 'sem cotação'}`);
+      }
+      st.textContent = msgs.join(' · ') + '. Confira no site oficial do Banco Central.';
+    } catch { st.textContent = 'Não foi possível consultar o Banco Central agora. Digite a taxa manualmente.'; }
+  });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const itens = linhas().map((row) => {
+      const v = campo(row, 'valor').value.trim();
+      return { descricao: campo(row, 'descricao').value, valor: v === '' ? 0 : num(v), moeda: campo(row, 'moeda').value, base: campo(row, 'base').value as 'conteiner' | 'processo' };
+    });
+    const taxas: Record<string, number> = {};
+    taxasBox.querySelectorAll<HTMLInputElement>('input[data-moeda]').forEach((i) => (taxas[i.dataset.moeda!] = num(i.value)));
+    const qt = g('qtd').value.trim(), pt = g('peso').value.trim();
+    const conteineres = /^\d+$/.test(qt) ? Number(qt) : NaN;
+    const r = custosPortuarios({ itens, conteineres, pesoKg: pt === '' ? 0 : num(pt), taxas });
+    const er = document.getElementById('erros')!, res = document.getElementById('res')!;
+    if (!r.ok) { er.innerHTML = '<strong>Confira os dados:</strong><ul>' + r.erros.map((x: string) => `<li>${esc(x)}</li>`).join('') + '</ul>'; er.hidden = false; res.hidden = true; return; }
+    er.hidden = true;
+    document.getElementById('total')!.textContent = R(r.total);
+    document.getElementById('unit')!.textContent = `${R(r.porConteiner)} por contêiner (${conteineres} contêiner(es))` + (r.porKg != null ? ` · R$ ${r.porKg.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} por kg · ${R(r.porTonelada!)} por tonelada` : '');
+    document.getElementById('linhas')!.innerHTML = r.linhas.map((l: any) => `<tr><td>${esc(l.descricao)}${l.mult > 1 ? ` <small>(${R(l.unitario, l.moeda)} × ${l.mult})</small>` : ''}</td><td class="n">${R(l.original, l.moeda)}</td><td class="n">${l.moeda === 'BRL' ? '—' : l.taxa.toLocaleString('pt-BR', { maximumFractionDigits: 6 })}</td><td class="n">${R(l.brl)}</td></tr>`).join('') + `<tr class="tot"><td><strong>Total</strong></td><td></td><td></td><td class="n" id="tot-cel"><strong>${R(r.total)}</strong></td></tr>`;
+    res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+<style>
+  .it-row { display: grid; grid-template-columns: 2fr 1fr 0.8fr 1.2fr auto; gap: var(--space-3); align-items: end; grid-column: 1 / -1; }
+  .it-row button { min-height: 2.75rem; }
+  .taxas { display: contents; }
+  .aviso-ex { border-left: 3px solid var(--color-accent); padding-left: var(--space-3); }
+  @media (max-width: 720px) { .it-row { grid-template-columns: 1fr 1fr; border-top: 1px solid var(--color-border); padding-top: var(--space-3); } .it-row label:first-child { grid-column: 1 / -1; } }
+</style>

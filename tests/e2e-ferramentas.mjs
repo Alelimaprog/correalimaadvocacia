@@ -490,7 +490,81 @@ for (const [nome, ctxOpt] of [['desktop', { viewport: { width: 1366, height: 900
   ok(`${nome} inadimplência: alerta cota com mais de 5 anos`, (await p.textContent('#avisos')).includes('mais de 5 anos') && (await p.textContent('#linhas')).includes('1 cota(s) com mais de 5 anos'));
   ok(`${nome} inadimplência: checklist cita art. 784, X`, (await p.textContent('#execucao')).includes('art. 784, X') && (await p.$$('#execucao input[data-item]')).length >= 10);
 
-  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', 'consulta-de-piso-minimo-de-frete', 'inventario-em-cartorio', 'checklist-documentos-inventario', 'comparador-de-regimes-aduaneiros-especiais', 'conversor-de-unidades-logisticas', 'organizador-de-bens-do-inventario', 'checklist-herdeiro-no-exterior', 'fluxogramas-de-procedimentos-internacionais', 'comparador-de-procedimentos-de-cobranca', 'checklists-empresariais', 'organizador-de-obrigacoes-contratuais', 'controle-de-inadimplencia-condominial', '']) {
+  // FER-024: calculadora de custos portuários (PTAX simulada no formato do Olinda).
+  await p.route('https://olinda.bcb.gov.br/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ value: [{ cotacaoCompra: 5.49, cotacaoVenda: 5.5, dataHoraCotacao: '2026-11-27 13:21:50.538' }] }) }));
+  await p.goto(B + '/ferramentas/calculadora-de-custos-portuarios/');
+  const custosVazios = await p.$$eval('[data-it] [name=valor]', (is) => is.every((i) => i.value === ''));
+  ok(`${nome} custos portuários: 5 linhas sugeridas sem preço padrão`, (await p.$$('[data-it]')).length === 5 && custosVazios);
+  const cpRows = await p.$$('[data-it]');
+  await (await cpRows[0].$('[name=valor]')).fill('1.000,00');
+  await (await cpRows[1].$('[name=valor]')).fill('2500');
+  await (await cpRows[2].$('[name=valor]')).fill('100'); await (await cpRows[2].$('[name=moeda]')).selectOption('USD');
+  await (await cpRows[4].$('[name=descricao]')).fill('Taxa <b>x</b>'); await (await cpRows[4].$('[name=valor]')).fill('50');
+  await p.fill('[name=qtd]', '2'); await p.fill('[name=peso]', '20000');
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} custos portuários: pede a taxa do USD`, (await p.isVisible('#erros')) && (await p.textContent('#erros')).includes('USD'));
+  await p.fill('[name=dataPtax]', '2026-11-27');
+  await p.$eval('#ptax', (b) => b.click());
+  await p.waitForFunction(() => (document.querySelector('input[data-moeda=USD]')?.value || '') !== '', null, { timeout: 5000 }).catch(() => {});
+  ok(`${nome} custos portuários: PTAX de venda preenche a taxa`, (await p.inputValue('input[data-moeda=USD]')) === '5,5', await p.inputValue('input[data-moeda=USD]'));
+  await p.$eval('form#f', (f) => f.requestSubmit());
+  ok(`${nome} custos portuários: total 5.650,00 (THC×2 + armazenagem + USD×2 + outra)`, (await p.textContent('#total')) === 'R$ 5.650,00', await p.textContent('#total'));
+  ok(`${nome} custos portuários: por contêiner e por kg`, (await p.textContent('#unit')).includes('R$ 2.825,00 por contêiner') && (await p.textContent('#unit')).includes('0,2825 por kg'), await p.textContent('#unit'));
+  ok(`${nome} custos portuários: não injeta HTML da descrição`, (await p.$$('#linhas b')).length === 0 && (await p.textContent('#linhas')).includes('<b>x</b>'));
+  ok(`${nome} custos portuários: liga à calculadora de armazenagem`, (await p.$$('a[href="/ferramentas/calculadora-de-armazenagem-portuaria/"]')).length > 0);
+  await p.unroute('https://olinda.bcb.gov.br/**');
+
+  // FER-034: apostila ou legalização por país.
+  await p.goto(B + '/ferramentas/apostila-ou-legalizacao-por-pais/');
+  await p.evaluate(() => localStorage.setItem('clc-apostila-por-pais-v1', '{}'));
+  await p.reload();
+  ok(`${nome} apostila: 25 países na tabela e nada mostrado antes da escolha`, (await p.$$('#tabela-paises tbody tr')).length === 25 && !(await p.isVisible('#res')));
+  await p.selectOption('[name=pais]', 'china');
+  ok(`${nome} apostila: China = apostila desde 07/11/2023, nota da Índia`, (await p.textContent('#via')) === 'Basta a apostila' && (await p.textContent('#texto')).includes('07/11/2023') && (await p.textContent('#nota')).includes('Índia'));
+  await p.selectOption('[name=pais]', 'emirados-arabes'); await p.selectOption('[name=uso]', 'procuracao');
+  ok(`${nome} apostila: Emirados = legalização consular, checklist de procuração`, (await p.textContent('#via')) === 'Legalização consular' && (await p.$$('#itens input[data-item=legaliza]')).length === 1 && (await p.$$('#itens input[data-item=consulado]')).length === 1);
+  await p.selectOption('[name=pais]', 'portugal'); await p.selectOption('[name=uso]', 'sucessao');
+  await p.$eval('#itens input[data-item=traducao]', (i) => i.click());
+  await p.reload();
+  ok(`${nome} apostila: escolha e marcação salvas no navegador`, (await p.inputValue('[name=pais]')) === 'portugal' && (await p.$eval('#itens input[data-item=traducao]', (i) => i.checked)) && (await p.textContent('#documental [data-conta]')) === '1');
+  ok(`${nome} apostila: cita HCCH e Decreto 8.660/2016`, (await p.$$('a[href*="hcch.net"]')).length > 0 && (await p.textContent('.calc-info')).includes('8.660/2016'));
+
+  // FER-036: checklists trabalhistas do empregador.
+  await p.goto(B + '/ferramentas/checklists-trabalhistas-do-empregador/');
+  ok(`${nome} trabalhista: 6 listas, cita art. 74, § 2º, art. 22 e art. 58, § 4º`, (await p.$$('[data-lista]')).length === 6 && (await p.textContent('#jornada')).includes('art. 74, § 2º') && (await p.textContent('#sst')).includes('Lei 8.213/1991, art. 22') && (await p.textContent('#sst')).includes('art. 58, § 4º'));
+  ok(`${nome} trabalhista: explica que não estima passivo`, (await p.textContent('.calc-info')).includes('não estima passivo'));
+  await p.$eval('#ferias input[data-item=fer-aviso]', (i) => i.click());
+  await p.reload();
+  ok(`${nome} trabalhista: marcação salva em chave própria`, (await p.$eval('#ferias input[data-item=fer-aviso]', (i) => i.checked)) && (await p.evaluate(() => localStorage.getItem('clc-checklists-trabalhistas-v1') || '')).includes('fer-aviso'));
+  await p.evaluate(() => { window.print = () => { window.__impresso = [...document.querySelectorAll('[data-lista]')].filter((s) => !s.classList.contains('ck-fora')).map((s) => s.id); }; });
+  await p.$eval('[data-imprimir=sst]', (b) => b.click());
+  ok(`${nome} trabalhista: imprime só a lista escolhida`, (await p.evaluate(() => (window.__impresso || []).join())) === 'sst');
+
+  // FER-037: defesa de auto de infração ambiental.
+  await p.goto(B + '/ferramentas/defesa-de-auto-de-infracao-ambiental/');
+  await p.evaluate(() => localStorage.setItem('clc-defesa-ambiental-v1', '{}'));
+  await p.reload();
+  await p.fill('#fp [name=ciencia]', '2026-12-05'); await p.fill('#fp [name=hoje]', '2026-12-10');
+  await p.$eval('form#fp', (f) => f.requestSubmit());
+  ok(`${nome} ambiental: 20 dias caem no Natal e passam para 28/12/2026`, (await p.textContent('#final')) === 'Último dia: 28/12/2026' && (await p.textContent('#detalhe')).includes('25/12/2026') && (await p.textContent('#faltam')).includes('Faltam 18'), await p.textContent('#final'));
+  await p.fill('#fp [name=hoje]', '2027-01-05'); await p.$eval('form#fp', (f) => f.requestSubmit());
+  ok(`${nome} ambiental: prazo vencido avisa`, (await p.textContent('#faltam')).includes('terminou há 8'));
+  await p.fill('#fp [name=ciencia]', ''); await p.$eval('form#fp', (f) => f.requestSubmit());
+  ok(`${nome} ambiental: sem data gera erro`, await p.isVisible('#erros-p'));
+  await p.$eval('#checklist input[data-item=def-prazo]', (i) => i.click());
+  await p.selectOption('select[data-doc=doc-procuracao]', 'pedir'); await p.selectOption('select[data-doc=doc-auto]', 'tenho');
+  ok(`${nome} ambiental: organizador resume o que falta`, (await p.textContent('#doc-resumo')).startsWith('1 já reunido(s), 1 a pedir') && (await p.textContent('#doc-faltam')).includes('Procuração para o advogado'));
+  await p.reload();
+  ok(`${nome} ambiental: checklist e documentos salvos no navegador`, (await p.$eval('#checklist input[data-item=def-prazo]', (i) => i.checked)) && (await p.inputValue('select[data-doc=doc-procuracao]')) === 'pedir');
+  await p.fill('#fc [name=ano]', '2027'); await p.$eval('form#fc', (f) => f.requestSubmit());
+  const calAmb = await p.$$eval('#cal tr td:first-child', (t) => t.map((x) => x.textContent).join());
+  ok(`${nome} ambiental: calendário 2027 com TCFA e RAPP`, calAmb === '08/01/2027,01/02/2027,31/03/2027,07/04/2027,07/07/2027,07/10/2027', calAmb);
+  const [dlAmb] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.$eval('#ics', (b) => b.click())]);
+  const icsAmb = await readFile(await dlAmb.path(), 'utf8');
+  ok(`${nome} ambiental: baixa .ics com 6 eventos`, dlAmb.suggestedFilename() === 'obrigacoes-ambientais-2027.ics' && (icsAmb.match(/BEGIN:VEVENT/g) || []).length === 6 && icsAmb.includes('DTSTART;VALUE=DATE:20270331'));
+  ok(`${nome} ambiental: sem audiência de conciliação no checklist`, !(await p.textContent('#checklist')).includes('audiência de conciliação') && (await p.textContent('#checklist')).includes('art. 113'));
+
+  for (const u of ['calculadora-de-demurrage', 'simulador-de-tributos-na-importacao', 'validador-de-conteiner', 'calculadora-de-cubagem', 'atualizacao-de-divida', 'calculadora-de-condominio-atrasado', 'simulador-de-multas-aduaneiras', 'calculadora-de-prazos-de-prescricao', 'simulador-de-partilha', 'calculadora-de-armazenagem-portuaria', 'comparador-de-incoterms', 'conversor-de-cambio-ptax', 'simulador-de-parcelamento', 'checklists-imprimiveis', 'calculadora-de-itcmd-sp', 'estimador-de-custos-de-inventario', 'calculadora-de-verbas-rescisorias-empregador', 'consulta-ncm', 'cronologia-da-importacao', 'comparador-de-modalidades-de-importacao', 'calculadora-de-estadia-de-caminhao', 'calculadora-de-multa-contratual', 'consulta-de-piso-minimo-de-frete', 'inventario-em-cartorio', 'checklist-documentos-inventario', 'comparador-de-regimes-aduaneiros-especiais', 'conversor-de-unidades-logisticas', 'organizador-de-bens-do-inventario', 'checklist-herdeiro-no-exterior', 'fluxogramas-de-procedimentos-internacionais', 'comparador-de-procedimentos-de-cobranca', 'checklists-empresariais', 'organizador-de-obrigacoes-contratuais', 'controle-de-inadimplencia-condominial', 'calculadora-de-custos-portuarios', 'apostila-ou-legalizacao-por-pais', 'checklists-trabalhistas-do-empregador', 'defesa-de-auto-de-infracao-ambiental', '']) {
     await p.goto(B + '/ferramentas/' + (u ? u + '/' : ''));
     const w = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(`${nome} sem rolagem horizontal ${u || 'índice'}`, w <= 1, String(w));

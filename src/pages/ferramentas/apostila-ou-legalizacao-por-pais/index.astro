@@ -1,0 +1,150 @@
+---
+import ToolLayout from '@/components/ToolLayout.astro';
+import { PAISES, USOS, HCCH_STATUS } from '@/lib/calc/apostila-paises.js';
+const br = (iso: string) => iso.split('-').reverse().join('/');
+const tipos: Record<string, string> = { R: 'ratificação', A: 'adesão', 'A**': 'adesão (com objeção de outro país)', Su: 'sucessão' };
+---
+
+<ToolLayout
+  slug="apostila-ou-legalizacao-por-pais"
+  title="Apostila de Haia ou legalização consular? Consulta por país e checklist de documentos"
+  description="Veja se o país é Parte da Convenção da Apostila (situação conferida na tabela oficial da HCCH) e monte o checklist de documentos para sucessão, homologação de sentença estrangeira ou procuração."
+  h1="Apostila ou legalização consular, por país"
+  lead="Escolha o país de onde vem o documento e para que ele vai ser usado no Brasil. A ferramenta mostra se basta a apostila da Convenção da Haia ou se é preciso legalizar no consulado, e monta a lista do que providenciar."
+  crumb="Apostila ou legalização"
+  categoria="Checklist · direito internacional"
+  atualizado="2026-11-29"
+  area="homologacao"
+  privacidade="as escolhas e as marcações ficam só neste navegador e nada é enviado."
+  premissasTitulo="Como a consulta funciona"
+  premissas={[
+    `A situação de cada país foi conferida em 29/11/2026 na <a href="${HCCH_STATUS}" target="_blank" rel="noopener">tabela oficial de status da Convenção da Apostila</a>, mantida pela Conferência da Haia (HCCH). A tabela indicava última atualização em 30/06/2026 e 130 Partes.`,
+    'A Convenção vale para o Brasil desde 14/08/2016 (Decreto 8.660/2016). Entre o Brasil e outro país, ela vale a partir da data mais recente das duas entradas em vigor.',
+    'Quando a Convenção se aplica, a apostila emitida pela autoridade do país de origem é a única formalidade que se pode exigir para atestar a assinatura, o cargo do signatário e o selo do documento (Convenção, art. 3º).',
+    'Onde há uma norma ao lado do item, ela foi conferida no texto oficial (Planalto, CNJ ou STJ). Itens sem norma são cuidados práticos.',
+  ]}
+  fontes={[
+    { label: 'HCCH — Tabela de status da Convenção de 5 de outubro de 1961 (Apostila), conferida em 29/11/2026', href: HCCH_STATUS },
+    { label: 'Decreto 8.660/2016 — promulga a Convenção da Apostila (arts. 1º, 3º, 6º, 7º e 12 da Convenção) (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8660.htm' },
+    { label: 'Resolução CNJ 228/2016 (apostila no Brasil)', href: 'https://atos.cnj.jus.br/atos/detalhar/2299' },
+    { label: 'Resolução CNJ 35/2007, arts. 12 e 22', href: 'https://atos.cnj.jus.br/atos/detalhar/179' },
+    { label: 'Código de Processo Civil, arts. 192, 961 e 963 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm' },
+    { label: 'LINDB (Decreto-Lei 4.657/1942), art. 18 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657.htm' },
+    { label: 'Lei 14.195/2021 (tradutor e intérprete público), arts. 22 e 23 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14195.htm' },
+    { label: 'Lei 6.015/1973, arts. 129 e 148 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm' },
+    { label: 'STJ — Sentença estrangeira (página oficial)', href: 'https://www.stj.jus.br/sites/portalp/Processos/Sentenca-Estrangeira' },
+  ]}
+  limitacoes={[
+    'A lista cobre 25 países com que o Brasil mais se relaciona. Para outro país, consulte a tabela da HCCH diretamente: a situação pode mudar com novas adesões.',
+    'A Convenção não se aplica a documentos emitidos por agentes diplomáticos ou consulares nem a documentos administrativos ligados diretamente a operações comerciais ou aduaneiras (Convenção, art. 1º).',
+    'Tratados bilaterais podem simplificar ou dispensar até a apostila (Convenção, art. 3º, segundo parágrafo). A ferramenta não lista esses acordos.',
+    'A legalização consular tem etapas próprias em cada país. Confirme com o consulado do Brasil que atende a região onde o documento foi emitido.',
+  ]}
+>
+  <form class="calc-form" id="f" novalidate>
+    <fieldset>
+      <legend>Documento</legend>
+      <label>País de onde vem o documento
+        <select name="pais">
+          <option value="">Escolha o país</option>
+          {PAISES.map((p) => <option value={p.id}>{p.nome}</option>)}
+        </select>
+      </label>
+      <label>Para que ele vai ser usado no Brasil
+        <select name="uso">{USOS.map((u) => <option value={u.id}>{u.titulo}</option>)}</select>
+      </label>
+    </fieldset>
+  </form>
+
+  <div class="calc-result" id="res" hidden aria-live="polite">
+    <p class="result-tag" id="via-tag"></p>
+    <h2 id="via"></h2>
+    <p id="texto"></p>
+    <p id="nota"></p>
+    <section class="ck-sec" data-lista="documental" id="documental" aria-labelledby="doc-t">
+      <h3 id="doc-t">Checklist</h3>
+      <p class="ck-prog"><strong data-conta>0</strong> de <span data-total>0</span> reunidos</p>
+      <ul class="ck" id="itens"></ul>
+      <div class="ck-acoes no-print"><button type="button" class="btn btn--secondary" id="limpar">Limpar marcações</button></div>
+    </section>
+  </div>
+
+  <section class="calc-explica" slot="explica">
+    <h2>Situação dos 25 países</h2>
+    <p>Conferida na tabela oficial da HCCH em 29/11/2026. “Em vigor desde” é a data de entrada em vigor da Convenção para o país, como aparece na tabela.</p>
+    <div style="overflow-x:auto">
+      <table class="calc-table" id="tabela-paises">
+        <caption class="sr-only">Situação dos países na Convenção da Apostila</caption>
+        <thead><tr><th>País</th><th>Situação</th><th>Em vigor desde</th></tr></thead>
+        <tbody>
+          {PAISES.map((p) => <tr data-pais={p.id}><td>{p.nome}</td><td>{p.parte ? `Parte (${tipos[p.tipo!]})` : 'Não é Parte: legalização consular'}</td><td>{p.eif ? br(p.eif) : '—'}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>Documento brasileiro que vai ser usado no exterior faz o caminho inverso: a apostila é emitida em cartório no Brasil (Res. CNJ 228/2016). Para o passo a passo do inventário com herdeiro fora do país, veja o <a href="/ferramentas/checklist-herdeiro-no-exterior/">checklist do herdeiro no exterior</a>; para saber se a decisão estrangeira precisa ser homologada, use <a href="/ferramentas/preciso-homologar-sentenca-estrangeira/">preciso homologar minha decisão estrangeira?</a>. Leia também <a href="/blog/apostilamento-traducao-juramentada-homologacao-sentenca-estrangeira/">apostilamento e tradução juramentada na homologação</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  import { checklistDocumental } from '@/lib/calc/apostila-paises.js';
+  const CHAVE = 'clc-apostila-por-pais-v1';
+  const f = document.getElementById('f') as HTMLFormElement;
+  const g = (n: string) => f.elements.namedItem(n) as HTMLSelectElement;
+  const ul = document.getElementById('itens')!;
+  const ler = (): { pais?: string; uso?: string; marcados?: Record<string, string[]> } => { try { return JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } catch { return {}; } };
+  const gravar = (d: object) => { try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch { /* sem armazenamento */ } };
+  const chaveLista = () => `${g('pais').value}|${g('uso').value}`;
+  const conta = () => { document.querySelector('#documental [data-conta]')!.textContent = String(ul.querySelectorAll('input:checked').length); };
+  function render() {
+    const res = document.getElementById('res')!;
+    const c = checklistDocumental(g('pais').value, g('uso').value, new Date().toISOString().slice(0, 10));
+    const d = ler(); d.pais = g('pais').value; d.uso = g('uso').value; gravar(d);
+    if (!c) { res.hidden = true; return; }
+    const s = c.situacao;
+    document.getElementById('via-tag')!.textContent = `Conferido na tabela da HCCH em 29/11/2026 · ${s.nome}`;
+    document.getElementById('via')!.textContent = s.via === 'apostila' ? 'Basta a apostila' : 'Legalização consular';
+    res.dataset.via = s.via;
+    document.getElementById('texto')!.textContent = s.texto;
+    const nota = document.getElementById('nota')!; nota.textContent = s.nota; nota.hidden = !s.nota;
+    document.getElementById('doc-t')!.textContent = `Checklist: ${c.uso.titulo}`;
+    const marcados = new Set((d.marcados || {})[chaveLista()] || []);
+    ul.innerHTML = '';
+    for (const [id, txt, norma] of c.itens) {
+      const li = document.createElement('li'); const lb = document.createElement('label');
+      const i = document.createElement('input'); i.type = 'checkbox'; i.dataset.item = id; i.checked = marcados.has(id);
+      const sp = document.createElement('span'); sp.textContent = txt;
+      if (norma) { const sm = document.createElement('small'); sm.className = 'ck-norma'; sm.textContent = ` (${norma})`; sp.append(sm); }
+      lb.append(i, sp); li.append(lb); ul.append(li);
+    }
+    document.querySelector('#documental [data-total]')!.textContent = String(c.itens.length);
+    conta(); res.hidden = false;
+  }
+  const salvo = ler();
+  if (salvo.pais) g('pais').value = salvo.pais;
+  if (salvo.uso) g('uso').value = salvo.uso;
+  render();
+  f.addEventListener('change', render);
+  ul.addEventListener('change', () => {
+    const d = ler(); d.marcados = d.marcados || {};
+    d.marcados[chaveLista()] = [...ul.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.dataset.item!);
+    if (!d.marcados[chaveLista()].length) delete d.marcados[chaveLista()];
+    gravar(d); conta();
+  });
+  document.getElementById('limpar')!.addEventListener('click', () => {
+    ul.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false));
+    const d = ler(); if (d.marcados) delete d.marcados[chaveLista()]; gravar(d); conta();
+  });
+</script>
+
+<style>
+  .ck-sec { margin-top: var(--space-5); }
+  .ck-sec h3 { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-ink); }
+  .ck-prog { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+  .ck { list-style: none; padding: 0; margin-top: var(--space-3); display: grid; gap: var(--space-2); }
+  .ck label { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-snug); cursor: pointer; }
+  .ck input { width: 1.1rem; height: 1.1rem; flex: none; margin-top: 0.15rem; accent-color: var(--color-green-strong); }
+  .ck-norma { color: var(--color-text-muted); }
+  .ck-acoes { margin-top: var(--space-4); }
+  .calc-result[data-via='legalizacao'] { border-left-color: var(--color-danger); }
+  #nota[hidden] { display: none; }
+</style>

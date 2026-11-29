@@ -58,6 +58,10 @@ Atendimento presencial em São Paulo e online para todo o Brasil e para brasilei
 - [Comparador de procedimentos de cobrança (protesto, monitória, execução, cumprimento de sentença)](https://correalimaadvocacia.com.br/ferramentas/comparador-de-procedimentos-de-cobranca/)
 - [Organizador de obrigações contratuais (CSV e agenda .ics)](https://correalimaadvocacia.com.br/ferramentas/organizador-de-obrigacoes-contratuais/)
 - [Checklist contratual e de compliance](https://correalimaadvocacia.com.br/ferramentas/checklists-empresariais/)
+- [Calculadora de custos portuários (THC, armazenagem, scanner, SSE/THC2)](https://correalimaadvocacia.com.br/ferramentas/calculadora-de-custos-portuarios/)
+- [Apostila ou legalização consular, por país](https://correalimaadvocacia.com.br/ferramentas/apostila-ou-legalizacao-por-pais/)
+- [Checklists trabalhistas do empregador](https://correalimaadvocacia.com.br/ferramentas/checklists-trabalhistas-do-empregador/)
+- [Defesa de auto de infração ambiental federal (prazo, checklist, documentos, RAPP e TCFA)](https://correalimaadvocacia.com.br/ferramentas/defesa-de-auto-de-infracao-ambiental/)
 - [Índice de ferramentas](https://correalimaadvocacia.com.br/ferramentas/)
 
 ## English
