@@ -19,6 +19,8 @@ export interface SubTopic {
   atuacao: string[];
   risks: string[];
   faq: Faq[];
+  /** Link opcional para página de decisões verificadas (modelo OBR-003). */
+  observatorio?: { href: string; label: string; desc: string };
 }
 
 export const subtopics: SubTopic[] = [
@@ -54,6 +56,11 @@ export const subtopics: SubTopic[] = [
       { q: 'Como confiro se a cobrança está certa?', a: 'Compare o início da contagem, o free time, a tabela de diárias e o câmbio com o contrato e o termo de responsabilidade. A calculadora de demurrage do site ajuda a refazer a conta com as faixas progressivas.' },
       { q: 'A cobrança de demurrage prescreve?', a: 'Sim. O prazo depende da natureza da relação e de haver valores previstos em contrato, e o Superior Tribunal de Justiça já se pronunciou sobre o tema. Em cobrança antiga, verifique o prazo antes de negociar.' },
     ],
+    observatorio: {
+      href: '/observatorio/demurrage-e-thc/',
+      label: 'Observatório TJSP: demurrage e THC2/SSE',
+      desc: 'Amostra de acórdãos do TJSP sobre prescrição, responsabilidade e valor da demurrage, com número, câmara, data e link oficial.',
+    },
   },
   {
     nucleo: 'direito-maritimo-portuario',

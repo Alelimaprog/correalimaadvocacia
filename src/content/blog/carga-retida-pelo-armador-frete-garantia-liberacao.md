@@ -12,6 +12,7 @@ relacionados:
   - { titulo: "Demurrage e detention de contêiner", href: "/areas-de-atuacao/direito-maritimo-portuario/demurrage-e-detention-de-conteiner/", tipo: "Área" }
   - { titulo: "Mercadoria retida pela Receita Federal: o que fazer", href: "/blog/mercadoria-retida-receita-federal-o-que-fazer/", tipo: "Artigo" }
   - { titulo: "Calculadora de demurrage", href: "/ferramentas/calculadora-de-demurrage/", tipo: "Ferramenta" }
+  - { titulo: "Observatório TJSP: demurrage e THC2/SSE", href: "/observatorio/demurrage-e-thc/", tipo: "Jurisprudência" }
 ---
 
 Direito Marítimo, Portuário e Transportes
@@ -77,7 +78,7 @@ Cada caso pede uma combinação diferente. Algumas alternativas comuns:
 
 ## Os custos que continuam correndo
 
-Enquanto a carga está parada, a armazenagem do terminal e as diárias de sobre-estadia do contêiner continuam a ser cobradas, em regra conforme o contrato. Se o atraso foi causado por uma retenção indevida do próprio transportador, esse fato pesa na discussão das diárias. Por isso, guarde as datas da chegada, do pedido de liberação, da recusa e da liberação efetiva. A [calculadora de demurrage](/ferramentas/calculadora-de-demurrage/) ajuda a estimar o valor do período.
+Enquanto a carga está parada, a armazenagem do terminal e as diárias de sobre-estadia do contêiner continuam a ser cobradas, em regra conforme o contrato. Se o atraso foi causado por uma retenção indevida do próprio transportador, esse fato pesa na discussão das diárias. Por isso, guarde as datas da chegada, do pedido de liberação, da recusa e da liberação efetiva. A [calculadora de demurrage](/ferramentas/calculadora-de-demurrage/) ajuda a estimar o valor do período. Para ver como o TJSP tem decidido essas cobranças, consulte o [observatório de decisões sobre demurrage e THC2](/observatorio/demurrage-e-thc/).
 
 ## Documentos para reunir
 

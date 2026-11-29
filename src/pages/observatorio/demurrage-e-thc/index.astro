@@ -1,0 +1,168 @@
+---
+/**
+ * /observatorio/demurrage-e-thc/ — Observatório TJSP: demurrage de contêiner e THC2/SSE (CNT-016).
+ * Modelo "precedente verificado" (OBR-003, docs/MODELO-JURISPRUDENCIA.md): só decisões abertas
+ * no site oficial do tribunal, com número, órgão, relator, data e link; resumo neutro da ementa.
+ * Dados em src/data/jurisprudencia.json, validados por tests/jurisprudencia.test.mjs.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/Container.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import dados from '@/data/jurisprudencia.json';
+import { dataBrIso, validarJurisprudencia } from '@/lib/jurisprudencia.js';
+import { site } from '@/lib/site.config';
+
+const erros = validarJurisprudencia(dados);
+if (erros.length) throw new Error(`jurisprudencia.json fora do modelo: ${erros.join('; ')}`);
+
+const col = dados.colecoes.find((c) => c.id === 'demurrage-e-thc')!;
+const decisoes = dados.decisoes.filter((d) => d.colecao === col.id);
+const grupos = col.teses
+  .map((t) => ({ ...t, itens: decisoes.filter((d) => d.tese === t.id).sort((a, b) => b.dataJulgamento.localeCompare(a.dataJulgamento)) }))
+  .filter((g) => g.itens.length);
+
+const base = site.url.replace(/\/$/, '');
+const caminho = '/observatorio/demurrage-e-thc/';
+const canonical = `${base}${caminho}`;
+const areaHref = '/areas-de-atuacao/direito-maritimo-portuario/demurrage-e-detention-de-conteiner/';
+const titulo = 'Observatório TJSP: demurrage de contêiner e THC2/SSE';
+const descricao = `Amostra de ${decisoes.length} acórdãos do TJSP sobre demurrage de contêiner (prescrição, responsabilidade, natureza e valor) e THC2/SSE, com número, câmara, relator, data e link oficial.`;
+const pesquisa = dataBrIso(col.dataPesquisa);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: titulo,
+    description: descricao,
+    url: canonical,
+    inLanguage: 'pt-BR',
+    dateModified: col.dataPesquisa,
+    author: { '@type': 'Organization', name: 'Equipe Corrêa Lima Advocacia', url: `${base}/o-escritorio/` },
+    publisher: { '@type': 'LegalService', name: site.name, url: `${base}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: decisoes.map((d, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: `${d.tribunal}, ${d.classe} ${d.numeroProcesso}, ${d.orgaoJulgador}, j. ${dataBrIso(d.dataJulgamento)}`,
+        url: d.url,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${base}/` },
+      { '@type': 'ListItem', position: 2, name: 'Demurrage e detention de contêiner', item: `${base}${areaHref}` },
+      { '@type': 'ListItem', position: 3, name: 'Observatório TJSP', item: canonical },
+    ],
+  },
+];
+---
+<BaseLayout title={`Demurrage e THC2 no TJSP: decisões verificadas | ${site.name}`} description={descricao} canonical={canonical}>
+  <JsonLd schema={schema} />
+  <main id="conteudo-principal" data-pagefind-body class="cx">
+    <section class="cx-hero">
+      <Container>
+        <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'Demurrage e detention de contêiner', href: areaHref }, { label: 'Observatório TJSP' }]} />
+        <p class="eyebrow"><span class="dot"></span>Observatório de jurisprudência</p>
+        <h1>{titulo}</h1>
+        <p class="cx-hero-desc">
+          Acórdãos recentes do Tribunal de Justiça de São Paulo sobre a cobrança de sobre-estadia de contêiner
+          (demurrage) e sobre a THC2/SSE, agrupados pela questão decidida. Cada decisão tem número, câmara,
+          relator, data e o link para o inteiro teor no site do tribunal.
+        </p>
+        <p class="obs-autor">Por Equipe Corrêa Lima Advocacia · Pesquisa feita em {pesquisa}</p>
+      </Container>
+    </section>
+
+    <section class="cx-section">
+      <Container>
+        <div class="obs">
+          <div class="obs-aviso" role="note">
+            <p>
+              <strong>Amostra, não levantamento exaustivo.</strong> São {decisoes.length} acórdãos escolhidos entre os
+              primeiros resultados da consulta de jurisprudência do TJSP em {pesquisa}. Há muitas outras decisões sobre
+              os mesmos temas, inclusive em sentido diferente, e o entendimento pode mudar. Os resumos descrevem o que
+              diz a ementa, sem análise de mérito, e não substituem a leitura do acórdão completo nem a análise do caso
+              concreto.
+            </p>
+          </div>
+
+          <nav class="obs-teses" aria-label="Teses">
+            <ul>
+              {grupos.map((g) => <li><a href={`#${g.id}`}>{g.titulo}</a> <span>({g.itens.length})</span></li>)}
+            </ul>
+          </nav>
+
+          {grupos.map((g) => (
+            <section class="obs-grupo" id={g.id} aria-labelledby={`t-${g.id}`}>
+              <h2 id={`t-${g.id}`}>{g.titulo}</h2>
+              <p class="obs-pergunta">{g.pergunta}</p>
+              <ul class="obs-lista">
+                {g.itens.map((d) => (
+                  <li class="obs-dec">
+                    <p class="obs-id">
+                      <a href={d.url} target="_blank" rel="noopener noreferrer">{d.tribunal}, {d.classe} nº {d.numeroProcesso}</a>
+                    </p>
+                    <p class="obs-meta">
+                      {d.orgaoJulgador} · Rel. {d.relator} · Comarca de {d.comarca} · julgado em {dataBrIso(d.dataJulgamento)}
+                      {d.dataPublicacao && <> · publicado em {dataBrIso(d.dataPublicacao)}</>}
+                      {d.resultado && <> · {d.resultado}</>}
+                    </p>
+                    <p class="obs-resumo">{d.resumo}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+
+          <section class="obs-metodo" aria-labelledby="t-metodo">
+            <h2 id="t-metodo">Como esta amostra foi feita</h2>
+            <p>
+              Fonte: <a href={col.fonteUrl} target="_blank" rel="noopener noreferrer">{col.fonte}</a>, pesquisa no campo
+              ementa em {pesquisa}. {col.criterio}
+            </p>
+            <ul>
+              {col.buscas.map((b) => <li>{b.campo}: <code>{b.termos}</code> ({b.resultados.toLocaleString('pt-BR')} acórdãos naquela data)</li>)}
+            </ul>
+            <p>
+              Cada decisão foi aberta no site do TJSP para conferir número, câmara, relator e datas. O link leva ao
+              inteiro teor (PDF) no e-SAJ. Para a prescrição, as ementas citam o Tema 1.035 do Superior Tribunal de
+              Justiça; o texto da tese deve ser lido no site do STJ.
+            </p>
+          </section>
+
+          <p class="obs-rodape">
+            Conteúdo informativo, sem promessa de resultado. Para refazer a conta das diárias, use a
+            <a href="/ferramentas/calculadora-de-demurrage/">calculadora de demurrage</a>. Para entender a cobrança e
+            a defesa, veja <a href={areaHref}>demurrage e detention de contêiner</a> e o
+            <a href="/guias/direito-maritimo-e-transporte-de-cargas/">guia de direito marítimo e transporte de cargas</a>.
+          </p>
+        </div>
+      </Container>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .obs { max-width: 52rem; }
+  .obs-autor { margin-top: 0.75rem; font-size: 0.92rem; opacity: 0.85; }
+  .obs-aviso { border-left: 3px solid #e8c77a; background: #fdf8ec; padding: 0.85rem 1rem; margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .obs-aviso p { margin: 0; }
+  .obs-teses ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .obs-teses span { color: var(--text-muted, #555); font-size: 0.9em; }
+  .obs-grupo { margin-top: 2.25rem; scroll-margin-top: 6rem; }
+  .obs-pergunta { color: var(--text-muted, #555); margin-top: 0.25rem; }
+  .obs-lista { list-style: none; padding: 0; margin: 0; }
+  .obs-dec { padding: 0.9rem 0; border-bottom: 1px solid var(--border, #e3e3e3); }
+  .obs-id { margin: 0; font-weight: 600; }
+  .obs-meta { margin: 0.25rem 0 0; font-size: 0.88rem; color: var(--text-muted, #555); }
+  .obs-resumo { margin: 0.45rem 0 0; }
+  .obs-metodo { margin-top: 2.5rem; font-size: 0.95rem; }
+  .obs-metodo code { font-size: 0.88em; white-space: normal; }
+  .obs-rodape { margin-top: 2rem; font-size: 0.92rem; }
+</style>

@@ -13,6 +13,7 @@ relacionados:
   - { titulo: "Calculadora de demurrage", href: "/ferramentas/calculadora-de-demurrage/", tipo: "Ferramenta" }
   - { titulo: "Calculadora de armazenagem portuária", href: "/ferramentas/calculadora-de-armazenagem-portuaria/", tipo: "Ferramenta" }
   - { titulo: "Demurrage e detention de contêiner", href: "/areas-de-atuacao/direito-maritimo-portuario/demurrage-e-detention-de-conteiner/", tipo: "Área" }
+  - { titulo: "Observatório TJSP: demurrage e THC2/SSE", href: "/observatorio/demurrage-e-thc/", tipo: "Jurisprudência" }
 ---
 
 Direito Aduaneiro-Tributário
@@ -37,7 +38,7 @@ A Antaq também publica as estatísticas de movimentação do porto. O [painel d
 
 **Terminais e recintos alfandegados.** A [Lei nº 12.815/2013](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12815.htm) distingue o **arrendamento**, cessão onerosa de área pública dentro do porto organizado por prazo determinado (art. 2º, XI), do **terminal de uso privado**, explorado mediante autorização fora da área do porto organizado (art. 2º, IV). O **operador portuário** é a pessoa jurídica pré-qualificada para movimentar e armazenar mercadorias dentro do porto organizado (art. 2º, XIII). São os terminais que cobram armazenagem e serviços de movimentação.
 
-**Armador e agente de carga.** O contêiner normalmente pertence ao armador (ou é por ele controlado). Prazo livre e sobre-estadia (*demurrage*) decorrem do contrato de transporte, não de norma da Receita ou da APS.
+**Armador e agente de carga.** O contêiner normalmente pertence ao armador (ou é por ele controlado). Prazo livre e sobre-estadia (*demurrage*) decorrem do contrato de transporte, não de norma da Receita ou da APS. Uma amostra de acórdãos do TJSP sobre essas cobranças está no [observatório de decisões sobre demurrage e THC2](/observatorio/demurrage-e-thc/).
 
 **Órgãos anuentes.** Produtos sujeitos a controle de Anvisa, Ministério da Agricultura, Ibama, Inmetro e outros dependem de licença antes do desembaraço. Elas são pedidas no módulo LPCO do Portal Único.
 

@@ -99,6 +99,9 @@ const feed = temFeed ? { title: `${n.label} — ${site.name}`, href: feedPath(nu
       <div class="wrap wrap--narrow">
         <h2>Entenda o problema</h2>
         <p class="lead">{s.problem}</p>
+        {s.observatorio && (
+          <p class="s-obs">Decisões verificadas: <a href={s.observatorio.href}>{s.observatorio.label}</a>. {s.observatorio.desc}</p>
+        )}
       </div>
     </section>
 
@@ -215,6 +218,7 @@ const feed = temFeed ? { title: `${n.label} — ${site.name}`, href: feedPath(nu
 </BaseLayout>
 
 <style>
+  .s-obs { margin-top: 1rem; font-size: 0.95rem; border-left: 3px solid var(--border, #ccc); padding-left: 0.85rem; }
   /* SubPage — identidade própria (hero compacto claro), sistema compartilhado. */
   .sub :where(h2) { font-size: var(--text-2xl); color: var(--color-ink); margin-top: var(--space-2); }
 
