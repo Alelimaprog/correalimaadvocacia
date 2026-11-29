@@ -26,6 +26,8 @@ interface Props {
   limitacoes: string[];
   area?: string; // parâmetro ?area= do contato
   privacidade?: string; // substitui a frase padrão sobre o que é enviado
+  premissasTitulo?: string; // padrão: "Premissas do cálculo"
+  cta?: string; // texto do bloco final; padrão: frase das calculadoras de cobrança
 }
 const p = Astro.props;
 const path = `/ferramentas/${p.slug}/`;
@@ -80,7 +82,7 @@ const schema = [
       </div>
 
       <section class="calc-info" aria-labelledby="premissas-t">
-        <h2 id="premissas-t">Premissas do cálculo</h2>
+        <h2 id="premissas-t">{p.premissasTitulo ?? 'Premissas do cálculo'}</h2>
         <ul>{p.premissas.map((x) => <li set:html={x} />)}</ul>
         <h2>Fontes</h2>
         <ul>{p.fontes.map((f) => <li>{f.href ? <a href={f.href} target="_blank" rel="noopener">{f.label}</a> : f.label}</li>)}</ul>
@@ -91,7 +93,7 @@ const schema = [
       <slot name="explica" />
 
       <aside class="calc-cta no-print">
-        <p>Se a conta não fecha com a cobrança que você recebeu, ou se há prazo correndo, vale conversar com um advogado antes de pagar ou assinar qualquer acordo.</p>
+        <p>{p.cta ?? 'Se a conta não fecha com a cobrança que você recebeu, ou se há prazo correndo, vale conversar com um advogado antes de pagar ou assinar qualquer acordo.'}</p>
         <div class="result-cta">
           <a class="btn btn--primary" href={contactHref(p.area ?? 'aduaneiro')} data-cta-position="ferramenta">Enviar meu caso</a>
           <a class="btn btn--secondary" href={waHref} target="_blank" rel="noopener noreferrer" data-cta-position="ferramenta">Falar no WhatsApp</a>

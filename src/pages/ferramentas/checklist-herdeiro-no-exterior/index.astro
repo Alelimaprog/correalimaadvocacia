@@ -1,0 +1,115 @@
+---
+/**
+ * FER-033 (29/11/2026) — Checklist imprimível do herdeiro que mora no exterior:
+ * CPF, procuração (consulado ou notário local com apostila), Apostila da Haia,
+ * tradução juramentada e e-Notariado (hoje no Provimento CNJ 149/2023, que revogou
+ * o Provimento 100/2020). Dados em src/lib/calc/herdeiro-exterior.js.
+ */
+import ToolLayout from '@/components/ToolLayout.astro';
+import { CHECKLIST_EXTERIOR, TOTAL_ITENS_EXTERIOR } from '@/lib/calc/herdeiro-exterior.js';
+---
+
+<ToolLayout
+  slug="checklist-herdeiro-no-exterior"
+  title="Herdeiro no exterior: checklist de CPF, procuração, apostila e tradução"
+  description="Checklist para imprimir do herdeiro que mora fora do Brasil: CPF, procuração no consulado ou apostilada, Apostila da Haia, tradução juramentada e escritura a distância pelo e-Notariado."
+  h1="Checklist do herdeiro que mora no exterior"
+  lead="O que providenciar para participar de um inventário no Brasil sem precisar viajar: CPF, procuração, apostila dos documentos estrangeiros, tradução juramentada e, quando o cartório oferecer, a assinatura a distância pelo e-Notariado. Marque o que já foi feito e imprima."
+  crumb="Herdeiro no exterior"
+  categoria="Checklist · inventário internacional"
+  atualizado="2026-11-29"
+  area="inventario"
+  privacidade="as marcações ficam salvas só neste navegador e nada é enviado."
+  premissasTitulo="Como usar esta lista"
+  cta="Cada cartório e cada juízo pode pedir documentos próprios. Antes de emitir procuração ou traduzir documentos, vale confirmar com o advogado do inventário o texto e a lista exata, para não refazer nada."
+  premissas={[
+    `São ${TOTAL_ITENS_EXTERIOR} itens em 6 grupos. As marcações ficam salvas só neste navegador (armazenamento local do próprio navegador); nada é enviado. Para apagar, use “Limpar marcações”.`,
+    'Onde há uma norma ao lado do item, ela foi lida no texto oficial (Planalto, CNJ ou gov.br) em 29/11/2026. Os demais itens são providências práticas comuns.',
+    'As regras do e-Notariado estavam no Provimento CNJ 100/2020, que foi revogado pelo Provimento CNJ 149/2023 (Código Nacional de Normas da Corregedoria Nacional de Justiça, Foro Extrajudicial). Os artigos citados são os do Provimento 149/2023.',
+    'A Convenção da Apostila vale para o Brasil desde 14/08/2016 (Decreto 8.660/2016). Apostilas de países que fazem parte dela são aceitas no lugar da legalização consular (Res. CNJ 228/2016, art. 2º).',
+  ]}
+  fontes={[
+    { label: 'gov.br, serviço “Inscrever no CPF no exterior” (Receita Federal)', href: 'https://www.gov.br/pt-br/servicos/inscrever-no-cpf-no-exterior' },
+    { label: 'Resolução CNJ 35/2007, arts. 12, 22 e 29 (CNJ)', href: 'https://atos.cnj.jus.br/atos/detalhar/179' },
+    { label: 'Lei de Introdução às Normas do Direito Brasileiro (Decreto-Lei 4.657/1942), art. 18 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm' },
+    { label: 'Decreto 8.660/2016, que promulga a Convenção da Apostila (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8660.htm' },
+    { label: 'Resolução CNJ 228/2016, arts. 2º e 6º (CNJ)', href: 'https://atos.cnj.jus.br/atos/detalhar/2299' },
+    { label: 'Código de Processo Civil, art. 192, parágrafo único (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm' },
+    { label: 'Lei 6.015/1973 (Registros Públicos), arts. 129, 6º, e 148 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm' },
+    { label: 'Lei 14.195/2021, Capítulo VII (tradutor e intérprete público), arts. 22 e 23 (Planalto)', href: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14195.htm' },
+    { label: 'Provimento CNJ 149/2023 (Código Nacional de Normas, Foro Extrajudicial), arts. 284 a 286 e 302 (CNJ)', href: 'https://atos.cnj.jus.br/atos/detalhar/5243' },
+    { label: 'Provimento CNJ 100/2020, situação: revogado pelo Provimento 149/2023 (CNJ)', href: 'https://atos.cnj.jus.br/atos/detalhar/3334' },
+  ]}
+  limitacoes={[
+    'Cada tabelionato e cada juízo pode ter exigências próprias (forma e prazo da procuração, via original ou eletrônica, documentos adicionais). As normas estaduais das corregedorias também podem acrescentar requisitos.',
+    'Os procedimentos do consulado e da autoridade que emite a apostila variam conforme o país; confira no site do consulado e da autoridade local.',
+    'A lista não trata de imposto sobre herança no país onde o herdeiro mora nem de bens do falecido situados no exterior.',
+  ]}
+>
+  <nav class="ck-nav no-print" aria-label="Grupos desta lista">
+    <ul>{CHECKLIST_EXTERIOR.map((c) => <li><a href={`#${c.id}`}>{c.titulo}</a></li>)}</ul>
+  </nav>
+  <p class="ck-total" aria-live="polite"><strong id="conta-total">0</strong> de {TOTAL_ITENS_EXTERIOR} itens feitos</p>
+
+  {CHECKLIST_EXTERIOR.map((c) => (
+    <section class="ck-sec" id={c.id} data-lista={c.id} aria-labelledby={`${c.id}-t`}>
+      <h2 id={`${c.id}-t`}>{c.titulo}</h2>
+      <p class="ck-intro">{c.intro}</p>
+      <ul class="ck">
+        {c.itens.map(([id, txt, norma]) => (
+          <li>
+            <label>
+              <input type="checkbox" data-item={`${c.id}:${id}`} />
+              <span>{txt}{norma && <small class="ck-norma"> ({norma})</small>}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <div class="ck-acoes no-print">
+    <button type="button" class="btn btn--secondary" id="limpar">Limpar marcações</button>
+  </div>
+
+  <section class="calc-explica" slot="explica">
+    <h2>Para aprofundar</h2>
+    <p>Veja <a href="/blog/herdeiro-exterior-procuracao-documentos-inventario/">procuração e documentos do herdeiro no exterior</a>, <a href="/blog/herdeiro-no-exterior-como-receber-heranca/">como o herdeiro no exterior recebe a herança</a>, <a href="/blog/apostilamento-traducao-juramentada-homologacao-sentenca-estrangeira/">apostilamento e tradução juramentada</a> e a página sobre <a href="/areas-de-atuacao/inventario-com-herdeiro-no-exterior/">inventário com herdeiro no exterior</a>. Para organizar os bens, use o <a href="/ferramentas/organizador-de-bens-do-inventario/">organizador de bens do inventário</a>.</p>
+  </section>
+</ToolLayout>
+
+<script>
+  const CHAVE = 'clc-herdeiro-exterior-v1';
+  const caixas = [...document.querySelectorAll<HTMLInputElement>('input[data-item]')];
+  const conta = () => { document.getElementById('conta-total')!.textContent = String(caixas.filter((c) => c.checked).length); };
+  let salvo: string[] = [];
+  try { salvo = JSON.parse(localStorage.getItem(CHAVE) || '[]'); if (!Array.isArray(salvo)) salvo = []; } catch { salvo = []; }
+  const marcados = new Set(salvo);
+  caixas.forEach((c) => { c.checked = marcados.has(c.dataset.item!); });
+  const gravar = () => {
+    const l = caixas.filter((c) => c.checked).map((c) => c.dataset.item!);
+    try { if (l.length) localStorage.setItem(CHAVE, JSON.stringify(l)); else localStorage.removeItem(CHAVE); } catch { /* sem armazenamento */ }
+  };
+  document.addEventListener('change', (e) => { if ((e.target as HTMLElement).matches('input[data-item]')) { gravar(); conta(); } });
+  document.getElementById('limpar')!.addEventListener('click', () => { caixas.forEach((c) => (c.checked = false)); gravar(); conta(); });
+  conta();
+</script>
+
+<style>
+  .ck-nav ul { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); }
+  .ck-nav a { color: var(--color-green-strong); text-decoration: underline; }
+  .ck-total { margin-top: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+  .ck-sec { margin-top: var(--space-6); max-width: 52rem; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); background: var(--surface); scroll-margin-top: 6rem; }
+  .ck-sec h2 { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-ink); }
+  .ck-intro { margin-top: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+  .ck { list-style: none; padding: 0; margin-top: var(--space-4); display: grid; gap: var(--space-2); }
+  .ck label { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-snug); cursor: pointer; }
+  .ck input { width: 1.1rem; height: 1.1rem; flex: none; margin-top: 0.15rem; accent-color: var(--color-green-strong); }
+  .ck-norma { color: var(--color-text-muted); }
+  .ck-acoes { margin-top: var(--space-5); }
+  @media print {
+    .ck-sec { border: 0; padding: 0; margin-top: 1rem; }
+    .ck li { break-inside: avoid; }
+    .ck input { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
