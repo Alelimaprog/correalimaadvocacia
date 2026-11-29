@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Bagagem de viajante: isenção e tributação especial (DL 2.120)", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "Depósito franco: armazenagem para países limítrofes", href: "/blog/deposito-franco-armazenagem-paises-limitrofes-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Depósito afiançado: materiais de reparo de navios e aeronaves", href: "/blog/deposito-afiancado-materiais-de-reparo-navios-aeronaves-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Depósito alfandegado certificado (DAC): como funciona", href: "/blog/deposito-alfandegado-certificado-dac-exportacao-ficta-regulamento-aduaneiro/", tipo: "Artigo" }
