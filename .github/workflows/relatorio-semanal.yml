@@ -225,7 +225,7 @@ jobs:
             fi
             [ -f desatualizado.md ] && { cat desatualizado.md; echo; } || { echo "## Conteúdo desatualizado"; echo; echo "Não gerado; veja o log."; echo; }
             [ -f radar-relatorio.md ] && { cat radar-relatorio.md; echo; } || { echo "## Radar normativo"; echo; echo "Não gerado; veja o log."; echo; }
-            [ -f legados-relatorio.md ] && { cat legados-relatorio.md; echo; }
+            [ -f legados-relatorio.md ] && { cat legados-relatorio.md; echo; } || true
             if [ -f e2e-relatorio.md ]; then cat e2e-relatorio.md; echo
             else echo "## Teste de navegador em produção (e2e)"; echo; echo "Não gerado; veja o log."; [ -f e2e.log ] && { echo; echo '```'; tail -n 30 e2e.log; echo '```'; }; echo; fi
             [ -f pagespeed-relatorio.md ] && { cat pagespeed-relatorio.md; echo; } || { echo "## PageSpeed: dados de campo"; echo; echo "Não gerado; veja o log."; echo; }
