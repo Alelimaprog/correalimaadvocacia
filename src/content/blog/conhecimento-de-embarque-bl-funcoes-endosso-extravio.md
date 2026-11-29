@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "AFRMM: adicional ao frete, alíquotas e quem paga", href: "/blog/afrmm-adicional-ao-frete-marinha-mercante-aliquota-fato-gerador-lei-10893/", tipo: "Artigo" }
   - { titulo: "Transporte de carga no Código Civil: contraordem e depósito", href: "/blog/transporte-de-coisas-codigo-civil-desistencia-destinatario-deposito-carga/", tipo: "Artigo" }
   - { titulo: "Carga retida pelo armador: frete, garantia e liberação", href: "/blog/carga-retida-pelo-armador-frete-garantia-liberacao/", tipo: "Artigo" }
   - { titulo: "Responsabilidade do transportador marítimo", href: "/blog/responsabilidade-do-transportador-maritimo-limites-excludentes/", tipo: "Artigo" }

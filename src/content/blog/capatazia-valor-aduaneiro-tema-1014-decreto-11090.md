@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "AFRMM: adicional ao frete, alíquotas e quem paga", href: "/blog/afrmm-adicional-ao-frete-marinha-mercante-aliquota-fato-gerador-lei-10893/", tipo: "Artigo" }
   - { titulo: "Valoração aduaneira: como a Receita questiona o valor", href: "/blog/valoracao-aduaneira-como-a-receita-questiona-o-valor/", tipo: "Artigo" }
   - { titulo: "Restituição e compensação de tributos pagos a maior", href: "/blog/restituicao-compensacao-tributos-pagos-a-maior-importacao/", tipo: "Artigo" }
   - { titulo: "Simulador de tributos na importação", href: "/ferramentas/simulador-de-tributos-na-importacao/", tipo: "Ferramenta" }
