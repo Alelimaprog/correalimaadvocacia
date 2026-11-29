@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Multas na exportação", href: "/blog/multas-na-exportacao-fraude-de-preco-peso-classificacao-saida-proibida-exportacao-temporaria-arts-718-724-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Contrabando e descaminho (Código Penal, arts. 334 e 334-A)", href: "/blog/contrabando-e-descaminho-codigo-penal-art-334-334-a-importacao/", tipo: "Artigo" }
   - { titulo: "Crimes contra a ordem tributária na importação (Lei 8.137)", href: "/blog/crimes-contra-a-ordem-tributaria-lei-8137-condutas-penas-importacao/", tipo: "Artigo" }
   - { titulo: "Impugnação e recurso ao CARF no processo aduaneiro", href: "/blog/impugnacao-recurso-carf-processo-administrativo-aduaneiro/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Multas na exportação", href: "/blog/multas-na-exportacao-fraude-de-preco-peso-classificacao-saida-proibida-exportacao-temporaria-arts-718-724-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Multas fixas aduaneiras do art. 107 do DL 37: tabela de valores", href: "/blog/multas-fixas-aduaneiras-art-107-decreto-lei-37-valores-conteiner-nao-localizado-embaraco-fiscalizacao/", tipo: "Artigo" }
   - { titulo: "Infração aduaneira: quem responde e quando não há multa", href: "/blog/infracao-aduaneira-responsabilidade-objetiva-quem-responde-art-94-95-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Bem importado com isenção do importador: regra dos 5 anos", href: "/blog/transferencia-de-bens-importados-com-isencao-cinco-anos-pagamento-tributos-decreto-lei-37/", tipo: "Artigo" }

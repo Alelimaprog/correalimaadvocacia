@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Multas na exportação", href: "/blog/multas-na-exportacao-fraude-de-preco-peso-classificacao-saida-proibida-exportacao-temporaria-arts-718-724-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Exportação por conta e ordem: prazo de 30 dias e solidariedade", href: "/blog/exportacao-por-conta-e-ordem-prazo-30-dias-responsabilidade-solidaria-art-81-a-mp-2158-35/", tipo: "Artigo" }
   - { titulo: "Despacho de exportação: etapas no Regulamento Aduaneiro", href: "/blog/despacho-de-exportacao-declaracao-conferencia-desembaraco-averbacao-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Retorno de mercadoria exportada e devolução de importada", href: "/blog/retorno-mercadoria-exportada-devolucao-importada-imposto-importacao/", tipo: "Artigo" }
