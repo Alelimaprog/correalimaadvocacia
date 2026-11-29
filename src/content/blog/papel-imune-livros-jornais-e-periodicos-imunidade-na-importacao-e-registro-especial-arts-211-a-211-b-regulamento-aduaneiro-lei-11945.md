@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Máquinas para papel de jornal: suspensão do PIS/Cofins-Importação", href: "/blog/suspensao-do-pis-cofins-importacao-de-maquinas-para-fabricacao-de-papel-de-jornal-e-periodicos-arts-277-281-regulamento-aduaneiro-lei-11196-art-55/", tipo: "Artigo" }
   - { titulo: "Isenções do IPI na importação: produto, destinação e paralelo com o II", href: "/blog/isencoes-do-ipi-na-importacao-isencao-vinculada-ao-produto-e-desvio-de-destinacao-arts-243-245-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "PIS e Cofins-Importação: fato gerador, base e alíquotas", href: "/blog/pis-cofins-importacao-fato-gerador-base-de-calculo-aliquotas-lei-10865/", tipo: "Artigo" }
 ---

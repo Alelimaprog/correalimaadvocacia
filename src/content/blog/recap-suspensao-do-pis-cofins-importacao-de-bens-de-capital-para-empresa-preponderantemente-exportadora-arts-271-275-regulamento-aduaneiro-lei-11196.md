@@ -8,6 +8,8 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Máquinas para papel de jornal: suspensão do PIS/Cofins-Importação", href: "/blog/suspensao-do-pis-cofins-importacao-de-maquinas-para-fabricacao-de-papel-de-jornal-e-periodicos-arts-277-281-regulamento-aduaneiro-lei-11196-art-55/", tipo: "Artigo" }
+  - { titulo: "Exportadora: insumos importados com suspensão do PIS/Cofins", href: "/blog/pis-cofins-importacao-com-suspensao-para-empresa-preponderantemente-exportadora-insumos-art-276-regulamento-aduaneiro-lei-10865-art-40/", tipo: "Artigo" }
   - { titulo: "Zona Franca de Manaus: suspensão do PIS/Cofins-Importação", href: "/blog/zona-franca-de-manaus-suspensao-do-pis-cofins-importacao-insumos-e-bens-do-ativo-imobilizado-arts-261-263-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Padis: semicondutores, displays e o que mudou na lei desde o RA", href: "/blog/padis-semicondutores-displays-e-fotovoltaicos-reducao-a-zero-de-pis-cofins-ipi-ii-e-afrmm-arts-282-283-regulamento-aduaneiro-lei-11484/", tipo: "Artigo" }
   - { titulo: "Repes: importação de bens com suspensão para exportadoras de TI", href: "/blog/repes-suspensao-do-pis-cofins-importacao-e-do-ipi-para-exportadoras-de-software-e-ti-arts-264-270-regulamento-aduaneiro-lei-11196/", tipo: "Artigo" }

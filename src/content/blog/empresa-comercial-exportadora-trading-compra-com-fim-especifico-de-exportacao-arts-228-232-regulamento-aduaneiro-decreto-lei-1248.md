@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Exportadora: insumos importados com suspensão do PIS/Cofins", href: "/blog/pis-cofins-importacao-com-suspensao-para-empresa-preponderantemente-exportadora-insumos-art-276-regulamento-aduaneiro-lei-10865-art-40/", tipo: "Artigo" }
   - { titulo: "Exportação sem saída do território (exportação ficta): art. 233 do RA", href: "/blog/exportacao-sem-saida-do-territorio-nacional-exportacao-ficta-art-233-regulamento-aduaneiro-lei-10833-art-61/", tipo: "Artigo" }
   - { titulo: "Exportação por conta e ordem: prazo de 30 dias e solidariedade", href: "/blog/exportacao-por-conta-e-ordem-prazo-30-dias-responsabilidade-solidaria-art-81-a-mp-2158-35/", tipo: "Artigo" }
   - { titulo: "Imposto de Exportação: fato gerador, base de cálculo e alíquota", href: "/blog/imposto-de-exportacao-base-de-calculo-aliquota-restituicao/", tipo: "Artigo" }
