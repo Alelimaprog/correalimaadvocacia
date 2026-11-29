@@ -1,6 +1,6 @@
 ---
 title: "Bazar beneficente com doações de embaixadas: isenção na importação"
-description: "RA, art. 178, e Lei 8.218/1991, art. 34: entidade beneficente pode vender em bazar, com isenção, mercadoria estrangeira doada por representação diplomática estrangeira no País."
+description: "RA, art. 178, e Lei 8.218/1991: entidade beneficente pode vender em bazar, com isenção, mercadoria doada por representação diplomática estrangeira."
 h1: "Venda em feiras e bazares beneficentes de mercadorias doadas por representações diplomáticas: a isenção do art. 178 do Regulamento Aduaneiro"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29
