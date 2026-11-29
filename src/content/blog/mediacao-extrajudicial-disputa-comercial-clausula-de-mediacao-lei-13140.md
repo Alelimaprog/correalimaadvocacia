@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Duplicata de serviço para cobrar frete", href: "/blog/duplicata-de-servico-cobranca-de-frete-transportadora-tac-lei-5474/", tipo: "Artigo" }
   - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }
   - { titulo: "Confissão de dívida: cuidados na negociação", href: "/blog/confissao-de-divida-cuidados-negociacao-formalizacao/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas: responsabilidade e prazo", href: "/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/", tipo: "Artigo" }

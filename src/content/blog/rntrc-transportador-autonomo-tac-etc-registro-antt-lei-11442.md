@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Duplicata de serviço para cobrar frete", href: "/blog/duplicata-de-servico-cobranca-de-frete-transportadora-tac-lei-5474/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas: responsabilidade e prazo", href: "/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/", tipo: "Artigo" }
   - { titulo: "Vale-pedágio e tempo de espera", href: "/blog/vale-pedagio-tempo-de-espera-carga-descarga-embarcador/", tipo: "Artigo" }
   - { titulo: "Multas e sanções da ANTAQ e da ANTT", href: "/blog/multa-antaq-antt-sancoes-processo-administrativo-lei-10233/", tipo: "Artigo" }
