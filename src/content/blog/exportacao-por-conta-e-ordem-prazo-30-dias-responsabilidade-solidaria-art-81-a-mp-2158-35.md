@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Empresa comercial exportadora: compra para exportação (DL 1.248)", href: "/blog/empresa-comercial-exportadora-trading-compra-com-fim-especifico-de-exportacao-arts-228-232-regulamento-aduaneiro-decreto-lei-1248/", tipo: "Artigo" }
   - { titulo: "Infração aduaneira: quem responde", href: "/blog/infracao-aduaneira-e-quem-responde-conta-e-ordem-encomenda-transportador-arts-673-674-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação por conta e ordem e por encomenda: diferenças", href: "/blog/importacao-conta-e-ordem-encomenda-diferencas/", tipo: "Artigo" }
   - { titulo: "Despacho de exportação: declaração, conferência e averbação", href: "/blog/despacho-de-exportacao-declaracao-conferencia-desembaraco-averbacao-regulamento-aduaneiro/", tipo: "Artigo" }

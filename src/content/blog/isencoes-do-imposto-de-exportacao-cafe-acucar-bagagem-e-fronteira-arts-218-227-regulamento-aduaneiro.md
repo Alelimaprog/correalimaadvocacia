@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Empresa comercial exportadora: compra para exportação (DL 1.248)", href: "/blog/empresa-comercial-exportadora-trading-compra-com-fim-especifico-de-exportacao-arts-228-232-regulamento-aduaneiro-decreto-lei-1248/", tipo: "Artigo" }
   - { titulo: "Imposto de Exportação: fato gerador, base de cálculo e alíquota", href: "/blog/imposto-de-exportacao-base-de-calculo-aliquota-restituicao/", tipo: "Artigo" }
   - { titulo: "Bagagem de viajante: isenção e tributação especial (DL 2.120)", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "Cidades de fronteira: isenção para bens de subsistência", href: "/blog/bens-de-subsistencia-em-cidades-de-fronteira-isencao-do-imposto-de-importacao-art-170-regulamento-aduaneiro-decreto-lei-2120/", tipo: "Artigo" }
