@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Despacho de exportação: etapas no Regulamento Aduaneiro", href: "/blog/despacho-de-exportacao-declaracao-conferencia-desembaraco-averbacao-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Retorno de mercadoria exportada e devolução de importada", href: "/blog/retorno-mercadoria-exportada-devolucao-importada-imposto-importacao/", tipo: "Artigo" }
   - { titulo: "Exportação temporária e aperfeiçoamento passivo", href: "/blog/exportacao-temporaria-aperfeicoamento-passivo-prazos-reparo/", tipo: "Artigo" }
   - { titulo: "Drawback suspensão e isenção", href: "/blog/drawback-suspensao-isencao-como-funciona/", tipo: "Artigo" }
