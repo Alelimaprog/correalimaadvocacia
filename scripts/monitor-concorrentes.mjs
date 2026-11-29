@@ -148,7 +148,7 @@ export function markdown(resultado, hoje) {
   l.push(`${resultado.length} domínios: ${comNovas.length} com URLs novas, ${base.length} em linha de base (primeira leitura), ${falhas.length} sem sitemap legível. Só leitura de robots.txt e sitemaps públicos; nenhuma página foi aberta.`, '');
   if (comNovas.length) {
     for (const r of comNovas) {
-      l.push(`### ${r.dominio}: ${r.novas.length} nova(s) desde ${r.desde}`, '');
+      l.push(`### ${r.dominio}: ${r.novas.length} nova(s) desde ${r.desde}${r.parcial ? ' (leitura parcial: algumas podem ser antigas que entraram no recorte agora)' : ''}`, '');
       for (const u of r.novas.slice(0, MAX_LISTA)) l.push(`- ${u}`);
       if (r.novas.length > MAX_LISTA) l.push(`- … e mais ${r.novas.length - MAX_LISTA}`);
       l.push('');

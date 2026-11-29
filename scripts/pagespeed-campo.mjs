@@ -47,6 +47,7 @@ export function lerCampo(bloco) {
 
 /** Analisa uma resposta da API (objeto JSON). */
 export function analisar(json) {
+  if (json?.error?.code === 429) return { erro: 'HTTP 429 (cota da API sem chave esgotada)' };
   if (json?.error) return { erro: `HTTP ${json.error.code}: ${json.error.status || ''} ${String(json.error.message || '').slice(0, 120)}`.trim() };
   const le = json?.loadingExperience;
   const fallback = !!le?.origin_fallback; // a API devolve a origem no lugar da URL sem amostra
