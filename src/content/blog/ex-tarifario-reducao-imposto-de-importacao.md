@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Imposto de Importação: fato gerador, base e quem paga", href: "/blog/imposto-de-importacao-fato-gerador-base-de-calculo-contribuinte-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Classificação fiscal de mercadorias (NCM)", href: "/areas-de-atuacao/direito-aduaneiro-tributario/classificacao-fiscal-ncm/", tipo: "Área" }
   - { titulo: "Simulador de tributos na importação", href: "/ferramentas/simulador-de-tributos-na-importacao/", tipo: "Ferramenta" }
   - { titulo: "Revisão da tributação na importação", href: "/areas-de-atuacao/direito-aduaneiro-tributario/revisao-da-tributacao-na-importacao/", tipo: "Área" }

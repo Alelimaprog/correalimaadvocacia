@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Imposto de Importação: fato gerador, base e quem paga", href: "/blog/imposto-de-importacao-fato-gerador-base-de-calculo-contribuinte-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Regime de tributação simplificada das remessas internacionais", href: "/blog/regime-de-tributacao-simplificada-remessas-internacionais-decreto-lei-1804/", tipo: "Artigo" }
   - { titulo: "Imposto de Exportação: base de cálculo e alíquota", href: "/blog/imposto-de-exportacao-base-de-calculo-aliquota-restituicao/", tipo: "Artigo" }
   - { titulo: "Admissão temporária: prazos e pagamento proporcional", href: "/blog/admissao-temporaria-prazos-pagamento-proporcional/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Imposto de Importação: fato gerador, base e quem paga", href: "/blog/imposto-de-importacao-fato-gerador-base-de-calculo-contribuinte-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Recom: industrialização por encomenda de veículos", href: "/blog/recom-industrializacao-por-encomenda-veiculos-chassis-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Despachante aduaneiro e representação no despacho", href: "/blog/despachante-aduaneiro-representacao-no-despacho-registro-requisitos-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Interposição fraudulenta na importação: o que é e como se defender", href: "/blog/interposicao-fraudulenta-importacao-defesa/", tipo: "Artigo" }
