@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Importação por partidos e entidades de educação e assistência social", href: "/blog/importacao-por-partidos-politicos-instituicoes-de-educacao-e-assistencia-social-requisitos-da-isencao-art-141-regulamento-aduaneiro-lei-9532/", tipo: "Artigo" }
   - { titulo: "Importação para pesquisa científica: isenção e CNPq", href: "/blog/importacao-para-pesquisa-cientifica-isencao-cnpq-ict-limite-global-arts-147-148-regulamento-aduaneiro-lei-8010/", tipo: "Artigo" }
   - { titulo: "Fatura comercial na importação: requisitos do art. 557", href: "/blog/fatura-comercial-importacao-requisitos-art-557-conhecimento-de-carga-visto-consular-arts-554-563-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Ex-tarifário: redução do Imposto de Importação", href: "/blog/ex-tarifario-reducao-imposto-de-importacao/", tipo: "Artigo" }
