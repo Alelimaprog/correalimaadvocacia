@@ -8,6 +8,8 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Taxa de utilização do Siscomex (RA, art. 306)", href: "/blog/taxa-de-utilizacao-do-siscomex-na-importacao-valores-reajuste-e-tema-1085-stf-art-306-regulamento-aduaneiro-lei-9716/", tipo: "Artigo" }
+  - { titulo: "Cide-Combustíveis na importação (RA, arts. 298 a 305)", href: "/blog/cide-combustiveis-na-importacao-fato-gerador-contribuinte-aliquotas-e-pagamento-arts-298-305-regulamento-aduaneiro-lei-10336/", tipo: "Artigo" }
   - { titulo: "Similar nacional e país de origem na importação", href: "/blog/similar-nacional-e-pais-de-origem-isencao-imposto-de-importacao-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "PIS e Cofins-Importação: fato gerador, base e alíquotas", href: "/blog/pis-cofins-importacao-fato-gerador-base-de-calculo-aliquotas-lei-10865/", tipo: "Artigo" }
   - { titulo: "IPI na importação: fato gerador, base e contribuinte", href: "/blog/ipi-na-importacao-fato-gerador-desembaraco-base-de-calculo-contribuinte/", tipo: "Artigo" }

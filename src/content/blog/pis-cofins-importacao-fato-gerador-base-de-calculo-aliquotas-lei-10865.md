@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Cide-Combustíveis na importação (RA, arts. 298 a 305)", href: "/blog/cide-combustiveis-na-importacao-fato-gerador-contribuinte-aliquotas-e-pagamento-arts-298-305-regulamento-aduaneiro-lei-10336/", tipo: "Artigo" }
   - { titulo: "PIS/Cofins na importação de cigarros: importador como substituto", href: "/blog/pis-cofins-na-importacao-de-cigarros-importador-contribuinte-substituto-dos-varejistas-arts-293-297-regulamento-aduaneiro-lei-9532/", tipo: "Artigo" }
   - { titulo: "Exportadora: insumos importados com suspensão do PIS/Cofins", href: "/blog/pis-cofins-importacao-com-suspensao-para-empresa-preponderantemente-exportadora-insumos-art-276-regulamento-aduaneiro-lei-10865-art-40/", tipo: "Artigo" }
   - { titulo: "Zona Franca de Manaus: suspensão do PIS/Cofins-Importação", href: "/blog/zona-franca-de-manaus-suspensao-do-pis-cofins-importacao-insumos-e-bens-do-ativo-imobilizado-arts-261-263-regulamento-aduaneiro/", tipo: "Artigo" }
