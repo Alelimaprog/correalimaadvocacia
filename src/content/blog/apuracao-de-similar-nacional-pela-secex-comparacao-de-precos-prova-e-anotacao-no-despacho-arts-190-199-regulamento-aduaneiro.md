@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Similar nacional: dispensa de apuração e recurso", href: "/blog/dispensa-de-apuracao-de-similar-nacional-recurso-e-relacao-de-similares-arts-200-209-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Similar nacional e país de origem na isenção do II", href: "/blog/similar-nacional-e-pais-de-origem-isencao-imposto-de-importacao-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Medicamentos e instrumental para aids: isenção", href: "/blog/medicamentos-e-instrumental-cientifico-para-tratamento-e-pesquisa-da-aids-isencao-do-imposto-de-importacao-art-175-regulamento-aduaneiro-lei-8032/", tipo: "Artigo" }
 ---

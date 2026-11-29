@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Similar nacional: dispensa de apuração e recurso", href: "/blog/dispensa-de-apuracao-de-similar-nacional-recurso-e-relacao-de-similares-arts-200-209-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Similar nacional no RA: apuração pela Secex", href: "/blog/apuracao-de-similar-nacional-pela-secex-comparacao-de-precos-prova-e-anotacao-no-despacho-arts-190-199-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Materiais esportivos para atletas: isenção encerrada", href: "/blog/materiais-esportivos-para-atletas-isencao-do-imposto-de-importacao-encerrada-em-2015-arts-186-a-186-d-regulamento-aduaneiro-lei-10451/", tipo: "Artigo" }
   - { titulo: "Medicamentos e instrumental para aids: isenção", href: "/blog/medicamentos-e-instrumental-cientifico-para-tratamento-e-pesquisa-da-aids-isencao-do-imposto-de-importacao-art-175-regulamento-aduaneiro-lei-8032/", tipo: "Artigo" }
