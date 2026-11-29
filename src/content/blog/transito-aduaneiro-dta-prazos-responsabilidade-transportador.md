@@ -1,6 +1,6 @@
 ---
 title: "Trânsito Aduaneiro (DTA): Prazos, Termo e Responsabilidade"
-description: "Como funciona o trânsito aduaneiro (Regulamento Aduaneiro, arts. 315 a 345): modalidades, quem pode pedir, termo de responsabilidade, prazo, interrupção e extravio."
+description: "Trânsito aduaneiro (RA, arts. 315 a 345): modalidades, quem pode pedir, termo de responsabilidade, prazo, interrupção e extravio."
 h1: "Trânsito aduaneiro: modalidades, prazos, termo de responsabilidade e o que acontece se a carga não chega ao destino"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

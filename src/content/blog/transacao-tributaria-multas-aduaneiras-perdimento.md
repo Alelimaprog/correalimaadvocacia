@@ -1,6 +1,6 @@
 ---
 title: "Transação Tributária de Multas Aduaneiras: Como Funciona"
-description: "Como a transação da Lei 13.988/2020 se aplica a débitos aduaneiros, inclusive a multa substitutiva do perdimento: modalidades, limites de desconto, compromissos, vedações e o Edital PGFN/RFB nº 5/2026."
+description: "Transação da Lei 13.988/2020 em débitos aduaneiros, inclusive a multa substitutiva do perdimento: modalidades, descontos, vedações e edital de 2026."
 h1: "Transação tributária de débitos aduaneiros e da multa substitutiva do perdimento"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28

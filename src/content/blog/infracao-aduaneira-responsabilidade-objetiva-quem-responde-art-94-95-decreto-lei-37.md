@@ -1,6 +1,6 @@
 ---
 title: "Infração aduaneira: quem responde e quando não há multa"
-description: "Infração e responsabilidade no Decreto-Lei 37/1966 (arts. 94 a 101): responsabilidade independente de intenção, quem responde (importador, transportador, conta e ordem, encomenda), espécies de pena, cumulação e exclusão de penalidade por interpretação fiscal."
+description: "Infração aduaneira no DL 37/1966 (arts. 94 a 102): responsabilidade sem intenção, quem responde, espécies de pena e quando não há multa."
 h1: "Infração aduaneira: responsabilidade independente de intenção, quem responde e quando a penalidade é afastada (Decreto-Lei nº 37/1966, arts. 94 a 101)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

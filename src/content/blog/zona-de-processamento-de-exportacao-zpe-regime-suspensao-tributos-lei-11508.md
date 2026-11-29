@@ -1,6 +1,6 @@
 ---
 title: "ZPE: zona de processamento de exportação e seus benefícios"
-description: "Lei 11.508/2007: o que é a ZPE, alfandegamento, vedações, suspensão de tributos na compra de máquinas e equipamentos, conversão em alíquota zero ou isenção e venda ao mercado interno."
+description: "ZPE (Lei 11.508/2007): o que é, alfandegamento, vedações, suspensão de tributos em máquinas e equipamentos e venda ao mercado interno."
 h1: "Zona de Processamento de Exportação (ZPE): regime, alfandegamento e suspensão de tributos (Lei 11.508/2007)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

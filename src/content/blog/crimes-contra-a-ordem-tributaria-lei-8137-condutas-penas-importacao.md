@@ -1,6 +1,6 @@
 ---
 title: "Crimes contra a ordem tributária: Lei 8.137/1990"
-description: "Crimes contra a ordem tributária na Lei 8.137/1990: supressão ou redução de tributo (art. 1º), crimes do art. 2º, crimes funcionais, penas, agravantes, concurso de pessoas e redução de pena por confissão espontânea."
+description: "Crimes contra a ordem tributária (Lei 8.137/1990): supressão ou redução de tributo, crimes do art. 2º, crimes funcionais, penas e agravantes."
 h1: "Crimes contra a ordem tributária (Lei nº 8.137/1990): condutas, penas e reflexos na importação"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

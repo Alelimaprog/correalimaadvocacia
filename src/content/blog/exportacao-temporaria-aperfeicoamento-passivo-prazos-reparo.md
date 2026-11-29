@@ -1,6 +1,6 @@
 ---
 title: "Exportação Temporária e Aperfeiçoamento Passivo: Prazos e Tributos"
-description: "Como funcionam a exportação temporária e o aperfeiçoamento passivo para conserto no exterior: prazos, extinção do regime e tributos na volta (RA, arts. 431 a 457)."
+description: "Exportação temporária e aperfeiçoamento passivo para conserto no exterior: prazos, extinção do regime e tributos na volta (RA, arts. 431 a 457)."
 h1: "Exportação temporária e aperfeiçoamento passivo: como enviar um bem ao exterior e trazê-lo de volta"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

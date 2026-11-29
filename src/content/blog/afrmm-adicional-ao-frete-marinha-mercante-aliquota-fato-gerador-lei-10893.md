@@ -1,6 +1,6 @@
 ---
 title: "AFRMM: adicional ao frete, alíquotas e quem paga"
-description: "AFRMM na Lei 10.893/2004: fato gerador, base de cálculo (frete com despesas portuárias), alíquotas de 8% e 40%, contribuinte, responsabilidade do dono da carga, pagamento antes da entrega e isenções."
+description: "AFRMM (Lei 10.893/2004): fato gerador, base de cálculo, alíquotas de 8% e 40%, contribuinte, responsabilidade do dono da carga e isenções."
 h1: "AFRMM (Adicional ao Frete para Renovação da Marinha Mercante): fato gerador, alíquotas e quem paga (Lei nº 10.893/2004)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 title: "PIS e Cofins-Importação: fato gerador, base e alíquotas"
-description: "PIS/Pasep-Importação e Cofins-Importação na Lei 10.865/2004: fato gerador na entrada de bens e na remessa por serviços, base no valor aduaneiro, alíquotas, contribuintes e a extinção prevista para 2027."
+description: "PIS e Cofins-Importação (Lei 10.865/2004): fato gerador, base no valor aduaneiro, alíquotas, contribuintes e a extinção prevista para 2027."
 h1: "PIS/Pasep-Importação e Cofins-Importação: fato gerador, base de cálculo, alíquotas e contribuintes (Lei nº 10.865/2004)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 title: "Vale-Pedágio e Tempo de Espera na Carga e Descarga"
-description: "Vale-pedágio obrigatório, indenização de duas vezes o frete, prazo de 5 horas para carga e descarga e o valor por tonelada/hora (Leis 10.209/2001 e 11.442/2007)."
+description: "Vale-pedágio obrigatório, indenização de duas vezes o frete e prazo de 5 horas para carga e descarga (Leis 10.209/2001 e 11.442/2007)."
 h1: "Vale-pedágio e tempo de espera na carga e descarga: o que diz a lei no transporte rodoviário"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 title: "Navio com vários donos: compartes, caixa e responsabilidade"
-description: "Código Comercial, arts. 484 a 495: parceria marítima, voto por quinhão, conserto, venda e preferência, caixa do navio e responsabilidade solidária dos proprietários com abandono."
+description: "Parceria marítima (Código Comercial, arts. 484 a 495): voto por quinhão, conserto, venda, caixa do navio e responsabilidade dos proprietários."
 h1: "Compartes, caixa e responsabilidade dos proprietários do navio (Código Comercial, arts. 484 a 495)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 title: "Afretamento de Embarcação: Casco Nu, por Tempo, por Viagem"
-description: "Diferenças entre afretamento a casco nu, por tempo e por viagem, e quando a empresa brasileira de navegação precisa de autorização na cabotagem (Lei 9.432/1997)."
+description: "Afretamento a casco nu, por tempo e por viagem: diferenças e quando a empresa brasileira precisa de autorização na cabotagem (Lei 9.432/1997)."
 h1: "Afretamento de embarcação: casco nu, por tempo e por viagem, e as regras para a cabotagem"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 title: "Estadia e Sobrestadia de Navio no Fretamento"
-description: "Estadia e sobrestadia (sobre estadias) do navio no Código Comercial, arts. 566 a 628: carta-partida, início da contagem, uso do porto, meio frete, demora no porto de carga e preferência do crédito sobre a carga."
+description: "Estadia e sobrestadia do navio no Código Comercial: carta-partida, início da contagem, demora no porto e preferência do crédito sobre a carga."
 h1: "Estadia e sobrestadia do navio no fretamento: o que diz o Código Comercial (arts. 566 a 628)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 title: "Áreas de livre comércio (ALC): como funciona o regime"
-description: "Áreas de livre comércio no Regulamento Aduaneiro (arts. 524 a 533): Tabatinga, Guajará-Mirim, Boa Vista, Bonfim, Macapá, Santana, Brasiléia e Cruzeiro do Sul, suspensão e isenção de II e IPI, exceções e saída para o resto do País."
+description: "Áreas de livre comércio (RA, arts. 524 a 533): quais são, suspensão e isenção de II e IPI, exceções e saída da mercadoria para o resto do País."
 h1: "Áreas de livre comércio: suspensão e isenção de tributos na importação (Regulamento Aduaneiro, arts. 524 a 533)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

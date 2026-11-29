@@ -1,6 +1,6 @@
 ---
 title: "Mercadoria de importação proibida: apreensão e perdimento"
-description: "Mercadoria de importação proibida no Decreto-Lei 1.455/1976: apreensão liminar (art. 26), destinação independente de processo criminal, possibilidade de apreensão mesmo quando cabe a multa do art. 23, § 3º, e exclusão do procedimento simplificado."
+description: "Mercadoria de importação proibida (DL 1.455/1976): apreensão liminar, destinação independente do processo criminal e relação com a multa do art. 23."
 h1: "Mercadoria de importação proibida: apreensão liminar, perdimento e destinação (Decreto-Lei nº 1.455/1976, arts. 23, 26, 27 e 29)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

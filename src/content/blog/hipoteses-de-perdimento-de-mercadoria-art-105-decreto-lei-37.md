@@ -1,6 +1,6 @@
 ---
 title: "Perdimento de mercadoria: as 19 hipóteses do art. 105"
-description: "As hipóteses de pena de perdimento de mercadoria no art. 105 do Decreto-Lei 37/1966: carga sem licença, ocultação, documento falso, falsa declaração de conteúdo, fracionamento de remessas, desvio de rota e outras, com a ligação ao dano ao Erário do DL 1.455."
+description: "Pena de perdimento no art. 105 do DL 37/1966: carga sem licença, ocultação, documento falso, falsa declaração, fracionamento e outras hipóteses."
 h1: "Pena de perdimento de mercadoria: as hipóteses do art. 105 do Decreto-Lei nº 37/1966"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 title: "Carga Aérea Doméstica: Conhecimento, Protesto e Prazos (CBA)"
-description: "Código Brasileiro de Aeronáutica: conhecimento aéreo, retirada em 15 dias do aviso, protesto por avaria em 7 e por atraso em 15 dias, excludentes e ação em 2 anos."
+description: "Carga aérea doméstica no Código Brasileiro de Aeronáutica: conhecimento aéreo, protesto por avaria em 7 dias e por atraso em 15, e ação em 2 anos."
 h1: "Transporte aéreo doméstico de carga: conhecimento, retirada, protesto e prazos no Código Brasileiro de Aeronáutica"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

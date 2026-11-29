@@ -1,6 +1,6 @@
 ---
 title: "Manifesto de carga e veículo: pelo que o transportador responde"
-description: "Controle aduaneiro de veículos no Decreto-Lei 37/1966 (arts. 37 a 43): informação de carga à Receita, manifesto, conferência final, veículo como garantia de débitos, termo de responsabilidade e responsabilidade do transportador pelo conteúdo dos volumes."
+description: "DL 37/1966, arts. 37 a 43: informação de carga à Receita, manifesto, veículo como garantia de débitos e responsabilidade do transportador pelos volumes."
 h1: "Controle aduaneiro de veículos: informação de carga, manifesto e responsabilidade do transportador (Decreto-Lei nº 37/1966, arts. 37 a 43)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

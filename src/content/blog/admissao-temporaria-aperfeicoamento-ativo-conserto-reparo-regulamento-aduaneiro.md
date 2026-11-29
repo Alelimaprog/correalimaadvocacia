@@ -1,6 +1,6 @@
 ---
 title: "Admissão temporária para aperfeiçoamento ativo"
-description: "Aperfeiçoamento ativo no Regulamento Aduaneiro (arts. 380 a 382): ingresso de bem estrangeiro para industrialização, conserto ou reparo e reexportação, com suspensão de tributos, e as condições do regime."
+description: "Aperfeiçoamento ativo (RA, arts. 380 a 382): bem estrangeiro que entra para industrialização, conserto ou reparo e é reexportado, com suspensão de tributos."
 h1: "Admissão temporária para aperfeiçoamento ativo: conserto, reparo e industrialização de bem estrangeiro (Regulamento Aduaneiro, arts. 380 a 382)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

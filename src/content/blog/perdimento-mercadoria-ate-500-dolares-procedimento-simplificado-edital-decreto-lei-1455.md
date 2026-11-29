@@ -1,6 +1,6 @@
 ---
 title: "Perdimento abaixo de US$ 500: procedimento simplificado"
-description: "Procedimento simplificado de perdimento do Decreto-Lei 1.455/1976 (art. 27, § 5º) para abandono em recinto e bagagem abaixo de US$ 500 e para mercadoria encontrada ao abandono: edital de 20 dias e manifestação."
+description: "Procedimento simplificado de perdimento (DL 1.455/1976, art. 27, § 5º): abandono e bagagem abaixo de US$ 500, edital de 20 dias e manifestação."
 h1: "Procedimento simplificado de perdimento (Decreto-Lei nº 1.455/1976, art. 27, § 5º): edital de 20 dias e manifestação"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

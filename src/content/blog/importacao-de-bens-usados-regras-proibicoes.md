@@ -1,6 +1,6 @@
 ---
 title: "Importação de Bens Usados: Regras, Licença e Proibições"
-description: "Quando a importação de máquinas e outros bens usados é permitida, o que exige licença do Decex, o que é proibido e quais são as exceções na Portaria Secex 249/2023."
+description: "Importação de máquinas e bens usados: quando é permitida, o que exige licença do Decex, o que é proibido e as exceções da Portaria Secex 249/2023."
 h1: "Importação de bens usados: o que é permitido, o que exige licença e o que é proibido"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28

@@ -1,6 +1,6 @@
 ---
 title: "Abandono ao segurador no seguro marítimo: quando cabe"
-description: "Código Comercial, arts. 753 a 760: casos de abandono dos objetos seguros com indenização de perda total, regra dos três quartos, inavegabilidade, presa e fretes."
+description: "Código Comercial, arts. 753 a 760: quando cabe o abandono ao segurador com indenização de perda total, regra dos três quartos, inavegabilidade e presa."
 h1: "Abandono ao segurador no seguro marítimo: casos, limites e efeitos (Código Comercial, arts. 753 a 760)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

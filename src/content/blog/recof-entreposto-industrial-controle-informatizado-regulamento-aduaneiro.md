@@ -1,6 +1,6 @@
 ---
 title: "Recof: entreposto industrial sob controle informatizado"
-description: "Recof no Regulamento Aduaneiro (arts. 420 a 426): importação com suspensão de tributos para industrialização e exportação, habilitação, prazo de até 1 ano, prorrogável por mais 1 e, em casos justificados, até 5 no total, e exigência dos tributos sobre o estoque."
+description: "Recof (RA, arts. 420 a 426): importação com suspensão de tributos para industrialização e exportação, habilitação, prazos e tributos sobre o estoque."
 h1: "Recof: o entreposto industrial sob controle aduaneiro informatizado (Regulamento Aduaneiro, arts. 420 a 426)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

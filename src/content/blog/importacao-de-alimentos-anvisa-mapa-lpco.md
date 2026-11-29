@@ -1,6 +1,6 @@
 ---
 title: "Importação de Alimentos: Anvisa, MAPA e LPCO"
-description: "Quem controla a importação de alimentos e bebidas, quando atua a Anvisa e quando atua o MAPA, as exigências para produtos de origem animal e o que acontece se a carga for barrada."
+description: "Importação de alimentos e bebidas: quando atua a Anvisa, quando atua o MAPA, exigências para produtos de origem animal e carga barrada."
 h1: "Importação de alimentos: o papel da Anvisa e do MAPA e a anuência pelo LPCO"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28

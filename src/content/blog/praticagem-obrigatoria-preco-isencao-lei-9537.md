@@ -1,6 +1,6 @@
 ---
 title: "Praticagem: Quando É Obrigatória e Como o Preço É Definido"
-description: "Quando a praticagem é obrigatória, quem pode prestá-la, como o preço é negociado e quando a autoridade marítima pode fixá-lo (Lei 9.537/1997, com a Lei 14.813/2024)."
+description: "Praticagem (Lei 9.537/1997): quando é obrigatória, quem presta, como o preço é negociado e quando a autoridade marítima pode fixá-lo."
 h1: "Praticagem: quando é obrigatória, quem presta o serviço e como o preço é definido"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

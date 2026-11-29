@@ -1,6 +1,6 @@
 ---
 title: "Despacho de importação: declaração, conferência e desembaraço"
-description: "Despacho aduaneiro de importação no Decreto-Lei 37/1966 (arts. 44 a 54): declaração, fatura comercial, conferência, desembaraço com exigência fiscal e prazo de 5 anos para apuração após o registro."
+description: "Despacho de importação no DL 37/1966 (arts. 44 a 54): declaração, fatura, conferência, desembaraço com exigência fiscal e prazo de 5 anos."
 h1: "Despacho aduaneiro de importação: declaração, documentos, conferência e desembaraço (Decreto-Lei nº 37/1966, arts. 44 a 54)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 title: "Imposto de Importação: fato gerador, base e quem paga"
-description: "Imposto de Importação no Decreto-Lei 37/1966: fato gerador, data do registro da declaração, não incidência, base de cálculo pelo valor aduaneiro, câmbio, contribuinte, responsáveis e restituição."
+description: "Imposto de Importação no DL 37/1966: fato gerador, registro da declaração, base no valor aduaneiro, câmbio, contribuinte, responsáveis e restituição."
 h1: "Imposto de Importação: fato gerador, base de cálculo, contribuinte e responsáveis (Decreto-Lei nº 37/1966)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

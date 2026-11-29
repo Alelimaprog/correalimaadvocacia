@@ -1,6 +1,6 @@
 ---
 title: "Depósito alfandegado certificado (DAC): como funciona"
-description: "DAC no Regulamento Aduaneiro (arts. 493 a 498): mercadoria nacional considerada exportada, para efeitos fiscais, creditícios e cambiais, antes do embarque, conhecimento de depósito, prazo de 1 ano e formas de extinção."
+description: "DAC (RA, arts. 493 a 498): mercadoria nacional considerada exportada antes do embarque, conhecimento de depósito, prazo de 1 ano e extinção."
 h1: "Depósito alfandegado certificado (DAC): exportação sem embarque imediato (Regulamento Aduaneiro, arts. 493 a 498)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

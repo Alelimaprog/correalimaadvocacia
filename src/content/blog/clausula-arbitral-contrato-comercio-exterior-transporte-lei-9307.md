@@ -1,6 +1,6 @@
 ---
 title: "Cláusula Arbitral em Contratos de Comércio Exterior (Lei 9.307)"
-description: "Lei 9.307/1996: cláusula compromissória por escrito, regra do contrato de adesão, urgência antes da arbitragem, 6 meses se nada for ajustado e anulação em 90 dias."
+description: "Cláusula arbitral (Lei 9.307/1996): forma escrita, contrato de adesão, medidas de urgência antes da arbitragem e anulação da sentença em 90 dias."
 h1: "Cláusula arbitral em contratos de comércio exterior e de transporte: o que prevê a Lei 9.307/1996"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

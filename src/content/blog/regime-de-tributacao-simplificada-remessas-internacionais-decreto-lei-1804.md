@@ -1,6 +1,6 @@
 ---
 title: "Regime de tributação simplificada das remessas internacionais"
-description: "O que diz o Decreto-Lei 1.804/1980 sobre o regime de tributação simplificada: limite de US$ 3.000, tabela do § 2º-A, alteração de alíquotas por ato do Ministro da Fazenda, programa de conformidade, deveres das plataformas e fracionamento de remessas."
+description: "Tributação simplificada de remessas (DL 1.804/1980): limite de US$ 3.000, alíquotas, programa de conformidade, deveres das plataformas e fracionamento."
 h1: "Regime de tributação simplificada das remessas internacionais: o que diz o Decreto-Lei nº 1.804/1980"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

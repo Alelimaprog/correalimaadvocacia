@@ -1,6 +1,6 @@
 ---
 title: "Repex: importação de petróleo e derivados para exportação"
-description: "Repex no Regulamento Aduaneiro (arts. 463 a 470): importação de petróleo bruto e derivados com suspensão de tributos para posterior exportação, habilitação, autorização da ANP, prazo de 90 dias e extinção do regime."
+description: "Repex (RA, arts. 463 a 470): importação de petróleo e derivados com suspensão de tributos para exportação, autorização da ANP e prazo de 90 dias."
 h1: "Repex: importação de petróleo bruto e derivados para posterior exportação (Regulamento Aduaneiro, arts. 463 a 470)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

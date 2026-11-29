@@ -1,6 +1,6 @@
 ---
 title: "Mercadoria que Volta ou É Devolvida: Paga Imposto de Importação?"
-description: "Quando a mercadoria exportada volta sem Imposto de Importação e quando a importada devolvida ou trocada não paga o imposto (Regulamento Aduaneiro, arts. 70 e 71)."
+description: "Quando a mercadoria exportada que volta, ou a importada devolvida ou trocada, não paga Imposto de Importação (RA, arts. 70 e 71)."
 h1: "Mercadoria exportada que retorna e importada devolvida ou substituída: quando o Imposto de Importação não é cobrado"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

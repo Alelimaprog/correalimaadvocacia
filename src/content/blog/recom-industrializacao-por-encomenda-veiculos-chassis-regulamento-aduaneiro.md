@@ -1,6 +1,6 @@
 ---
 title: "Recom: industrialização por encomenda de veículos"
-description: "Recom no Regulamento Aduaneiro (arts. 427 a 430): importação sem cobertura cambial de chassis, carroçarias e partes para industrialização por encomenda de veículos das posições 8701 a 8705, com suspensão de IPI, PIS/Pasep-Importação e Cofins-Importação."
+description: "Recom (RA, arts. 427 a 430): importação de chassis e partes para industrialização de veículos por encomenda, com suspensão de IPI, PIS e Cofins."
 h1: "Recom: importação de insumos para industrialização por encomenda de veículos (Regulamento Aduaneiro, arts. 427 a 430)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 title: "Depósito afiançado: materiais de reparo de navios e aeronaves"
-description: "Depósito afiançado no Regulamento Aduaneiro (arts. 488 a 492): estoque de materiais de manutenção e reparo de embarcações e aeronaves do transporte comercial internacional com suspensão de tributos, reciprocidade e prazo de até 5 anos."
+description: "Depósito afiançado (RA, arts. 488 a 492): estoque de materiais de reparo de navios e aeronaves internacionais com suspensão de tributos, por até 5 anos."
 h1: "Depósito afiançado: materiais de reparo de navios e aeronaves com suspensão de tributos (Regulamento Aduaneiro, arts. 488 a 492)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

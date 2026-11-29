@@ -1,6 +1,6 @@
 ---
 title: "Reporto: incentivo à estrutura portuária até 2028"
-description: "Reporto (Lei 11.033/2004, arts. 13 a 16): suspensão de IPI, PIS, Cofins e, quando for o caso, Imposto de Importação na compra e importação de máquinas e equipamentos para portos, beneficiários, prazo até 31/12/2028 e multa de 50%."
+description: "Reporto (Lei 11.033/2004): suspensão de tributos na compra de máquinas e equipamentos portuários, beneficiários, prazo até 31/12/2028 e multa."
 h1: "Reporto: regime tributário para incentivo à modernização e à ampliação da estrutura portuária (Lei nº 11.033/2004, arts. 13 a 16)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

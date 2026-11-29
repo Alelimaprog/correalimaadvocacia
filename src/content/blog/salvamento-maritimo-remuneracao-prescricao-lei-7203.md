@@ -1,6 +1,6 @@
 ---
 title: "Salvamento Marítimo: Remuneração, Responsabilidade e Prazo"
-description: "Quem responde quando a embarcação está em perigo, como é fixada a remuneração do salvador, o prazo de 2 anos para cobrar e o privilégio do crédito (Lei 7.203/1984)."
+description: "Salvamento marítimo (Lei 7.203/1984): quem responde, como se fixa a remuneração do salvador, prazo de 2 anos para cobrar e privilégio do crédito."
 h1: "Assistência e salvamento marítimo: responsabilidades, remuneração do salvador e prazo para cobrar"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

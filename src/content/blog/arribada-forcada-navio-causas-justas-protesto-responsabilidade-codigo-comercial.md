@@ -1,6 +1,6 @@
 ---
 title: "Arribada forçada do navio: causas e responsabilidade"
-description: "Código Comercial, arts. 740 a 748: o que é arribada forçada, causas justas e injustificadas, protesto em 24 horas úteis, despesas, descarga e responsabilidade pela carga."
+description: "Arribada forçada (Código Comercial, arts. 740 a 748): causas justas e injustificadas, protesto em 24 horas úteis, despesas e responsabilidade pela carga."
 h1: "Arribada forçada: causas justas, protesto e responsabilidade pela carga (Código Comercial, arts. 740 a 748)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

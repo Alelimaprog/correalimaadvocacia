@@ -1,6 +1,6 @@
 ---
 title: "Depósito franco: armazenagem para países limítrofes"
-description: "Depósito franco no Regulamento Aduaneiro (arts. 499 a 503): armazenagem de mercadoria estrangeira em recinto alfandegado para o fluxo comercial de países limítrofes, concessão por acordo internacional e verificação obrigatória."
+description: "Depósito franco (RA, arts. 499 a 503): armazenagem de mercadoria estrangeira para o comércio de países limítrofes, por acordo internacional."
 h1: "Depósito franco: armazenagem de mercadoria estrangeira para o fluxo comercial de países limítrofes (Regulamento Aduaneiro, arts. 499 a 503)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

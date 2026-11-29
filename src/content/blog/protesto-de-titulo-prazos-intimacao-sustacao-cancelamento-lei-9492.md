@@ -1,6 +1,6 @@
 ---
 title: "Protesto de Título: Prazos, Sustação e Cancelamento (Lei 9.492)"
-description: "Lei 9.492/1997: registro em 3 dias úteis do protocolo, intimação (também eletrônica), pagamento no tabelionato, sustação judicial, cancelamento e proposta negocial."
+description: "Protesto de título (Lei 9.492/1997): prazo de 3 dias úteis, intimação, pagamento no tabelionato, sustação judicial e cancelamento."
 h1: "Protesto de títulos e documentos de dívida: prazos, intimação, sustação e cancelamento na Lei 9.492/1997"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

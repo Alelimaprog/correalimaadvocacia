@@ -1,6 +1,6 @@
 ---
 title: "Mercadoria apreendida: leilão, doação e indenização"
-description: "Destinação de mercadoria apreendida ou com perdimento no Decreto-Lei 1.455/1976: leilão, doação, incorporação, destruição, quando pode ocorrer antes do fim do processo e a indenização se a restituição for decidida."
+description: "Mercadoria apreendida ou com perdimento (DL 1.455/1976): leilão, doação, incorporação, destruição e indenização se a restituição for decidida."
 h1: "Destinação de mercadoria apreendida: leilão, doação, destruição e indenização se a restituição for decidida (Decreto-Lei nº 1.455/1976)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

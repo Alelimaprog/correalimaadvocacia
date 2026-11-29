@@ -1,6 +1,6 @@
 ---
 title: "Seguros obrigatórios do transportador: RCTR-C, RC-DC e RC-V"
-description: "Lei 11.442/2007, art. 13, com a redação da Lei 14.599/2023: seguros obrigatórios do transportador rodoviário de cargas (RCTR-C, RC-DC e RC-V), plano de gerenciamento de riscos, subcontratação do TAC, vistoria conjunta e direitos do dono da carga."
+description: "Seguros obrigatórios do transportador rodoviário (Lei 11.442/2007, art. 13): RCTR-C, RC-DC e RC-V, gerenciamento de riscos e direitos do dono da carga."
 h1: "Seguros obrigatórios do transportador rodoviário de cargas: RCTR-C, RC-DC e RC-V (Lei nº 11.442/2007, art. 13)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

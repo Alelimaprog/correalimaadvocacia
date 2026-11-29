@@ -1,6 +1,6 @@
 ---
 title: "Loja franca (free shop): regras do regime aduaneiro"
-description: "Loja franca no porto, no aeroporto e em cidades gêmeas de fronteira: quem pode comprar, suspensão e isenção de tributos e quem pode explorar (DL 1.455/1976 e Regulamento Aduaneiro)."
+description: "Loja franca em porto, aeroporto e cidades gêmeas: quem pode comprar, suspensão e isenção de tributos e quem pode explorar (DL 1.455/1976 e RA)."
 h1: "Loja franca (free shop): como funciona o regime aduaneiro especial (DL 1.455/1976, arts. 15 e 15-A)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 title: "Extravio de Carga Importada: Quem Paga os Tributos à Receita"
-description: "Extravio na importação: quando o transportador ou o depositário responde pelos tributos (Regulamento Aduaneiro, arts. 649 a 665), presunções, caso fortuito e defesa."
+description: "Extravio na importação (RA, arts. 649 a 665): quando o transportador ou o depositário responde pelos tributos, presunções e caso fortuito."
 h1: "Extravio de carga importada: quando o transportador ou o terminal responde pelos tributos perante a Receita Federal"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

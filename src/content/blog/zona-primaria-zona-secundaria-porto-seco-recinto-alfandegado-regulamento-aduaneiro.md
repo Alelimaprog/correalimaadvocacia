@@ -1,6 +1,6 @@
 ---
 title: "Zona primária, zona secundária e porto seco: o que são"
-description: "Regulamento Aduaneiro, arts. 2º a 12: território aduaneiro, zona primária e zona secundária, zona de vigilância aduaneira, portos e aeroportos alfandegados, recintos alfandegados e portos secos."
+description: "Zona primária e secundária (RA, arts. 2º a 12): território aduaneiro, zona de vigilância, portos e aeroportos alfandegados e portos secos."
 h1: "Zona primária, zona secundária, recinto alfandegado e porto seco (Regulamento Aduaneiro, arts. 2º a 12)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

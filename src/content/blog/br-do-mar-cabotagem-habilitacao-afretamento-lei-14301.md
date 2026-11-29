@@ -1,6 +1,6 @@
 ---
 title: "BR do Mar: cabotagem, habilitação e afretamento"
-description: "BR do Mar (Lei 14.301/2022): objetivos, requisitos de habilitação da empresa brasileira de navegação, hipóteses de afretamento por tempo, deveres das embarcações afretadas e admissão temporária com suspensão de tributos."
+description: "BR do Mar (Lei 14.301/2022): habilitação da empresa de navegação, afretamento por tempo, deveres das embarcações e admissão temporária com suspensão."
 h1: "BR do Mar: o que muda na cabotagem, quem pode se habilitar e como funciona o afretamento (Lei nº 14.301/2022)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

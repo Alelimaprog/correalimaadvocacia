@@ -1,6 +1,6 @@
 ---
 title: "Similar nacional e país de origem na importação"
-description: "Exame de similar nacional para isenção do imposto de importação e regra de país de origem no Decreto-Lei 37/1966 (arts. 8º, 9º e 17 a 21): critérios de preço, prazo e qualidade, exceções e transformação substancial."
+description: "Similar nacional e país de origem no DL 37/1966: critérios de preço, prazo e qualidade para isenção do II, exceções e transformação substancial."
 h1: "Similar nacional e país de origem na importação: isenção, critérios de similaridade e transformação substancial (Decreto-Lei nº 37/1966, arts. 8º, 9º e 17 a 21)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

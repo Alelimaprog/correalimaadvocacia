@@ -1,6 +1,6 @@
 ---
 title: "Capitão como depositário da carga: deveres e responsabilidade"
-description: "Código Comercial, arts. 519 a 529: o capitão como depositário da carga, início e fim da responsabilidade, carga no convés, proibições, entrega a depositário e perdas por culpa."
+description: "Código Comercial, arts. 519 a 529: o capitão como depositário da carga, início e fim da responsabilidade, carga no convés e perdas por culpa."
 h1: "O capitão como depositário da carga: deveres, proibições e responsabilidade (Código Comercial, arts. 519 a 529)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

@@ -1,6 +1,6 @@
 ---
 title: "Naufrágio e embarcação afundada: remoção e prazos (Lei 7.542)"
-description: "Lei 7.542/1986: quando a Autoridade Naval pode exigir a remoção ou demolição de embarcação ou carga afundada, encalhada ou perdida, prazo de 5 anos, renúncia presumida, cessão a terceiros e responsabilidade solidária."
+description: "Lei 7.542/1986: remoção de embarcação ou carga afundada ou encalhada, prazo de 5 anos, renúncia presumida e responsabilidade solidária."
 h1: "Embarcação afundada, encalhada ou carga perdida no mar: remoção, demolição e prazos na Lei nº 7.542/1986"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

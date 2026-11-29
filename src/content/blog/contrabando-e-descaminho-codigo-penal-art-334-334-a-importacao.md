@@ -1,6 +1,6 @@
 ---
 title: "Contrabando e descaminho: arts. 334 e 334-A do Código Penal"
-description: "Diferença entre descaminho e contrabando no Código Penal, condutas equiparadas, penas, pena em dobro no transporte aéreo, marítimo ou fluvial e facilitação por servidor."
+description: "Descaminho e contrabando no Código Penal (arts. 334 e 334-A): diferença, condutas equiparadas, penas e pena em dobro no transporte aéreo ou marítimo."
 h1: "Contrabando e descaminho no Código Penal (arts. 318, 334 e 334-A): condutas, penas e equiparações"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

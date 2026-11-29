@@ -1,6 +1,6 @@
 ---
 title: "Despacho de exportação: etapas no Regulamento Aduaneiro"
-description: "Regulamento Aduaneiro, arts. 580 a 596: despacho de exportação, registro e declaração, instrução, conferência, desembaraço, averbação do embarque e cancelamento."
+description: "Despacho de exportação (RA, arts. 580 a 596): declaração, instrução, conferência, desembaraço, averbação do embarque e cancelamento."
 h1: "Despacho de exportação: declaração, conferência, desembaraço e averbação (Regulamento Aduaneiro, arts. 580 a 596)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

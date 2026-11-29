@@ -1,6 +1,6 @@
 ---
 title: "Consulta à Receita sobre NCM: Como Funciona e Efeitos"
-description: "Como pedir à Receita Federal uma solução de consulta sobre classificação fiscal de mercadorias, o que a consulta protege, quando ela é ineficaz e quem fica vinculado."
+description: "Solução de consulta sobre classificação fiscal (NCM): como pedir à Receita, o que a consulta protege, quando é ineficaz e quem fica vinculado."
 h1: "Solução de consulta sobre classificação fiscal (NCM): como pedir e quais os efeitos"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28

@@ -1,6 +1,6 @@
 ---
 title: "Contêiner como unidade de carga: entrada livre no País"
-description: "Contêiner e outras unidades de carga na Lei 9.611/1998 (arts. 24 a 26) e no Regulamento Aduaneiro (art. 39): entrada e saída livres, uso no transporte doméstico, admissão temporária automática e por que a unidade de carga não é embalagem."
+description: "Contêiner na Lei 9.611/1998 e no RA: entrada e saída livres, uso no transporte doméstico, admissão temporária automática e por que não é embalagem."
 h1: "Contêiner como unidade de carga: entrada livre, uso doméstico e admissão temporária automática (Lei nº 9.611/1998 e Regulamento Aduaneiro, art. 39)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

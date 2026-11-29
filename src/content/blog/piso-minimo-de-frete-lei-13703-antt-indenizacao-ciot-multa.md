@@ -1,6 +1,6 @@
 ---
 title: "Piso Mínimo de Frete: Lei 13.703, ANTT e Sanções"
-description: "Piso mínimo de frete no transporte rodoviário de cargas (Lei 13.703/2018, redação da Lei 15.485/2026): quem deve respeitar, indenização de até 2 vezes o piso, CIOT, prazo de pagamento de 30 dias úteis e sanções da ANTT."
+description: "Piso mínimo de frete (Lei 13.703/2018): quem deve respeitar, indenização de até 2 vezes o piso, CIOT, prazo de pagamento e sanções da ANTT."
 h1: "Piso mínimo de frete: o que a Lei nº 13.703/2018 exige, quem responde e quais são as sanções"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

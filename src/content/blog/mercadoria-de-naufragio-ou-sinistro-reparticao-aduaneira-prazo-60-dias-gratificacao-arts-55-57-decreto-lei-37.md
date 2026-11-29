@@ -1,6 +1,6 @@
 ---
 title: "Mercadoria de naufrágio: entrega à aduana e prazo de 60 dias"
-description: "Mercadoria de naufrágio, sinistro aéreo ou acidente terrestre no DL 37/1966 (arts. 55 a 58): entrega à aduana, prazo de 60 dias para despacho, abandono e gratificação de 10%."
+description: "Mercadoria de naufrágio ou sinistro no DL 37/1966 (arts. 55 a 58): entrega à aduana, prazo de 60 dias para despacho, abandono e gratificação de 10%."
 h1: "Mercadoria de naufrágio ou sinistro: entrega à repartição aduaneira, prazo de 60 dias e gratificação (Decreto-Lei nº 37/1966, arts. 55 a 58)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

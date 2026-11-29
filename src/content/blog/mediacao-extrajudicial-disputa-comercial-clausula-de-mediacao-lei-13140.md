@@ -1,6 +1,6 @@
 ---
 title: "Mediação em Disputas Comerciais: Cláusula e Prazos (Lei 13.140)"
-description: "Lei 13.140/2015: cláusula de mediação, primeira reunião se houver cláusula, convite rejeitado em 30 dias, prescrição suspensa, acordo como título executivo e sigilo."
+description: "Mediação extrajudicial (Lei 13.140/2015): cláusula de mediação, primeira reunião, convite em 30 dias, prescrição suspensa, acordo e sigilo."
 h1: "Mediação extrajudicial em disputas comerciais: cláusula, prazos e efeitos na Lei 13.140/2015"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

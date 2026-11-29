@@ -1,6 +1,6 @@
 ---
 title: "Bem importado com isenção do importador: regra dos 5 anos"
-description: "Transferência de bens importados com isenção ou redução vinculada à qualidade do importador (art. 11 do Decreto-Lei 37/1966) ou à destinação (art. 12): quando o art. 11 exige recolher antes, a exceção dos 5 anos, o reajuste do art. 26 e as multas do art. 106."
+description: "Transferência de bem importado com isenção (DL 37/1966, arts. 11 e 12): quando recolher os tributos antes, exceção dos 5 anos e multas do art. 106."
 h1: "Transferência de bem importado com isenção ou redução: recolhimento prévio, prazo de 5 anos e multas (Decreto-Lei nº 37/1966, arts. 11, 12, 26 e 106)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

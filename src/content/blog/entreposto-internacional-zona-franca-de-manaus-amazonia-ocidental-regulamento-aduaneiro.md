@@ -1,6 +1,6 @@
 ---
 title: "Entreposto internacional da ZFM e Amazônia Ocidental"
-description: "Entreposto internacional da Zona Franca de Manaus (RA, arts. 520 a 523) e extensão dos benefícios à Amazônia Ocidental (art. 516): mercadorias admitidas, prazo de um ano prorrogável até 5 anos no total, vedações e saída temporária."
+description: "Entreposto internacional da Zona Franca de Manaus (RA, arts. 520 a 523): mercadorias admitidas, prazo, vedações e extensão à Amazônia Ocidental."
 h1: "Entreposto internacional da Zona Franca de Manaus e benefícios na Amazônia Ocidental (Regulamento Aduaneiro, arts. 516 a 523)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

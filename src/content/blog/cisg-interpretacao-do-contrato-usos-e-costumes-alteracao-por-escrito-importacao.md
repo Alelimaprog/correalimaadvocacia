@@ -1,6 +1,6 @@
 ---
 title: "CISG: Interpretação do Contrato, Usos e Costumes e Alterações"
-description: "CISG (Decreto 8.327/2014), arts. 7 a 10, 12, 27 e 29: interpretação, intenção das partes, usos e práticas, estabelecimento, comunicações e alteração do contrato."
+description: "CISG (Decreto 8.327/2014): interpretação do contrato, intenção das partes, usos e práticas, comunicações e alteração do contrato."
 h1: "Interpretação do contrato na Convenção de Viena (CISG): intenção das partes, usos e costumes, comunicações e alteração do contrato"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

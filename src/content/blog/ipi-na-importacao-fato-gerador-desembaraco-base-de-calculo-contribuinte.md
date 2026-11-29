@@ -1,6 +1,6 @@
 ---
 title: "IPI na importação: fato gerador, base e contribuinte"
-description: "IPI na importação pelo CTN (arts. 46 a 51) e pela Lei 4.502/1964: fato gerador no desembaraço aduaneiro, base de cálculo com o Imposto de Importação, contribuinte e alíquota zero prevista para 2027."
+description: "IPI na importação (CTN e Lei 4.502/1964): fato gerador no desembaraço, base de cálculo com o II, contribuinte e alíquota zero prevista para 2027."
 h1: "IPI na importação: fato gerador no desembaraço, base de cálculo e contribuinte (CTN e Lei nº 4.502/1964)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

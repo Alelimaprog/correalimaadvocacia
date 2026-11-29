@@ -1,6 +1,6 @@
 ---
 title: "Depósito especial: estoque de peças com suspensão"
-description: "Depósito especial no Regulamento Aduaneiro (arts. 480 a 487): estoque de partes e peças de reposição com suspensão de tributos, prazo de até 5 anos, despacho para consumo até o dia 10 e controle informatizado."
+description: "Depósito especial (RA, arts. 480 a 487): estoque de peças de reposição com suspensão de tributos, prazo de até 5 anos e despacho para consumo."
 h1: "Depósito especial: estoque de peças e partes de reposição com suspensão de tributos (Regulamento Aduaneiro, arts. 480 a 487)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

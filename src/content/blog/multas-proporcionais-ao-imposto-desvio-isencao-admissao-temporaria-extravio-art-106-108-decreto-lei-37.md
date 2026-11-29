@@ -1,6 +1,6 @@
 ---
 title: "Multas dos arts. 106 e 108 do DL 37: desvio e extravio"
-description: "Multas proporcionais ao imposto no Decreto-Lei 37/1966: 100% por desvio de bens com isenção e por não apresentar mercadoria entrepostada, 50% por não retorno na admissão temporária e por extravio, e a multa do art. 108 sobre diferença de imposto."
+description: "Multas de 100% e 50% do imposto no DL 37/1966 (arts. 106 a 108): desvio de isenção, admissão temporária, extravio e diferença de imposto."
 h1: "Multas proporcionais ao imposto no Decreto-Lei nº 37/1966: desvio de bens isentos, entreposto, admissão temporária, extravio e declaração indevida (arts. 106, 108 e 112)"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29

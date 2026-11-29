@@ -1,6 +1,6 @@
 ---
 title: "CISG: Transferência do Risco na Compra e Venda Internacional"
-description: "CISG (Decreto 8.327/2014), arts. 66 a 70: quando o risco de perda ou avaria passa ao comprador, primeiro transportador, mercadoria em trânsito e violação essencial."
+description: "CISG, arts. 66 a 70: quando o risco de perda ou avaria passa ao comprador, primeiro transportador e mercadoria vendida em trânsito."
 h1: "Transferência do risco na Convenção de Viena (CISG): perda ou avaria da mercadoria, transporte e venda em trânsito"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-29
