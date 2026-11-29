@@ -36,16 +36,13 @@ const { ga4Id, clarityId } = site.analytics;
         });
         gtag('js', new Date());
 
-        // --- Consent Mode v2 (modo AVANÇADO) --------------------------------
-        // A tag do GA4 é carregada IMEDIATAMENTE, porém com analytics_storage e
-        // ad_storage NEGADOS por padrão (acima). Nesse estado o GA4 envia pings
-        // SEM cookies (modelagem de consentimento) para TODO o tráfego —
-        // inclusive cliques vindos do Google Ads — e só passa à medição
-        // completa (com cookies) após o opt-in no banner. Nenhum cookie de
-        // análise é gravado antes do consentimento, preservando a LGPD.
-        // Antes, o gtag.js só era injetado após o consentimento; como poucos
-        // visitantes clicam em "Aceitar", o GA4 praticamente não recebia dados
-        // — daí a impressão de "Analytics não está funcionando".
+        // --- Consent Mode v2 (modo BÁSICO) ----------------------------------
+        // SEO-020 (29/11/2026): o gtag.js só é baixado DEPOIS do opt-in no banner,
+        // como dizem a Política de Privacidade (item 6) e o LEGAL_COMPLIANCE.md.
+        // Antes, no modo avançado, o gtag.js carregava na primeira interação e
+        // enviava pings sem cookies ao Google mesmo sem consentimento.
+        // Os eventos disparados antes do opt-in ficam na fila do dataLayer e só
+        // seguem se o visitante aceitar; com "Recusar", nada sai para o Google.
         var gaLoaded = false;
         function loadGA(){
           if (gaLoaded) return; gaLoaded = true;
@@ -64,9 +61,16 @@ const { ga4Id, clarityId } = site.analytics;
           })(window, document, 'clarity', 'script', clarityId);
         }
         function grantAnalytics(){
-          // Consentimento concedido: habilita cookies de análise. Anúncios
-          // permanecem negados (sem personalização de anúncios).
+          // Consentimento concedido: habilita cookies de análise e carrega o GA4.
+          // Anúncios permanecem negados (sem personalização de anúncios).
           gtag('consent', 'update', { analytics_storage: 'granted' });
+          // Escolha já salva: o GA4 espera a página carregar e o navegador ficar
+          // ocioso (não disputa banda com o conteúdo). Clique agora em "Aceitar":
+          // carrega na hora.
+          if (document.readyState === 'complete') loadGA();
+          else window.addEventListener('load', function(){
+            (window.requestIdleCallback || function(f){ setTimeout(f, 1500); })(loadGA, { timeout: 3000 });
+          }, { once: true });
           // Microsoft Clarity (gravação de sessão) só carrega após opt-in.
           loadClarity();
         }
@@ -74,16 +78,8 @@ const { ga4Id, clarityId } = site.analytics;
           gtag('consent', 'update', { analytics_storage: 'denied' });
         }
 
-        // GA4 (cookieless até o consentimento) carrega depois da página pronta ou na
-        // primeira interação — não disputa banda com o conteúdo (Rodada 3, desempenho).
-        // A fila do gtag (dataLayer) guarda os eventos anteriores, então nada se perde.
-        (function(){
-          function idle(){ (window.requestIdleCallback || function(f){ setTimeout(f, 1500); })(loadGA, { timeout: 3000 }); }
-          if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
-          ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(t){ window.addEventListener(t, loadGA, { once: true, passive: true }); });
-        })();
         // Se já houver escolha salva, o ConsentBanner reemite este evento a cada
-        // carregamento — então a atualização de consentimento vale em todas as páginas.
+        // carregamento — então o GA4 só carrega nas páginas de quem aceitou.
         window.addEventListener('cl:consent', function(e){
           if (e && e.detail && e.detail.analytics) grantAnalytics();
           else denyAnalytics();
