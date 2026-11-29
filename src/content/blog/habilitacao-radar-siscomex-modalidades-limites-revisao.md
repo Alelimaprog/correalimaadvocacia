@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Despachante aduaneiro e representação no despacho", href: "/blog/despachante-aduaneiro-representacao-no-despacho-registro-requisitos-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Radar suspenso e CNPJ inapto: o que o importador pode fazer", href: "/blog/radar-siscomex-suspenso-cnpj-inapto-importador/", tipo: "Artigo" }
   - { titulo: "Importação por conta e ordem e por encomenda", href: "/blog/importacao-conta-e-ordem-encomenda-diferencas/", tipo: "Artigo" }
   - { titulo: "Defesa administrativa aduaneira", href: "/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/", tipo: "Área" }

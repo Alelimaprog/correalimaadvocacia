@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Despachante aduaneiro e representação no despacho", href: "/blog/despachante-aduaneiro-representacao-no-despacho-registro-requisitos-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Interposição fraudulenta na importação: o que é e como se defender", href: "/blog/interposicao-fraudulenta-importacao-defesa/", tipo: "Artigo" }
   - { titulo: "Contratos de importação e comércio exterior", href: "/areas-de-atuacao/contratos-de-importacao-comercio-exterior/", tipo: "Área" }
   - { titulo: "Simulador de multas na importação", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }
