@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Infrações e penalidades na operação portuária", href: "/blog/infracoes-e-penalidades-na-operacao-portuaria-lei-12815-suspensao-operador-multa/", tipo: "Artigo" }
   - { titulo: "Operador portuário: responsabilidade por avaria e perda de carga", href: "/blog/operador-portuario-responsabilidade-avaria-carga-lei-12815/", tipo: "Artigo" }
   - { titulo: "Arrendamento portuário e terminal de uso privado", href: "/blog/arrendamento-portuario-terminal-de-uso-privado-autorizacao-lei-12815/", tipo: "Artigo" }
   - { titulo: "Capatazia no valor aduaneiro", href: "/blog/capatazia-valor-aduaneiro-tema-1014-decreto-11090/", tipo: "Artigo" }
