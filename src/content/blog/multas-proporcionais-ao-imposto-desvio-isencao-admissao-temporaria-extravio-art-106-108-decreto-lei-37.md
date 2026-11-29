@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Bem importado com isenção do importador: regra dos 5 anos", href: "/blog/transferencia-de-bens-importados-com-isencao-cinco-anos-pagamento-tributos-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Perdimento de mercadoria: as 19 hipóteses do art. 105", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Extravio de carga importada: tributos, transportador e depositário", href: "/blog/extravio-de-carga-importada-tributos-transportador-depositario/", tipo: "Artigo" }
   - { titulo: "Simulador de multas aduaneiras", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }
