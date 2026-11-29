@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Isenções do imposto de exportação: café, açúcar, bagagem e fronteira", href: "/blog/isencoes-do-imposto-de-exportacao-cafe-acucar-bagagem-e-fronteira-arts-218-227-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Multas na exportação", href: "/blog/multas-na-exportacao-fraude-de-preco-peso-classificacao-saida-proibida-exportacao-temporaria-arts-718-724-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Saída de obras de arte, objetos arqueológicos e livros antigos", href: "/blog/exportacao-de-obras-de-arte-antiguidades-objetos-arqueologicos-livros-antigos-iphan-arts-626-632-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bens sensíveis e materiais nucleares (RA, arts. 612 a 614)", href: "/blog/bens-sensiveis-uso-duplo-exportacao-autorizacao-materiais-nucleares-cnen-arts-612-614-regulamento-aduaneiro/", tipo: "Artigo" }

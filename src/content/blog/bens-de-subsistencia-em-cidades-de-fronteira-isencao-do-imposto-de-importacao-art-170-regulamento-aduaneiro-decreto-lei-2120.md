@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Isenções do imposto de exportação: café, açúcar, bagagem e fronteira", href: "/blog/isencoes-do-imposto-de-exportacao-cafe-acucar-bagagem-e-fronteira-arts-218-227-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bagagem de viajante: isenção e regimes", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "Loja franca e cidades gêmeas", href: "/blog/loja-franca-free-shop-duty-free-regime-aduaneiro-cidades-gemeas/", tipo: "Artigo" }
   - { titulo: "Multas na bagagem de viajante", href: "/blog/multas-na-bagagem-de-viajante-200-por-cento-bens-para-comercio-50-por-cento-declaracao-falsa-art-713-regulamento-aduaneiro/", tipo: "Artigo" }
