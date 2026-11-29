@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Contêiner como unidade de carga: entrada livre no País", href: "/blog/conteiner-unidade-de-carga-admissao-temporaria-automatica-lei-9611/", tipo: "Artigo" }
   - { titulo: "Transporte ferroviário de cargas: responsabilidade por avaria", href: "/blog/transporte-ferroviario-de-cargas-responsabilidade-avaria-regulamento-decreto-1832/", tipo: "Artigo" }
   - { titulo: "Responsabilidade do transportador marítimo: limites e excludentes", href: "/blog/responsabilidade-do-transportador-maritimo-limites-excludentes/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas: responsabilidade e prescrição", href: "/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/", tipo: "Artigo" }

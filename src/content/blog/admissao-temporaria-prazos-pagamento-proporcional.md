@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Contêiner como unidade de carga: entrada livre no País", href: "/blog/conteiner-unidade-de-carga-admissao-temporaria-automatica-lei-9611/", tipo: "Artigo" }
   - { titulo: "Aperfeiçoamento ativo: conserto e reparo no regime aduaneiro", href: "/blog/admissao-temporaria-aperfeicoamento-ativo-conserto-reparo-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Exportação temporária e aperfeiçoamento passivo", href: "/blog/exportacao-temporaria-aperfeicoamento-passivo-prazos-reparo/", tipo: "Artigo" }
   - { titulo: "Defesa administrativa aduaneira", href: "/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/", tipo: "Área" }
