@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Termo de responsabilidade nos regimes aduaneiros especiais", href: "/blog/termo-de-responsabilidade-regimes-aduaneiros-especiais-garantia-exigencia-do-credito-arts-758-767-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Admissão temporária: prazos e pagamento proporcional", href: "/blog/admissao-temporaria-prazos-pagamento-proporcional/", tipo: "Artigo" }
   - { titulo: "Exportação temporária para aperfeiçoamento passivo: prazos e reparo", href: "/blog/exportacao-temporaria-aperfeicoamento-passivo-prazos-reparo/", tipo: "Artigo" }
   - { titulo: "Recof: entreposto industrial sob controle informatizado", href: "/blog/recof-entreposto-industrial-controle-informatizado-regulamento-aduaneiro/", tipo: "Artigo" }
