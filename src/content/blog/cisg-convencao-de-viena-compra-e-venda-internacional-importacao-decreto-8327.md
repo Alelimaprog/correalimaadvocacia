@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 6
 relacionados:
+  - { titulo: "CISG: proposta, aceitação e contraproposta", href: "/blog/cisg-formacao-do-contrato-proposta-aceitacao-contraproposta-importacao/", tipo: "Artigo" }
   - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }
   - { titulo: "Contrato de agência e distribuição", href: "/blog/contrato-de-agencia-e-distribuicao-codigo-civil-zona-exclusividade-aviso-previo/", tipo: "Artigo" }
   - { titulo: "Mediação em disputas comerciais (Lei 13.140)", href: "/blog/mediacao-extrajudicial-disputa-comercial-clausula-de-mediacao-lei-13140/", tipo: "Artigo" }
