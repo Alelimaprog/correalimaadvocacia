@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Multa de ofício de 75% e multa qualificada", href: "/blog/multa-de-oficio-75-por-cento-multa-qualificada-100-150-por-cento-importacao-exportacao-art-725-regulamento-aduaneiro-lei-14689/", tipo: "Artigo" }
   - { titulo: "Valoração aduaneira: como a Receita questiona o valor", href: "/blog/valoracao-aduaneira-como-a-receita-questiona-o-valor/", tipo: "Artigo" }
   - { titulo: "Subfaturamento na importação: multa ou perdimento", href: "/blog/subfaturamento-importacao-multa-perdimento-defesa/", tipo: "Artigo" }
   - { titulo: "Guarda de documentos da importação (art. 70 da Lei 10.833/2003)", href: "/blog/guarda-de-documentos-da-importacao-art-70-lei-10833-multa-5-por-cento-arbitramento-sinistro-48-horas/", tipo: "Artigo" }

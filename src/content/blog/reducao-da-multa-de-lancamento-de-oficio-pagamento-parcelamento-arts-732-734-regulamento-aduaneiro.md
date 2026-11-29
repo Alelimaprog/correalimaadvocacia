@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Multa de ofício de 75% e multa qualificada", href: "/blog/multa-de-oficio-75-por-cento-multa-qualificada-100-150-por-cento-importacao-exportacao-art-725-regulamento-aduaneiro-lei-14689/", tipo: "Artigo" }
   - { titulo: "Decadência e prescrição dos tributos aduaneiros", href: "/blog/decadencia-e-prescricao-tributos-aduaneiros-5-anos-drawback-restituicao-arts-752-757-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Multa e juros de mora sobre tributos aduaneiros", href: "/blog/multa-de-mora-e-juros-selic-tributos-aduaneiros-0-33-por-dia-limite-20-por-cento-arts-746-751-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Representação fiscal para fins penais no Regulamento Aduaneiro", href: "/blog/representacao-fiscal-para-fins-penais-aduaneira-e-importacao-por-orgao-publico-sem-licenca-arts-740-743-regulamento-aduaneiro/", tipo: "Artigo" }
