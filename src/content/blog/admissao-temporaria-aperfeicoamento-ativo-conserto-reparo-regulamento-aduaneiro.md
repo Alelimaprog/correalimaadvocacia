@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Admissão temporária com suspensão total (RA, arts. 353 a 366)", href: "/blog/admissao-temporaria-com-suspensao-total-bens-admitidos-condicoes-prazo-veiculos-de-turistas-e-garantia-arts-353-366-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Regimes aduaneiros especiais: regras gerais (RA, arts. 307 a 314)", href: "/blog/regimes-aduaneiros-especiais-regras-gerais-prazo-de-suspensao-termo-de-responsabilidade-residuos-e-descumprimento-arts-307-314-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Peças para aeronaves e embarcações: isenção do imposto de importação", href: "/blog/isencao-do-imposto-de-importacao-para-pecas-de-reparo-revisao-e-manutencao-de-aeronaves-e-embarcacoes-art-174-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Termo de responsabilidade nos regimes aduaneiros especiais", href: "/blog/termo-de-responsabilidade-regimes-aduaneiros-especiais-garantia-exigencia-do-credito-arts-758-767-regulamento-aduaneiro/", tipo: "Artigo" }
