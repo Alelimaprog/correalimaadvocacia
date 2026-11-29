@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "recuperacao-de-credito"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Contrato de comissão e cláusula del credere", href: "/blog/contrato-de-comissao-mercantil-codigo-civil-comissario-clausula-del-credere/", tipo: "Artigo" }
   - { titulo: "Contrato de agência e distribuição", href: "/blog/contrato-de-agencia-e-distribuicao-codigo-civil-zona-exclusividade-aviso-previo/", tipo: "Artigo" }
   - { titulo: "Mediação em disputas comerciais (Lei 13.140)", href: "/blog/mediacao-extrajudicial-disputa-comercial-clausula-de-mediacao-lei-13140/", tipo: "Artigo" }
   - { titulo: "Recuperação de crédito", href: "/areas-de-atuacao/recuperacao-de-credito/", tipo: "Área" }
