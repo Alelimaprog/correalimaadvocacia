@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Depósito franco: armazenagem para países limítrofes", href: "/blog/deposito-franco-armazenagem-paises-limitrofes-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Recof: entreposto industrial sob controle informatizado", href: "/blog/recof-entreposto-industrial-controle-informatizado-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Depósito especial: estoque de peças com suspensão", href: "/blog/deposito-especial-pecas-de-reposicao-suspensao-tributos-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Loja franca (free shop): regras do regime aduaneiro", href: "/blog/loja-franca-free-shop-duty-free-regime-aduaneiro-cidades-gemeas/", tipo: "Artigo" }
