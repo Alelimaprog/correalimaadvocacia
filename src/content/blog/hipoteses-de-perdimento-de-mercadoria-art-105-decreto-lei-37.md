@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Mercadoria de importação proibida: apreensão e perdimento", href: "/blog/mercadoria-de-importacao-proibida-apreensao-liminar-perdimento-decreto-lei-1455/", tipo: "Artigo" }
   - { titulo: "Multas dos arts. 106 e 108 do DL 37: desvio e extravio", href: "/blog/multas-proporcionais-ao-imposto-desvio-isencao-admissao-temporaria-extravio-art-106-108-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Perdimento convertido em multa: mercadoria não localizada", href: "/blog/perdimento-convertido-em-multa-mercadoria-nao-localizada/", tipo: "Artigo" }
   - { titulo: "Mercadoria apreendida: leilão, doação e indenização", href: "/blog/destinacao-mercadoria-apreendida-perdimento-leilao-doacao-indenizacao-decreto-lei-1455/", tipo: "Artigo" }

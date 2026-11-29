@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
+  - { titulo: "Mercadoria de importação proibida: apreensão e perdimento", href: "/blog/mercadoria-de-importacao-proibida-apreensao-liminar-perdimento-decreto-lei-1455/", tipo: "Artigo" }
   - { titulo: "Contrabando e descaminho no Código Penal", href: "/blog/contrabando-e-descaminho-codigo-penal-art-334-334-a-importacao/", tipo: "Artigo" }
   - { titulo: "LPCO e órgãos anuentes na importação", href: "/blog/lpco-orgaos-anuentes-importacao-duimp/", tipo: "Artigo" }
   - { titulo: "Ex-tarifário: redução do Imposto de Importação", href: "/blog/ex-tarifario-reducao-imposto-de-importacao/", tipo: "Artigo" }
