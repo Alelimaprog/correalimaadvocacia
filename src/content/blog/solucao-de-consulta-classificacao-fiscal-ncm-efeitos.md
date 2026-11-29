@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
+  - { titulo: "Direito antidumping na importação", href: "/blog/direito-antidumping-importacao-cobranca-garantia-multa/", tipo: "Artigo" }
   - { titulo: "Multa de 1% por erro de NCM revogada pela LC 227/2026", href: "/blog/multa-1-por-cento-erro-ncm-revogada-lc-227/", tipo: "Artigo" }
   - { titulo: "Revisão aduaneira depois do desembaraço", href: "/blog/revisao-aduaneira-apos-desembaraco-prazo/", tipo: "Artigo" }
   - { titulo: "Classificação fiscal (NCM)", href: "/areas-de-atuacao/direito-aduaneiro-tributario/classificacao-fiscal-ncm/", tipo: "Área" }
