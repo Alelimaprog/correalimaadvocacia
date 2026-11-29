@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Redução da multa de ofício no Regulamento Aduaneiro", href: "/blog/reducao-da-multa-de-lancamento-de-oficio-pagamento-parcelamento-arts-732-734-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Hipóteses de perdimento de mercadoria (art. 105 do DL 37)", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Perdimento de veículo e multa ao transportador", href: "/blog/perdimento-de-veiculo-caminhao-multa-transportador-lei-10833/", tipo: "Artigo" }
   - { titulo: "Bagagem de viajante: isenção e tributação especial (DL 2.120)", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }

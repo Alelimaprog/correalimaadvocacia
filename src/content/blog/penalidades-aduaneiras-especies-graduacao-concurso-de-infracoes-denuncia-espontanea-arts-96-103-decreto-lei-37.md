@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Redução da multa de ofício no Regulamento Aduaneiro", href: "/blog/reducao-da-multa-de-lancamento-de-oficio-pagamento-parcelamento-arts-732-734-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Infração aduaneira: responsabilidade objetiva (arts. 94 e 95 do DL 37)", href: "/blog/infracao-aduaneira-responsabilidade-objetiva-quem-responde-art-94-95-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Retificação da DI ou Duimp, multa e denúncia espontânea", href: "/blog/retificacao-di-duimp-multa-denuncia-espontanea/", tipo: "Artigo" }
   - { titulo: "Hipóteses de perdimento de mercadoria (art. 105 do DL 37)", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }
