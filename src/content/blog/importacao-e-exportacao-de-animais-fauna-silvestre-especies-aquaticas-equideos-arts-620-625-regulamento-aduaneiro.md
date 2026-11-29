@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Saída de obras de arte, objetos arqueológicos e livros antigos", href: "/blog/exportacao-de-obras-de-arte-antiguidades-objetos-arqueologicos-livros-antigos-iphan-arts-626-632-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Admissão temporária: prazos e pagamento proporcional", href: "/blog/admissao-temporaria-prazos-pagamento-proporcional/", tipo: "Artigo" }
   - { titulo: "Importação com anuência do Ibama", href: "/blog/importacao-produtos-controlados-ibama-anuencia/", tipo: "Artigo" }
   - { titulo: "LPCO e órgãos anuentes na importação", href: "/blog/lpco-orgaos-anuentes-importacao-duimp/", tipo: "Artigo" }

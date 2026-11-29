@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Saída de obras de arte, objetos arqueológicos e livros antigos", href: "/blog/exportacao-de-obras-de-arte-antiguidades-objetos-arqueologicos-livros-antigos-iphan-arts-626-632-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bens sensíveis e materiais nucleares (RA, arts. 612 a 614)", href: "/blog/bens-sensiveis-uso-duplo-exportacao-autorizacao-materiais-nucleares-cnen-arts-612-614-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação de resíduos sólidos e rejeitos (RA, art. 636-A)", href: "/blog/importacao-de-residuos-solidos-e-rejeitos-proibicao-devolucao-convencao-da-basileia-art-636-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Mercadoria de importação proibida: apreensão e perdimento", href: "/blog/mercadoria-de-importacao-proibida-apreensao-liminar-perdimento-decreto-lei-1455/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Saída de obras de arte, objetos arqueológicos e livros antigos", href: "/blog/exportacao-de-obras-de-arte-antiguidades-objetos-arqueologicos-livros-antigos-iphan-arts-626-632-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Imposto de Exportação: base de cálculo e alíquota", href: "/blog/imposto-de-exportacao-base-de-calculo-aliquota-restituicao/", tipo: "Artigo" }
   - { titulo: "Mercadoria que volta ou é devolvida: paga Imposto de Importação?", href: "/blog/retorno-mercadoria-exportada-devolucao-importada-imposto-importacao/", tipo: "Artigo" }
   - { titulo: "Admissão temporária: prazos e pagamento proporcional", href: "/blog/admissao-temporaria-prazos-pagamento-proporcional/", tipo: "Artigo" }
