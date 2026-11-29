@@ -70,6 +70,7 @@ Ao se sub-rogar, a seguradora assume os direitos do segurado contra o transporta
 
 - **Transporte marítimo:** a **Súmula 151 do STF** diz que prescreve em um ano a ação do segurador sub-rogado para haver indenização por extravio ou perda de carga transportada por navio. O Decreto-Lei nº 116/1967 fixa um ano, contado do término da descarga, para as ações por falta, avaria e danos à carga (art. 8º).
 - **Transporte rodoviário:** prescreve em um ano a pretensão de reparação pelos danos relativos aos contratos de transporte, contado do conhecimento do dano (Lei nº 11.442/2007, art. 18).
+- **Transporte aéreo internacional:** a Convenção de Montreal fixa 2 anos para a ação e prazos próprios de protesto (14 dias na avaria e 21 no atraso). Veja [carga aérea avariada ou extraviada](/blog/avaria-extravio-carga-aerea-importacao-convencao-de-montreal/).
 
 Por isso, a seguradora costuma pedir rapidamente os documentos ao segurado. A demora em regular o sinistro pode encurtar o tempo disponível para a ação regressiva.
 
