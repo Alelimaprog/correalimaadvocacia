@@ -45,7 +45,7 @@ A Antaq também publica as estatísticas de movimentação do porto. O [painel d
 ## O caminho típico de um contêiner importado
 
 1. **Atracação e descarga.** O navio atraca sob coordenação da autoridade portuária, e o contêiner é descarregado no terminal.
-2. **Presença de carga e armazenagem.** A carga fica no terminal de descarga ou é removida em trânsito aduaneiro para outro recinto alfandegado, como um porto seco ou um terminal retroportuário. É nesse momento que começa a contagem da armazenagem.
+2. **Presença de carga e armazenagem.** A carga fica no terminal de descarga ou é removida em [trânsito aduaneiro](/blog/transito-aduaneiro-dta-prazos-responsabilidade-transportador/) para outro recinto alfandegado, como um porto seco ou um terminal retroportuário. É nesse momento que começa a contagem da armazenagem.
 3. **Registro da declaração.** O importador, ou seu despachante, registra a declaração de importação (DUIMP ou, onde ainda aplicável, DI) e recolhe os tributos.
 4. **Parametrização e conferência.** A declaração é selecionada para um canal de conferência. Nos canais com exame documental ou físico, a fiscalização pode fazer exigências.
 5. **Desembaraço e entrega.** Concluída a conferência e pagos os encargos do terminal, a carga é liberada.
