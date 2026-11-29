@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Cabotagem e remessas postais no Regulamento Aduaneiro", href: "/blog/cabotagem-e-remessas-postais-controle-aduaneiro-deposito-em-recinto-alfandegado-busca-arts-668-672-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Trânsito aduaneiro (DTA): prazos e responsabilidade", href: "/blog/transito-aduaneiro-dta-prazos-responsabilidade-transportador/", tipo: "Artigo" }
   - { titulo: "Autoridade portuária e alfandegamento", href: "/blog/autoridade-portuaria-administracao-do-porto-atribuicoes-cap-alfandegamento-lei-12815/", tipo: "Artigo" }
   - { titulo: "Calculadora de armazenagem portuária", href: "/ferramentas/calculadora-de-armazenagem-portuaria/", tipo: "Ferramenta" }

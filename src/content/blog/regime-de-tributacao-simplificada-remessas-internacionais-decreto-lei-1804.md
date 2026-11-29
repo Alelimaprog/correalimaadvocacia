@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Cabotagem e remessas postais no Regulamento Aduaneiro", href: "/blog/cabotagem-e-remessas-postais-controle-aduaneiro-deposito-em-recinto-alfandegado-busca-arts-668-672-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bagagem de viajante: isenção e tributação especial (DL 2.120)", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "RTU: importação do Paraguai com tributação unificada", href: "/blog/regime-de-tributacao-unificada-rtu-importacao-do-paraguai-aliquota-42-25-microempresa-simples-lei-11898/", tipo: "Artigo" }
   - { titulo: "Perdimento de mercadoria: as 19 hipóteses do art. 105", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }

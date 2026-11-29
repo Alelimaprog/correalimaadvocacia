@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Cabotagem e remessas postais no Regulamento Aduaneiro", href: "/blog/cabotagem-e-remessas-postais-controle-aduaneiro-deposito-em-recinto-alfandegado-busca-arts-668-672-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Mercadoria de naufrágio: entrega à aduana e prazo de 60 dias", href: "/blog/mercadoria-de-naufragio-ou-sinistro-reparticao-aduaneira-prazo-60-dias-gratificacao-arts-55-57-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Zona primária, zona secundária e porto seco", href: "/blog/zona-primaria-zona-secundaria-porto-seco-recinto-alfandegado-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importar pelo Porto de Santos: entidades, fluxo e custos", href: "/blog/importar-pelo-porto-de-santos-entidades-fluxo-custos/", tipo: "Artigo" }
