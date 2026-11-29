@@ -245,6 +245,21 @@
       "fonte": "https://www.planalto.gov.br/ccivil_03/leis/l9430.htm",
       "conferido": "2026-11-29",
       "obs": "Conferido no Planalto em 29/11/2026: § 1º com redação da Lei 14.689/2023, incisos VI (100%) e VII (150% na reincidência) e §§ 1º-A e 1º-C incluídos; §§ 1º-B e 1º-D vetados. O RA, art. 725, II, ainda fala em 150%. Data da Lei 14.689/2023 não conferida na fonte."
+    },
+    {
+      "id": "lei-10522-art-19",
+      "rotulo": "Lei 10.522/2002, art. 19, § 4º (revogado) e art. 19-A (Receita não constitui créditos sobre os temas do art. 19)",
+      "diploma": "10\\.522",
+      "artigos": [
+        "19",
+        "19-A"
+      ],
+      "alteracao": "alterado",
+      "por": "Lei 13.874/2019",
+      "data": "2019-09-20",
+      "fonte": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10522.htm",
+      "conferido": "2026-11-29",
+      "obs": "Conferido no Planalto em 29/11/2026: § 4º do art. 19 marcado como revogado (nota de redação da Lei 13.874/2019); caput e incisos II, IV a VII do art. 19 com redação ou inclusão da Lei 13.874/2019; art. 19-A incluído pela mesma lei. O RA, art. 744, parágrafo único, ainda cita o art. 19, § 4º. Data da Lei 13.874/2019 não conferida na fonte."
     }
   ]
 }
