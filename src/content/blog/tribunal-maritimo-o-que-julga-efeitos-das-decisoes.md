@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Auto de infração da autoridade marítima", href: "/blog/auto-de-infracao-autoridade-maritima-defesa-recurso-apreensao-embarcacao/", tipo: "Artigo" }
   - { titulo: "Praticagem: obrigatoriedade e preço", href: "/blog/praticagem-obrigatoria-preco-isencao-lei-9537/", tipo: "Artigo" }
   - { titulo: "Responsabilidade do transportador marítimo", href: "/blog/responsabilidade-do-transportador-maritimo-limites-excludentes/", tipo: "Artigo" }
   - { titulo: "Avaria ou falta de carga: ressalva, vistoria e prazos", href: "/blog/avaria-ou-falta-de-carga-no-porto-ressalva-vistoria-prazos/", tipo: "Artigo" }
