@@ -64,6 +64,7 @@ O termo é baixado quando a unidade de destino conclui o trânsito (art. 344). P
 | Chegada fora do prazo, sem motivo justificado | A unidade de destino comunica a de origem e pode adotar cautelas especiais com o transportador, como acompanhamento fiscal sistemático, sem prejuízo das penalidades (art. 343, § 2º) |
 | Acidente, risco à carga, embargo ou rompimento de lacre | O trânsito pode ser interrompido, e o transportador deve comunicar o fato imediatamente à unidade aduaneira do local onde está o veículo (art. 340 e parágrafo único) |
 | Lacre violado, adulterado ou trocado, ou volume manipulado | O fato é apurado em procedimento administrativo, com representação fiscal para fins penais (art. 343, § 3º) |
+| Veículo terrestre desviado da rota legal sem motivo justificado, ou que não chega ao destino | Pode haver perdimento do veículo e da mercadoria; a não chegada configura desvio de rota legal e extravio (art. 688, VI e §§ 1º e 3º). Veja [perdimento de veículo](/blog/perdimento-de-veiculo-caminhao-multa-transportador-lei-10833/) |
 | Extravio ou avaria no percurso | A autoridade pode autorizar o prosseguimento até o destino, com cautelas (art. 345, § 1º) |
 
 O transportador responde pelo conteúdo dos volumes nos casos do art. 661 (art. 338): substituição de mercadoria após o embarque, extravio em volume com indícios de violação e volume com peso ou dimensão inferior ao manifestado. Os tributos e multas sobre mercadoria extraviada são exigidos do responsável por auto de infração, nos termos do Decreto nº 70.235/1972 (art. 660). O lançamento é dispensado se o importador ou o responsável assumir espontaneamente o pagamento (art. 660, § 2º).
@@ -99,7 +100,7 @@ Cobrança de tributos por carga que não chegou ao destino, auto de infração p
 
 ## Fontes
 
-- [Decreto nº 6.759/2009 (Regulamento Aduaneiro)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 315 a 345, 660 e 661 (Planalto, conferido em 29/11/2026).
+- [Decreto nº 6.759/2009 (Regulamento Aduaneiro)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 315 a 345, 660, 661 e 688 (Planalto, conferido em 29/11/2026).
 - [Decreto-Lei nº 37/1966](https://www.planalto.gov.br/ccivil_03/decreto-lei/del0037.htm), arts. 73 e 74, citados como base legal pelo Regulamento Aduaneiro.
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.
