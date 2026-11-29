@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-internacional"
 readingMinutes: 5
 relacionados:
+  - { titulo: "CISG: interpretação, usos e alteração do contrato", href: "/blog/cisg-interpretacao-do-contrato-usos-e-costumes-alteracao-por-escrito-importacao/", tipo: "Artigo" }
   - { titulo: "CISG: obrigações do comprador e direitos do vendedor", href: "/blog/cisg-obrigacoes-do-comprador-pagamento-recebimento-direitos-do-vendedor-exportacao/", tipo: "Artigo" }
   - { titulo: "CISG (Convenção de Viena) na importação", href: "/blog/cisg-convencao-de-viena-compra-e-venda-internacional-importacao-decreto-8327/", tipo: "Artigo" }
   - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }
