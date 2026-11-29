@@ -4,10 +4,11 @@ description: "Valoração aduaneira: os métodos do Acordo da OMC, ajustes do va
 h1: "Valoração aduaneira: quando a Receita questiona o valor declarado"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-26
-updatedDate: 2026-11-26
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Capatazia no valor aduaneiro: Tema 1014 e Decreto 11.090", href: "/blog/capatazia-valor-aduaneiro-tema-1014-decreto-11090/", tipo: "Artigo" }
   - { titulo: "Subfaturamento na importação", href: "/blog/subfaturamento-importacao-multa-perdimento-defesa/", tipo: "Artigo" }
   - { titulo: "Retenção de mercadorias", href: "/areas-de-atuacao/direito-aduaneiro-tributario/retencao-de-mercadorias/", tipo: "Área" }
   - { titulo: "Multa na alfândega", href: "/blog/multa-aduaneira-retencao-de-mercadoria-o-que-fazer/", tipo: "Artigo" }
