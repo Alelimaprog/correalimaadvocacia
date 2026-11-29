@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Guarda de documentos da importação: o que diz o art. 70", href: "/blog/guarda-de-documentos-da-importacao-art-70-lei-10833-multa-5-por-cento-arbitramento-sinistro-48-horas/", tipo: "Artigo" }
   - { titulo: "Multa por não informar carga: agente de carga e DL 37", href: "/blog/multa-informacao-carga-agente-de-carga-art-107-iv-e/", tipo: "Artigo" }
   - { titulo: "Multas proporcionais ao imposto (arts. 106 a 108)", href: "/blog/multas-proporcionais-ao-imposto-desvio-isencao-admissao-temporaria-extravio-art-106-108-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Simulador de multas aduaneiras", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }

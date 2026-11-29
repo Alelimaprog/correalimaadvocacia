@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Guarda de documentos da importação: o que diz o art. 70", href: "/blog/guarda-de-documentos-da-importacao-art-70-lei-10833-multa-5-por-cento-arbitramento-sinistro-48-horas/", tipo: "Artigo" }
   - { titulo: "Infração aduaneira: quem responde e quando não há multa", href: "/blog/infracao-aduaneira-responsabilidade-objetiva-quem-responde-art-94-95-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Imposto de Importação: fato gerador, base e quem paga", href: "/blog/imposto-de-importacao-fato-gerador-base-de-calculo-contribuinte-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Recom: industrialização por encomenda de veículos", href: "/blog/recom-industrializacao-por-encomenda-veiculos-chassis-regulamento-aduaneiro/", tipo: "Artigo" }

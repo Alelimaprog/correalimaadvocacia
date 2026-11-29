@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Guarda de documentos da importação: o que diz o art. 70", href: "/blog/guarda-de-documentos-da-importacao-art-70-lei-10833-multa-5-por-cento-arbitramento-sinistro-48-horas/", tipo: "Artigo" }
   - { titulo: "Multas fixas aduaneiras do art. 107 do DL 37: tabela de valores", href: "/blog/multas-fixas-aduaneiras-art-107-decreto-lei-37-valores-conteiner-nao-localizado-embaraco-fiscalizacao/", tipo: "Artigo" }
   - { titulo: "Radar suspenso e CNPJ inapto no Siscomex", href: "/blog/radar-siscomex-suspenso-cnpj-inapto-importador/", tipo: "Artigo" }
   - { titulo: "Despachante aduaneiro: representação no despacho", href: "/blog/despachante-aduaneiro-representacao-no-despacho-registro-requisitos-regulamento-aduaneiro/", tipo: "Artigo" }
