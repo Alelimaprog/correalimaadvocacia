@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Importação e exportação de animais (RA, arts. 620 a 625)", href: "/blog/importacao-e-exportacao-de-animais-fauna-silvestre-especies-aquaticas-equideos-arts-620-625-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação de OGM e de biodiesel (RA, arts. 616 e 617)", href: "/blog/importacao-de-ogm-transgenicos-ctnbio-e-de-biodiesel-registro-especial-anp-arts-616-617-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Importação com anuência do Ibama", href: "/blog/importacao-produtos-controlados-ibama-anuencia/", tipo: "Artigo" }
   - { titulo: "LPCO e órgãos anuentes na importação", href: "/blog/lpco-orgaos-anuentes-importacao-duimp/", tipo: "Artigo" }
