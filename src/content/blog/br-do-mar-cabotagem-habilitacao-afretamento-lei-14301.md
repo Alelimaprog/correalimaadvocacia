@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Óleo bunker na cabotagem: suspensão do PIS/Cofins-Importação", href: "/blog/suspensao-do-pis-cofins-importacao-do-oleo-bunker-para-navegacao-de-cabotagem-e-apoio-portuario-art-292-regulamento-aduaneiro-lei-11774/", tipo: "Artigo" }
   - { titulo: "Bandeira brasileira na importação com isenção", href: "/blog/bandeira-brasileira-na-importacao-com-isencao-arts-118-210-211-regulamento-aduaneiro-e-revogacao-do-art-2-do-decreto-lei-666/", tipo: "Artigo" }
   - { titulo: "Cabotagem e remessas postais no Regulamento Aduaneiro", href: "/blog/cabotagem-e-remessas-postais-controle-aduaneiro-deposito-em-recinto-alfandegado-busca-arts-668-672-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Afretamento de embarcação: casco nu, por tempo e por viagem", href: "/blog/afretamento-de-embarcacao-casco-nu-tempo-viagem-cabotagem/", tipo: "Artigo" }

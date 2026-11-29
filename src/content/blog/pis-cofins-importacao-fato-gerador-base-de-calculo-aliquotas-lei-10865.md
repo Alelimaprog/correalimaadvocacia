@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Óleo bunker na cabotagem: suspensão do PIS/Cofins-Importação", href: "/blog/suspensao-do-pis-cofins-importacao-do-oleo-bunker-para-navegacao-de-cabotagem-e-apoio-portuario-art-292-regulamento-aduaneiro-lei-11774/", tipo: "Artigo" }
   - { titulo: "Isenções do PIS/Cofins-Importação: hipóteses e transferência dos bens", href: "/blog/isencoes-do-pis-pasep-importacao-e-cofins-importacao-hipoteses-transferencia-e-destinacao-arts-256-258-a-regulamento-aduaneiro-lei-10865/", tipo: "Artigo" }
   - { titulo: "Papel imune e livros na importação", href: "/blog/papel-imune-livros-jornais-e-periodicos-imunidade-na-importacao-e-registro-especial-arts-211-a-211-b-regulamento-aduaneiro-lei-11945/", tipo: "Artigo" }
   - { titulo: "Imposto de Importação: fato gerador, base e quem paga", href: "/blog/imposto-de-importacao-fato-gerador-base-de-calculo-contribuinte-decreto-lei-37/", tipo: "Artigo" }

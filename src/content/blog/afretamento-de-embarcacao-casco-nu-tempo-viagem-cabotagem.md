@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Óleo bunker na cabotagem: suspensão do PIS/Cofins-Importação", href: "/blog/suspensao-do-pis-cofins-importacao-do-oleo-bunker-para-navegacao-de-cabotagem-e-apoio-portuario-art-292-regulamento-aduaneiro-lei-11774/", tipo: "Artigo" }
   - { titulo: "Bandeira brasileira na importação com isenção", href: "/blog/bandeira-brasileira-na-importacao-com-isencao-arts-118-210-211-regulamento-aduaneiro-e-revogacao-do-art-2-do-decreto-lei-666/", tipo: "Artigo" }
   - { titulo: "Cláusula arbitral em contratos de comércio exterior", href: "/blog/clausula-arbitral-contrato-comercio-exterior-transporte-lei-9307/", tipo: "Artigo" }
   - { titulo: "Registro Especial Brasileiro (REB)", href: "/blog/registro-especial-brasileiro-reb-bandeira-tripulacao-lei-9432/", tipo: "Artigo" }
