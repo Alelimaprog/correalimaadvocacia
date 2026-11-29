@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Exportação sem saída do território (exportação ficta): art. 233 do RA", href: "/blog/exportacao-sem-saida-do-territorio-nacional-exportacao-ficta-art-233-regulamento-aduaneiro-lei-10833-art-61/", tipo: "Artigo" }
   - { titulo: "Empresa comercial exportadora: compra para exportação (DL 1.248)", href: "/blog/empresa-comercial-exportadora-trading-compra-com-fim-especifico-de-exportacao-arts-228-232-regulamento-aduaneiro-decreto-lei-1248/", tipo: "Artigo" }
   - { titulo: "Isenções do imposto de exportação: café, açúcar, bagagem e fronteira", href: "/blog/isencoes-do-imposto-de-exportacao-cafe-acucar-bagagem-e-fronteira-arts-218-227-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Multas na exportação", href: "/blog/multas-na-exportacao-fraude-de-preco-peso-classificacao-saida-proibida-exportacao-temporaria-arts-718-724-regulamento-aduaneiro/", tipo: "Artigo" }

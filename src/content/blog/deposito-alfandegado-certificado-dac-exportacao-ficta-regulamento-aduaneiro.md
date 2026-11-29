@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Exportação sem saída do território (exportação ficta): art. 233 do RA", href: "/blog/exportacao-sem-saida-do-territorio-nacional-exportacao-ficta-art-233-regulamento-aduaneiro-lei-10833-art-61/", tipo: "Artigo" }
   - { titulo: "Zona primária, zona secundária e porto seco", href: "/blog/zona-primaria-zona-secundaria-porto-seco-recinto-alfandegado-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Depósito franco: armazenagem para países limítrofes", href: "/blog/deposito-franco-armazenagem-paises-limitrofes-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Recof: entreposto industrial sob controle informatizado", href: "/blog/recof-entreposto-industrial-controle-informatizado-regulamento-aduaneiro/", tipo: "Artigo" }
