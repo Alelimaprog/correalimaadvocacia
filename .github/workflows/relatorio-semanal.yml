@@ -164,6 +164,14 @@ jobs:
           USO_RELATORIO: uso-actions.md
         run: node scripts/uso-actions.mjs > /dev/null
 
+      - name: Links legados apontando para o domínio
+        id: legados
+        continue-on-error: true
+        env:
+          LEGADOS_BASE: https://correalimaadvocacia.com.br
+          LEGADOS_RELATORIO: legados-relatorio.md
+        run: node scripts/links-legados.mjs > /dev/null
+
       - name: Montar o relatório
         if: always()
         env:
@@ -177,6 +185,7 @@ jobs:
           S_CONC: ${{ steps.concorrentes.outcome }}
           S_PSI: ${{ steps.pagespeed.outcome }}
           S_USO: ${{ steps.uso.outcome }}
+          S_LEGADOS: ${{ steps.legados.outcome }}
           EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           sit() { case "$1" in success) echo "ok";; failure) echo "**falhou**";; skipped) echo "não rodou";; *) echo "${1:-não rodou}";; esac; }
@@ -198,6 +207,7 @@ jobs:
             echo "| Monitor de concorrentes | $(sit "$S_CONC") |"
             echo "| PageSpeed (campo) | $(sit "$S_PSI") |"
             echo "| Uso do Actions | $(sit "$S_USO") |"
+            echo "| Links legados (URLs antigas com 404) | $(sit "$S_LEGADOS") |"
             echo
             if [ "$S_BUILD" = failure ] && [ -f build.log ]; then
               echo "## Build: fim do log"; echo; echo '```'; tail -n 40 build.log; echo '```'; echo
@@ -215,6 +225,7 @@ jobs:
             fi
             [ -f desatualizado.md ] && { cat desatualizado.md; echo; } || { echo "## Conteúdo desatualizado"; echo; echo "Não gerado; veja o log."; echo; }
             [ -f radar-relatorio.md ] && { cat radar-relatorio.md; echo; } || { echo "## Radar normativo"; echo; echo "Não gerado; veja o log."; echo; }
+            [ -f legados-relatorio.md ] && { cat legados-relatorio.md; echo; }
             if [ -f e2e-relatorio.md ]; then cat e2e-relatorio.md; echo
             else echo "## Teste de navegador em produção (e2e)"; echo; echo "Não gerado; veja o log."; [ -f e2e.log ] && { echo; echo '```'; tail -n 30 e2e.log; echo '```'; }; echo; fi
             [ -f pagespeed-relatorio.md ] && { cat pagespeed-relatorio.md; echo; } || { echo "## PageSpeed: dados de campo"; echo; echo "Não gerado; veja o log."; echo; }
