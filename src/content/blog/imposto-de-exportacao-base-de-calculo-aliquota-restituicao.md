@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Exportação por conta e ordem: prazo de 30 dias e solidariedade", href: "/blog/exportacao-por-conta-e-ordem-prazo-30-dias-responsabilidade-solidaria-art-81-a-mp-2158-35/", tipo: "Artigo" }
   - { titulo: "Despacho de exportação: etapas no Regulamento Aduaneiro", href: "/blog/despacho-de-exportacao-declaracao-conferencia-desembaraco-averbacao-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Retorno de mercadoria exportada e devolução de importada", href: "/blog/retorno-mercadoria-exportada-devolucao-importada-imposto-importacao/", tipo: "Artigo" }
   - { titulo: "Exportação temporária e aperfeiçoamento passivo", href: "/blog/exportacao-temporaria-aperfeicoamento-passivo-prazos-reparo/", tipo: "Artigo" }
