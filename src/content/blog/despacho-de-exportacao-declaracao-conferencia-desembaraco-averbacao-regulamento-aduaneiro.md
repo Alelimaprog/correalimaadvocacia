@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Despacho de importação: declaração, conferência e desembaraço", href: "/blog/despacho-aduaneiro-de-importacao-declaracao-fatura-conferencia-desembaraco-arts-44-54-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Repex: importação de petróleo e derivados para exportação", href: "/blog/repex-importacao-petroleo-bruto-derivados-exportacao-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Depósito alfandegado certificado (DAC): como funciona", href: "/blog/deposito-alfandegado-certificado-dac-exportacao-ficta-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Imposto de exportação: base de cálculo e alíquota", href: "/blog/imposto-de-exportacao-base-de-calculo-aliquota-restituicao/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Despacho de importação: declaração, conferência e desembaraço", href: "/blog/despacho-aduaneiro-de-importacao-declaracao-fatura-conferencia-desembaraco-arts-44-54-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Despacho de exportação: etapas no Regulamento Aduaneiro", href: "/blog/despacho-de-exportacao-declaracao-conferencia-desembaraco-averbacao-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Habilitação no Radar: modalidades e limites", href: "/blog/habilitacao-radar-siscomex-modalidades-limites-revisao/", tipo: "Artigo" }
   - { titulo: "Mercadoria retida na Receita Federal", href: "/blog/mercadoria-retida-receita-federal-o-que-fazer/", tipo: "Artigo" }

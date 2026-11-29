@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Despacho de importação: declaração, conferência e desembaraço", href: "/blog/despacho-aduaneiro-de-importacao-declaracao-fatura-conferencia-desembaraco-arts-44-54-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Multa por não informar carga: agente de carga e DL 37", href: "/blog/multa-informacao-carga-agente-de-carga-art-107-iv-e/", tipo: "Artigo" }
   - { titulo: "Extravio de carga importada: quem paga os tributos", href: "/blog/extravio-de-carga-importada-tributos-transportador-depositario/", tipo: "Artigo" }
   - { titulo: "Infração aduaneira: quem responde e quando não há multa", href: "/blog/infracao-aduaneira-responsabilidade-objetiva-quem-responde-art-94-95-decreto-lei-37/", tipo: "Artigo" }
