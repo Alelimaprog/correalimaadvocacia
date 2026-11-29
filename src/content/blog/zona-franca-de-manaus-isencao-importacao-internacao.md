@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Áreas de livre comércio (ALC): como funciona o regime", href: "/blog/areas-de-livre-comercio-alc-tabatinga-macapa-boa-vista-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "ZPE: zona de processamento de exportação e seus benefícios", href: "/blog/zona-de-processamento-de-exportacao-zpe-regime-suspensao-tributos-lei-11508/", tipo: "Artigo" }
   - { titulo: "Drawback suspensão e isenção", href: "/blog/drawback-suspensao-isencao-como-funciona/", tipo: "Artigo" }
   - { titulo: "Entreposto aduaneiro na importação", href: "/blog/entreposto-aduaneiro-importacao-quando-compensa/", tipo: "Artigo" }

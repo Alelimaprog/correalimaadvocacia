@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 3
 relacionados:
+  - { titulo: "Áreas de livre comércio (ALC): como funciona o regime", href: "/blog/areas-de-livre-comercio-alc-tabatinga-macapa-boa-vista-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Trânsito aduaneiro (DTA): prazos, termo e responsabilidade", href: "/blog/transito-aduaneiro-dta-prazos-responsabilidade-transportador/", tipo: "Artigo" }
   - { titulo: "Depósito alfandegado certificado (DAC): como funciona", href: "/blog/deposito-alfandegado-certificado-dac-exportacao-ficta-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Loja franca (free shop): regras do regime aduaneiro", href: "/blog/loja-franca-free-shop-duty-free-regime-aduaneiro-cidades-gemeas/", tipo: "Artigo" }
