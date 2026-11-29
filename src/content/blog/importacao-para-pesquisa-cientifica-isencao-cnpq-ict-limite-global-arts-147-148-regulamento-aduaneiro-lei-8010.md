@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Medicamentos e instrumental para aids: isenção", href: "/blog/medicamentos-e-instrumental-cientifico-para-tratamento-e-pesquisa-da-aids-isencao-do-imposto-de-importacao-art-175-regulamento-aduaneiro-lei-8032/", tipo: "Artigo" }
   - { titulo: "Urnas eletrônicas: isenção na importação de insumos e componentes", href: "/blog/bens-para-coletores-eletronicos-de-votos-urnas-isencao-de-ii-e-ipi-art-182-regulamento-aduaneiro-lei-9643/", tipo: "Artigo" }
   - { titulo: "Alimentos, fertilizantes e defensivos: isenção sem produção nacional", href: "/blog/importacao-de-alimentos-fertilizantes-e-defensivos-sem-producao-nacional-isencao-ou-reducao-e-quotas-arts-172-173-regulamento-aduaneiro-lei-3244/", tipo: "Artigo" }
   - { titulo: "Importação por partidos e entidades de educação e assistência social", href: "/blog/importacao-por-partidos-politicos-instituicoes-de-educacao-e-assistencia-social-requisitos-da-isencao-art-141-regulamento-aduaneiro-lei-9532/", tipo: "Artigo" }
