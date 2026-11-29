@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Declaração de importação: registro, prazos e documentos", href: "/blog/registro-da-declaracao-de-importacao-inicio-do-despacho-prazos-licenciamento-instrucao-arts-542-553-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Revisão aduaneira depois do desembaraço", href: "/blog/revisao-aduaneira-apos-desembaraco-prazo/", tipo: "Artigo" }
   - { titulo: "Restituição e compensação de tributos pagos a maior na importação", href: "/blog/restituicao-compensacao-tributos-pagos-a-maior-importacao/", tipo: "Artigo" }
   - { titulo: "Simulador de multas aduaneiras", href: "/ferramentas/simulador-de-multas-aduaneiras/", tipo: "Ferramenta" }

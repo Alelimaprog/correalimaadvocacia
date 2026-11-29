@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Declaração de importação: registro, prazos e documentos", href: "/blog/registro-da-declaracao-de-importacao-inicio-do-despacho-prazos-licenciamento-instrucao-arts-542-553-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Despachante aduaneiro e representação no despacho", href: "/blog/despachante-aduaneiro-representacao-no-despacho-registro-requisitos-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Radar suspenso e CNPJ inapto: o que o importador pode fazer", href: "/blog/radar-siscomex-suspenso-cnpj-inapto-importador/", tipo: "Artigo" }
   - { titulo: "Importação por conta e ordem e por encomenda", href: "/blog/importacao-conta-e-ordem-encomenda-diferencas/", tipo: "Artigo" }
