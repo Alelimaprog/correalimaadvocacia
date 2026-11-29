@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "RTU: importação do Paraguai com tributação unificada", href: "/blog/regime-de-tributacao-unificada-rtu-importacao-do-paraguai-aliquota-42-25-microempresa-simples-lei-11898/", tipo: "Artigo" }
   - { titulo: "Entreposto internacional da ZFM e Amazônia Ocidental", href: "/blog/entreposto-internacional-zona-franca-de-manaus-amazonia-ocidental-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Zona Franca de Manaus: isenções na importação e na internação", href: "/blog/zona-franca-de-manaus-isencao-importacao-internacao/", tipo: "Artigo" }
   - { titulo: "Loja franca (free shop): regras do regime aduaneiro", href: "/blog/loja-franca-free-shop-duty-free-regime-aduaneiro-cidades-gemeas/", tipo: "Artigo" }

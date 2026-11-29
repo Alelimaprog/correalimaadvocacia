@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "RTU: importação do Paraguai com tributação unificada", href: "/blog/regime-de-tributacao-unificada-rtu-importacao-do-paraguai-aliquota-42-25-microempresa-simples-lei-11898/", tipo: "Artigo" }
   - { titulo: "Dano ao Erário na importação: as hipóteses do art. 23 do DL 1.455", href: "/blog/dano-ao-erario-hipoteses-art-23-decreto-lei-1455-perdimento-multa-substitutiva-interposicao/", tipo: "Artigo" }
   - { titulo: "Multas fixas aduaneiras do art. 107 do DL 37: tabela de valores", href: "/blog/multas-fixas-aduaneiras-art-107-decreto-lei-37-valores-conteiner-nao-localizado-embaraco-fiscalizacao/", tipo: "Artigo" }
   - { titulo: "Infração aduaneira: quem responde e quando não há multa", href: "/blog/infracao-aduaneira-responsabilidade-objetiva-quem-responde-art-94-95-decreto-lei-37/", tipo: "Artigo" }
