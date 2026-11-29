@@ -4,7 +4,7 @@ description: "O que é o Tribunal Marítimo, o que são acidentes e fatos da nav
 h1: "Tribunal Marítimo: o que julga, como funciona e qual o efeito da decisão para quem teve a carga atingida"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
@@ -26,7 +26,7 @@ O Tribunal Marítimo é regido pela Lei nº 2.180/1954. Este artigo resume o que
 
 ## O que é o Tribunal Marítimo
 
-Segundo a lei, o Tribunal Marítimo tem jurisdição em todo o território nacional e é um **órgão autônomo, auxiliar do Poder Judiciário**. Ele é vinculado ao Ministério da Marinha quanto ao pessoal militar e aos recursos orçamentários. Sua atribuição é **julgar os acidentes e fatos da navegação marítima, fluvial e lacustre** e as questões relacionadas a essa atividade previstas na lei (art. 1º, com a redação da Lei nº 5.056/1966).
+Segundo a lei, o Tribunal Marítimo tem jurisdição em todo o território nacional e é um **órgão autônomo, auxiliar do Poder Judiciário**. A lei, na redação de 1966, o vincula ao Ministério da Marinha quanto ao pessoal militar e aos recursos orçamentários. Sua atribuição é **julgar os acidentes e fatos da navegação marítima, fluvial e lacustre** e as questões relacionadas a essa atividade previstas na lei (art. 1º, com a redação da Lei nº 5.056/1966).
 
 Apesar do nome, ele **não faz parte do Poder Judiciário**. É um tribunal administrativo, especializado em navegação.
 

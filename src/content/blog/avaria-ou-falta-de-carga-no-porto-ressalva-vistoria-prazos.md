@@ -4,7 +4,7 @@ description: "Carga desembarcada com avaria ou falta: como fazer a ressalva, qua
 h1: "Avaria ou falta de carga no transporte marítimo: ressalva, vistoria e prazos para reclamar"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
@@ -96,7 +96,7 @@ O dano aparente deve ser ressalvado na entrega. Para avaria não perceptível à
 
 **O que acontece se eu receber a carga sem ressalva?**
 
-A lei presume que a mercadoria foi entregue pelo total e nas condições indicadas no conhecimento (DL 116/1967, art. 1º, § 1º). A prova do dano fica mais difícil, mas o aviso de dez dias para dano não aparente continua a valer.
+Quem recebe a carga deve conferi-la e apresentar as reclamações que tiver, sob pena de decadência (Código Civil, art. 754). Sem ressalva, a prova do dano fica mais difícil, mas o aviso de dez dias para dano não aparente continua a valer (art. 754, parágrafo único).
 
 **Qual o prazo para entrar com ação contra o transportador marítimo por avaria ou falta?**
 

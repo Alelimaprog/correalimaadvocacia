@@ -4,7 +4,7 @@ description: "Quem é quem na importação pelo Porto de Santos (APS, Alfândega
 h1: "Importar pelo Porto de Santos: entidades, fluxo da carga e problemas comuns"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
@@ -22,7 +22,7 @@ Direito Aduaneiro-Tributário
 
 28/11/2026•7 min de leitura•Por Equipe Corrêa Lima Advocacia
 
-Quem importa pela primeira vez pelo Porto de Santos costuma receber cobranças e exigências de instituições diferentes sem saber quem responde pelo quê. A autoridade portuária não libera carga, a Receita não define a tarifa do terminal e o armador não tem nada a ver com a armazenagem. Entender esse mapa evita reclamar no lugar errado e ajuda a agir mais cedo quando algo trava.
+Quem importa pela primeira vez pelo Porto de Santos costuma receber cobranças e exigências de instituições diferentes sem saber quem responde pelo quê. A autoridade portuária não libera carga, a Receita não define a tarifa do terminal e o armador não cobra a armazenagem do terminal. Entender esse mapa evita reclamar no lugar errado e ajuda a agir mais cedo quando algo trava.
 
 Este texto descreve as entidades envolvidas, o caminho típico de um contêiner importado e os problemas mais comuns. Se a carga já está parada, o roteiro prático está em [mercadoria retida no Porto de Santos: como liberar](/blog/mercadoria-retida-porto-de-santos-como-liberar/).
 
@@ -65,7 +65,7 @@ A Antaq também publica as estatísticas de movimentação do porto. O [painel d
 
 **Armazenagem.** Enquanto a carga não é liberada, o terminal cobra por período. A cobrança deve seguir a tabela do recinto. A [calculadora de armazenagem portuária](/ferramentas/calculadora-de-armazenagem-portuaria/) ajuda a estimar o custo por período a partir dos parâmetros que você informar.
 
-**Demurrage.** A sobre-estadia é cobrada pelo armador pelo tempo em que o contêiner fica com o importador além do prazo livre. Ela continua correndo mesmo quando a carga está parada por exigência da Receita. A [calculadora de demurrage](/ferramentas/calculadora-de-demurrage/) estima o valor com base no prazo livre e na tabela diária contratados. A discussão jurídica sobre a cobrança está em [demurrage e detention de contêiner](/areas-de-atuacao/direito-maritimo-portuario/demurrage-e-detention-de-conteiner/).
+**Demurrage.** A sobre-estadia é cobrada pelo armador pelo tempo em que o contêiner fica com o importador além do prazo livre. Em regra, ela continua correndo mesmo quando a carga está parada por exigência da Receita. A [calculadora de demurrage](/ferramentas/calculadora-de-demurrage/) estima o valor com base no prazo livre e na tabela diária contratados. A discussão jurídica sobre a cobrança está em [demurrage e detention de contêiner](/areas-de-atuacao/direito-maritimo-portuario/demurrage-e-detention-de-conteiner/).
 
 **Abandono.** O prazo de permanência em recinto alfandegado tem limite legal. O Decreto-Lei nº 1.455/1976, art. 23, II, considera abandonada, entre outras hipóteses, a mercadoria que fica **90 dias após a descarga sem início do despacho** ou **60 dias após a interrupção do despacho** por ação ou omissão do importador. O abandono pode levar à pena de perdimento.
 

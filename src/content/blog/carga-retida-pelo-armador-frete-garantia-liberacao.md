@@ -4,7 +4,7 @@ description: "Quando o armador ou o agente pode reter a carga, o que dizem o DL 
 h1: "Carga retida pelo armador: quando a retenção tem base legal, garantias e como liberar"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
@@ -112,7 +112,7 @@ A ANTAQ regula o transporte aquaviário e recebe reclamações de usuários. A r
 
 ## Quando buscar orientação jurídica
 
-Retenção por cobrança sem previsão contratual, recusa de garantia, declaração de avaria grossa ou risco de perda de prazos aduaneiros pela carga parada são situações em que a análise jurídica ajuda a escolher entre pagar sob protesto, garantir ou recorrer ao Judiciário. A Corrêa Lima Advocacia atua na liberação de carga e de conhecimentos retidos, dentro da área de [direito marítimo, portuário e transportes](/areas-de-atuacao/direito-maritimo-portuario/).
+Retenção por cobrança sem previsão contratual, recusa de garantia ou risco de perda de prazos aduaneiros pela carga parada são situações em que a análise jurídica ajuda a escolher entre pagar sob protesto, garantir ou recorrer ao Judiciário. A Corrêa Lima Advocacia atua na liberação de carga e de conhecimentos retidos, dentro da área de [direito marítimo, portuário e transportes](/areas-de-atuacao/direito-maritimo-portuario/).
 
 ## Fontes
 

@@ -4,7 +4,7 @@ description: "Quais importações dependem do Ibama, como pedir a anuência (LI,
 h1: "Importação de produtos sujeitos a controle ambiental: como funciona a anuência do Ibama"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-ambiental"
 readingMinutes: 6
 relacionados:
@@ -37,7 +37,7 @@ A página oficial de serviços de anuência do Ibama lista, na área de **quími
 
 Em nota de fevereiro de 2024 (atualizada em outubro de 2026), o Ibama menciona ainda o controle de **veículos, resíduos, produtos químicos e biológicos** no comércio exterior. Os veículos automotores, motociclos, ciclomotores e máquinas agrícolas e rodoviárias foram os primeiros a migrar para o novo procedimento no Portal Único, a partir de junho de 2025.
 
-O critério que define se um produto está sujeito ao controle é a classificação fiscal. Segundo o Ibama, a [Instrução Normativa Ibama nº 6/2025](https://www.gov.br/ibama/pt-br/acesso-a-informacao/publicacoes-oficiais/ibama-publica-in-sobre-importacao-nao-automatica-para-produtos-controlados) apresenta os códigos da Nomenclatura Comum do Mercosul (NCM) passíveis de tratamento administrativo pela autarquia e explica quando o controle é feito por operação, por múltiplas operações, por monitoramento ou por impedimento. Um erro de NCM pode, portanto, esconder uma exigência ambiental ou criar uma que não existe.
+O critério que define se um produto está sujeito ao controle é a classificação fiscal. Segundo o Ibama, a [Instrução Normativa Ibama nº 6/2025](https://www.gov.br/ibama/pt-br/acesso-a-informacao/publicacoes-oficiais/ibama-publica-in-sobre-importacao-nao-automatica-para-produtos-controlados) estabelece os critérios para aplicar o licenciamento de importação não automático aos produtos sujeitos ao controle da autarquia, conforme o art. 6º da Portaria Secex nº 249/2023. Um erro de NCM pode, portanto, esconder uma exigência ambiental ou criar uma que não existe.
 
 ## Como o pedido é feito: LI, LPCO e sistemas próprios
 
@@ -92,7 +92,7 @@ Quando a carga fica parada por falta de anuência, o problema deixa de ser só a
 
 **Como saber se meu produto precisa de anuência do Ibama?**
 
-Pela NCM. A Instrução Normativa Ibama nº 6/2025 lista os códigos sujeitos a tratamento administrativo pelo Ibama e a forma de controle de cada um.
+Pela NCM e pelo tratamento administrativo indicado no Portal Único para o produto. A Instrução Normativa Ibama nº 6/2025 trata dos critérios do licenciamento não automático dos produtos controlados pelo Ibama.
 
 **Basta registrar a LI no Siscomex?**
 

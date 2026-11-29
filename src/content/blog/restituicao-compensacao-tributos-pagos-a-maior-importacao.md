@@ -4,7 +4,7 @@ description: "Restituição e compensação de Imposto de Importação, IPI, PIS
 h1: "Tributos pagos a maior na importação: restituição, compensação e prazo de cinco anos"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
@@ -76,7 +76,7 @@ Em vez de receber o dinheiro, o contribuinte pode usar o crédito para quitar ou
 
 Pontos de atenção:
 
-- **Débitos da importação não podem ser compensados por declaração.** A lei veda a compensação, pela declaração de compensação, dos débitos de tributos devidos no registro da Declaração de Importação (Lei nº 9.430/1996, art. 74, § 3º, II). O crédito pode quitar outros tributos federais, mas não os tributos do registro da DI.
+- **Débitos da importação não podem ser compensados por declaração.** A lei veda a compensação, pela declaração de compensação, dos débitos de tributos devidos no registro da Declaração de Importação (Lei nº 9.430/1996, art. 74, § 3º, II). A IN RFB nº 2.055/2021 aplica a mesma vedação ao débito apurado no registro da Duimp e considera não declarada a compensação feita nesses casos (art. 76, I). O crédito pode quitar outros tributos federais, mas não os tributos do registro da DI ou da Duimp.
 - **Prazo de homologação.** A Receita tem cinco anos, contados da entrega da declaração, para homologar a compensação (§ 5º).
 - **Confissão de dívida.** A declaração de compensação é confissão de dívida e instrumento suficiente para cobrar os débitos compensados indevidamente (§ 6º).
 - **Não homologação.** Se a compensação não for homologada, o contribuinte é intimado a pagar em 30 dias e pode apresentar manifestação de inconformidade no mesmo prazo, que segue o rito do Decreto nº 70.235/1972 e suspende a exigibilidade do débito (§§ 7º, 9º e 11).
@@ -102,7 +102,7 @@ Cinco anos, contados em regra do pagamento (CTN, art. 168, I; LC nº 118/2005, a
 
 **Posso usar o crédito para pagar os tributos de uma nova importação?**
 
-Não pela declaração de compensação. A Lei nº 9.430/1996 veda a compensação, por essa via, dos débitos devidos no registro da DI (art. 74, § 3º, II). O crédito pode ser usado para outros tributos federais.
+Não pela declaração de compensação. A Lei nº 9.430/1996 veda a compensação, por essa via, dos débitos devidos no registro da DI (art. 74, § 3º, II), e a IN RFB nº 2.055/2021 estende a vedação à Duimp (art. 76, I). O crédito pode ser usado para outros tributos federais.
 
 **A multa paga também é devolvida?**
 
@@ -121,6 +121,6 @@ Pagamentos a maior em várias importações, benefício não aplicado, pedido de
 - [Código Tributário Nacional](https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm), arts. 165, 165-A, 166, 167, 168, 169, 170 e 170-A (redações da [LC nº 236/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp236.htm))
 - [Lei Complementar nº 118/2005](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp118.htm), art. 3º
 - [Lei nº 9.430/1996](https://www.planalto.gov.br/ccivil_03/leis/l9430.htm), art. 74
-- [Instrução Normativa RFB nº 2.055/2021](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=122002), arts. 30, 31, 80, 123 e 126
+- [Instrução Normativa RFB nº 2.055/2021](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=122002), arts. 30, 31, 76, 80, 123 e 126
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

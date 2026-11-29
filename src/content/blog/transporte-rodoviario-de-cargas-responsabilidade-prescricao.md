@@ -4,7 +4,7 @@ description: "Responsabilidade da transportadora na Lei 11.442/2007: período, e
 h1: "Transporte rodoviário de cargas: responsabilidade da transportadora, limite de indenização e prazo de um ano"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
@@ -50,7 +50,7 @@ Quando o prazo de entrega não estiver no contrato, o transportador deve inform�
 
 ## O que afasta a responsabilidade
 
-A lei lista as hipóteses em que os transportadores e seus subcontratados são liberados (art. 12):
+Entre as hipóteses em que a lei libera os transportadores e seus subcontratados estão (art. 12):
 
 - ato ou fato imputável ao expedidor ou ao destinatário da carga;
 - inadequação da embalagem, quando imputável ao expedidor;

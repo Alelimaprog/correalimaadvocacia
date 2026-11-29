@@ -4,7 +4,7 @@ description: "Importação por Paranaguá e Antonina: papel da Portos do Paraná
 h1: "Importar pelo Porto de Paranaguá: quem administra, quem fiscaliza e o que observar"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
@@ -69,7 +69,7 @@ Produtos sujeitos a órgãos anuentes, o que pode alcançar cargas como fertiliz
 
 **Armazenagem.** É cobrada pelo terminal ou recinto onde a carga está, segundo a tabela de cada um. Em portos com muitos terminais privados, a escolha do recinto influencia o custo.
 
-**Sobre-estadia de contêiner (*demurrage*).** É cobrada pelo armador quando o contêiner não é devolvido dentro do prazo livre contratado. Ela corre mesmo que a carga esteja parada por exigência fiscal. A [calculadora de demurrage](/ferramentas/calculadora-de-demurrage/) ajuda a estimar o valor com base no prazo livre e na diária do contrato.
+**Sobre-estadia de contêiner (*demurrage*).** É cobrada pelo armador quando o contêiner não é devolvido dentro do prazo livre contratado. Em regra, ela corre mesmo que a carga esteja parada por exigência fiscal. A [calculadora de demurrage](/ferramentas/calculadora-de-demurrage/) ajuda a estimar o valor com base no prazo livre e na diária do contrato.
 
 **Abandono.** O Decreto-Lei nº 1.455/1976 (art. 23, II) considera abandonada a mercadoria que fica 90 dias após a descarga sem início do despacho, ou 60 dias após a interrupção do despacho por ação ou omissão do importador, entre outras hipóteses. O abandono pode resultar em pena de perdimento.
 

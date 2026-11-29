@@ -4,7 +4,7 @@ description: "Como pedir à Receita Federal uma solução de consulta sobre clas
 h1: "Solução de consulta sobre classificação fiscal (NCM): como pedir e quais os efeitos"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
@@ -109,7 +109,7 @@ Em regra, não. Só cabe recurso especial quando há soluções divergentes sobr
 
 **Posso consultar se já estou sendo fiscalizado?**
 
-Se o procedimento fiscal já começou e trata da mesma mercadoria, a consulta é ineficaz (IN RFB nº 2.057/2021, art. 26, V).
+Se o procedimento fiscal já começou e trata da mesma mercadoria, a consulta é ineficaz (IN RFB nº 2.057/2021, art. 26, V), salvo se o consulente tiver readquirido a espontaneidade pelo decurso do prazo do art. 7º, § 2º, do Decreto nº 70.235/1972 (art. 26, § 2º).
 
 ## Quando buscar orientação jurídica
 

@@ -4,7 +4,7 @@ description: "Como a transação da Lei 13.988/2020 se aplica a débitos aduanei
 h1: "Transação tributária de débitos aduaneiros e da multa substitutiva do perdimento"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
@@ -47,7 +47,7 @@ A adesão a uma transação desse tipo não pode ser invocada como fundamento ju
 
 A Receita Federal informa que foi publicado o **Edital de Transação PGFN/RFB nº 5/2026**, voltado a débitos em contencioso administrativo ou judicial sobre a aplicabilidade e os limites das multas substitutivas da pena de perdimento do art. 23 do Decreto-Lei nº 1.455/1976 e do art. 33 da Lei nº 11.488/2007, decorrentes da impossibilidade de apreensão de mercadorias importadas, lançadas por interposição fraudulenta de terceiros ou por cessão de nome.
 
-As condições de pagamento, os percentuais de desconto, a entrada e o prazo final de adesão estão no próprio edital e na página da Receita Federal sobre a [transação de grandes teses](https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/transacao-tributaria/grandes-teses). Como os editais têm prazo e regras próprias, confira o texto vigente antes de decidir. Para entender a infração de origem, veja [interposição fraudulenta na importação](/blog/interposicao-fraudulenta-importacao-defesa/).
+Segundo a página da Receita Federal sobre a [transação de grandes teses](https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/transacao-tributaria/grandes-teses), consultada em 29/11/2026, a adesão pode ser feita até as 19h (horário de Brasília) de 29 de dezembro de 2026. As condições de pagamento, os percentuais de desconto e a entrada estão no próprio edital e nessa página. Como os editais têm prazo e regras próprias, confira o texto vigente antes de decidir. Para entender a infração de origem, veja [interposição fraudulenta na importação](/blog/interposicao-fraudulenta-importacao-defesa/).
 
 ## Limites que a lei impõe aos descontos
 
@@ -87,7 +87,7 @@ A lei veda, entre outros pontos:
 2. **Qual a força da defesa?** A adesão exige desistir da discussão e confessar o débito. A comparação é entre o valor com desconto e a chance de afastar ou reduzir a autuação na [impugnação e no recurso ao Carf](/blog/impugnacao-recurso-carf-processo-administrativo-aduaneiro/) ou na Justiça.
 3. **Há outros autuados?** Em casos de interposição fraudulenta é comum haver mais de uma empresa autuada. A situação de cada uma precisa ser vista separadamente.
 4. **Há fluxo de caixa para a entrada e as parcelas?** A rescisão por falta de pagamento traz o impedimento de 2 anos.
-5. **O prazo de adesão ainda está aberto?** Cada edital tem prazo próprio.
+5. **O prazo de adesão ainda está aberto?** Cada edital tem prazo próprio. No Edital nº 5/2026, segundo a Receita Federal, a adesão vai até 29/12/2026.
 
 ## Perguntas frequentes
 
@@ -119,6 +119,6 @@ A decisão entre aderir e seguir com a defesa depende do auto de infração, das
 - [Receita Federal: Transação de Grandes Teses, Editais nº 4 e 5 de 2026](https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/transacao-tributaria/grandes-teses)
 - [Receita Federal: notícia sobre a abertura da transação da multa substitutiva da pena de perdimento](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/outubro/receita-federal-e-pgfn-abrem-transacao-para-debitos-relacionados-a-multa-substitutiva-da-pena-de-perdimento)
 
-Fontes conferidas em 28/11/2026.
+Fontes conferidas em 29/11/2026.
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

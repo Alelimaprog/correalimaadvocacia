@@ -4,7 +4,7 @@ description: "O que é o drawback nas modalidades suspensão e isenção, quais 
 h1: "Drawback suspensão e isenção: como funciona, quem pode usar e riscos"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
@@ -60,7 +60,7 @@ O beneficiário é a pessoa jurídica titular do ato concessório, habilitada pe
 - ausência de registros ativos no Cadastro Nacional de Empresas Punidas (CNEP);
 - sócio majoritário sem condenação por improbidade administrativa.
 
-A mesma portaria (art. 5º) veda o regime para optantes do Simples Nacional e para mercadorias destinadas à Zona Franca de Manaus e a áreas de livre comércio. Matriz e filiais podem operar sob um único ato concessório.
+A mesma portaria (art. 5º) veda o drawback suspensão para mercadorias usadas na industrialização de produto destinado ao consumo na Zona Franca de Manaus e em áreas de livre comércio, e para mercadorias adquiridas no mercado interno de pessoas jurídicas optantes do Simples Nacional. Matriz e filiais podem operar sob um único ato concessório.
 
 O regime também alcança o **fabricante-intermediário**, que fornece produto intermediário a uma empresa exportadora (Lei nº 11.945/2009, art. 12, § 1º, III), e o FAQ da Secex trata da comprovação do compromisso quando a exportação é feita por meio de empresa comercial exportadora.
 
@@ -88,7 +88,7 @@ O FAQ oficial de drawback do [Siscomex](https://www.gov.br/siscomex/pt-br/inform
 ## Cuidados práticos
 
 1. **Planeje o consumo dos insumos.** O ato concessório se baseia em uma previsão de produção e exportação. Desvios grandes exigem ajuste antes do vencimento.
-2. **Controle os prazos.** A prorrogação da suspensão tem de ser pedida até o último dia do prazo original. Perdê-lo é irreversível.
+2. **Controle os prazos.** A prorrogação da suspensão tem de ser pedida até o último dia do prazo original. Depois dessa data, a prorrogação não pode mais ser pedida (art. 19).
 3. **Vincule cada documento.** Declarações de importação, notas fiscais e registros de exportação devem estar associados ao ato concessório correto.
 4. **Guarde o laudo técnico.** Desde a Portaria SECEX nº 486/2026, o pedido pode vir acompanhado de laudo técnico e planilha (art. 11-A), e o signatário do laudo deve usar assinatura eletrônica avançada ou qualificada.
 5. **Simule o custo sem o regime.** Saber quanto custaria a importação sem o drawback ajuda a dimensionar o risco de um inadimplemento. O [simulador de tributos na importação](/ferramentas/simulador-de-tributos-na-importacao/) dá uma estimativa inicial.
@@ -101,7 +101,7 @@ Na suspensão, o insumo entra sem pagar os tributos, e a empresa assume o compro
 
 **Empresa do Simples Nacional pode usar o drawback?**
 
-Não como titular do ato concessório: a Portaria SECEX nº 44/2020 (art. 5º) veda o regime aos optantes do Simples Nacional.
+Sim. A Portaria SECEX nº 44/2020 não impede a empresa optante do Simples Nacional de ser titular do ato concessório. A restrição do art. 5º, II, recai sobre mercadorias adquiridas no mercado interno de fornecedores optantes do Simples, que não podem ser compradas com suspensão.
 
 **Qual o prazo do drawback suspensão?**
 

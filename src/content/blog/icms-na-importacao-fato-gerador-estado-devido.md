@@ -4,7 +4,7 @@ description: "Quando nasce o ICMS na importação, para qual Estado ele é devid
 h1: "ICMS na importação: fato gerador no desembaraço, Estado competente e base de cálculo"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
@@ -51,9 +51,9 @@ O mesmo entendimento já constava da Súmula 661 do STF. Como súmula vinculante
 
 A Lei Kandir indica como local da operação, para mercadoria importada do exterior, **o do estabelecimento onde ocorrer a entrada física** (art. 11, I, "d") e, se o importador não for estabelecido, **o do domicílio do adquirente** (art. 11, I, "e").
 
-A dúvida aparece quando a mercadoria é desembaraçada num Estado, segue diretamente para outro, ou é importada por uma empresa por conta de outra. O STF tratou do tema no Tema 520 da repercussão geral, cujo caso-paradigma é o ARE 665.134, sobre o sujeito ativo do ICMS em mercadorias importadas por um Estado, industrializadas em outro e que retornam ao primeiro. Em acórdão posterior que aplica esse precedente (ACO 1.093 ED, Tribunal Pleno, julgada em 17/05/2021), o Tribunal registrou na ementa que o sujeito ativo é o Estado em que está localizado o domicílio ou o estabelecimento do **destinatário jurídico** da mercadoria importada, citando o ARE 665.134.
+A dúvida aparece quando a mercadoria é desembaraçada num Estado, segue diretamente para outro, ou é importada por uma empresa por conta de outra. O STF tratou do tema no Tema 520 da repercussão geral (ARE 665.134, Tribunal Pleno, Rel. Min. Edson Fachin, julgado em 27/04/2020), sobre o sujeito ativo do ICMS em mercadorias importadas por um Estado, industrializadas em outro e que retornam ao primeiro. A tese fixada foi: "O sujeito ativo da obrigação tributária de ICMS incidente sobre mercadoria importada é o Estado-membro no qual está domiciliado ou estabelecido o destinatário legal da operação que deu causa à circulação da mercadoria, com a transferência de domínio." Em acórdão posterior que aplica esse precedente (ACO 1.093 ED, Tribunal Pleno, julgada em 17/05/2021), o Tribunal registrou na ementa que o sujeito ativo é o Estado em que está localizado o domicílio ou o estabelecimento do **destinatário jurídico** da mercadoria importada, citando o ARE 665.134.
 
-Ou seja, o critério constitucional é o destinatário jurídico da importação, e não apenas o porto ou aeroporto por onde a mercadoria entra. Em operações por conta e ordem ou por encomenda, identificar quem é o destinatário jurídico exige olhar o contrato e a forma da operação. As diferenças entre as modalidades estão no artigo sobre [importação por conta e ordem e por encomenda](/blog/importacao-conta-e-ordem-encomenda-diferencas/).
+Ou seja, o critério constitucional é o destinatário jurídico da importação, e não apenas o porto ou aeroporto por onde a mercadoria entra. Em operações por conta e ordem ou por encomenda, identificar quem é o destinatário jurídico exige olhar a modalidade da operação. No ARE 665.134, o STF indicou o destinatário em cada modalidade e afirmou que pactos particulares entre as partes não prevalecem na definição dos polos da relação tributária. As diferenças entre as modalidades estão no artigo sobre [importação por conta e ordem e por encomenda](/blog/importacao-conta-e-ordem-encomenda-diferencas/).
 
 Pagar o ICMS ao Estado errado expõe o importador à cobrança pelo Estado competente, e a recuperação do valor pago indevidamente depende de pedido ao Estado que o recebeu.
 
@@ -91,7 +91,7 @@ Sim. O imposto incide qualquer que seja a finalidade da importação, mesmo para
 
 **O ICMS é devido ao Estado do porto?**
 
-Não necessariamente. O STF vincula o ICMS-importação ao Estado do destinatário jurídico da mercadoria (Tema 520 da repercussão geral), o que exige analisar a estrutura da operação.
+Não necessariamente. O STF vincula o ICMS-importação ao Estado do destinatário legal da operação (Tema 520 da repercussão geral), o que exige analisar a estrutura da operação.
 
 **O ICMS entra na própria base de cálculo?**
 

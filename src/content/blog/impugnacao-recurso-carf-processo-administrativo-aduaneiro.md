@@ -20,7 +20,7 @@ Direito Aduaneiro-Tributário
 
 28/11/2026•8 min de leitura•Por Equipe Corrêa Lima Advocacia
 
-Diferença de Imposto de Importação por reclassificação de NCM, multa por falta de licença, cobrança de AFRMM: boa parte das as exigências aduaneiras em dinheiro são discutidas no mesmo processo, o processo administrativo fiscal federal do [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm). Em 2026, a Lei Complementar nº 227 mudou a contagem dos prazos desse processo, e quem ainda conta em dias corridos corre o risco de errar a data.
+Diferença de Imposto de Importação por reclassificação de NCM, multa por falta de licença, cobrança de AFRMM: boa parte das exigências aduaneiras em dinheiro são discutidas no mesmo processo, o processo administrativo fiscal federal do [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm). Em 2026, a Lei Complementar nº 227 mudou a contagem dos prazos desse processo, e quem ainda conta em dias corridos corre o risco de errar a data.
 
 A seguir, as etapas da defesa e o ponto em que o perdimento segue outro caminho.
 

@@ -4,7 +4,7 @@ description: "Admissão temporária na importação: suspensão total ou pagamen
 h1: "Admissão temporária: hipóteses, prazos e pagamento proporcional dos tributos"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
@@ -42,7 +42,7 @@ Na suspensão total, é exigido **termo de responsabilidade**, no qual se consti
 
 ## Utilização econômica e o pagamento proporcional
 
-Quando o bem é usado economicamente, a regra é pagar os tributos **proporcionalmente ao tempo de permanência** no País. O cálculo, previsto no art. 79 da Lei nº 9.430/1996 e descrito no manual da Receita, é de **1% sobre o montante dos tributos originalmente devidos, por mês ou fração de mês** do prazo concedido. A diferença até o total que seria devido na importação comum fica suspensa.
+Quando o bem é usado economicamente, a regra é pagar os tributos **proporcionalmente ao tempo de permanência** no País. A proporcionalidade está no art. 79 da Lei nº 9.430/1996, e o cálculo, fixado no Regulamento Aduaneiro (art. 373, § 2º) e descrito no manual da Receita, é de **1% sobre o montante dos tributos originalmente devidos, por mês ou fração de mês** do prazo concedido. A diferença até o total que seria devido na importação comum fica suspensa.
 
 Exemplo de raciocínio (valores ilustrativos): se a importação comum geraria R$ 100.000,00 de tributos federais e o prazo concedido é de 12 meses, o pagamento proporcional corresponde a 12% desse montante, ou seja, R$ 12.000,00. Os R$ 88.000,00 restantes ficam suspensos enquanto o regime estiver regular.
 
@@ -84,7 +84,7 @@ O manual da Receita lista as situações de descumprimento (Regulamento Aduaneir
 - apresentação, na extinção, de bens que não correspondem aos que entraram;
 - destruição ou perecimento do bem por culpa ou dolo do beneficiário.
 
-A consequência principal é a **multa de 10% sobre o valor aduaneiro** dos bens (Lei nº 10.833/2003, art. 72, I), além da exigência de extinguir o regime. Em caso de descumprimento, a extinção só é admitida por reexportação ou despacho para consumo. As multas de ofício não constam do termo de responsabilidade e são lançadas em auto de infração.
+A consequência principal é a **multa de 10% sobre o valor aduaneiro** dos bens (Lei nº 10.833/2003, art. 72, I), com mínimo de R$ 500,00 (art. 72, § 1º), além da exigência de extinguir o regime. Em caso de descumprimento, a extinção só é admitida por reexportação ou despacho para consumo. As multas de ofício não constam do termo de responsabilidade e são lançadas em auto de infração.
 
 O controle de prazos é, portanto, a principal medida preventiva. Quem perde o prazo sem providência fica sujeito à multa mesmo que o bem esteja intacto e pronto para sair.
 

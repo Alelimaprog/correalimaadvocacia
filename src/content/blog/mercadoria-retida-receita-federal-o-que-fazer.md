@@ -4,7 +4,7 @@ description: "Sua importação ficou retida pela Receita Federal? Entenda os mot
 h1: "Mercadoria retida pela Receita Federal: o que fazer"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-07
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
@@ -126,6 +126,8 @@ Procure orientação jurídica quando houver termo de retenção ou de apreensã
 ## Fontes
 
 - [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm), art. 23, II
-- Instrução Normativa RFB nº 1.986/2020
+- [Instrução Normativa RFB nº 1.986/2020](https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/113416), arts. 11 e 12
+- [Lei nº 9.279/1996](https://www.planalto.gov.br/ccivil_03/leis/l9279.htm), art. 198
+- [Decreto nº 6.759/2009 (Regulamento Aduaneiro)](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6759.htm), arts. 605 a 607
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

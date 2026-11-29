@@ -4,7 +4,7 @@ description: "Quando a importação de máquinas e outros bens usados é permiti
 h1: "Importação de bens usados: o que é permitido, o que exige licença e o que é proibido"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
@@ -22,7 +22,7 @@ Direito Aduaneiro-Tributário
 
 Comprar no exterior uma máquina usada, uma linha de produção desativada ou peças de reposição pode reduzir muito o custo de um investimento. Mas o bem usado tem um tratamento administrativo diferente do bem novo. Em regra, a importação depende de licença, e a licença depende de não haver produção nacional do mesmo bem. Para bens de consumo, a regra é a proibição, com exceções pontuais.
 
-As regras estão na [Portaria Secex nº 249/2023](https://www.gov.br/siscomex/pt-br/legislacao/PortariaSecex249de2023TextoCompilado.pdf), que trata do licenciamento de importações. Este artigo usa a numeração do texto compilado publicado pelo Siscomex, conferido em 28/11/2026. Textos mais antigos sobre o assunto costumam citar a Portaria Secex nº 23/2011. Antes de qualquer operação, confira sempre a versão vigente.
+As regras estão na [Portaria Secex nº 249/2023](https://www.gov.br/siscomex/pt-br/legislacao/PortariaSecex249de2023TextoCompilado.pdf), que trata do licenciamento de importações. Este artigo usa a numeração do texto compilado publicado pelo Siscomex, conferido em 28/11/2026. Textos mais antigos sobre o assunto costumam citar a Portaria Secex nº 23/2011, cujos capítulos de registros e de tratamento administrativo das importações foram revogados pela Portaria Secex nº 249/2023 (art. 57). Antes de qualquer operação, confira sempre a versão vigente.
 
 ## Bens de capital usados: licença obrigatória
 

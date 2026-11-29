@@ -4,7 +4,7 @@ description: "Como funciona o ex-tarifário de bens de capital (BK) e de inform�
 h1: "Ex-tarifário: como reduzir o Imposto de Importação de máquinas sem produção nacional"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
@@ -31,7 +31,7 @@ A regra vigente é a [Resolução Gecex nº 512/2023](https://www.gov.br/mdic/pt
 Pontos importantes:
 
 - A concessão é **discricionária** e aprovada pelo Comitê Executivo de Gestão (Gecex), por resolução, segundo o [FAQ do MDIC](https://www.gov.br/mdic/pt-br/assuntos/sdic/ex-tarifario/perguntas-frequentes-faq).
-- A alíquota reduzida e o prazo de vigência são os fixados na **resolução que concede** cada ex-tarifário (Resolução Gecex nº 512/2023, art. 7º). A Resolução 512 não fixa um percentual único. A página institucional da Camex sobre o tema menciona a aplicação de alíquota zero quando não há produção nacional equivalente, mas o percentual deve ser confirmado na resolução de cada ex.
+- A alíquota reduzida e o prazo de vigência são os fixados na **resolução que concede** cada ex-tarifário (a Resolução Gecex nº 512/2023, art. 7º, refere-se ao "prazo de vigência estabelecido na Resolução que a concedeu"). A Resolução 512 não fixa um percentual único. A página institucional da Camex sobre o tema menciona a aplicação de alíquota zero quando não há produção nacional equivalente, mas o percentual deve ser confirmado na resolução de cada ex.
 - O benefício alcança **apenas o Imposto de Importação**. IPI, PIS/Cofins-Importação, ICMS e os novos IBS e CBS seguem suas próprias regras.
 - Partes, peças e componentes também podem ser objeto de ex-tarifário (art. 2º).
 

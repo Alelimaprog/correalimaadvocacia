@@ -4,7 +4,7 @@ description: "Seguro de transporte de carga: aviso de sinistro, sub-rogação da
 h1: "Seguro de transporte de carga: aviso de sinistro, sub-rogação e ação regressiva da seguradora"
 author: "Equipe Corrêa Lima Advocacia"
 pubDate: 2026-11-28
-updatedDate: 2026-11-28
+updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
@@ -62,7 +62,7 @@ A lei traz três regras importantes para o segurado:
 - O segurado é obrigado a **colaborar** com o exercício dos direitos decorrentes da sub-rogação e responde pelos prejuízos que causar à seguradora (art. 94, § 2º). Isso inclui entregar documentos, como o conhecimento de embarque original, os recibos com ressalvas e o laudo de vistoria.
 - A sub-rogação **não pode prejudicar o direito remanescente do segurado** contra terceiros (art. 94, § 3º). Se a indenização não cobriu todo o prejuízo, por causa de franquia ou limite da apólice, o segurado conserva o direito de cobrar a diferença do responsável.
 
-A lei também exclui a ação da seguradora quando o sinistro decorrer de **culpa não grave** de parentes próximos do segurado ou de seus **empregados ou pessoas sob sua responsabilidade** (art. 95). Se o culpado tiver seguro de responsabilidade civil, a seguradora pode agir contra a seguradora dele (art. 95, parágrafo único).
+A lei também exclui a ação da seguradora quando o sinistro decorrer de **culpa não grave** do cônjuge ou de parentes até o segundo grau do segurado ou do beneficiário, ou de seus **empregados ou pessoas sob sua responsabilidade** (art. 95). Se o culpado tiver seguro de responsabilidade civil, a seguradora pode agir contra a seguradora dele (art. 95, parágrafo único).
 
 ## O prazo da ação regressiva
 
