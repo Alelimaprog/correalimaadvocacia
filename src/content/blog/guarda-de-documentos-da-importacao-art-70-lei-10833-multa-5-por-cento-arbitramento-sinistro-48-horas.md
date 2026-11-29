@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Mercadorias presumidas idênticas: o art. 68 da Lei 10.833", href: "/blog/mercadorias-presumidas-identicas-art-68-lei-10833-dever-de-guarda-intervenientes-art-71/", tipo: "Artigo" }
   - { titulo: "Subfaturamento na importação: multa e perdimento", href: "/blog/subfaturamento-importacao-multa-perdimento-defesa/", tipo: "Artigo" }
   - { titulo: "Multas fixas aduaneiras do art. 107 do DL 37", href: "/blog/multas-fixas-aduaneiras-art-107-decreto-lei-37-valores-conteiner-nao-localizado-embaraco-fiscalizacao/", tipo: "Artigo" }
   - { titulo: "Revisão aduaneira após o desembaraço", href: "/blog/revisao-aduaneira-apos-desembaraco-prazo/", tipo: "Artigo" }

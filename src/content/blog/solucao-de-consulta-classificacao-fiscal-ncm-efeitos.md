@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
+  - { titulo: "Mercadorias presumidas idênticas: o art. 68 da Lei 10.833", href: "/blog/mercadorias-presumidas-identicas-art-68-lei-10833-dever-de-guarda-intervenientes-art-71/", tipo: "Artigo" }
   - { titulo: "Infração aduaneira: quem responde e quando não há multa", href: "/blog/infracao-aduaneira-responsabilidade-objetiva-quem-responde-art-94-95-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Direito antidumping na importação", href: "/blog/direito-antidumping-importacao-cobranca-garantia-multa/", tipo: "Artigo" }
   - { titulo: "Multa de 1% por erro de NCM revogada pela LC 227/2026", href: "/blog/multa-1-por-cento-erro-ncm-revogada-lc-227/", tipo: "Artigo" }
