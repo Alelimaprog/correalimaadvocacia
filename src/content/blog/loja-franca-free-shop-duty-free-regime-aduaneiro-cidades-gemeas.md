@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Depósito alfandegado certificado (DAC): como funciona", href: "/blog/deposito-alfandegado-certificado-dac-exportacao-ficta-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bagagem retida no aeroporto pela Receita Federal", href: "/blog/bagagem-retida-aeroporto-receita-federal/", tipo: "Artigo" }
   - { titulo: "Entreposto aduaneiro: o que é e quando compensa", href: "/blog/entreposto-aduaneiro-importacao-quando-compensa/", tipo: "Artigo" }
   - { titulo: "ZPE: zona de processamento de exportação e seus benefícios", href: "/blog/zona-de-processamento-de-exportacao-zpe-regime-suspensao-tributos-lei-11508/", tipo: "Artigo" }
