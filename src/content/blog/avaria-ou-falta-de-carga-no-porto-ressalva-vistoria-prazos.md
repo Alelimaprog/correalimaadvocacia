@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Extravio de carga importada: quem paga os tributos", href: "/blog/extravio-de-carga-importada-tributos-transportador-depositario/", tipo: "Artigo" }
   - { titulo: "Avaria, falta e extravio de carga", href: "/areas-de-atuacao/direito-maritimo-portuario/avaria-e-extravio-de-carga/", tipo: "Área" }
   - { titulo: "Responsabilidade do transportador marítimo", href: "/blog/responsabilidade-do-transportador-maritimo-limites-excludentes/", tipo: "Artigo" }
   - { titulo: "Seguro de transporte e ação regressiva da seguradora", href: "/blog/seguro-de-transporte-sub-rogacao-acao-regressiva-seguradora/", tipo: "Artigo" }
