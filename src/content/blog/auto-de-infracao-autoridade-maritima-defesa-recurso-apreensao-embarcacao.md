@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Mar territorial, zona contígua e ZEE (Lei 8.617)", href: "/blog/mar-territorial-zona-contigua-zona-economica-exclusiva-plataforma-continental-lei-8617/", tipo: "Artigo" }
   - { titulo: "Recurso administrativo federal (Lei 9.784)", href: "/blog/recurso-administrativo-federal-prazos-efeito-suspensivo-lei-9784/", tipo: "Artigo" }
   - { titulo: "Comandante do navio: poderes e deveres", href: "/blog/comandante-de-navio-poderes-deveres-tripulacao-lei-9537/", tipo: "Artigo" }
   - { titulo: "Poluição por óleo: Lei 9.966", href: "/blog/poluicao-por-oleo-navio-porto-lei-9966-multa-responsabilidade/", tipo: "Artigo" }

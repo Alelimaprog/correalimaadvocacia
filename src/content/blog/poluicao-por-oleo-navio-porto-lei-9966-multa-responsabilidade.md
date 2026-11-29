@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Mar territorial, zona contígua e ZEE (Lei 8.617)", href: "/blog/mar-territorial-zona-contigua-zona-economica-exclusiva-plataforma-continental-lei-8617/", tipo: "Artigo" }
   - { titulo: "Crime ambiental na importação e no transporte", href: "/blog/crime-ambiental-importacao-transporte-substancia-perigosa-lei-9605/", tipo: "Artigo" }
   - { titulo: "Arrendamento portuário e TUP", href: "/blog/arrendamento-portuario-terminal-de-uso-privado-autorizacao-lei-12815/", tipo: "Artigo" }
   - { titulo: "Auto de infração da autoridade marítima", href: "/blog/auto-de-infracao-autoridade-maritima-defesa-recurso-apreensao-embarcacao/", tipo: "Artigo" }
