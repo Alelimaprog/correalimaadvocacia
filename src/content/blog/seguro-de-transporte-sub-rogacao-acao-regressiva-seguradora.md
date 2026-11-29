@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Avaria grossa: rateio e regulação", href: "/blog/avaria-grossa-o-que-e-rateio-regulador-garantia/", tipo: "Artigo" }
   - { titulo: "Avaria ou falta de carga: ressalva, vistoria e prazos", href: "/blog/avaria-ou-falta-de-carga-no-porto-ressalva-vistoria-prazos/", tipo: "Artigo" }
   - { titulo: "Responsabilidade do transportador marítimo", href: "/blog/responsabilidade-do-transportador-maritimo-limites-excludentes/", tipo: "Artigo" }
   - { titulo: "Transporte rodoviário de cargas: responsabilidade e prazo", href: "/blog/transporte-rodoviario-de-cargas-responsabilidade-prescricao/", tipo: "Artigo" }

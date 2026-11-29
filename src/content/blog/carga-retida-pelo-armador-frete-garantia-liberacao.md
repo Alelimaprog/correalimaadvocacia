@@ -54,6 +54,8 @@ Também vale conferir se o frete é **devido** por aquele importador. Na venda c
 
 ## Avaria grossa: a garantia para liberar a carga
 
+O tema tem artigo próprio: [avaria grossa, rateio e regulação](/blog/avaria-grossa-o-que-e-rateio-regulador-garantia/).
+
 Quando o navio sofre um sacrifício ou uma despesa extraordinária para salvar a expedição, o armador pode declarar **avaria grossa**. Os interessados na carga são chamados a contribuir para o rateio, e a liberação da carga costuma ficar condicionada a uma garantia.
 
 O Código de Processo Civil tem um procedimento para isso:
