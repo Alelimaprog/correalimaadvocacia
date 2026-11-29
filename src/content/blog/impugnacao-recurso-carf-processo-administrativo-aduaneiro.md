@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
+  - { titulo: "Representação fiscal para fins penais no Regulamento Aduaneiro", href: "/blog/representacao-fiscal-para-fins-penais-aduaneira-e-importacao-por-orgao-publico-sem-licenca-arts-740-743-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Redução da multa de ofício no Regulamento Aduaneiro", href: "/blog/reducao-da-multa-de-lancamento-de-oficio-pagamento-parcelamento-arts-732-734-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Conferência aduaneira: verificação e interrupção do despacho", href: "/blog/conferencia-aduaneira-importacao-canais-verificacao-pericia-interrupcao-do-despacho-exigencia-arts-564-570-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Advertência, suspensão e cancelamento na aduana: art. 76", href: "/blog/sancoes-administrativas-intervenientes-comercio-exterior-advertencia-suspensao-cancelamento-art-76-lei-10833/", tipo: "Artigo" }

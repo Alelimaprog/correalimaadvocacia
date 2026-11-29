@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Representação fiscal para fins penais no Regulamento Aduaneiro", href: "/blog/representacao-fiscal-para-fins-penais-aduaneira-e-importacao-por-orgao-publico-sem-licenca-arts-740-743-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Contrabando e descaminho: arts. 334 e 334-A do Código Penal", href: "/blog/contrabando-e-descaminho-codigo-penal-art-334-334-a-importacao/", tipo: "Artigo" }
   - { titulo: "Subfaturamento na importação: multa, perdimento e defesa", href: "/blog/subfaturamento-importacao-multa-perdimento-defesa/", tipo: "Artigo" }
   - { titulo: "Interposição fraudulenta na importação", href: "/blog/interposicao-fraudulenta-importacao-defesa/", tipo: "Artigo" }
