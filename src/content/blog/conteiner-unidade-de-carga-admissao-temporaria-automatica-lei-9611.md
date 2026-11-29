@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 3
 relacionados:
+  - { titulo: "Unitização de cargas e FUNDAF nos recintos alfandegados", href: "/blog/unitizacao-e-desunitizacao-de-cargas-agentes-credenciados-e-fundaf-remuneracao-de-recintos-alfandegados-arts-812-815-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Transporte multimodal (Lei 9.611): responsabilidade do OTM e prazo", href: "/blog/transporte-multimodal-otm-responsabilidade-prescricao-lei-9611/", tipo: "Artigo" }
   - { titulo: "Admissão temporária: prazos e pagamento proporcional", href: "/blog/admissao-temporaria-prazos-pagamento-proporcional/", tipo: "Artigo" }
   - { titulo: "Validador de número de contêiner", href: "/ferramentas/validador-de-conteiner/", tipo: "Ferramenta" }

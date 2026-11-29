@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Unitização de cargas e FUNDAF nos recintos alfandegados", href: "/blog/unitizacao-e-desunitizacao-de-cargas-agentes-credenciados-e-fundaf-remuneracao-de-recintos-alfandegados-arts-812-815-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Conferência aduaneira, canais e perícia na importação", href: "/blog/conferencia-aduaneira-importacao-canais-verificacao-pericia-interrupcao-do-despacho-exigencia-arts-564-570-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Canal vermelho e canal cinza na importação", href: "/blog/canal-vermelho-canal-cinza-importacao-prazo/", tipo: "Artigo" }
   - { titulo: "Despachante aduaneiro: representação e registro", href: "/blog/despachante-aduaneiro-representacao-no-despacho-registro-requisitos-regulamento-aduaneiro/", tipo: "Artigo" }

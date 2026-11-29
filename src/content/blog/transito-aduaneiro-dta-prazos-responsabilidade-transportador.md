@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Unitização de cargas e FUNDAF nos recintos alfandegados", href: "/blog/unitizacao-e-desunitizacao-de-cargas-agentes-credenciados-e-fundaf-remuneracao-de-recintos-alfandegados-arts-812-815-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Termo de responsabilidade nos regimes aduaneiros especiais", href: "/blog/termo-de-responsabilidade-regimes-aduaneiros-especiais-garantia-exigencia-do-credito-arts-758-767-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Cabotagem e remessas postais no Regulamento Aduaneiro", href: "/blog/cabotagem-e-remessas-postais-controle-aduaneiro-deposito-em-recinto-alfandegado-busca-arts-668-672-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Mercadoria de naufrágio: entrega à aduana e prazo de 60 dias", href: "/blog/mercadoria-de-naufragio-ou-sinistro-reparticao-aduaneira-prazo-60-dias-gratificacao-arts-55-57-decreto-lei-37/", tipo: "Artigo" }
