@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Repetro: regime aduaneiro do petróleo e gás", href: "/blog/repetro-regime-aduaneiro-especial-petroleo-e-gas-exportacao-ficta-admissao-temporaria-e-importacao-com-suspensao-arts-458-462-regulamento-aduaneiro-lei-13586/", tipo: "Artigo" }
   - { titulo: "Drawback isenção e restituição no RA (arts. 393 a 403)", href: "/blog/drawback-isencao-e-drawback-restituicao-no-regulamento-aduaneiro-ato-concessorio-mercadoria-equivalente-e-credito-fiscal-arts-393-403-lei-12350/", tipo: "Artigo" }
   - { titulo: "Drawback suspensão e isenção: como funciona e riscos", href: "/blog/drawback-suspensao-isencao-como-funciona/", tipo: "Artigo" }
   - { titulo: "Regimes aduaneiros especiais: regras gerais (RA, arts. 307 a 314)", href: "/blog/regimes-aduaneiros-especiais-regras-gerais-prazo-de-suspensao-termo-de-responsabilidade-residuos-e-descumprimento-arts-307-314-regulamento-aduaneiro/", tipo: "Artigo" }

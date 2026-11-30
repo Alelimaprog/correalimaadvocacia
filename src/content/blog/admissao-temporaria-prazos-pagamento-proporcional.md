@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Repetro: regime aduaneiro do petróleo e gás", href: "/blog/repetro-regime-aduaneiro-especial-petroleo-e-gas-exportacao-ficta-admissao-temporaria-e-importacao-com-suspensao-arts-458-462-regulamento-aduaneiro-lei-13586/", tipo: "Artigo" }
   - { titulo: "Admissão temporária com suspensão total (RA, arts. 353 a 366)", href: "/blog/admissao-temporaria-com-suspensao-total-bens-admitidos-condicoes-prazo-veiculos-de-turistas-e-garantia-arts-353-366-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Regimes aduaneiros especiais: regras gerais (RA, arts. 307 a 314)", href: "/blog/regimes-aduaneiros-especiais-regras-gerais-prazo-de-suspensao-termo-de-responsabilidade-residuos-e-descumprimento-arts-307-314-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Feiras e exposições internacionais: isenção do que é consumido", href: "/blog/mercadorias-para-consumo-em-feiras-congressos-e-exposicoes-internacionais-isencao-art-179-regulamento-aduaneiro-lei-8383/", tipo: "Artigo" }

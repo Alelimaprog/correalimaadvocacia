@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Repetro: regime aduaneiro do petróleo e gás", href: "/blog/repetro-regime-aduaneiro-especial-petroleo-e-gas-exportacao-ficta-admissao-temporaria-e-importacao-com-suspensao-arts-458-462-regulamento-aduaneiro-lei-13586/", tipo: "Artigo" }
   - { titulo: "Depósito alfandegado certificado (DAC): como funciona", href: "/blog/deposito-alfandegado-certificado-dac-exportacao-ficta-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Empresa comercial exportadora: compra para exportação (DL 1.248)", href: "/blog/empresa-comercial-exportadora-trading-compra-com-fim-especifico-de-exportacao-arts-228-232-regulamento-aduaneiro-decreto-lei-1248/", tipo: "Artigo" }
   - { titulo: "Imposto de Exportação: fato gerador, base de cálculo e alíquota", href: "/blog/imposto-de-exportacao-base-de-calculo-aliquota-restituicao/", tipo: "Artigo" }
