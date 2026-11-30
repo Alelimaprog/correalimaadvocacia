@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Drawback suspensão no RA (arts. 383 a 392)", href: "/blog/drawback-suspensao-no-regulamento-aduaneiro-modalidades-concessao-prazo-e-inadimplemento-do-compromisso-de-exportar-arts-383-392-lei-11945/", tipo: "Artigo" }
   - { titulo: "Decadência e prescrição dos tributos aduaneiros", href: "/blog/decadencia-e-prescricao-tributos-aduaneiros-5-anos-drawback-restituicao-arts-752-757-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bem importado com isenção do importador: regra dos 5 anos", href: "/blog/transferencia-de-bens-importados-com-isencao-cinco-anos-pagamento-tributos-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "ZPE: zona de processamento de exportação e seus benefícios", href: "/blog/zona-de-processamento-de-exportacao-zpe-regime-suspensao-tributos-lei-11508/", tipo: "Artigo" }

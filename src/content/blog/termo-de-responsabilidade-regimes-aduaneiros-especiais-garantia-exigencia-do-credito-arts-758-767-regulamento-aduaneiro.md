@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Drawback suspensão no RA (arts. 383 a 392)", href: "/blog/drawback-suspensao-no-regulamento-aduaneiro-modalidades-concessao-prazo-e-inadimplemento-do-compromisso-de-exportar-arts-383-392-lei-11945/", tipo: "Artigo" }
   - { titulo: "Admissão temporária com suspensão total (RA, arts. 353 a 366)", href: "/blog/admissao-temporaria-com-suspensao-total-bens-admitidos-condicoes-prazo-veiculos-de-turistas-e-garantia-arts-353-366-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Regimes aduaneiros especiais: regras gerais (RA, arts. 307 a 314)", href: "/blog/regimes-aduaneiros-especiais-regras-gerais-prazo-de-suspensao-termo-de-responsabilidade-residuos-e-descumprimento-arts-307-314-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Medida cautelar fiscal e arrolamento de bens", href: "/blog/medida-cautelar-fiscal-e-arrolamento-de-bens-credito-aduaneiro-arts-796-800-regulamento-aduaneiro-lei-8397/", tipo: "Artigo" }
