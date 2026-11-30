@@ -55,7 +55,7 @@ Direito Aduaneiro-Tributário
 
 **Qual a diferença entre salvaguarda e antidumping?**
 
-O antidumping, tratado em [artigo próprio](/blog/direito-antidumping-importacao-cobranca-garantia-multa/), mira importações a preço de dumping. Pelo Decreto nº 1.488/1995, a salvaguarda responde ao aumento das importações que cause ou ameace causar prejuízo grave, sem exigir preço desleal, e se aplica ao produto independentemente da origem (Decreto nº 1.488/1995, arts. 1º e 5º).
+O antidumping, tratado em artigo próprio deste site, mira importações a preço de dumping. Pelo Decreto nº 1.488/1995, a salvaguarda responde ao aumento das importações que cause ou ameace causar prejuízo grave, sem exigir preço desleal, e se aplica ao produto independentemente da origem (Decreto nº 1.488/1995, arts. 1º e 5º).
 
 **Quanto tempo dura uma salvaguarda?**
 
