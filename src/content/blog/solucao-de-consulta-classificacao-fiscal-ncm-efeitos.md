@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
+  - { titulo: "Cálculo do II: alíquota da TEC, NCM, câmbio e art. 98 do RA", href: "/blog/calculo-do-imposto-de-importacao-aliquota-da-tec-classificacao-ncm-taxa-de-cambio-e-mercadoria-nao-identificada-arts-90-98-regulamento-aduaneiro-lei-10833-art-67/", tipo: "Artigo" }
   - { titulo: "Multa e juros de mora sobre tributos aduaneiros", href: "/blog/multa-de-mora-e-juros-selic-tributos-aduaneiros-0-33-por-dia-limite-20-por-cento-arts-746-751-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Mercadorias presumidas idênticas: o art. 68 da Lei 10.833", href: "/blog/mercadorias-presumidas-identicas-art-68-lei-10833-dever-de-guarda-intervenientes-art-71/", tipo: "Artigo" }
   - { titulo: "Infração aduaneira: quem responde e quando não há multa", href: "/blog/infracao-aduaneira-responsabilidade-objetiva-quem-responde-art-94-95-decreto-lei-37/", tipo: "Artigo" }

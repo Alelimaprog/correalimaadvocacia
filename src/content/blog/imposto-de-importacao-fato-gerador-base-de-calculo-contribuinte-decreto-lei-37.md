@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Cálculo do II: alíquota da TEC, NCM, câmbio e art. 98 do RA", href: "/blog/calculo-do-imposto-de-importacao-aliquota-da-tec-classificacao-ncm-taxa-de-cambio-e-mercadoria-nao-identificada-arts-90-98-regulamento-aduaneiro-lei-10833-art-67/", tipo: "Artigo" }
   - { titulo: "Taxa de utilização do Siscomex (RA, art. 306)", href: "/blog/taxa-de-utilizacao-do-siscomex-na-importacao-valores-reajuste-e-tema-1085-stf-art-306-regulamento-aduaneiro-lei-9716/", tipo: "Artigo" }
   - { titulo: "Cide-Combustíveis na importação (RA, arts. 298 a 305)", href: "/blog/cide-combustiveis-na-importacao-fato-gerador-contribuinte-aliquotas-e-pagamento-arts-298-305-regulamento-aduaneiro-lei-10336/", tipo: "Artigo" }
   - { titulo: "Similar nacional e país de origem na importação", href: "/blog/similar-nacional-e-pais-de-origem-isencao-imposto-de-importacao-decreto-lei-37/", tipo: "Artigo" }

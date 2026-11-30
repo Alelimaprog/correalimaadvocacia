@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Cálculo do II: alíquota da TEC, NCM, câmbio e art. 98 do RA", href: "/blog/calculo-do-imposto-de-importacao-aliquota-da-tec-classificacao-ncm-taxa-de-cambio-e-mercadoria-nao-identificada-arts-90-98-regulamento-aduaneiro-lei-10833-art-67/", tipo: "Artigo" }
   - { titulo: "Isenções do IPI na importação: produto, destinação e paralelo com o II", href: "/blog/isencoes-do-ipi-na-importacao-isencao-vinculada-ao-produto-e-desvio-de-destinacao-arts-243-245-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Cabotagem e remessas postais no Regulamento Aduaneiro", href: "/blog/cabotagem-e-remessas-postais-controle-aduaneiro-deposito-em-recinto-alfandegado-busca-arts-668-672-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bagagem de viajante: isenção e tributação especial (DL 2.120)", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }
