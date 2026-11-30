@@ -13,9 +13,11 @@
  *    Search Console).
  * 2. Pede cada endereço no site atual, sem seguir redirecionamentos
  *    automaticamente (segue até 5 saltos e registra a cadeia).
- * 3. Relata os que terminam em 404/410/erro (precisam de redirecionamento 301 para
+ * 3. Relata os que terminam em 404/erro (precisam de redirecionamento 301 para
  *    a página atual equivalente) e, como aviso, os que redirecionam em mais de um
- *    salto.
+ *    salto. 410 (Gone) é remoção de propósito, configurada no .htaccess quando não
+ *    há página equivalente (ex.: /swf/ do site antigo em Flash): é listado à parte
+ *    e não conta como quebrado.
  *
  * Sai com 1 se houver endereço legado quebrado; 0 caso contrário. Só módulos
  * nativos do Node (>= 20).
@@ -130,19 +132,27 @@ async function principal() {
   const caminhos = [...mapa.keys()].sort().slice(0, MAX);
   const quebrados = [];
   const longos = [];
+  const removidos = [];
   await emParalelo(caminhos, async (c) => {
     const r = await pedir(BASE + c);
     if (r.status === 200) { if (r.cadeia.length > 1) longos.push({ c, r }); return; }
+    if (r.status === 410) { removidos.push({ c, r, ano: mapa.get(c) }); return; }
     quebrados.push({ c, r, ano: mapa.get(c) });
   });
+  removidos.sort((a, b) => a.c.localeCompare(b.c));
   quebrados.sort((a, b) => a.c.localeCompare(b.c));
   longos.sort((a, b) => a.c.localeCompare(b.c));
   const L = [];
   L.push('## Links legados (LNK-004)', '');
-  L.push(`Endereços que o domínio já teve (${origemCdx}: ${mapa.size - extras} caminhos${extras ? `; lista extra: ${extras}` : ''}), testados em ${BASE}: ${caminhos.length}${mapa.size > MAX ? ` (limite ${MAX})` : ''}. Quebrados: ${quebrados.length}. Redirecionamento em mais de um salto: ${longos.length}.`, '');
+  L.push(`Endereços que o domínio já teve (${origemCdx}: ${mapa.size - extras} caminhos${extras ? `; lista extra: ${extras}` : ''}), testados em ${BASE}: ${caminhos.length}${mapa.size > MAX ? ` (limite ${MAX})` : ''}. Quebrados: ${quebrados.length}. Removidos de propósito (410): ${removidos.length}. Redirecionamento em mais de um salto: ${longos.length}.`, '');
   if (quebrados.length) {
     L.push('### Quebrados (criar 301 para a página atual equivalente)', '', '| Caminho | Última captura | Resultado |', '|---|---|---|');
     for (const q of quebrados) L.push(`| \`${q.c}\` | ${q.ano} | ${q.r.status || q.r.erro}${q.r.cadeia.length ? ` após ${q.r.cadeia.join(', ')}` : ''} |`);
+    L.push('');
+  }
+  if (removidos.length) {
+    L.push('### Removidos de propósito (410, sem página equivalente; não é falha)', '');
+    for (const x of removidos) L.push(`- \`${x.c}\` (última captura ${x.ano})`);
     L.push('');
   }
   if (longos.length) {
