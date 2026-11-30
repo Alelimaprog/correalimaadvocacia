@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Bagagem no Regulamento Aduaneiro: conceito e isenção (155 a 161)", href: "/blog/bagagem-de-viajante-no-regulamento-aduaneiro-conceito-declaracao-bagagem-acompanhada-e-desacompanhada-tripulantes-heranca-e-regime-comum-arts-155-161/", tipo: "Artigo" }
   - { titulo: "Isenções do imposto de exportação: café, açúcar, bagagem e fronteira", href: "/blog/isencoes-do-imposto-de-exportacao-cafe-acucar-bagagem-e-fronteira-arts-218-227-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Carro de diplomata ou servidor que volta do exterior", href: "/blog/automovel-de-diplomata-e-servidor-publico-que-regressa-do-exterior-isencao-do-imposto-de-importacao-arts-187-189-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Cidades de fronteira: isenção para bens de subsistência", href: "/blog/bens-de-subsistencia-em-cidades-de-fronteira-isencao-do-imposto-de-importacao-art-170-regulamento-aduaneiro-decreto-lei-2120/", tipo: "Artigo" }

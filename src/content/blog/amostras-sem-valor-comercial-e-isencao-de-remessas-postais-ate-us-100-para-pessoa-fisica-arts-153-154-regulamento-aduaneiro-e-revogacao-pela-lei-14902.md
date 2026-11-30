@@ -8,6 +8,7 @@ updatedDate: 2026-11-30
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Bagagem no Regulamento Aduaneiro: conceito e isenção (155 a 161)", href: "/blog/bagagem-de-viajante-no-regulamento-aduaneiro-conceito-declaracao-bagagem-acompanhada-e-desacompanhada-tripulantes-heranca-e-regime-comum-arts-155-161/", tipo: "Artigo" }
   - { titulo: "Regime de tributação simplificada nas remessas internacionais", href: "/blog/regime-de-tributacao-simplificada-remessas-internacionais-decreto-lei-1804/", tipo: "Artigo" }
   - { titulo: "Isenção do II vinculada à destinação: RA, arts. 132 a 140", href: "/blog/isencao-do-imposto-de-importacao-vinculada-a-destinacao-dos-bens-comprovacao-perda-do-beneficio-lista-do-art-136-e-entes-publicos-arts-132-140-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Cabotagem e remessas postais no Regulamento Aduaneiro", href: "/blog/cabotagem-e-remessas-postais-controle-aduaneiro-deposito-em-recinto-alfandegado-busca-arts-668-672-regulamento-aduaneiro/", tipo: "Artigo" }

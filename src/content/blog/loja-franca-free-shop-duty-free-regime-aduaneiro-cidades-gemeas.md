@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Bagagem no Regulamento Aduaneiro: conceito e isenção (155 a 161)", href: "/blog/bagagem-de-viajante-no-regulamento-aduaneiro-conceito-declaracao-bagagem-acompanhada-e-desacompanhada-tripulantes-heranca-e-regime-comum-arts-155-161/", tipo: "Artigo" }
   - { titulo: "Cidades de fronteira: isenção para bens de subsistência", href: "/blog/bens-de-subsistencia-em-cidades-de-fronteira-isencao-do-imposto-de-importacao-art-170-regulamento-aduaneiro-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "Bagagem de viajante: isenção e tributação especial (DL 2.120)", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "Depósito franco: armazenagem para países limítrofes", href: "/blog/deposito-franco-armazenagem-paises-limitrofes-regulamento-aduaneiro/", tipo: "Artigo" }
