@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Fiscalização aduaneira: poderes da Receita no RA", href: "/blog/fiscalizacao-aduaneira-precedencia-da-autoridade-aduaneira-horarios-servico-extraordinario-exibicao-de-livros-termo-de-inicio-e-livre-acesso-ao-porto-arts-15-24-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Controle aduaneiro de navios e veículos (RA)", href: "/blog/controle-aduaneiro-de-navios-e-veiculos-entrada-por-local-alfandegado-busca-provisoes-de-bordo-lista-de-passageiros-e-bagagem-identificada-arts-26-40-54-55-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Unitização de cargas e FUNDAF nos recintos alfandegados", href: "/blog/unitizacao-e-desunitizacao-de-cargas-agentes-credenciados-e-fundaf-remuneracao-de-recintos-alfandegados-arts-812-815-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Perdimento de dinheiro em espécie na entrada ou saída do País", href: "/blog/perdimento-de-moeda-em-especie-entrada-saida-do-pais-art-700-regulamento-aduaneiro-lei-14286/", tipo: "Artigo" }

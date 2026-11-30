@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Fiscalização aduaneira: poderes da Receita no RA", href: "/blog/fiscalizacao-aduaneira-precedencia-da-autoridade-aduaneira-horarios-servico-extraordinario-exibicao-de-livros-termo-de-inicio-e-livre-acesso-ao-porto-arts-15-24-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Arbitramento do preço na importação: arts. 86 a 88 da MP 2.158", href: "/blog/arbitramento-do-preco-na-importacao-fraude-vinculacao-presumida-metodo-substitutivo-arts-86-88-mp-2158-35/", tipo: "Artigo" }
   - { titulo: "Mercadorias presumidas idênticas: o art. 68 da Lei 10.833", href: "/blog/mercadorias-presumidas-identicas-art-68-lei-10833-dever-de-guarda-intervenientes-art-71/", tipo: "Artigo" }
   - { titulo: "Subfaturamento na importação: multa e perdimento", href: "/blog/subfaturamento-importacao-multa-perdimento-defesa/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Fiscalização aduaneira: poderes da Receita no RA", href: "/blog/fiscalizacao-aduaneira-precedencia-da-autoridade-aduaneira-horarios-servico-extraordinario-exibicao-de-livros-termo-de-inicio-e-livre-acesso-ao-porto-arts-15-24-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Aeronaves, caminhões, descarga e barcos de recreio (RA)", href: "/blog/controle-aduaneiro-de-aeronaves-caminhoes-descarga-e-embarcacoes-de-recreio-pouso-de-emergencia-carga-fracionada-em-lotes-e-prazo-de-24-horas-arts-56-66-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Manifesto de carga e veículo: pelo que o transportador responde", href: "/blog/controle-aduaneiro-de-veiculos-informacao-de-carga-manifesto-responsabilidade-transportador-arts-37-43-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Zona primária, zona secundária e porto seco", href: "/blog/zona-primaria-zona-secundaria-porto-seco-recinto-alfandegado-regulamento-aduaneiro/", tipo: "Artigo" }
