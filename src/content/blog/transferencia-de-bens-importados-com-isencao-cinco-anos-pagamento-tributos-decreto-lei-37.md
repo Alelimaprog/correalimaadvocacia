@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Venda de bem importado com isenção: prazos e depreciação (RA)", href: "/blog/venda-de-bem-importado-com-isencao-vinculada-ao-importador-prazos-de-tres-e-cinco-anos-depreciacao-sinistro-e-veiculo-arts-124-131-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Isenção do II: regras gerais e reconhecimento (RA, 114 a 123)", href: "/blog/isencao-e-reducao-do-imposto-de-importacao-regras-gerais-interpretacao-literal-pais-de-origem-quitacao-de-tributos-e-reconhecimento-pela-aduana-arts-114-123-regulamento-aduaneiro-ctn/", tipo: "Artigo" }
   - { titulo: "Isenções do IPI na importação: produto, destinação e paralelo com o II", href: "/blog/isencoes-do-ipi-na-importacao-isencao-vinculada-ao-produto-e-desvio-de-destinacao-arts-243-245-a-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Similar nacional e país de origem na importação", href: "/blog/similar-nacional-e-pais-de-origem-isencao-imposto-de-importacao-decreto-lei-37/", tipo: "Artigo" }

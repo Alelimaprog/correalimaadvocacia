@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Venda de bem importado com isenção: prazos e depreciação (RA)", href: "/blog/venda-de-bem-importado-com-isencao-vinculada-ao-importador-prazos-de-tres-e-cinco-anos-depreciacao-sinistro-e-veiculo-arts-124-131-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Isenções do PIS/Cofins-Importação: hipóteses e transferência dos bens", href: "/blog/isencoes-do-pis-pasep-importacao-e-cofins-importacao-hipoteses-transferencia-e-destinacao-arts-256-258-a-regulamento-aduaneiro-lei-10865/", tipo: "Artigo" }
   - { titulo: "Carro de diplomata ou servidor que volta do exterior", href: "/blog/automovel-de-diplomata-e-servidor-publico-que-regressa-do-exterior-isencao-do-imposto-de-importacao-arts-187-189-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bazar beneficente com doações de embaixadas: isenção na importação", href: "/blog/doacoes-de-representacoes-diplomaticas-venda-em-bazares-beneficentes-com-isencao-art-178-regulamento-aduaneiro-lei-8218/", tipo: "Artigo" }
