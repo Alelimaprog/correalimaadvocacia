@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 8
 relacionados:
+  - { titulo: "Processo de perdimento após a Lei 14.651/2023", href: "/blog/processo-de-perdimento-de-mercadoria-e-veiculo-auto-de-infracao-impugnacao-em-20-dias-intimacao-duas-instancias-e-garantia-arts-774-776-regulamento-aduaneiro-lei-14651/", tipo: "Artigo" }
   - { titulo: "Lançamento aduaneiro, multa isolada e temas pacificados", href: "/blog/lancamento-do-credito-aduaneiro-auto-de-infracao-multa-isolada-e-temas-com-jurisprudencia-pacifica-arts-744-745-regulamento-aduaneiro-lei-10522/", tipo: "Artigo" }
   - { titulo: "Multa de ofício de 75% e multa qualificada", href: "/blog/multa-de-oficio-75-por-cento-multa-qualificada-100-150-por-cento-importacao-exportacao-art-725-regulamento-aduaneiro-lei-14689/", tipo: "Artigo" }
   - { titulo: "Medida cautelar fiscal e arrolamento de bens", href: "/blog/medida-cautelar-fiscal-e-arrolamento-de-bens-credito-aduaneiro-arts-796-800-regulamento-aduaneiro-lei-8397/", tipo: "Artigo" }

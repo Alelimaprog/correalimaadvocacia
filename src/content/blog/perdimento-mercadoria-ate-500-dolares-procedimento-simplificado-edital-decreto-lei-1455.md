@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Processo de perdimento após a Lei 14.651/2023", href: "/blog/processo-de-perdimento-de-mercadoria-e-veiculo-auto-de-infracao-impugnacao-em-20-dias-intimacao-duas-instancias-e-garantia-arts-774-776-regulamento-aduaneiro-lei-14651/", tipo: "Artigo" }
   - { titulo: "Perdimento de mercadoria: as 19 hipóteses do art. 105", href: "/blog/hipoteses-de-perdimento-de-mercadoria-art-105-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Mercadoria apreendida: leilão, doação e indenização", href: "/blog/destinacao-mercadoria-apreendida-perdimento-leilao-doacao-indenizacao-decreto-lei-1455/", tipo: "Artigo" }
   - { titulo: "Abandono de mercadoria importada e perdimento", href: "/blog/abandono-de-mercadoria-importada-perdimento/", tipo: "Artigo" }

@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Processo de perdimento após a Lei 14.651/2023", href: "/blog/processo-de-perdimento-de-mercadoria-e-veiculo-auto-de-infracao-impugnacao-em-20-dias-intimacao-duas-instancias-e-garantia-arts-774-776-regulamento-aduaneiro-lei-14651/", tipo: "Artigo" }
   - { titulo: "Retenção de mercadoria por indício de perdimento (RA, arts. 793-795)", href: "/blog/retencao-de-mercadoria-por-indicio-de-perdimento-procedimentos-especiais-e-sigilo-bancario-na-fiscalizacao-aduaneira-arts-793-795-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Cigarro estrangeiro irregular: perdimento e multa por maço", href: "/blog/cigarros-e-fumo-estrangeiros-sem-controle-fiscal-perdimento-e-multa-de-2-reais-por-maco-arts-693-716-regulamento-aduaneiro-decreto-lei-399/", tipo: "Artigo" }
   - { titulo: "Multa igual ao valor comercial (RA, art. 704)", href: "/blog/multa-igual-ao-valor-comercial-entrega-a-consumo-de-mercadoria-estrangeira-irregular-art-704-regulamento-aduaneiro-lei-4502/", tipo: "Artigo" }
