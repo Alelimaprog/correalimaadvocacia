@@ -8,6 +8,7 @@ updatedDate: 2026-11-30
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Mudança para o Brasil: isenção de móveis e ferramentas (RA)", href: "/blog/mudanca-para-o-brasil-isencao-de-moveis-e-ferramentas-de-trabalho-na-bagagem-cientistas-convidados-pelo-cnpq-e-proibicao-de-venda-arts-162-168-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bagagem de viajante: isenção e tributação especial (DL 2.120)", href: "/blog/bagagem-de-viajante-isencao-tributacao-especial-regime-comum-heranca-no-exterior-decreto-lei-2120/", tipo: "Artigo" }
   - { titulo: "Amostras e remessas até US$ 100: arts. 153 e 154 do RA hoje", href: "/blog/amostras-sem-valor-comercial-e-isencao-de-remessas-postais-ate-us-100-para-pessoa-fisica-arts-153-154-regulamento-aduaneiro-e-revogacao-pela-lei-14902/", tipo: "Artigo" }
   - { titulo: "Isenção do II vinculada à destinação: RA, arts. 132 a 140", href: "/blog/isencao-do-imposto-de-importacao-vinculada-a-destinacao-dos-bens-comprovacao-perda-do-beneficio-lista-do-art-136-e-entes-publicos-arts-132-140-regulamento-aduaneiro/", tipo: "Artigo" }

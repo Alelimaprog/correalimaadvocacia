@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Mudança para o Brasil: isenção de móveis e ferramentas (RA)", href: "/blog/mudanca-para-o-brasil-isencao-de-moveis-e-ferramentas-de-trabalho-na-bagagem-cientistas-convidados-pelo-cnpq-e-proibicao-de-venda-arts-162-168-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bagagem no Regulamento Aduaneiro: conceito e isenção (155 a 161)", href: "/blog/bagagem-de-viajante-no-regulamento-aduaneiro-conceito-declaracao-bagagem-acompanhada-e-desacompanhada-tripulantes-heranca-e-regime-comum-arts-155-161/", tipo: "Artigo" }
   - { titulo: "Isenções do imposto de exportação: café, açúcar, bagagem e fronteira", href: "/blog/isencoes-do-imposto-de-exportacao-cafe-acucar-bagagem-e-fronteira-arts-218-227-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Carro de diplomata ou servidor que volta do exterior", href: "/blog/automovel-de-diplomata-e-servidor-publico-que-regressa-do-exterior-isencao-do-imposto-de-importacao-arts-187-189-regulamento-aduaneiro/", tipo: "Artigo" }
