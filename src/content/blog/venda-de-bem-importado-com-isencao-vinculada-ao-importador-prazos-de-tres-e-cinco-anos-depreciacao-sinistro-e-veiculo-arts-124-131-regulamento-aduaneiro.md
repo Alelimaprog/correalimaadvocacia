@@ -8,6 +8,7 @@ updatedDate: 2026-11-30
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Isenção do II vinculada à destinação: RA, arts. 132 a 140", href: "/blog/isencao-do-imposto-de-importacao-vinculada-a-destinacao-dos-bens-comprovacao-perda-do-beneficio-lista-do-art-136-e-entes-publicos-arts-132-140-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bem importado com isenção do importador: regra dos 5 anos", href: "/blog/transferencia-de-bens-importados-com-isencao-cinco-anos-pagamento-tributos-decreto-lei-37/", tipo: "Artigo" }
   - { titulo: "Isenção do II: regras gerais e reconhecimento (RA, 114 a 123)", href: "/blog/isencao-e-reducao-do-imposto-de-importacao-regras-gerais-interpretacao-literal-pais-de-origem-quitacao-de-tributos-e-reconhecimento-pela-aduana-arts-114-123-regulamento-aduaneiro-ctn/", tipo: "Artigo" }
   - { titulo: "Importação por missões diplomáticas e organismos internacionais", href: "/blog/importacao-por-missoes-diplomaticas-consulados-e-organismos-internacionais-isencao-e-venda-de-automovel-arts-142-146-regulamento-aduaneiro/", tipo: "Artigo" }

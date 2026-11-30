@@ -8,6 +8,7 @@ updatedDate: 2026-11-30
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Isenção do II vinculada à destinação: RA, arts. 132 a 140", href: "/blog/isencao-do-imposto-de-importacao-vinculada-a-destinacao-dos-bens-comprovacao-perda-do-beneficio-lista-do-art-136-e-entes-publicos-arts-132-140-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Venda de bem importado com isenção: prazos e depreciação (RA)", href: "/blog/venda-de-bem-importado-com-isencao-vinculada-ao-importador-prazos-de-tres-e-cinco-anos-depreciacao-sinistro-e-veiculo-arts-124-131-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bandeira brasileira na importação com isenção: art. 2º do DL 666 revogado", href: "/blog/bandeira-brasileira-na-importacao-com-isencao-arts-118-210-211-regulamento-aduaneiro-e-revogacao-do-art-2-do-decreto-lei-666/", tipo: "Artigo" }
   - { titulo: "Similar nacional e país de origem na importação", href: "/blog/similar-nacional-e-pais-de-origem-isencao-imposto-de-importacao-decreto-lei-37/", tipo: "Artigo" }
