@@ -2,3 +2,5 @@
 # Autorizado por Alexandre em 28/11/2026 (inventário AUDX-029).
 sistema/admin
 migracao-chatwoot-digisac
+# 30/11: integração ZapSign -> Digisac substituída pelo /contrato do sistema do Rodrigo (departamento Comercial Trabalhista)
+integracoes

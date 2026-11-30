@@ -83,25 +83,6 @@ jobs:
             CHAVE=$(printf 'newsletter:%s' "$FTP_PASSWORD" | sha256sum | cut -d' ' -f1)
             printf "<?php return ['chave_envio' => '%s'];\n" "$CHAVE" > dist/newsletter/api/config.php
           fi
-      - name: Configuração da integração ZapSign -> Digisac (fora do repositório)
-        # Contrato assinado no ZapSign move o card do Comercial Trabalhista para
-        # "Contrato Assinado" (public/integracoes/zapsign-assinado.php). Sem os
-        # dois segredos, o arquivo não é gerado e o endereço responde 503.
-        env:
-          DIGISAC_TOKEN_CONTRATO: ${{ secrets.DIGISAC_TOKEN_CONTRATO }}
-          ZAPSIGN_WEBHOOK_KEY: ${{ secrets.ZAPSIGN_WEBHOOK_KEY }}
-        run: |
-          if [ -n "$DIGISAC_TOKEN_CONTRATO" ] && [ -n "$ZAPSIGN_WEBHOOK_KEY" ]; then
-            node -e '
-              const q = s => "\x27" + s.replace(/\\/g, "\\\\").replace(/\x27/g, "\\\x27") + "\x27";
-              const php = "<?php return [\x27digisac_token\x27 => " + q(process.env.DIGISAC_TOKEN_CONTRATO.trim())
-                + ", \x27chave\x27 => " + q(process.env.ZAPSIGN_WEBHOOK_KEY.trim()) + "];\n";
-              require("fs").writeFileSync("dist/integracoes/zapsign.config.php", php, { mode: 0o600 });
-            '
-            echo "zapsign.config.php gerado"
-          else
-            echo "::warning title=integracao zapsign::segredos DIGISAC_TOKEN_CONTRATO e ZAPSIGN_WEBHOOK_KEY ausentes"
-          fi
       - name: Validar dados estruturados (JSON-LD) do build
         run: node scripts/validar-jsonld.mjs dist
       - name: Enviar para a hospedagem
