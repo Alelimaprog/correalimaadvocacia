@@ -8,6 +8,7 @@ updatedDate: 2026-11-30
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Amostras e remessas até US$ 100: arts. 153 e 154 do RA hoje", href: "/blog/amostras-sem-valor-comercial-e-isencao-de-remessas-postais-ate-us-100-para-pessoa-fisica-arts-153-154-regulamento-aduaneiro-e-revogacao-pela-lei-14902/", tipo: "Artigo" }
   - { titulo: "Isenção do II: regras gerais e reconhecimento (RA, 114 a 123)", href: "/blog/isencao-e-reducao-do-imposto-de-importacao-regras-gerais-interpretacao-literal-pais-de-origem-quitacao-de-tributos-e-reconhecimento-pela-aduana-arts-114-123-regulamento-aduaneiro-ctn/", tipo: "Artigo" }
   - { titulo: "Venda de bem importado com isenção: prazos e depreciação (RA)", href: "/blog/venda-de-bem-importado-com-isencao-vinculada-ao-importador-prazos-de-tres-e-cinco-anos-depreciacao-sinistro-e-veiculo-arts-124-131-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bem importado com isenção do importador: regra dos 5 anos", href: "/blog/transferencia-de-bens-importados-com-isencao-cinco-anos-pagamento-tributos-decreto-lei-37/", tipo: "Artigo" }

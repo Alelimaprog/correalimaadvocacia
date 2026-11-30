@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 4
 relacionados:
+  - { titulo: "Amostras e remessas até US$ 100: arts. 153 e 154 do RA hoje", href: "/blog/amostras-sem-valor-comercial-e-isencao-de-remessas-postais-ate-us-100-para-pessoa-fisica-arts-153-154-regulamento-aduaneiro-e-revogacao-pela-lei-14902/", tipo: "Artigo" }
   - { titulo: "BR do Mar: cabotagem, habilitação e afretamento", href: "/blog/br-do-mar-cabotagem-habilitacao-afretamento-lei-14301/", tipo: "Artigo" }
   - { titulo: "Zona primária, zona secundária e porto seco", href: "/blog/zona-primaria-zona-secundaria-porto-seco-recinto-alfandegado-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Regime de tributação simplificada das remessas internacionais", href: "/blog/regime-de-tributacao-simplificada-remessas-internacionais-decreto-lei-1804/", tipo: "Artigo" }
