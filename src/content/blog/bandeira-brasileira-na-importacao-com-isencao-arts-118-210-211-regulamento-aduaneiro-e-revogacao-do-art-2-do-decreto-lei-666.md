@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Isenção do II: regras gerais e reconhecimento (RA, 114 a 123)", href: "/blog/isencao-e-reducao-do-imposto-de-importacao-regras-gerais-interpretacao-literal-pais-de-origem-quitacao-de-tributos-e-reconhecimento-pela-aduana-arts-114-123-regulamento-aduaneiro-ctn/", tipo: "Artigo" }
   - { titulo: "Registro Especial Brasileiro (REB): Bandeira e Tripulação", href: "/blog/registro-especial-brasileiro-reb-bandeira-tripulacao-lei-9432/", tipo: "Artigo" }
   - { titulo: "BR do Mar: cabotagem, habilitação e afretamento", href: "/blog/br-do-mar-cabotagem-habilitacao-afretamento-lei-14301/", tipo: "Artigo" }
   - { titulo: "Similar nacional: dispensa de apuração e recurso", href: "/blog/dispensa-de-apuracao-de-similar-nacional-recurso-e-relacao-de-similares-arts-200-209-regulamento-aduaneiro/", tipo: "Artigo" }
