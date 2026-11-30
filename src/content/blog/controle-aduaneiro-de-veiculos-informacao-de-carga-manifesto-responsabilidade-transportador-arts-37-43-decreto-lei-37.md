@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Manifesto de carga e carta de correção do conhecimento (RA)", href: "/blog/manifesto-de-carga-no-regulamento-aduaneiro-conteudo-manifesto-complementar-carta-de-correcao-do-conhecimento-divergencias-e-ressalvas-arts-41-52/", tipo: "Artigo" }
   - { titulo: "Aeronaves, caminhões, descarga e barcos de recreio (RA)", href: "/blog/controle-aduaneiro-de-aeronaves-caminhoes-descarga-e-embarcacoes-de-recreio-pouso-de-emergencia-carga-fracionada-em-lotes-e-prazo-de-24-horas-arts-56-66-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Controle aduaneiro de navios e veículos (RA)", href: "/blog/controle-aduaneiro-de-navios-e-veiculos-entrada-por-local-alfandegado-busca-provisoes-de-bordo-lista-de-passageiros-e-bagagem-identificada-arts-26-40-54-55-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Despacho de importação: declaração, conferência e desembaraço", href: "/blog/despacho-aduaneiro-de-importacao-declaracao-fatura-conferencia-desembaraco-arts-44-54-decreto-lei-37/", tipo: "Artigo" }

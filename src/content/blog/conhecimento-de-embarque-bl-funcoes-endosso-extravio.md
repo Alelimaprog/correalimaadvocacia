@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Manifesto de carga e carta de correção do conhecimento (RA)", href: "/blog/manifesto-de-carga-no-regulamento-aduaneiro-conteudo-manifesto-complementar-carta-de-correcao-do-conhecimento-divergencias-e-ressalvas-arts-41-52/", tipo: "Artigo" }
   - { titulo: "Fatura comercial na importação: requisitos do art. 557", href: "/blog/fatura-comercial-importacao-requisitos-art-557-conhecimento-de-carga-visto-consular-arts-554-563-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "AFRMM: adicional ao frete, alíquotas e quem paga", href: "/blog/afrmm-adicional-ao-frete-marinha-mercante-aliquota-fato-gerador-lei-10893/", tipo: "Artigo" }
   - { titulo: "Transporte de carga no Código Civil: contraordem e depósito", href: "/blog/transporte-de-coisas-codigo-civil-desistencia-destinatario-deposito-carga/", tipo: "Artigo" }

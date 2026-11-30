@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Manifesto de carga e carta de correção do conhecimento (RA)", href: "/blog/manifesto-de-carga-no-regulamento-aduaneiro-conteudo-manifesto-complementar-carta-de-correcao-do-conhecimento-divergencias-e-ressalvas-arts-41-52/", tipo: "Artigo" }
   - { titulo: "Multas fixas aduaneiras do art. 107 do DL 37: tabela de valores", href: "/blog/multas-fixas-aduaneiras-art-107-decreto-lei-37-valores-conteiner-nao-localizado-embaraco-fiscalizacao/", tipo: "Artigo" }
   - { titulo: "Advertência, suspensão e cancelamento na aduana: art. 76", href: "/blog/sancoes-administrativas-intervenientes-comercio-exterior-advertencia-suspensao-cancelamento-art-76-lei-10833/", tipo: "Artigo" }
   - { titulo: "Manifesto de carga e veículo: pelo que o transportador responde", href: "/blog/controle-aduaneiro-de-veiculos-informacao-de-carga-manifesto-responsabilidade-transportador-arts-37-43-decreto-lei-37/", tipo: "Artigo" }
