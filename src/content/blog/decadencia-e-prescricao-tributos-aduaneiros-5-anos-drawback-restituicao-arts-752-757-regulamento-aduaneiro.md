@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Drawback isenção e restituição no RA (arts. 393 a 403)", href: "/blog/drawback-isencao-e-drawback-restituicao-no-regulamento-aduaneiro-ato-concessorio-mercadoria-equivalente-e-credito-fiscal-arts-393-403-lei-12350/", tipo: "Artigo" }
   - { titulo: "Drawback suspensão no RA (arts. 383 a 392)", href: "/blog/drawback-suspensao-no-regulamento-aduaneiro-modalidades-concessao-prazo-e-inadimplemento-do-compromisso-de-exportar-arts-383-392-lei-11945/", tipo: "Artigo" }
   - { titulo: "Lançamento aduaneiro, multa isolada e temas pacificados", href: "/blog/lancamento-do-credito-aduaneiro-auto-de-infracao-multa-isolada-e-temas-com-jurisprudencia-pacifica-arts-744-745-regulamento-aduaneiro-lei-10522/", tipo: "Artigo" }
   - { titulo: "Medida cautelar fiscal e arrolamento de bens", href: "/blog/medida-cautelar-fiscal-e-arrolamento-de-bens-credito-aduaneiro-arts-796-800-regulamento-aduaneiro-lei-8397/", tipo: "Artigo" }

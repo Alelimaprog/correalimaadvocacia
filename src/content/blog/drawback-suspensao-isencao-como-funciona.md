@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Drawback isenção e restituição no RA (arts. 393 a 403)", href: "/blog/drawback-isencao-e-drawback-restituicao-no-regulamento-aduaneiro-ato-concessorio-mercadoria-equivalente-e-credito-fiscal-arts-393-403-lei-12350/", tipo: "Artigo" }
   - { titulo: "Drawback suspensão no RA (arts. 383 a 392)", href: "/blog/drawback-suspensao-no-regulamento-aduaneiro-modalidades-concessao-prazo-e-inadimplemento-do-compromisso-de-exportar-arts-383-392-lei-11945/", tipo: "Artigo" }
   - { titulo: "Decadência e prescrição dos tributos aduaneiros", href: "/blog/decadencia-e-prescricao-tributos-aduaneiros-5-anos-drawback-restituicao-arts-752-757-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Bem importado com isenção do importador: regra dos 5 anos", href: "/blog/transferencia-de-bens-importados-com-isencao-cinco-anos-pagamento-tributos-decreto-lei-37/", tipo: "Artigo" }
