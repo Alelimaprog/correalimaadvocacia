@@ -8,6 +8,7 @@ updatedDate: 2026-11-28
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
+  - { titulo: "Inaptidão do CNPJ no comércio exterior (Lei 14.195/2021)", href: "/blog/inaptidao-do-cnpj-no-comercio-exterior-origem-dos-recursos-hipoteses-da-lei-14195-baixa-em-180-dias-e-documentos-inidoneos-art-801-regulamento-aduaneiro-lei-9430-art-81/", tipo: "Artigo" }
   - { titulo: "Taxa de utilização do Siscomex (RA, art. 306)", href: "/blog/taxa-de-utilizacao-do-siscomex-na-importacao-valores-reajuste-e-tema-1085-stf-art-306-regulamento-aduaneiro-lei-9716/", tipo: "Artigo" }
   - { titulo: "Declaração de importação: registro, prazos e documentos", href: "/blog/registro-da-declaracao-de-importacao-inicio-do-despacho-prazos-licenciamento-instrucao-arts-542-553-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Despachante aduaneiro e representação no despacho", href: "/blog/despachante-aduaneiro-representacao-no-despacho-registro-requisitos-regulamento-aduaneiro/", tipo: "Artigo" }
