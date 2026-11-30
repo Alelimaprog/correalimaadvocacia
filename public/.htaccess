@@ -49,6 +49,11 @@ RewriteRule ^contato\.html$ /contato/ [R=301,L,NC]
 RewriteRule ^(escritorio|profissionais|parcerias)\.html$ /o-escritorio/ [R=301,L,NC]
 RewriteRule ^swf/ - [G,L]
 
+# 2f) Link curto do formulário de contrato trabalhista (enviado pela resposta
+#     rápida /contrato do Digisac, departamento Comercial Trabalhista).
+#     302 de propósito: o destino pode mudar sem ficar gravado no navegador.
+RewriteRule ^contrato/?$ https://bot.correalimaadvocacia.com.br/api/rodrigo/contrato-novo.php [R=302,L,NC]
+
 # 2c) Auditoria 11/2026 — conteúdos retirados do site: 410 (removido de propósito).
 #     Não redirecionar para páginas de outro público (o Google trata como soft 404).
 RewriteRule ^guias/direito-do-trabalho/?$ https://correalimaadv.com.br/ [R=301,L]
