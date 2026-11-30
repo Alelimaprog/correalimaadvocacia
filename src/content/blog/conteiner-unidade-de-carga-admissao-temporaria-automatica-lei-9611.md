@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 3
 relacionados:
+  - { titulo: "Controle aduaneiro de navios e veículos (RA)", href: "/blog/controle-aduaneiro-de-navios-e-veiculos-entrada-por-local-alfandegado-busca-provisoes-de-bordo-lista-de-passageiros-e-bagagem-identificada-arts-26-40-54-55-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Admissão temporária com suspensão total (RA, arts. 353 a 366)", href: "/blog/admissao-temporaria-com-suspensao-total-bens-admitidos-condicoes-prazo-veiculos-de-turistas-e-garantia-arts-353-366-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Unitização de cargas e FUNDAF nos recintos alfandegados", href: "/blog/unitizacao-e-desunitizacao-de-cargas-agentes-credenciados-e-fundaf-remuneracao-de-recintos-alfandegados-arts-812-815-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Transporte multimodal (Lei 9.611): responsabilidade do OTM e prazo", href: "/blog/transporte-multimodal-otm-responsabilidade-prescricao-lei-9611/", tipo: "Artigo" }

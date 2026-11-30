@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 6
 relacionados:
+  - { titulo: "Controle aduaneiro de navios e veículos (RA)", href: "/blog/controle-aduaneiro-de-navios-e-veiculos-entrada-por-local-alfandegado-busca-provisoes-de-bordo-lista-de-passageiros-e-bagagem-identificada-arts-26-40-54-55-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Processo de perdimento após a Lei 14.651/2023", href: "/blog/processo-de-perdimento-de-mercadoria-e-veiculo-auto-de-infracao-impugnacao-em-20-dias-intimacao-duas-instancias-e-garantia-arts-774-776-regulamento-aduaneiro-lei-14651/", tipo: "Artigo" }
   - { titulo: "Infração aduaneira: quem responde", href: "/blog/infracao-aduaneira-e-quem-responde-conta-e-ordem-encomenda-transportador-arts-673-674-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Relevação de penalidades aduaneiras e da pena de perdimento", href: "/blog/relevacao-de-penalidades-e-da-pena-de-perdimento-multa-de-1-por-cento-arts-736-739-regulamento-aduaneiro/", tipo: "Artigo" }

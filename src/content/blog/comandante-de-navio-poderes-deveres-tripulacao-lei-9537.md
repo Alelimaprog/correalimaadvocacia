@@ -8,6 +8,7 @@ updatedDate: 2026-11-29
 cluster: "direito-maritimo-portuario"
 readingMinutes: 5
 relacionados:
+  - { titulo: "Controle aduaneiro de navios e veículos (RA)", href: "/blog/controle-aduaneiro-de-navios-e-veiculos-entrada-por-local-alfandegado-busca-provisoes-de-bordo-lista-de-passageiros-e-bagagem-identificada-arts-26-40-54-55-regulamento-aduaneiro/", tipo: "Artigo" }
   - { titulo: "Ratificação de protesto marítimo no CPC: prazo e rito", href: "/blog/ratificacao-de-protesto-maritimo-diario-da-navegacao-cpc-arts-766-770/", tipo: "Artigo" }
   - { titulo: "Arribada forçada do navio: causas e responsabilidade", href: "/blog/arribada-forcada-navio-causas-justas-protesto-responsabilidade-codigo-comercial/", tipo: "Artigo" }
   - { titulo: "Auto de infração da autoridade marítima", href: "/blog/auto-de-infracao-autoridade-maritima-defesa-recurso-apreensao-embarcacao/", tipo: "Artigo" }
