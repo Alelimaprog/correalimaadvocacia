@@ -49,7 +49,8 @@ CASO CHEGUE UMA NOVA REVISÃO NO FUTURO:
   4. Se a proporção largura/altura do novo arquivo for diferente de ~3,71:1,
      atualize width/height em src/components/Logo.tsx de acordo.
 
-ATENÇÃO (08/11/2026): a foto do advogado publicada no servidor (brand/alexandre-correa-lima*.webp/.jpg)
-é a foto de terno azul do site antigo (backup: alexandre-correa-lima-trabalhista.png), escolhida pelo
-Alexandre. Os arquivos desta pasta ainda têm a foto anterior; o deploy exclui brand/alexandre-correa-lima*
-do zip para não sobrescrever a versão do servidor. Ao trocar a foto no código, gere 144/480/760 a partir dela.
+FOTO DO ADVOGADO (atualizada em 02/12/2026): foto de terno azul e gravata azul, fundo claro,
+enviada pelo Alexandre (original 640x641, recortada para 640x640). Arquivos:
+  alexandre-correa-lima-144/480/760.webp (usados nas páginas) e alexandre-correa-lima.webp/.jpg (640x640;
+  o .jpg é a imagem do schema). O deploy atual por FTP sobe estes arquivos normalmente.
+Ao trocar a foto de novo, gere 144/480/760 quadrados a partir da nova.
