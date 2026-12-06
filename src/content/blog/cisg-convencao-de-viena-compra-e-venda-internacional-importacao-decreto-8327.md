@@ -1,5 +1,5 @@
 ---
-title: "CISG (Convenção de Viena) na Importação: Aplicação, Defeito e Indenização"
+title: "CISG na Importação: Aplicação, Defeito e Indenização"
 description: "CISG (Decreto 8.327/2014): quando se aplica, exclusão pelas partes, conformidade da mercadoria, inspeção, aviso de defeito em até 2 anos e indenização."
 h1: "Convenção de Viena (CISG) na compra e venda internacional: aplicação, conformidade, aviso de defeito, remédios e indenização"
 author: "Equipe Corrêa Lima Advocacia"

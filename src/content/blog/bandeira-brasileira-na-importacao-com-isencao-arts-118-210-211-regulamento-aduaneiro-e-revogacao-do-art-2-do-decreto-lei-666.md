@@ -1,5 +1,5 @@
 ---
-title: "Bandeira brasileira na importação com isenção: art. 2º do DL 666 revogado"
+title: "Bandeira brasileira na importação: art. 2º do DL 666 revogado"
 description: "RA, arts. 118, 210 e 211, exigem navio de bandeira brasileira na importação com isenção, mas o art. 2º do DL 666/1969 foi revogado pela Lei 14.195/2021."
 h1: "Transporte em navio de bandeira brasileira na importação com isenção: os arts. 118, 210 e 211 do Regulamento Aduaneiro e a revogação do art. 2º do Decreto-Lei 666/1969"
 author: "Equipe Corrêa Lima Advocacia"

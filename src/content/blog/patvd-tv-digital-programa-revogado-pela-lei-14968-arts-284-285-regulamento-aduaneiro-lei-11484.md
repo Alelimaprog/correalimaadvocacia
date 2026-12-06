@@ -1,5 +1,5 @@
 ---
-title: "PATVD (TV digital): base legal do programa revogada pela Lei 14.968/2024"
+title: "PATVD (TV digital): programa revogado pela Lei 14.968/2024"
 description: "RA, arts. 284 e 285: o PATVD para transmissores de TV digital e a revogação dos arts. 12 a 22 da Lei 11.484/2007 pela Lei 14.968/2024, desde 2025."
 h1: "PATVD: o programa para equipamentos de TV digital nos arts. 284 e 285 do Regulamento Aduaneiro e sua revogação pela Lei nº 14.968/2024"
 author: "Equipe Corrêa Lima Advocacia"

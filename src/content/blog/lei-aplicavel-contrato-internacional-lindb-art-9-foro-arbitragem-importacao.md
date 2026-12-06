@@ -1,5 +1,5 @@
 ---
-title: "Lei Aplicável ao Contrato Internacional: LINDB Art. 9º, Foro e Arbitragem"
+title: "Lei Aplicável ao Contrato Internacional, Foro e Arbitragem"
 description: "Qual lei rege o contrato de importação? LINDB art. 9º (lugar da constituição e do proponente), prova da lei estrangeira, ordem pública, foro e arbitragem."
 h1: "Lei aplicável ao contrato internacional: o art. 9º da LINDB, a eleição de foro e a arbitragem"
 author: "Equipe Corrêa Lima Advocacia"

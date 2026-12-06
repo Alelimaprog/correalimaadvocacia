@@ -1,5 +1,5 @@
 ---
-title: "Representante Comercial Autônomo: Comissões, Aviso Prévio e Indenização"
+title: "Representante Comercial: Comissões, Aviso Prévio e Indenização"
 description: "Lei 4.886/1965: contrato de representação comercial, comissões, zona e exclusividade, aviso prévio, justa causa, indenização mínima de 1/12 e foro."
 h1: "Representação comercial autônoma na Lei 4.886/1965: comissões, zona, aviso prévio, justa causa e indenização"
 author: "Equipe Corrêa Lima Advocacia"

@@ -1,5 +1,5 @@
 ---
-title: "CISG: Violação Antecipada, Suspensão do Cumprimento e Entregas Sucessivas"
+title: "CISG: Violação Antecipada e Entregas Sucessivas"
 description: "CISG (Decreto 8.327/2014), arts. 71 a 73: suspender o cumprimento, opor-se à posse da mercadoria expedida, rescisão antecipada, garantias e entregas sucessivas."
 h1: "Violação antecipada na Convenção de Viena (CISG): suspensão do cumprimento, rescisão antes do prazo e contratos com entregas sucessivas"
 author: "Equipe Corrêa Lima Advocacia"
