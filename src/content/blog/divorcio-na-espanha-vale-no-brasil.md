@@ -121,10 +121,3 @@ Sim. Até a averbação ou a homologação, o registro brasileiro continua mostr
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.
 
-<!--
-FONTES VERIFICADAS EM 07/12/2026
-- Código Civil espanhol, arts. 82, 86, 87 e 89 (BOE-A-1889-4763) — https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763 (a cópia consultada usa "Secretario judicial"; a Lei 15/2015 é a origem do divórcio notarial)
-- Lei 15/2015 (Jurisdicción Voluntaria) — https://www.boe.es/buscar/act.php?id=BOE-A-2015-7391
-- CPC, arts. 23, III, 960 a 965 (961 §§ 1º e 5º; 963) — https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm
-- Provimento CNJ 53/2016 e Provimento CNJ 149/2023 (CNN/CN/CNJ-Extra) — mesma base do artigo da Itália já publicado
--->
