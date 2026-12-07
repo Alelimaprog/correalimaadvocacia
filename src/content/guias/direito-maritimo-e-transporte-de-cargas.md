@@ -75,7 +75,7 @@ Erros no início da contagem, no free time, na tabela aplicada ou no câmbio sã
 
 ## Armazenagem e cobranças de terminal
 
-Terminais portuários e recintos alfandegados cobram armazenagem por períodos e diversas tarifas de movimentação. A cobrança deve seguir a tabela pública do terminal e as regras da ANTAQ, que regula o setor (Lei 10.233/2001) e recebe reclamações de usuários. Diante de cobrança indevida, o caminho começa pela reclamação formal ao terminal; sem solução, a Ouvidoria da ANTAQ, e a via judicial continua disponível. Veja [armazenagem e cobranças de terminal](/areas-de-atuacao/direito-maritimo-portuario/armazenagem-e-cobrancas-de-terminal/) e a [calculadora de armazenagem portuária](/ferramentas/calculadora-de-armazenagem-portuaria/).
+Terminais portuários e recintos alfandegados cobram armazenagem por períodos e diversas tarifas de movimentação. A cobrança deve seguir a tabela pública do terminal e as regras da ANTAQ, que regula o setor (Lei 10.233/2001) e recebe reclamações de usuários. Diante de cobrança indevida, o caminho começa pela reclamação formal ao terminal; sem solução, a Ouvidoria da ANTAQ, e a via judicial continua disponível. Veja [armazenagem e cobranças de terminal](/areas-de-atuacao/direito-maritimo-portuario/armazenagem-e-cobrancas-de-terminal/), a [calculadora de armazenagem portuária](/ferramentas/calculadora-de-armazenagem-portuaria/) e a [calculadora de custos portuários](/ferramentas/calculadora-de-custos-portuarios/).
 
 Para o funcionamento dos principais portos, veja [importar pelo Porto de Santos](/blog/importar-pelo-porto-de-santos-entidades-fluxo-custos/) e [importar pelo Porto de Paranaguá](/blog/importar-pelo-porto-de-paranagua-como-funciona/).
 

@@ -12,6 +12,7 @@ relacionados:
   - { titulo: "Mercadoria retida no Porto de Santos: como liberar", href: "/blog/mercadoria-retida-porto-de-santos-como-liberar/", tipo: "Artigo" }
   - { titulo: "Calculadora de demurrage", href: "/ferramentas/calculadora-de-demurrage/", tipo: "Ferramenta" }
   - { titulo: "Calculadora de armazenagem portuária", href: "/ferramentas/calculadora-de-armazenagem-portuaria/", tipo: "Ferramenta" }
+  - { titulo: "Calculadora de custos portuários", href: "/ferramentas/calculadora-de-custos-portuarios/", tipo: "Ferramenta" }
   - { titulo: "Demurrage e detention de contêiner", href: "/areas-de-atuacao/direito-maritimo-portuario/demurrage-e-detention-de-conteiner/", tipo: "Área" }
   - { titulo: "Observatório TJSP: demurrage e THC2/SSE", href: "/observatorio/demurrage-e-thc/", tipo: "Jurisprudência" }
 ---
@@ -63,7 +64,7 @@ A Antaq também publica as estatísticas de movimentação do porto. O [painel d
 
 **Retenção.** Classificação fiscal, valor declarado, suspeita de ocultação do real adquirente e falta de anuência estão entre os motivos mais frequentes. O tratamento de cada um está no artigo sobre [mercadoria retida em Santos](/blog/mercadoria-retida-porto-de-santos-como-liberar/).
 
-**Armazenagem.** Enquanto a carga não é liberada, o terminal cobra por período. A cobrança deve seguir a tabela do recinto. A [calculadora de armazenagem portuária](/ferramentas/calculadora-de-armazenagem-portuaria/) ajuda a estimar o custo por período a partir dos parâmetros que você informar.
+**Armazenagem.** Enquanto a carga não é liberada, o terminal cobra por período. A cobrança deve seguir a tabela do recinto. A [calculadora de armazenagem portuária](/ferramentas/calculadora-de-armazenagem-portuaria/) ajuda a estimar o custo por período a partir dos parâmetros que você informar. Para somar THC, armazenagem, scanner e SSE pela tabela pública do terminal, use a [calculadora de custos portuários](/ferramentas/calculadora-de-custos-portuarios/).
 
 **Demurrage.** A sobre-estadia é cobrada pelo armador pelo tempo em que o contêiner fica com o importador além do prazo livre. Em regra, ela continua correndo mesmo quando a carga está parada por exigência da Receita. A [calculadora de demurrage](/ferramentas/calculadora-de-demurrage/) estima o valor com base no prazo livre e na tabela diária contratados. A discussão jurídica sobre a cobrança está em [demurrage e detention de contêiner](/areas-de-atuacao/direito-maritimo-portuario/demurrage-e-detention-de-conteiner/).
 
