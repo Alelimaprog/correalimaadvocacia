@@ -17,6 +17,11 @@ RewriteRule ^install(/|$) - [F,L]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^ https://correalimaadvocacia.com.br%{REQUEST_URI} [R=301,L]
+# 1b) Qualquer outro nome de host que chegue a esta pasta (ex.: subdomínio de domínio adicional
+#     criado pela hospedagem, visto pelo Google em 12/2026) -> domínio canônico. Evita cópia duplicada.
+RewriteCond %{HTTP_HOST} !^$
+RewriteCond %{HTTP_HOST} !^correalimaadvocacia\.com\.br(:\d+)?$ [NC]
+RewriteRule ^ https://correalimaadvocacia.com.br%{REQUEST_URI} [R=301,L]
 
 # 2) Redirecionamentos permanentes (301).
 # 2a) URL antiga de comércio exterior -> núcleo Direito Aduaneiro-Tributário.
