@@ -59,6 +59,7 @@ const page = getPage('/contato/');
                 <li>
                   <span class="ch-label">Endereço</span>
                   <span class="ch-address">{site.contact.address.street} — {site.contact.address.detail}<br />{site.contact.address.district}<br />{site.contact.address.city} – {site.contact.address.state} · CEP {site.contact.address.cep}</span>
+                  <a class="ch-map" href="https://maps.google.com/?cid=4584305944945277233" target="_blank" rel="noopener noreferrer">Ver no Google Maps e como chegar</a>
                 </li>
               </ul>
             </div>
@@ -112,6 +113,7 @@ const page = getPage('/contato/');
   .channels a { color: var(--color-ink); text-decoration: none; font-weight: var(--weight-semibold); }
   .channels a:hover { color: var(--color-green-strong); }
   .ch-address { color: var(--color-ink); font-weight: var(--weight-medium); font-size: var(--text-sm); line-height: var(--leading-normal); }
+  .channels a.ch-map { display: inline-block; margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-green-strong); text-decoration: underline; }
   .responsible { color: var(--color-text); }
   .privacy-note { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-normal); }
   .privacy-note a { color: var(--color-green-strong); }
