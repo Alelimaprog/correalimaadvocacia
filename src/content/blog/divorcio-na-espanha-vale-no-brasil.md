@@ -1,6 +1,6 @@
 ---
 title: "Divórcio na Espanha Vale no Brasil? | Corrêa Lima"
-description: "Divórcio feito na Espanha, no tribunal ou no notário, vale no Brasil? Quando o cartório averba direto, quando é preciso homologar no STJ e quais documentos reunir."
+description: "Divórcio feito na Espanha, no tribunal ou no notário, vale no Brasil? Quando o cartório averba direto, quando homologar no STJ e quais documentos reunir."
 h1: "Divórcio feito na Espanha vale no Brasil?"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-12-07

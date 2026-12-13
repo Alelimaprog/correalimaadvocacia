@@ -11,7 +11,25 @@ interface Props {
   schema: Record<string, unknown> | Record<string, unknown>[];
 }
 
+import { site } from '@/lib/site.config';
+
 const { schema } = Astro.props;
+
+/*
+ * 13/12/2026 — LegalService é um LocalBusiness para o Google: sem `address` o
+ * validador de resultados avançados acusa erro (Ahrefs: "Structured data has
+ * Google rich results validation error" em ~450 páginas). Toda referência ao
+ * escritório emitida aqui leva o endereço e o telefone oficiais.
+ */
+const ORG_ADDRESS = {
+  '@type': 'PostalAddress',
+  streetAddress: `${site.contact.address.street}, ${site.contact.address.detail}`,
+  addressLocality: site.contact.address.city,
+  addressRegion: site.contact.address.state,
+  postalCode: site.contact.address.cep,
+  addressCountry: 'BR',
+};
+const ORG_PHONE = site.contact.whatsapp.display;
 
 /*
  * Rodada 4 (13/11/2026) — entidade única no grafo: todo autor aponta para o
@@ -32,14 +50,26 @@ function autor(a: Obj): Obj {
 function editor(p: Obj): Obj {
   if (p['@type'] !== 'Organization' && p['@type'] !== 'LegalService') return p;
   const { '@type': _t, '@id': _i, ...resto } = p;
-  return { '@type': 'LegalService', '@id': ORG_ID, url: ORG_URL, ...resto };
+  return { '@type': 'LegalService', '@id': ORG_ID, url: ORG_URL, ...resto, address: ORG_ADDRESS, telephone: ORG_PHONE };
+}
+/** Completa com endereço qualquer nó LegalService que não tenha um. */
+function comEndereco(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(comEndereco);
+  if (!isObj(v)) return v;
+  const o: Obj = {};
+  for (const [k, x] of Object.entries(v)) o[k] = comEndereco(x);
+  if (o['@type'] === 'LegalService' && !o.address) {
+    o.address = ORG_ADDRESS;
+    if (!o.telephone) o.telephone = ORG_PHONE;
+  }
+  return o;
 }
 function normaliza(o: Obj): Obj {
   const out: Obj = { ...o };
   if (isObj(out.author)) out.author = autor(out.author);
   if (isObj(out.publisher)) out.publisher = editor(out.publisher);
   if (isObj(out.about) && out.about['@type'] === 'LegalService' && !out.about['@id']) {
-    out.about = { '@type': 'LegalService', '@id': ORG_ID, name: out.about.name, url: ORG_URL };
+    out.about = { '@type': 'LegalService', '@id': ORG_ID, name: out.about.name, url: ORG_URL, address: ORG_ADDRESS, telephone: ORG_PHONE };
   } else if (isObj(out.about) && out.about['@id'] === ORG_ID && !out.about.url) {
     out.about = { ...out.about, url: ORG_URL };
   }
@@ -51,7 +81,7 @@ function normaliza(o: Obj): Obj {
     }
     out.provider = { '@id': ORG_ID };
   }
-  return out;
+  return comEndereco(out) as Obj;
 }
 const final = Array.isArray(schema) ? schema.map((x) => (isObj(x) ? normaliza(x) : x)) : normaliza(schema);
 
