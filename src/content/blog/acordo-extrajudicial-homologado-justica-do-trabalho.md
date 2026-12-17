@@ -103,6 +103,6 @@ A lei fala em **suspensão** do prazo prescricional, limitada aos direitos espec
 
 ## Quando buscar orientação jurídica
 
-Definir o que entra no acordo, calcular valores e encargos e redigir a petição de forma que o juiz consiga avaliar o equilíbrio do ajuste são tarefas que pedem atenção técnica. A Corrêa Lima Advocacia atua em [trabalhista empresarial](/areas-de-atuacao/trabalhista-empresarial/), exclusivamente do lado da empresa, inclusive na revisão do [passivo trabalhista](/blog/passivo-trabalhista-como-identificar-prevenir-riscos/).
+Definir o que entra no acordo, calcular valores e encargos e redigir a petição de forma que o juiz consiga avaliar o equilíbrio do ajuste são tarefas que pedem atenção técnica. A Corrêa Lima Advocacia atua em [trabalhista empresarial](/areas-de-atuacao/trabalhista-empresarial/), na assessoria e na defesa da empresa, inclusive na revisão do [passivo trabalhista](/blog/passivo-trabalhista-como-identificar-prevenir-riscos/).
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.

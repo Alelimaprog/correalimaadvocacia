@@ -116,6 +116,6 @@ Não. São esferas diferentes. O auto trata da infração perante a União; o em
 
 ## Quando buscar orientação jurídica
 
-Auto de infração recebido, notificação para apresentar documentos, convocação para procedimento especial ou dúvida sobre enquadramento na dupla visita são momentos em que a análise técnica ajuda a não perder prazo e a escolher entre defesa, recurso ou pagamento. A Corrêa Lima Advocacia atua em [trabalhista empresarial](/areas-de-atuacao/trabalhista-empresarial/), exclusivamente do lado da empresa.
+Auto de infração recebido, notificação para apresentar documentos, convocação para procedimento especial ou dúvida sobre enquadramento na dupla visita são momentos em que a análise técnica ajuda a não perder prazo e a escolher entre defesa, recurso ou pagamento. A Corrêa Lima Advocacia atua em [trabalhista empresarial](/areas-de-atuacao/trabalhista-empresarial/), na assessoria e na defesa da empresa.
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.
