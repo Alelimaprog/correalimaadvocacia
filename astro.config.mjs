@@ -9,7 +9,10 @@ const SITE = 'https://correalimaadvocacia.com.br';
 // URLs excluídas do sitemap (páginas utilitárias e URL antiga aposentada com 301).
 // Painéis de dados só entram no sitemap depois que o CI carregar os dados.
 const semDados = (arq) => { try { return !JSON.parse(readFileSync(new URL(`./src/data/${arq}`, import.meta.url), 'utf8')).atualizadoEm; } catch { return true; } };
+// Artigos do blog fora do índice (noindex): ver src/data/blog-noindex.json.
+const BLOG_NOINDEX = JSON.parse(readFileSync(new URL('./src/data/blog-noindex.json', import.meta.url), 'utf8')).slugs.map((s) => `/blog/${s}/`);
 const EXCLUDE = [
+  ...BLOG_NOINDEX,
   ...(semDados('ptax.json') ? ['/dados/cambio-ptax/'] : []),
   ...(semDados('comexstat.json') ? ['/dados/comercio-exterior/'] : []),
   ...(semDados('antaq.json') ? ['/dados/estatisticas-portuarias/'] : []),
