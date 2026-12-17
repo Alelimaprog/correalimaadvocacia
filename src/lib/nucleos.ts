@@ -408,7 +408,7 @@ export const nucleos: Nucleo[] = [
     faq: [
       {
         q: 'O escritório atende o empregador ou o empregado?',
-        a: 'Esta área é dedicada ao empregador — defesa da empresa, consultoria preventiva e redução de passivo. Antes de aceitar qualquer caso, o escritório verifica conflito de interesses: nunca atua para as duas partes de um mesmo conflito.',
+        a: 'Esta área é dedicada ao empregador — defesa da empresa, consultoria preventiva e redução de passivo. Quem é empregado encontra o atendimento ao trabalhador em correalimaadv.com.br. Antes de aceitar qualquer caso, o escritório verifica conflito de interesses: nunca atua para as duas partes de um mesmo conflito.',
       },
       {
         q: 'Vale a pena fazer auditoria trabalhista sem ter processo?',
