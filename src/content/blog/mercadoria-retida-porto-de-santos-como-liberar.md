@@ -4,7 +4,7 @@ description: "Carga parada na Alfândega de Santos: o que a retenção significa
 h1: "Mercadoria retida no Porto de Santos: como liberar a carga"
 author: "Alexandre Corrêa Lima"
 pubDate: 2026-11-07
-updatedDate: 2026-11-07
+updatedDate: 2026-12-19
 cluster: "direito-aduaneiro-tributario"
 readingMinutes: 7
 relacionados:
@@ -48,6 +48,8 @@ Enquanto a fiscalização analisa, a carga fica em um terminal ou recinto alfand
 - **Armazenagem.** O terminal cobra pela permanência da carga, conforme sua tabela e o contrato. Em regra, essa cobrança é feita ao importador, mesmo durante a retenção.
 - **Demurrage (sobre-estadia de contêiner).** O armador concede um período livre para devolução do contêiner. Depois disso, cobra diárias conforme o contrato de transporte. A carga presa na alfândega não suspende, por si só, essa contagem. Para conferir a fatura do armador, use a [calculadora de demurrage e detention](/ferramentas/calculadora-de-demurrage/).
 
+Vale lembrar que o contêiner não se confunde com a mercadoria. A Lei nº 9.611/1998 (art. 24, parágrafo único) diz que a unidade de carga e seus equipamentos não constituem embalagem. Por isso, quando a discussão é sobre a carga, costuma-se pedir a desova (desunitização) para devolver o contêiner vazio ao armador e conter a demurrage. O pedido depende do terminal e da fiscalização, e deve ser feito por escrito.
+
 Na prática, o importador deve pedir ao terminal e ao armador o demonstrativo dos valores e guardar esses documentos. Eles servem para negociar, para pedir a desova do contêiner quando possível e para provar o prejuízo, se houver discussão judicial. Em alguns casos, pode-se discutir o ressarcimento desses custos quando a retenção for ilegal, mas isso depende de análise individual.
 
 ## Caminho administrativo: responder bem e no prazo
@@ -59,6 +61,18 @@ Muitas retenções são tratadas na via administrativa; a judicial fica para rec
 3. No procedimento especial, observe o prazo de até 60 dias, prorrogável, previsto na IN RFB 1.986/2020 (art. 11). Esse prazo fica suspenso enquanto uma intimação não é atendida.
 4. Avalie se é possível pedir a entrega da carga mediante garantia, quando a norma admite.
 5. Não deixe o despacho parado. O [Decreto-Lei nº 1.455/1976](https://www.planalto.gov.br/ccivil_03/decreto-lei/del1455.htm) (art. 23) considera abandonada a mercadoria em certas hipóteses de interrupção do despacho, o que pode levar ao perdimento.
+
+### Prazos de abandono
+
+O Decreto-Lei nº 1.455/1976 (art. 23, II) considera abandonada a mercadoria que fica no recinto alfandegado além destes prazos:
+
+| Situação | Prazo |
+|---|---|
+| Despacho não iniciado | 90 dias após a descarga |
+| Despacho interrompido por ação ou omissão do importador | 60 dias da interrupção |
+| Mercadoria em entreposto aduaneiro ou recinto na zona secundária | 45 dias após o fim do prazo de permanência |
+
+Mesmo depois de vencido o prazo, enquanto a pena de perdimento não for aplicada, o importador ainda pode iniciar o despacho, pagando os tributos com juros e multa de mora e as despesas de armazenagem (Lei nº 9.779/1999, art. 18).
 
 Se for lavrado auto de infração com exigência de tributo ou multa, o prazo de impugnação é de 20 dias úteis (Decreto nº 70.235/1972, com a redação da LC 227/2026). Se o auto propuser perdimento, o rito é o do Decreto-Lei nº 1.455/1976 (arts. 27-A e seguintes, incluídos pela Lei nº 14.651/2023): 20 dias para impugnar e 20 dias para recorrer. Veja [defesa administrativa aduaneira](/areas-de-atuacao/direito-aduaneiro-tributario/defesa-administrativa-aduaneira/).
 
@@ -126,6 +140,8 @@ Termo de retenção, início de procedimento especial, exigência de valor relev
 - [Decreto nº 70.235/1972](https://www.planalto.gov.br/ccivil_03/decreto/d70235cons.htm), com a redação da LC nº 227/2026
 - [Lei Complementar nº 227/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm)
 - [Constituição Federal](https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm), art. 109, § 2º
+- [Lei nº 9.779/1999](https://www.planalto.gov.br/ccivil_03/leis/l9779.htm), art. 18
+- [Lei nº 9.611/1998](https://www.planalto.gov.br/ccivil_03/leis/l9611.htm), art. 24, parágrafo único
 - [Lei nº 12.016/2009](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm), art. 23
 
 Este conteúdo tem caráter exclusivamente informativo e não substitui a análise individual do seu caso por advogado.
