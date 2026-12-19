@@ -49,7 +49,7 @@ const crumbs = isNew ? buildBreadcrumbCrumbs('blog', entry.data.h1) : getBreadcr
 const relacionados = entry.data.relacionados ?? [];
 ---
 
-<EntryPage head={head} jsonld={jsonld} crumbs={crumbs}>
+<EntryPage head={head} jsonld={jsonld} crumbs={crumbs} semBusca={foraDoIndice}>
   <Content />
   <RelatedHub cluster={entry.data.cluster} currentPath={path} curated={relacionados} />
   <aside class="nl-artigo" aria-labelledby="nl-artigo-t" data-pagefind-ignore>

@@ -20,8 +20,10 @@ interface Props {
   showContact?: boolean;
   /** Rodada 3 (A2): variante visual para páginas de serviço em Markdown. */
   variant?: 'area';
+  /** Fora da busca interna (páginas com noindex). Padrão: indexar na busca. */
+  semBusca?: boolean;
 }
-const { head, jsonld, crumbs, showContact = true, variant } = Astro.props;
+const { head, jsonld, crumbs, showContact = true, variant, semBusca = false } = Astro.props;
 ---
 
 <BaseLayout head={head} footerCta={!showContact}>
@@ -29,7 +31,7 @@ const { head, jsonld, crumbs, showContact = true, variant } = Astro.props;
     {jsonld.map((schema) => <JsonLd schema={schema} />)}
   </Fragment>
 
-  <main id="conteudo-principal" data-pagefind-body class:list={['entry', variant && `entry--${variant}`]}>
+  <main id="conteudo-principal" data-pagefind-body={semBusca ? undefined : true} class:list={['entry', variant && `entry--${variant}`]}>
     <Container>
       {crumbs.length > 0 && <Breadcrumb items={crumbs} class="entry-crumb" />}
       <article class="prose prose--wide">
