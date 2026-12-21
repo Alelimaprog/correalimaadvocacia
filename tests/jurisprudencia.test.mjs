@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { validarJurisprudencia, urlOficial, numeroCnjValido, CAMPOS_OBRIGATORIOS } from '../src/lib/jurisprudencia.js';
+import { validarJurisprudencia, urlOficial, numeroCnjValido, numeroStjValido, CAMPOS_OBRIGATORIOS } from '../src/lib/jurisprudencia.js';
 
 const dados = JSON.parse(await readFile(new URL('../src/data/jurisprudencia.json', import.meta.url), 'utf8'));
 
@@ -54,4 +54,11 @@ test('validarJurisprudencia aponta campo faltando, URL não oficial e excesso de
   const c5 = structuredClone(base);
   for (let i = 0; i < 11; i++) c5.decisoes.push({ ...d0, id: `x${i}`, dataJulgamento: `2020-01-${String(i + 10).padStart(2, '0')}` });
   assert.ok(validarJurisprudencia(c5).some((e) => e.includes('máximo')));
+});
+
+test('numeroStjValido aceita número/UF do SCON com registro AAAA/NNNNNNN-D', () => {
+  assert.ok(numeroStjValido({ numeroProcesso: '3.110.898/RS', registro: '2025/0455858-0' }));
+  assert.ok(!numeroStjValido({ numeroProcesso: '3.110.898/RS' }));
+  assert.ok(!numeroStjValido({ numeroProcesso: '3110898', registro: '2025/0455858-0' }));
+  assert.ok(!numeroStjValido({ numeroProcesso: '3.110.898/RS', registro: '2025/455858-0' }));
 });

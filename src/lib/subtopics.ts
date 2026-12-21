@@ -678,6 +678,11 @@ export const subtopics: SubTopic[] = [
       { q: 'Qual a diferença entre perdimento e multa?', a: 'O perdimento atinge a própria mercadoria. Quando ela não é localizada, ou foi consumida ou revendida, a lei prevê multa equivalente ao valor aduaneiro (DL 1.455/1976, art. 23, § 3º). Existe ainda multa específica de 10% do valor da operação para quem cede o nome para ocultar o real importador (Lei 11.488/2007, art. 33).' },
       { q: 'Perdimento é processo criminal?', a: 'Não. É uma sanção administrativa aplicada pela Receita Federal. Os mesmos fatos, porém, podem ser comunicados ao Ministério Público e gerar investigação, o que deve ser considerado na estratégia de defesa.' },
     ],
+    observatorio: {
+      href: '/observatorio/pena-de-perdimento-stj/',
+      label: 'Observatório STJ: pena de perdimento',
+      desc: 'Amostra de acórdãos recentes do STJ sobre perdimento de veículo e de moeda estrangeira, com número, turma, data e link oficial.',
+    },
   },
   {
     nucleo: 'direito-aduaneiro-tributario',

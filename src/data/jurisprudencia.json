@@ -48,6 +48,34 @@
           "pergunta": "Como o TJSP tem tratado as cobranças de THC2/SSE entre terminais?"
         }
       ]
+    },
+    {
+      "id": "perdimento-stj",
+      "titulo": "Observatório STJ: pena de perdimento aduaneira",
+      "tribunal": "STJ",
+      "fonte": "STJ, Pesquisa de Jurisprudência (SCON)",
+      "fonteUrl": "https://scon.stj.jus.br/SCON/",
+      "dataPesquisa": "2026-12-21",
+      "buscas": [
+        {
+          "campo": "Pesquisa livre (acórdãos)",
+          "termos": "\"pena de perdimento\"",
+          "resultados": 688
+        }
+      ],
+      "criterio": "Acórdãos publicados no DJEN entre 10 e 15/12/2026, escolhidos entre os primeiros resultados da busca ordenada por data de julgamento por tratarem diretamente do perdimento aduaneiro. Amostra, não levantamento exaustivo.",
+      "teses": [
+        {
+          "id": "perdimento-veiculo",
+          "titulo": "Perdimento do veículo transportador",
+          "pergunta": "Como o STJ tem tratado os recursos contra a perda do veículo usado no transporte de mercadoria irregular?"
+        },
+        {
+          "id": "perdimento-moeda",
+          "titulo": "Perdimento de moeda estrangeira no ingresso no País",
+          "pergunta": "Como o STJ tratou recurso contra o perdimento do valor em moeda estrangeira acima do limite legal?"
+        }
+      ]
     }
   ],
   "decisoes": [
@@ -240,6 +268,60 @@
       "resumo": "Em cobrança de SSE/THC2, a ementa afasta a suspensão por prejudicialidade externa em relação a uma ação civil pública, citando decisão monocrática do STF no MS 40.087/DF que restabeleceu a eficácia da Resolução ANTAQ nº 72/2022.",
       "verificadoEm": "2026-11-29",
       "revisadoPeloAdvogado": false
+    },
+    {
+      "tribunal": "STJ",
+      "colecao": "perdimento-stj",
+      "verificadoEm": "2026-12-21",
+      "revisadoPeloAdvogado": false,
+      "id": "stj-aresp-3259266-2026",
+      "tese": "perdimento-veiculo",
+      "classe": "AgInt no AREsp",
+      "numeroProcesso": "3.259.266/MG",
+      "registro": "2026/0184696-3",
+      "orgaoJulgador": "Primeira Turma",
+      "relator": "Ministro Sérgio Kukina",
+      "dataJulgamento": "2026-12-10",
+      "dataPublicacao": "2026-12-15",
+      "url": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&processo=3259266&O=JT",
+      "resultado": "Agravo interno não provido",
+      "resumo": "Segundo a ementa, o tribunal de origem manteve a perda do veículo, em caso de descaminho, por considerar provadas a má-fé e a habitualidade da conduta. O STJ afastou as alegações de negativa de prestação jurisdicional e de cerceamento de defesa e entendeu que rever aquela conclusão exigiria reexame de provas (Súmula 7/STJ)."
+    },
+    {
+      "tribunal": "STJ",
+      "colecao": "perdimento-stj",
+      "verificadoEm": "2026-12-21",
+      "revisadoPeloAdvogado": false,
+      "id": "stj-aresp-3113877-2026",
+      "tese": "perdimento-veiculo",
+      "classe": "AgInt nos EDcl no AREsp",
+      "numeroProcesso": "3.113.877/RS",
+      "registro": "2025/0455863-2",
+      "orgaoJulgador": "Segunda Turma",
+      "relator": "Ministro Marco Aurélio Bellizze",
+      "dataJulgamento": "2026-12-03",
+      "dataPublicacao": "2026-12-10",
+      "url": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&processo=3113877&O=JT",
+      "resultado": "Agravo interno desprovido",
+      "resumo": "A ementa registra que a Corte Regional considerou proporcional o perdimento do veículo como meio de dissuadir a continuidade das importações irregulares. O STJ apontou falta de prequestionamento das teses sobre o Decreto-Lei 37/1966 e o Decreto-Lei 1.455/1976 (Súmula 211/STJ) e que rever a proporcionalidade exigiria reexame de provas (Súmula 7/STJ)."
+    },
+    {
+      "tribunal": "STJ",
+      "colecao": "perdimento-stj",
+      "verificadoEm": "2026-12-21",
+      "revisadoPeloAdvogado": false,
+      "id": "stj-aresp-3110898-2026",
+      "tese": "perdimento-moeda",
+      "classe": "AgInt no AREsp",
+      "numeroProcesso": "3.110.898/RS",
+      "registro": "2025/0455858-0",
+      "orgaoJulgador": "Primeira Turma",
+      "relator": "Ministro Herman Benjamin",
+      "dataJulgamento": "2026-12-01",
+      "dataPublicacao": "2026-12-11",
+      "url": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&processo=3110898&O=JT",
+      "resultado": "Agravo interno não provido",
+      "resumo": "Segundo a ementa, o TRF da 4ª Região manteve o perdimento do valor em moeda estrangeira que excedia o limite legal no ingresso no País, por faltar início de prova material do ingresso regular. O agravo não rebateu a Súmula 7/STJ aplicada na inadmissão do recurso especial, o que atraiu a Súmula 182/STJ."
     }
   ]
 }

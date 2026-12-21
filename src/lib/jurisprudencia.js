@@ -53,6 +53,14 @@ export function numeroCnjValido(n) {
   return 98n - resto === BigInt(dd);
 }
 
+/**
+ * STJ: o SCON identifica o recurso pela classe, número e UF (ex.: 3.110.898/RS) e pelo registro
+ * AAAA/NNNNNNN-D, sem o número único CNJ na lista de resultados. Aceito quando os dois vêm da fonte.
+ */
+export function numeroStjValido(d) {
+  return /^\d{1,3}(\.\d{3})*\/[A-Z]{2}$/.test(d?.numeroProcesso || '') && /^\d{4}\/\d{7}-\d$/.test(d?.registro || '');
+}
+
 const dataIso = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !Number.isNaN(Date.parse(s));
 
 /** Citações literais ("...") com mais de 15 palavras não são permitidas no resumo. */
@@ -91,7 +99,7 @@ export function validarJurisprudencia(dados) {
     else if (!c.teses.some((t) => t.id === d.tese)) erros.push(`${r}: tese ${d.tese} inexistente`);
     porColecao[d.colecao] = (porColecao[d.colecao] || 0) + 1;
     if (d.url && !urlOficial(d.url)) erros.push(`${r}: url fora de domínio oficial`);
-    if (['TJSP', 'TRF1', 'TRF2', 'TRF3', 'TRF4', 'TRF5', 'TRF6', 'STJ', 'STF'].includes(d.tribunal) && !numeroCnjValido(d.numeroProcesso)) {
+    if (['TJSP', 'TRF1', 'TRF2', 'TRF3', 'TRF4', 'TRF5', 'TRF6', 'STJ', 'STF'].includes(d.tribunal) && !numeroCnjValido(d.numeroProcesso) && !(d.tribunal === 'STJ' && numeroStjValido(d))) {
       erros.push(`${r}: número CNJ inválido (${d.numeroProcesso})`);
     }
     if (d.tribunal === 'TJSP' && !/\.8\.26\.\d{4}$/.test(d.numeroProcesso || '')) erros.push(`${r}: número não é do TJSP (8.26)`);
