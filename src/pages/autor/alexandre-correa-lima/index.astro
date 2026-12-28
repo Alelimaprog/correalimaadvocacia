@@ -12,6 +12,11 @@
  * "advogado desde 2006", que divergia do LinkedIn pessoal (2005). Em 29/11/2026 o
  * advogado confirmou o início em 2005 (mensagem no projeto). Formação e atividade
  * institucional seguem iguais a /o-escritorio/.
+ * Participação institucional (28/12/2026): Comissão conforme a Portaria 1907/2026/PR
+ * da OAB SP (08/12/2026); TED conforme a nomeação de 02/09/2026. Critério (3 jurados;
+ * ementa E-4.630/2016 do TED OAB SP): texto discreto, só aqui (a Comissão, também em
+ * /o-escritorio/). Não repetir na home, em artigos, cartões ou petições, não usar o
+ * logotipo da OAB, não descrever pareceres e retirar quando a função terminar.
  * Não acrescentar idiomas, associações, prêmios ou anos de prática sem confirmação.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -93,7 +98,7 @@ const schema = [
 ---
 <BaseLayout
   title={`${NOME}, advogado (OAB/SP 234.511): perfil e artigos | Corrêa Lima Advocacia`}
-  description={`${NOME} (OAB/SP 234.511): formação, inscrição na OAB e os ${artigos.length} artigos que assina sobre direito aduaneiro, inventário e homologação de sentença.`}
+  description={`${NOME} (OAB/SP 234.511): formação, inscrição e participação na OAB e os ${artigos.length} artigos que assina sobre direito aduaneiro, inventário e homologação de sentença.`}
   canonical={canonical}
 >
   <JsonLd schema={schema} />
@@ -125,8 +130,17 @@ const schema = [
           <h2>Inscrição profissional</h2>
           <p>Advogado desde 2005. OAB/SP 234.511 — situação regular no Cadastro Nacional dos Advogados em consulta de 28/11/2026. A inscrição pode ser conferida por qualquer pessoa no <a href={CNA} target="_blank" rel="noopener">Cadastro Nacional dos Advogados (CNA)</a> do Conselho Federal da OAB, pelo nome ou pelo número.</p>
 
-          <h2>Atividade institucional</h2>
-          <p>Palestrante convidado em evento da Ordem dos Advogados do Brasil, Seção de São Paulo, sobre Direito do Consumidor.</p>
+          <h2 id="participacao-institucional">Participação institucional</h2>
+          <ul>
+            <li>Membro efetivo da Comissão Especial de Direito Marítimo, Portuário e Aduaneiro da OAB SP (desde dezembro de 2026).</li>
+            <li>Integrante da Coordenadoria de Admissibilidade do Tribunal de Ética e Disciplina da OAB SP (desde setembro de 2026).</li>
+            <li>Palestrante convidado em evento da Ordem dos Advogados do Brasil, Seção de São Paulo, sobre Direito do Consumidor.</li>
+          </ul>
+
+          <h2>Artigos em outros veículos</h2>
+          <ul>
+            <li><a href="https://www.portosenavios.com.br/artigos/artigos-de-opiniao/artigo-demurrage-de-conteiner-o-que-o-importador-deve-conferir-antes-de-pagar" target="_blank" rel="noopener">Demurrage de contêiner: o que o importador deve conferir antes de pagar</a>, Portos e Navios, 1º/12/2026.</li>
+          </ul>
 
           <p>Mais sobre a atuação do escritório em <a href="/o-escritorio/#alexandre-correa-lima">O Escritório</a>. Perfil no <a href={LINKEDIN} target="_blank" rel="noopener me">LinkedIn</a>.</p>
 
