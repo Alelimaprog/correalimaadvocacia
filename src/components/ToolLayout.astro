@@ -92,6 +92,12 @@ const schema = [
 
       <slot name="explica" />
 
+      <section class="calc-citar" aria-labelledby="citar-t">
+        <h2 id="citar-t">Como citar esta ferramenta</h2>
+        <p>Pode usar e citar livremente, com link. Sugestão de referência:</p>
+        <p class="calc-citar-ref">EQUIPE CORRÊA LIMA ADVOCACIA. <em>{p.h1}</em>. {site.name}, atualizada em {dataBR}. Disponível em: <a href={canonical}>{canonical}</a>.</p>
+      </section>
+
       <aside class="calc-cta no-print">
         <p>{p.cta ?? 'Se a conta não fecha com a cobrança que você recebeu, ou se há prazo correndo, vale conversar com um advogado antes de pagar ou assinar qualquer acordo.'}</p>
         <div class="result-cta">
@@ -151,6 +157,11 @@ const schema = [
   .calc-info h2:first-child { margin-top: 0; }
   .calc-info ul { margin-top: var(--space-3); padding-left: 1.2rem; display: grid; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text); line-height: var(--leading-relaxed); list-style: disc; }
   .calc-info a, .calc-explica a, .calc-result a { color: var(--color-green-strong); text-decoration: underline; }
+  .calc-citar { margin-top: var(--space-8); max-width: 52rem; font-size: var(--text-sm); color: var(--color-text); }
+  .calc-citar h2 { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-ink); }
+  .calc-citar-ref { margin-top: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--color-border); border-radius: var(--radius-md, 6px); overflow-wrap: anywhere; }
+  .calc-citar a { color: var(--color-green-strong); text-decoration: underline; }
+  @media print { .calc-citar { display: none; } }
   .calc-explica { margin-top: var(--space-8); max-width: 52rem; }
   .calc-explica h3 { margin-top: var(--space-5); font-size: var(--text-lg); color: var(--color-ink); }
   .calc-explica p { margin-top: var(--space-2); line-height: var(--leading-relaxed); }
