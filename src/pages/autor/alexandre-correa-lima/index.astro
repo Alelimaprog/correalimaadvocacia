@@ -17,7 +17,10 @@
  * ementa E-4.630/2016 do TED OAB SP): texto discreto, só aqui (a Comissão, também em
  * /o-escritorio/). Não repetir na home, em artigos, cartões ou petições, não usar o
  * logotipo da OAB, não descrever pareceres e retirar quando a função terminar.
- * Não acrescentar idiomas, associações, prêmios ou anos de prática sem confirmação.
+ * Currículo enviado pelo advogado em 28/12/2026 (Lattes conferido no mesmo dia): inscrição
+ * em 08/04/2005, idiomas, palestras, artigos e entrevista. Nas pós-graduações vai só o ano
+ * de conclusão.
+ * Não acrescentar associações, prêmios ou anos de prática sem confirmação.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/Container.astro';
@@ -31,6 +34,7 @@ const base = site.url.replace(/\/$/, '');
 const caminho = '/autor/alexandre-correa-lima/';
 const canonical = base + caminho;
 const LINKEDIN = 'https://www.linkedin.com/in/alexandre-corr%C3%AAa-lima-3611623a3/';
+const LATTES = 'http://lattes.cnpq.br/8422819066039244';
 const CNA = 'https://cna.oab.org.br/';
 
 const artigos = (await getCollection('blog'))
@@ -39,9 +43,9 @@ const artigos = (await getCollection('blog'))
 const dataBr = (d: Date) => d.toLocaleDateString('pt-BR', { timeZone: 'UTC' });
 
 const formacao = [
-  { curso: 'Pós-Graduação em Direito Marítimo e Portuário', instituicao: 'Universidade Católica de Santos', periodo: '2007–2011', nivel: 'Pós-graduação' },
-  { curso: 'Pós-Graduação em Direito Processual Civil', instituicao: 'Pontifícia Universidade Católica de São Paulo', sigla: 'PUC-SP', periodo: '2007–2009', nivel: 'Pós-graduação' },
-  { curso: 'Bacharelado em Direito', instituicao: 'Universidade Paulista', sigla: 'UNIP', periodo: '1999–2004', nivel: 'Bacharelado' },
+  { curso: 'Pós-graduação lato sensu em Direito Marítimo e Portuário', instituicao: 'Universidade Católica de Santos', periodo: 'concluída em 2011', nivel: 'Pós-graduação' },
+  { curso: 'Pós-graduação lato sensu em Direito Processual Civil', instituicao: 'Pontifícia Universidade Católica de São Paulo', sigla: 'PUC-SP', periodo: 'concluída em 2009', nivel: 'Pós-graduação' },
+  { curso: 'Bacharelado em Direito', instituicao: 'Universidade Paulista', sigla: 'UNIP', periodo: 'concluído em 2004', nivel: 'Bacharelado' },
 ];
 
 const pessoa = {
@@ -68,7 +72,8 @@ const pessoa = {
       recognizedBy: { '@type': 'CollegeOrUniversity', name: f.instituicao },
     })),
   ],
-  sameAs: [LINKEDIN],
+  knowsLanguage: ['pt-BR', 'en'],
+  sameAs: [LINKEDIN, LATTES],
 };
 
 const schema = [
@@ -128,21 +133,35 @@ const schema = [
           </ul>
 
           <h2>Inscrição profissional</h2>
-          <p>Advogado desde 2005. OAB/SP 234.511 — situação regular no Cadastro Nacional dos Advogados em consulta de 28/11/2026. A inscrição pode ser conferida por qualquer pessoa no <a href={CNA} target="_blank" rel="noopener">Cadastro Nacional dos Advogados (CNA)</a> do Conselho Federal da OAB, pelo nome ou pelo número.</p>
+          <p>Advogado desde 2005 (inscrição na OAB/SP em 08/04/2005). OAB/SP 234.511 — situação regular no Cadastro Nacional dos Advogados em consulta de 28/11/2026. A inscrição pode ser conferida por qualquer pessoa no <a href={CNA} target="_blank" rel="noopener">Cadastro Nacional dos Advogados (CNA)</a> do Conselho Federal da OAB, pelo nome ou pelo número.</p>
 
           <h2 id="participacao-institucional">Participação institucional</h2>
           <ul>
             <li>Membro efetivo da Comissão Especial de Direito Marítimo, Portuário e Aduaneiro da OAB SP (desde dezembro de 2026).</li>
             <li>Integrante da Coordenadoria de Admissibilidade do Tribunal de Ética e Disciplina da OAB SP (desde setembro de 2026).</li>
-            <li>Palestrante convidado em evento da Ordem dos Advogados do Brasil, Seção de São Paulo, sobre Direito do Consumidor.</li>
+            <li>Integrou a Comissão de Defesa do Consumidor da OAB SP (ingresso em 2008).</li>
           </ul>
 
-          <h2>Artigos em outros veículos</h2>
+          <h2>Palestras</h2>
+          <p>Pela Comissão de Defesa do Consumidor da OAB SP, em subseções da Ordem:</p>
+          <ul>
+            <li>“Publicidade enganosa e abusiva à luz do Código de Defesa do Consumidor”, Casa do Advogado de São Carlos, 31/08/2009.</li>
+            <li>“Responsabilidade civil à luz do Código de Defesa do Consumidor”, Sumaré, 2010.</li>
+            <li>Palestras em Mairiporã, Penápolis, São José do Rio Preto, Lins e Auriflama, 2010.</li>
+          </ul>
+
+          <h2>Outras publicações e entrevista</h2>
           <ul>
             <li><a href="https://www.portosenavios.com.br/artigos/artigos-de-opiniao/artigo-demurrage-de-conteiner-o-que-o-importador-deve-conferir-antes-de-pagar" target="_blank" rel="noopener">Demurrage de contêiner: o que o importador deve conferir antes de pagar</a>, Portos e Navios, 1º/12/2026.</li>
+            <li>“Pena de perdimento”, artigo em coautoria com Érica Salinas de Oliveira, 2010.</li>
+            <li>“A questão dos tratados internacionais de direitos humanos no direito interno”, artigo, 2010.</li>
+            <li>Entrevista sobre publicidade enganosa no Direito do Consumidor, jornal Voz da Trigésima, da Subseção de São Carlos da OAB SP, 2009.</li>
           </ul>
 
-          <p>Mais sobre a atuação do escritório em <a href="/o-escritorio/#alexandre-correa-lima">O Escritório</a>. Perfil no <a href={LINKEDIN} target="_blank" rel="noopener me">LinkedIn</a>.</p>
+          <h2>Idiomas</h2>
+          <p>Português (nativo) e inglês (fluente).</p>
+
+          <p>Mais sobre a atuação do escritório em <a href="/o-escritorio/#alexandre-correa-lima">O Escritório</a>. Perfil no <a href={LINKEDIN} target="_blank" rel="noopener me">LinkedIn</a> e <a href={LATTES} target="_blank" rel="noopener me">Currículo Lattes</a>.</p>
 
           <h2 id="artigos">Artigos de {NOME} ({artigos.length})</h2>
           <p>Artigos assinados por ele, do mais recente ao mais antigo. Os textos são informativos e não substituem a análise do caso concreto.</p>
